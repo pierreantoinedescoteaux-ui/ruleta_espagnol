@@ -1,0 +1,782 @@
+source	ligne	extrait du branchement ou du rendu
+index.html	109	<section class="view" id="v-search" hidden>
+index.html	122	<dialog id="save-warning" aria-labelledby="save-title" aria-describedby="save-reason">
+index.html	130	<section id="v-home" class="view">
+index.html	139	<a id="app-search" class="search-home" href="#recherche" data-v="search" aria-label="Chercher" title="Chercher">
+index.html	144	<a href="#situations/cafe">Café</a><a href="#situations/bus">Bus</a>
+index.html	145	<a href="#situations/salsa">Salsa</a><a href="#situations/gym">Gym</a>
+index.html	215	<a href="#plaza" id="place-open"><img alt="" src="assets/cities/cafe.webp">
+index.html	220	<a id="quick-place" href="#situations/cafe"></a>
+index.html	238	<dialog class="lex-quiz" id="speech-shelf" closedby="any" aria-label="Parler">
+index.html	243	<a href="#plaza" class="quiz-back"><svg aria-hidden="true" width="21" height="21"><use href="assets/symbols.svg#magnifying-glass"/></svg>Dialogues et lieux <span aria-hid
+index.html	251	<dialog id="drill"></dialog>
+index.html	252	<section id="v-town" class="view" hidden>
+index.html	255	<a class="home-link" href="#accueil">‹ Accueil</a>
+index.html	266	<dialog id="journey"></dialog>
+index.html	269	<section id="v-contexts" class="view" hidden></section>
+index.html	270	<section id="v-map" class="view" hidden></section>
+index.html	271	<section id="v-lexicon" class="view" hidden></section>
+index.html	273	<section id="v-play" class="view" hidden>
+index.html	353	<section id="v-done" class="view" hidden>
+index.html	374	<section id="v-errors" class="view" hidden>
+index.html	414	<section id="v-settings" class="view" hidden>
+index.html	432	<a id="cloud-practice" href="#accueil" hidden>Continuer sur cet appareil →</a>
+index.html	456	<a id="join-settings" href="#reglages" hidden>Tous les réglages ›</a>
+index.html	657	<a href="#accueil" data-v="home" aria-label="Accueil" title="Accueil"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#house"/></svg><span>Acc
+index.html	658	<a href="#carte" data-v="map" aria-label="Carte" title="Carte"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#map-trifold"/></svg><span>Cart
+index.html	659	<a href="#lexique" data-v="lexicon" aria-label="Lexique" title="Lexique"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#book-open"/></svg><s
+index.html	660	<a href="#erreurs" data-v="errors" aria-label="Erreurs" title="Erreurs"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#arrow-counter-clockwi
+index.html	661	<a href="#reglages" data-v="settings" aria-label="Réglages" title="Réglages"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#gear-six"/></svg
+index.html	664	<dialog id="startup-error" aria-label="Démarrage interrompu">
+index.html	674	document.getElementById('startup-error').showModal();
+index.html	678	document.getElementById('startup-retry').onclick=async function(){
+update.html	84	retry.onclick=()=>location.reload();
+js/advance.js	75	pause.onclick = ()=>{timer.setPaused(!timer.paused);update()};
+js/app.js	100	if(!warning.open)warning.showModal();
+js/app.js	102	$('save-alert').onclick=()=>warning.showModal();
+js/app.js	103	$('save-back').onclick=()=>warning.close();
+js/app.js	104	$('save-download').onclick=()=>$('btn-export').click();
+js/app.js	105	$('save-retry').onclick=()=>{
+js/app.js	120	$('goal-open').onclick=()=>editGoal(st,persist,renderGoal);
+js/app.js	128	$('goal-catchup').onclick=startScheduled;
+js/app.js	129	$('goal-setting').onclick=()=>editGoal(st,persist,renderGoal,true);
+js/app.js	135	$('rules-open').onclick=()=>openRules(st,persist);
+js/app.js	138	const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
+js/app.js	140	$('talk-sessions').onclick=()=>$('session-pick').click();
+js/app.js	142	const startMeeting=()=>openMeeting(st,persist);
+js/app.js	143	$('meeting-start').onclick=()=>{shelf.close();startMeeting()};
+js/app.js	151	if(rule)return openRules(st,persist,rule);
+js/app.js	153	openTopicById(id,st,persist,{chooser:true,back:()=>source.focus({preventScroll:true})});
+js/app.js	157	const dialogues=searchDialogues($('talk-matches'),rows,(id,dialogue,back,focus)=>openTopicById(id,st,persist,{dialogue,back,focus}));
+js/app.js	192	button.onclick=()=>{
+js/app.js	194	openTopicById(pending.id,st,persist,{resumeDialogue:id,back:()=>$('speaking').click()});
+js/app.js	202	const townLink=shelf.querySelector('a[href="#plaza"]');
+js/app.js	205	history.replaceState({...history.state,speechScroll:shelf.querySelector('.quiz-body').scrollTop,
+js/app.js	207	history.pushState({fromSpeech:true},'',link.href);
+js/app.js	210	townLink.onclick=e=>{
+js/app.js	227	openTopicById(topic,st,persist,{[restore?'resumeDialogue':'dialogue']:dialogue,back,continueDialogue});
+js/app.js	230	$('speaking').onclick=()=>{conversations(true);shelf.showModal();shelf.scrollTop=0};
+js/app.js	231	shelf.querySelector('header button').onclick=()=>shelf.close();
+js/app.js	233	document.addEventListener('learnwords',()=>openWordHome(st,persist,memory));
+js/app.js	234	$('word-placement').onclick=()=>memory.place();
+js/app.js	236	document.addEventListener('wordbook',()=>memory.openWords());
+js/app.js	238	openTopicById(detail.id,st,persist,detail.talk?'talk':'guided');
+js/app.js	244	$('memory-play').onclick=()=>openWordHome(st,persist,memory);
+js/app.js	246	function startDue(){
+js/app.js	250	? openRecall(st,persist,cards) : openWordReview(st,persist,cards);
+js/app.js	262	button.onclick = startDue;
+js/app.js	318	$('btn-cafe').onclick = () => openCafe(st, () => { persist(); cafeStatus(); });
+js/app.js	347	music.onclick = () => {
+js/app.js	358	if(unit.kind==='grammar')return openRules(st,persist,unit.lesson,null,null,null,true);
+js/app.js	359	if(unit.kind==='topic')return openTopicById(unit.id,st,persist,{linear:true,fromMap:true});
+js/app.js	365	openDrill(st,chosen=>startGame(false,null,null,chosen,null,saved && {...saved,drill:chosen}),
+js/app.js	374	if(location.hash!=='#carte')history.pushState({},'','#carte');
+js/app.js	395	openDrill(st,(plan,round)=>startGame(false,null,null,{...plan,fromMap:sceneView==='map'},null,round),
+js/app.js	400	openDrill(st, next=>startGame(false,null,null,{...next,resume:plan.resume,fromMap:plan.fromMap}),
+js/app.js	402	} else startGame(false,null,null,plan);
+js/app.js	404	$('choose').onclick = chooseTense;
+js/app.js	407	openDrill(st,plan=>{
+js/app.js	409	startGame(false,null,null,{...plan,resume:detail.resume});
+js/app.js	412	const welcome=setupWelcome(store.newProfile(),index=>openPath(st,persist,index,{guided:true}),startMeeting,()=>chooseTense(true));
+js/app.js	415	startTopic:(id,view)=>openTopicById(id,st,persist,view),
+js/app.js	416	st,route,startCourse,startMeeting,startSession:sessions.open,startPath:()=>openPath(st,persist),startRules:(id,mode)=>openRules(st,persist,id,null,mode),startMemory:memor
+js/app.js	420	document.querySelector('#tabs a[data-v=lexicon]').onclick = event => {
+js/app.js	424	history.pushState({},'', '#lexique');
+js/app.js	453	history.replaceState({...history.state,venueId:activeVenue.origin},'');
+js/app.js	490	link.onclick=e=>{
+js/app.js	495	history.replaceState(null,'',returnToVerbs);
+js/app.js	524	history.replaceState({},'','#accueil');
+js/app.js	531	const sheet=openRules(st,persist,location.hash.split('/')[1]);
+js/app.js	533	if(location.hash.split('/')[0]==='#regles') history.replaceState({},'','#accueil');
+js/app.js	545	back.onclick=fromShelf?e=>{e.preventDefault();history.back()}:null;
+js/app.js	565	addEventListener('hashchange', route);
+js/app.js	574	location.hash='#rondes';
+js/app.js	576	$('route-open').onclick = () => { location.hash = '#rondes'; };
+js/app.js	577	$('stories').onclick = () => openJourney(st, startTrip);
+js/app.js	591	spoken.onclick=e=>{
+js/app.js	600	history.replaceState({...history.state,returnVenue:slug,viaMap:e.currentTarget!==link},'');
+js/app.js	601	history.pushState({fromTown:true},'',link.href);
+js/app.js	604	link.onclick=enterVenue;
+js/app.js	605	document.querySelector('#places a[href="'+link.hash+'"]').onclick=enterVenue;
+js/app.js	620	$('btn-course').onclick = () => startCourse(i,j);
+js/app.js	621	$('course-book').onclick = () => openGate(st,startCourse,i,j);
+js/app.js	654	other.onclick=null;
+js/app.js	658	openRules(st,persist,null,null,'transfer');
+js/app.js	661	other.onclick=launch;
+js/app.js	669	showGoal(topic.title,art,()=>openTopicById(topic.id,st,persist,{plan,linear:plan.linear??true}),label);
+js/app.js	682	link.onclick=()=>openTopicById(topic.id,st,persist);
+js/app.js	701	action.onclick=launch;
+js/app.js	721	const exercise=openPath(st,persist,pos,{guided:true});
+js/app.js	723	history.pushState({...history.state,caliResume:true},'');
+js/app.js	725	window.addEventListener('popstate',back,{once:true});
+js/app.js	750	if(rule)return showGoal(rule.title,topicArt('theme-2'),()=>openRules(st,persist,null,rule));
+js/app.js	756	history.pushState({round:goal.round,mode},'','#situations/'+slug);
+js/app.js	765	()=>startGame(false,null,null,saved.drill,undefined,saved));
+js/app.js	780	if(goal?.kind==='roulette')return showGoal('Roulette',topicArt('theme-7'),()=>startGame());
+js/app.js	784	return showGoal(units[i].rounds[j]?.title ∣∣ 'Défi · '+units[i].title,landmark(i),()=>startCourse(i,j),done?'Rejouer':'Reprendre');
+js/app.js	849	edit.onclick = () => {
+js/app.js	863	function startCourse(i,j) {
+js/app.js	865	startGame(false, null, {i,j});
+js/app.js	868	function startTrip(i, j) {
+js/app.js	870	startGame(false, { i, j });
+js/app.js	873	function startGame(review = false, trip = null, course = null, drill = null, infinitives, saved) {
+js/app.js	904	location.hash = '#jouer';
+js/app.js	954	forgot.onclick=()=>{
+js/app.js	1157	if (autoGrade) $('continue').onclick = advanceGrade;
+js/app.js	1222	word.onclick=()=>{cur.wordOnly=true;gradeIt(0)};
+js/app.js	1228	form.onclick=()=>gradeIt(0);
+js/app.js	1345	$('btn-again').onclick = () => advance ? startTrip(i+1, 0) : startTrip(i, Math.min(j+1, 2));
+js/app.js	1364	$('btn-again').onclick = () => startCourse(Math.floor(next/4),next%4);
+js/app.js	1368	addEventListener('hashchange',()=>{
+js/app.js	1371	location.hash='#accueil';
+js/app.js	1384	button.onclick=handler;
+js/app.js	1400	again.onclick=()=>continueWith(next);
+js/app.js	1406	again.onclick=()=>continueWith(practice);
+js/app.js	1411	action('Choisir un autre exercice',()=>openDrill(st,continueWith));
+js/app.js	1423	go.onclick=()=>returnToPractice(()=>openExpress(missed,'learn',st,persist,
+js/app.js	1427	go.onclick=()=>returnToPractice(()=>{
+js/app.js	1429	openFree(pack.id,st,persist,'full',pack,{manual:true,limit:Math.min(rows.length,st.settings.spins)});
+js/app.js	1453	$('btn-home').onclick = () => { location.hash = exit; };
+js/app.js	1457	$('btn-home').onclick=()=>returnToPractice(resume);
+js/app.js	1464	$('btn-again').onclick=()=>{if(more)startGame(true);else location.hash='#erreurs'};
+js/app.js	1467	$('btn-home').onclick=()=>{location.hash='#erreurs'};
+js/app.js	1474	$('btn-again').onclick = () => plan ? repeatDrill(plan) : startGame(false,null,null,null,infinitives);
+js/app.js	1504	location.hash = '#fin';
+js/app.js	1526	$('review-empty').querySelector('button').onclick=memory.openWords;
+js/app.js	1527	document.addEventListener('focusforms',e=>startGame(new Set(e.detail)));
+js/app.js	1529	if(plan.kind==='words')return openWordReview(st,persist,plan.items);
+js/app.js	1530	if(plan.kind==='repairs')return openRepairs(st,persist,plan.items);
+js/app.js	1531	startGame(new Set(plan.items.map(it=>it.key)));
+js/app.js	1545	dueAction.onclick=startDue;
+js/app.js	1548	flagAction.onclick=()=>memory.openWords({view:'all',difficult:true});
+js/app.js	1576	play.onclick=()=>launch(items);
+js/app.js	1602	retry.onclick=()=>launch([item]);
+js/app.js	1616	items=>openWordReview(st,persist,items),item=>[item.es,item.fr]);
+js/app.js	1618	items=>openRepairs(st,persist,items),row=>[repairModel(row),row.fr ∣∣ 'À mémoriser']);
+js/app.js	1621	items=>startGame(items.length===1?items[0].key:true),it=>{
+js/app.js	1646	button.onclick=async()=>{
+js/app.js	1674	button.onclick = () => {
+js/app.js	1723	$('btn-export').onclick = () => {
+js/app.js	1731	$('btn-copy').onclick = async () => {
+js/app.js	1764	$('btn-test-voice').onclick = () => speak('Hola parce, ¿qué más? ¿Bailamos salsa esta noche?', st.settings.rate);
+js/app.js	1767	$('btn-play').onclick = () => startGame(false);
+js/app.js	1768	$('btn-quit').onclick = () => {
+js/app.js	1771	else location.hash = game?.course ? '#rondes' : game?.drill?.fromMap ? '#carte' : game?.review ? '#erreurs' : '#accueil';
+js/app.js	1775	$('btn-guide').onclick = () => {
+js/app.js	1780	$('input-swap').onclick = () => {
+js/app.js	1790	$('btn-hint').onclick = showHint;
+js/app.js	1791	$('btn-show').onclick = () => reveal(null);
+js/app.js	1792	$('btn-giveup').onclick = () => reveal({ ok: false, typed: '' });
+js/app.js	1795	$('accents').onclick = (e) => {
+js/app.js	1802	document.querySelectorAll('.sp').forEach((b) => { b.onclick = () => speak(cur.form, b.dataset.rate); });
+js/app.js	1803	$('ex').onclick = () => speak(cur.cue.es, st.settings.rate);
+js/app.js	1804	document.querySelectorAll('.grades button').forEach((b) => { b.onclick = () => gradeIt(+b.dataset.g); });
+js/app.js	1807	if(unsaved)warning.showModal();
+js/app.js	1823	if(unsaved && !warning.open)warning.showModal();
+js/articulation.js	137	play.onclick=()=>animation!=null ? pause() : run(paused ? slider.valueAsNumber : 0);
+js/bilan.js	14	trigger.onclick=()=>{
+js/blocks.js	21	b.onclick=()=>{
+js/blocks.js	27	undo.onclick=()=>{
+js/blocks.js	37	verify.onclick=()=>answer([...picked.children].map(n=>n.textContent).join(' '));
+js/cafe.js	27	export function openCafe(st, persist) {
+js/cafe.js	45	find('header button').onclick = () => dialog.close();
+js/cafe.js	46	if (next) find('.go').onclick = action;
+js/cafe.js	47	if (!dialog.open) dialog.showModal();
+js/cafe.js	53	if (hasVoice()) el.onclick = () => { pauseVoice(); speak(text, st.settings.rate); };
+js/cafe.js	98	find('.skip').onclick = () => correct(false, true);
+js/cafe.js	150	find('.challenge').onclick = transfer;
+js/cafe.js	151	find('.again').onclick = () => { score = 0; review.length = 0; question(0); };
+js/cafe.js	178	window.addEventListener('hashchange', close);
+js/chiva.js	25	el.onclick=run;
+js/chiva.js	117	function openGarage(){
+js/chiva.js	225	panel.showModal();
+js/choices.js	62	b.onclick=()=>{
+js/choices.js	70	run.onclick=()=>launch([...chosen]);
+js/cloud-backup.js	125	button.onclick=()=>run('restore',row);
+js/cloud-backup.js	173	if(!confirm('Restaurer la copie du '+date(row.at)+' ('+row.xp+' XP) ? Elle remplacera la progression de cet appareil, y compris les changements non sauvegardés. Les sauve
+js/cloud-backup.js	191	else if(head && !confirm('Utiliser les '+info.xp+' XP de cet appareil pour les prochaines sauvegardes ? La copie de '+head.xp+' XP reste dans l’historique.'))return choos
+js/cloud-backup.js	317	withdraw.onclick=()=>login(false,true);
+js/cloud-backup.js	318	el('google').onclick=()=>login(false);
+js/cloud-backup.js	319	el('apple').onclick=()=>login(true);
+js/cloud-backup.js	320	el('save').onclick=()=>run('manual');
+js/cloud-backup.js	321	el('keep').onclick=()=>run('keep');
+js/cloud-backup.js	322	el('out').onclick=async()=>{
+js/cloud-backup.js	324	if(!confirm('Arrêter les sauvegardes sur cet appareil ? Tes copies en ligne et les progrès sur ce téléphone seront conservés.'))return;
+js/cloudflare-provider.js	17	const open=indexedDB.open('ruleta-private-backup',1);
+js/coach-ui.js	28	close.onclick=()=>modal.close();
+js/coach-ui.js	32	modal.showModal();
+js/coach-ui.js	48	next.onclick=ok?()=>modal.close():show;
+js/coach-ui.js	71	add(block,'button','coach-build','Recomposer').onclick=()=>rebuild(issue);
+js/coach-ui.js	78	button.onclick=null;
+js/coach-ui.js	80	button.onclick=()=>launch(plan);
+js/contexts.js	61	play.onclick=()=>{pauseVoice();speak(text,speed())};
+js/contexts.js	74	close.onclick=()=>modal.close();
+js/contexts.js	106	modal.showModal();
+js/contexts.js	139	<header><a href="#plaza" aria-label="Retour aux situations">${icon('back')}</a>
+js/contexts.js	154	back.onclick=e=>{e.preventDefault();history.back()};
+js/contexts.js	166	get('.find-words').onclick=()=>book(place,st,set,persist);
+js/contexts.js	177	talk: () => openDialogue(slug, resume => {
+js/contexts.js	181	sprint: () => openSprint({...place.group,items:sprintItems()},st,persist)
+js/contexts.js	209	root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+js/contexts.js	221	button.addEventListener('click',clearMicForModal);
+js/contexts.js	264	btn.onclick=()=>{
+js/contexts.js	291	go.onclick=()=>{turn=quiz.next();ask();get('.ctx-prompt h2').focus({preventScroll:true})};
+js/contexts.js	315	location.hash='#situations/'+next.slug;
+js/contexts.js	319	go.onclick=repeat?replay:advance;
+js/contexts.js	320	add(response,'button',repeat?label:'Rejouer cette série','ctx-link').onclick=repeat?advance:replay;
+js/contexts.js	332	add(more,'button','De mémoire','ctx-link').onclick=()=>{
+js/contexts.js	334	openRecall(st,persist,practiceWords(st,selectedWords()));
+js/contexts.js	337	if(practice)add(more,'button','Pratique libre','ctx-link').onclick=()=>{
+js/contexts.js	339	openPractice(practice,st,persist);
+js/contexts.js	341	if(slug==='cafe') add(more,'button','Commande guidée','ctx-link').onclick=()=>{
+js/contexts.js	433	next.onclick=()=>{prompt();get('.context-fr').focus({preventScroll:true})};
+js/contexts.js	437	get('.context-skip').onclick=()=>verify('');
+js/conversation-goals.js	281	const confirmMeet=confirm('nos vemos','on se voit','Nos vemos');
+js/conversation-goals.js	282	const confirmTrip=confirm('vamos','on part','Vamos');
+js/device-speech.js	71	play.onclick=()=>{
+js/device-speech.js	156	recheck.onclick=refresh;
+js/device-speech.js	176	test.onclick=()=>{
+js/device-speech.js	219	window.addEventListener('hashchange',()=>visible()?refresh():leave());
+js/dialogue.js	122	export async function openDialogue(place, lookup, onAttempt, st, save) {
+js/dialogue.js	143	find.onclick = search;
+js/dialogue.js	148	exit.onclick = close;
+js/dialogue.js	149	window.addEventListener('hashchange', close);
+js/dialogue.js	169	window.addEventListener('hashchange', close);
+js/dialogue.js	170	modal.showModal();
+js/dialogue.js	179	if (hasVoice()) add(body, 'button', 'Écouter', 'listen').onclick = () => { pauseVoice(); speak(es, load().settings.rate); };
+js/dialogue.js	207	button.onclick = () => {
+js/dialogue.js	226	add(body, 'button', game.question ? 'Continuer' : 'Voir le bilan', 'next').onclick = play;
+js/dialogue.js	241	add(body, 'button', 'Changer de scénario', 'next').onclick = begin;
+js/dialogue.js	242	add(body, 'button', 'Terminer', 'reply').onclick = close;
+js/dialogue.js	250	modal.showModal();
+js/drill.js	622	export function openDrill(st,start,preset,suggested=[],saved,mapUnit) {
+js/drill.js	659	button.onclick=back ? event=>{event.preventDefault();back();} : null;
+js/drill.js	718	go.onclick=()=>plan ? begin(plan) : launch(cells);
+js/drill.js	744	button.onclick=()=>toggle(ids);
+js/drill.js	804	families.forEach((button,i)=>button.onclick=()=>{
+js/drill.js	812	get('.selection button').onclick=()=>{automatic=false;chosen.clear();update()};
+js/drill.js	822	get('.composer .go').onclick=()=>launch(selection());
+js/drill.js	828	dialog.showModal();
+js/exchange-ui.js	31	el.onclick=action;
+js/exchange-ui.js	272	for(const mark of marks)mark.addEventListener('click',()=>{drill.hidden=!pending().length});
+js/exchange-ui.js	366	words.onclick=()=>pauseVoice();
+js/exchange-ui.js	487	openChoices(list.hidden);
+js/exchange-ui.js	492	openFarewells(exits.hidden);
+js/exchange-ui.js	501	function openFarewells(open) {
+js/exchange-ui.js	502	if(open){resetNotice();openChoices(false);}
+js/exchange-ui.js	510	function openChoices(open) {
+js/exchange-ui.js	513	openFarewells(false);
+js/exchange-ui.js	631	openChoices(false);
+js/exchange-ui.js	661	openChoices(false);
+js/feedback.js	88	node.onclick=action;
+js/feedback.js	176	box.showModal();
+js/feedback.js	338	box.showModal();
+js/filter-menu.js	40	button.onclick=edit;
+js/filter-menu.js	99	close.onclick=()=>panel.close();
+js/filter-menu.js	178	clear.onclick=()=>{
+js/filter-menu.js	185	apply.onclick=()=>{
+js/filter-menu.js	194	panel.showModal();
+js/flow-controls.js	34	button.onclick = () => {
+js/flow-controls.js	359	undo.onclick=()=>{setPace(prior);clearTimeout(timeout)};
+js/free.js	82	b.onclick=fn;
+js/free.js	85	export function shell(title,cls) {
+js/free.js	188	const {body,dialog}=shell(forms?'Verbes du dialogue':inf+' · '+TENSES[tense].fr,'mini-lesson');
+js/free.js	257	dialog.showModal();
+js/free.js	269	const {dialog,body}=shell(title,'free-book');
+js/free.js	275	location.hash='#situations/'+pack.scene;
+js/free.js	280	pack.openParent();
+js/free.js	318	openRecall(st,save,cards);
+js/free.js	324	dialog.showModal();
+js/free.js	358	export function openPlacement(pack,st,save,progress,onPractice,shown){
+js/free.js	359	return mountPlacement(shell('Tester mes acquis','recall placement'),pack,st,save,progress,onPractice,shown);
+js/free.js	362	export function openWordReview(st,save,items,title='Révision',onAttempt,back){
+js/free.js	365	return openFree(pack.id,st,save,'mix',pack,{review:true,manual:true,limit:items.length,onAttempt,back});
+js/free.js	382	openExpress(available,mode,st,save,back?{back,finish:mode==='learn'?null:{label:'Mes mots',run:back}}:undefined);
+js/free.js	401	export function openExpress(cards,mode,st,save,subject){
+js/free.js	407	return openFree(custom.id,st,save,learn?'words':mode,
+js/free.js	413	export function openFlagged(items,st,save,back){
+js/free.js	419	return openFree(pack.id,st,save,'recall',{...pack,rows:[],social:[],back,
+js/free.js	425	export function openSimilar(group,st,save,back,nextGroup){
+js/free.js	428	return openFree(pack.id,st,save,'words',{...pack,rows:[],social:[],express:targets,
+js/free.js	432	export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
+js/free.js	450	const {dialog,body}=shell(pack.title,'free-round');
+js/free.js	455	dialog.querySelector('header [aria-label="Fermer"]').onclick=()=>{dialog.close();back()};
+js/free.js	539	const check=openPlacement(pack,st,save,progress,(next,selection)=>{
+js/free.js	542	openFree(id,st,save,next,selection);
+js/free.js	556	const round=openSprint({...pack,items:cards},st,save,(card,right)=>{
+js/free.js	786	const {dialog:summary,body:inside}=shell(pack.title,'round-summary');
+js/free.js	838	if(pack.flags.rest.length)next('Mots suivants',()=>openFlagged(pack.flags.rest,st,save,back));
+js/free.js	841	summary.showModal();
+js/free.js	844	const repair=()=>next('Revoir mes erreurs · '+missed.length,()=>openWordReview(st,save,missed,'Révision',null,back));
+js/free.js	849	if(retry)next('Reprendre · '+pending.length,()=>openExpress(express,'learn',st,save,pack.subject));
+js/free.js	852	()=>openExpress(retry?rest:express,'learn',st,save,pack.subject));
+js/free.js	862	summary.showModal();
+js/free.js	869	openFree(batch.id,st,save,'recall',{...batch,back,express:practiced,rows:[],social:[],nextGroup:pack.nextGroup},{manual:true});
+js/free.js	874	()=>openExpress(remaining,mode,st,save,pack.subject));
+js/free.js	881	openFree(batch.id,st,save,'recall',{...batch,subject:pack.subject},{manual:true,limit:practiced.length});
+js/free.js	885	if(allows(batch,practiced,'full'))next('En phrases',()=>openFree(batch.id,st,save,'full',
+js/free.js	894	summary.showModal();
+js/free.js	961	const view=focus?.kind==='words' ? openWordReview(st,save,items,'Révision',notify)
+js/free.js	962	: openRecall(st,save,items,false,notify,items.length);
+js/free.js	1005	const view=openRepairs(st,save,[...gate.repairs]);
+js/free.js	1014	const view=openWordReview(st,save,items,'Révision',(type,c,outcome)=>update(type,[c],outcome));
+js/free.js	1026	const view=openWordReview(st,save,[...gate.missed],'Révision',(type,c,outcome)=>update(type,[c],outcome));
+js/free.js	1124	if(musical && !pack.infinitives)option('♫ Sprint',()=>{dialog.close();openSprint(pack,st,save)});
+js/free.js	1128	openPath(st,save,route.index);
+js/free.js	1138	if(pack.openParent)option('‹ '+pack.parentTitle,()=>{dialog.close();pack.openParent()});
+js/free.js	1159	summary.showModal();
+js/free.js	1169	openExpress(rest,'learn',st,save,pack.subject);
+js/free.js	1210	openExpress(fresh,lesson?'learn':mode,st,save,pack.subject);
+js/free.js	1285	openRules(st,save,null,null,null,{item,done:()=>{if(dialog.open)ask()}});
+js/free.js	1359	const named=definition && openScenario(st,definition,sequence,restoring,save,manual);
+js/free.js	1360	const followed=automatic && openPass(st,pack,planned,level,sequence,generate,save,manual);
+js/free.js	1650	go.onclick=()=>advance(gate);
+js/free.js	1672	dialog.showModal();
+js/gloss.js	625	play.onclick = () => { pauseVoice(); speak(word,st.settings.rate); };
+js/gloss.js	626	exit.onclick = close;
+js/gloss.js	631	ref.addEventListener('click',close,{capture:true});
+js/gloss.js	707	document.addEventListener('click', event => {
+js/gloss.js	732	window.addEventListener('hashchange',close);
+js/goal-ui.js	46	function openLesson(st,save,id,task){
+js/goal-ui.js	47	const dialog=openTopicById(id,st,save);
+js/goal-ui.js	58	const dialog=openLesson(st,save,companionTopic(queue[0]),queue[0]);
+js/goal-ui.js	134	if(cards.length)openExpress(cards,'learn',st,save,{...row,back:()=>byId('goal-open').click()});
+js/goal-ui.js	135	else openWordReview(st,save,row.available.slice(0,roundLength(st.settings)),row.title);
+js/goal-ui.js	138	export function editGoal(st,save,render,settings=false,returnDay){
+js/goal-ui.js	187	get('.level-report').onclick=async()=>{
+js/goal-ui.js	189	if(dialog.open && !document.getElementById('objectives'))openObjectives(st);
+js/goal-ui.js	191	get('.activity-history').onclick=()=>showCalendar((mode==='trip'?current:st.settings.savedTrip)?.slots);
+js/goal-ui.js	202	get('.daily-head button').onclick=close;
+js/goal-ui.js	216	const unit=openLesson(st,save,id,task);
+js/goal-ui.js	230	const calendar=openCalendar(st,slots,agenda,start,links,returnDay);
+js/goal-ui.js	236	dialog.showModal();
+js/goal-ui.js	243	links.topic(companionTopic(task))?.open(task);
+js/goal-ui.js	337	for(const b of dialog.querySelectorAll('.goal-method button'))b.onclick=()=>choose(b.value);
+js/goal-ui.js	340	b.onclick=()=>{if(i)qty.stepUp();else qty.stepDown();qty.oninput()};
+js/goal-ui.js	396	else import('./independent-ui.js').then(m=>m.openObjectives(st,false,plan));
+js/goal-ui.js	418	edit.onclick=()=>setAgenda(false);
+js/goal-ui.js	423	dialog.showModal();
+js/grammar-menu.js	28	b.onclick=()=>start(group);
+js/guided-pass.js	243	audio.onclick=()=>{pauseVoice();speak(term,st.settings.rate)};
+js/guided-pass.js	261	go.onclick=()=>{window.speechSynthesis?.cancel();ready()};
+js/guided-pass.js	286	help.onclick=()=>{markHelp({card:c,es:c.es});observe(st,c,'shown');save()};
+js/independent-ui.js	27	b.onclick=fn;
+js/independent-ui.js	35	export function openObjectives(st,verbs=false,plan=null,trip=null){
+js/independent-ui.js	164	prompt.addEventListener('click',useHelp);
+js/independent-ui.js	331	dialog.showModal();
+js/introduce.js	41	button.onclick=()=>{pauseVoice();speak(lesson.full ∣∣ item.es, st.settings.rate)};
+js/introduce.js	66	button.onclick=()=>choose(n);
+js/introduce.js	84	ready.onclick=()=>{
+js/itinerary.js	8	export function openJourney(st, start) {
+js/itinerary.js	21	header.querySelector('button').onclick = () => dialog.close();
+js/itinerary.js	60	button.onclick = () => {
+js/itinerary.js	80	dialog.showModal();
+js/journey-ui.js	30	el.onclick=action;
+js/journey-ui.js	45	const row=button(host,'','session-scene',()=>open(i));
+js/journey-ui.js	96	review.onclick=()=>revisit(due.plan,due.tasks);
+js/journey-ui.js	111	main.onclick=()=>start(current,replay,paused?i:undefined);
+js/journey-ui.js	114	switcher.onclick=()=>{
+js/journey-ui.js	115	const {dialog,body}=shell('Choisir ma séance','session-picker');
+js/journey-ui.js	139	dialog.showModal();
+js/journey-ui.js	148	const view=openFree(owner.route.id,st,save,'mix',null,{journey:options});
+js/journey-ui.js	159	const view=openFree(route.id,st,save,'mix',null,{journey:options});
+js/journey-ui.js	177	const view=openFree(route.id,st,save,'mix',null,{journey:options});
+js/journey-ui.js	181	document.getElementById('music-sprint').onclick=()=>{
+js/journey-ui.js	183	openSprint({title:items.length?'Mes mots':'Premiers mots',items:items.length>=4?items:[...items,...fresh.slice(0,10)],studyPool:fresh},st,save);
+js/journey-ui.js	185	return {refresh,open(id,stage){
+js/journey-ui.js	279	const sprint=()=>openSprint({title:route.title,items:cards},st,save);
+js/journey-ui.js	296	if(misses.length)button(panel,'Retrouver · '+count(misses.length,'mot'),'quiz-back',()=>openRecall(st,save,misses));
+js/known.js	29	button.onclick=e=>{
+js/known.js	148	b.onclick=event=>{
+js/learning-settings.js	84	undo.onclick=()=>change(previous,'Modification annulée.',true);
+js/learning-settings.js	85	panel.querySelector('#learning-reset').onclick=()=>change(learningSettings(),'Réglages d’apprentissage rétablis. Tes acquis sont conservés.');
+js/lexicon.js	78	editWord({card, categories, initial, cards:inventory, openExisting(item) {
+js/lexicon.js	82	history.pushState({...history.state,lexicon:{collection:supportingWords.id,item:supporting}},'');
+js/lexicon.js	87	history.pushState({...history.state,lexicon:{group,item:topics[group].items.indexOf(item)}},'');
+js/lexicon.js	116	edit.onclick = async () => {
+js/lexicon.js	120	editNote({title:item.es,note:getNote(),save(value) {
+js/lexicon.js	135	remove.onclick = () => {
+js/lexicon.js	137	if (!confirm('Supprimer « '+item.es+' »'+from)) return;
+js/lexicon.js	148	history.replaceState({...history.state,lexicon:{}},'');
+js/lexicon.js	191	table.addEventListener('click',e=>e.preventDefault());
+js/lexicon.js	197	if (listen) listen.onclick = () => speak(item.example ∣∣ item.es, load().settings.rate);
+js/lexicon.js	250	button.onclick = () => open({ section: start });
+js/lexicon.js	263	button.onclick = () => open({ collection: id });
+js/lexicon.js	280	button.onclick = () => open(group===supportingWords ∣∣ group.id?.startsWith('mine:') ? {collection:group.id} : { group: i });
+js/lexicon.js	338	root.querySelector('.lex-learn').onclick=()=>document.dispatchEvent(new Event('learnwords'));
+js/lexicon.js	340	words.onclick=()=>document.dispatchEvent(new Event('wordbook'));
+js/lexicon.js	342	placement.onclick=()=>document.dispatchEvent(new Event('placewords'));
+js/lexicon.js	359	addWord.onclick = () => wordEditor(null,{
+js/lexicon.js	382	toggle.onclick=()=>{
+js/lexicon.js	394	root.querySelector('.lex-global').onclick=()=>document.getElementById('app-search').click();
+js/lexicon.js	398	if (back) root.querySelector('.lex-back').onclick = () => history.back();
+js/lexicon.js	404	chip.onclick = () => {
+js/lexicon.js	405	history.replaceState({...history.state,lexicon:{...state,pos:undefined,query:input.value,scroll:0}},'');
+js/lexicon.js	425	filterButton.onclick=()=>{
+js/lexicon.js	433	history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
+js/lexicon.js	438	history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
+js/lexicon.js	444	mountRelated(facetsPanel,base,group=>open(facets.includes(group)?{collection:group.id}:{group:topics.indexOf(group)}));
+js/lexicon.js	460	recall.onclick = () => openRecall(progress,saveProgress,practiceWords(progress,group.items));
+js/lexicon.js	465	phrases.onclick=()=>openTopic(base,progress,saveProgress);
+js/lexicon.js	471	sprint.onclick=()=>openSprint(group,progress,saveProgress);
+js/lexicon.js	490	launch.onclick = () => {
+js/lexicon.js	493	openQuiz({ title: 'Retrouve le verbe', items: group.items.map(source => ({
+js/lexicon.js	496	} else openQuiz(translateQuiz(group, from, to),progress,saveProgress);
+js/lexicon.js	515	place.onclick=()=>document.dispatchEvent(new CustomEvent('placewords',{detail:{
+js/lexicon.js	525	root.querySelector('#lex-saved').onclick = () => open({ group: 'saved' });
+js/lexicon.js	528	function open(next) {
+js/lexicon.js	530	history.replaceState({ ...history.state, lexicon: current }, '');
+js/lexicon.js	531	history.pushState({ ...history.state, lexicon: next }, '');
+js/lexicon.js	558	edit.onclick=()=>wordEditor(draft);
+js/lexicon.js	561	remove.onclick=()=>{
+js/lexicon.js	562	if(!confirm('Supprimer le brouillon « '+draft.es+' » ?'))return;
+js/lexicon.js	643	clear.onclick = () => {
+js/lexicon.js	656	window.addEventListener('popstate', () => {
+js/lexicon.js	670	history.replaceState({ ...history.state, lexicon }, '');
+js/lookup.js	50	guideLink.onclick=()=>{box.close();welcome()};
+js/lookup.js	78	box.querySelector('button').onclick = () => box.close();
+js/lookup.js	105	editWord({initial,categories:[...categories],cards:inventory,save(draft) {
+js/lookup.js	122	add.onclick = () => edit({es:input.value.trim()});
+js/lookup.js	144	listen.onclick = () => speak(card.es,st.settings.rate);
+js/lookup.js	151	plus.onclick = () => edit({...card,source:card.es});
+js/lookup.js	189	more.onclick=append;
+js/lookup.js	197	async function open(owner,guide=false,query='') {
+js/lookup.js	223	box.showModal();
+js/lookup.js	233	if(owner && typeof event.detail==='string')open(owner,false,event.detail);
+js/lookup.js	243	button.onclick = () => open(owner,guide);
+js/map.js	58	<div><h1>Colombie</h1><a href="#plaza">Situations</a></div>
+js/map.js	113	<a href="#carte" class="route-swap">‹ Parcours des unités</a>
+js/map.js	127	map.querySelector('#map-top').onclick = () => {
+js/map.js	131	map.querySelector('#map-tense').onclick = chooseTense;
+js/map.js	132	map.querySelector('#map-resume').onclick = () => jump(target, 'center');
+js/map.js	134	map.querySelector(`[data-pin="${button.dataset.city}"]`).onclick = () => button.click();
+js/map.js	135	button.onclick = () => jump(map.querySelector(`[data-unit="${button.dataset.city}"] header`), 'start');
+js/map.js	140	button.onclick = () => start(i,j);
+js/map.js	141	map.querySelector(`[data-book="${step}"]`).onclick = () => openGate(st,start,i,j);
+js/map.js	161	button.onclick = () => show(inf);
+js/map.js	178	export function openGate(st, start, i, j) {
+js/map.js	201	gate.querySelector('header button').onclick = () => gate.close();
+js/map.js	203	window.addEventListener('hashchange', dismiss, { once: true });
+js/map.js	209	gate.querySelector('footer button').onclick = () => {
+js/map.js	215	gate.showModal();
+js/map.js	349	button.onclick=()=>{
+js/map.js	386	fold.onclick=()=>{
+js/map.js	400	pin.onclick=()=>city.click();
+js/map.js	401	city.onclick=()=>{expand(true);jump(fold,'start')};
+js/map.js	411	end.innerHTML='<button id="map-tense">Choisir un temps</button><a class="route-swap" href="#rondes">24 rondes de conjugaison ›</a>';
+js/map.js	413	end.firstChild.onclick=chooseTense;
+js/map.js	414	controls.querySelector('#map-top').onclick=()=>{
+js/map.js	424	resume.onclick=()=>jump(targets.get(next.id));
+js/medallion.js	78	dialog.addEventListener('click',e=>{
+js/meeting.js	22	export function openMeeting(st,save) {
+js/meeting.js	23	const {body,dialog}=shell('Se revoir','free-round meeting');
+js/meeting.js	57	start.onclick=()=>{
+js/meeting.js	72	add(body,'button','Terminer','quiz-back').onclick=()=>dialog.close();
+js/meeting.js	77	dialog.showModal();
+js/memory-ui.js	50	openFree(pack.id,st,save,mode,pack,adaptive?{review:true,manual:true}:null);
+js/memory-ui.js	54	openExpress(batch,'learn',st,save);
+js/memory-ui.js	59	const picker=shell('Séance sur mesure','subject-modes');
+js/memory-ui.js	70	picker.dialog.showModal();
+js/memory-ui.js	72	function openWords(initial){
+js/memory-ui.js	73	const {dialog,body}=shell('Mes mots','free-book my-words');
+js/memory-ui.js	76	dialog.querySelector('header [aria-label="Fermer"]').onclick=leave;
+js/memory-ui.js	110	back.addEventListener('click',cancelEdit,true);
+js/memory-ui.js	119	button.onclick=()=>{explicit=true;lookup=false;view=id;render();body.scrollTop=0};
+js/memory-ui.js	139	toggle.onclick=()=>{
+js/memory-ui.js	186	clear.onclick=()=>{
+js/memory-ui.js	239	moreTools.onclick=()=>showMenu(extras.hidden?extras:null);
+js/memory-ui.js	240	play.onclick=()=>showMenu(formats.hidden?formats:null);
+js/memory-ui.js	259	button.onclick=remove;
+js/memory-ui.js	293	undo.onclick=()=>{
+js/memory-ui.js	338	onboard.onclick=()=>place(changed=>{if(changed && dialog.open)refreshInventory()},null,{
+js/memory-ui.js	363	selectRows.onclick=()=>{
+js/memory-ui.js	379	return ()=>openWords({back:parent,bilan:initial?.bilan,shelf,view,restore});
+js/memory-ui.js	403	btn.onclick=()=>{
+js/memory-ui.js	417	b.onclick=()=>{dialog.close();fn()};
+js/memory-ui.js	426	if(sprintAvailability(deck,st).available)launch('♫ Sprint',()=>openSprint({title:'Mémoire',items:deck,studyPool:pool},st,save));
+js/memory-ui.js	437	customize.onclick=()=>custom(items,'Mes mots',returnToList(),()=>dialog.close(),context.textContent);
+js/memory-ui.js	438	practise.onclick=()=>{
+js/memory-ui.js	442	openFlagged(targets,st,save,back);
+js/memory-ui.js	447	openExpress(targets,'learn',st,save,{title:'Mes mots',infinitives:verbs,back});
+js/memory-ui.js	453	sprint.onclick=()=>{
+js/memory-ui.js	456	const round=openSprint({title:'Mes mots',items,studyPool},st,save);
+js/memory-ui.js	458	round.querySelector('header [aria-label="Fermer le sprint"]').onclick=leave;
+js/memory-ui.js	466	add(list,'button',scope.includes('personal')?'Voir aussi mes ajouts non vus':'Voir le catalogue').onclick=()=>{view='all';render()};
+js/memory-ui.js	468	add(list,'button','Inclure les expressions et les phrases').onclick=()=>{
+js/memory-ui.js	536	for(const eye of summary.querySelectorAll('.word-known'))eye.addEventListener('click',()=>{
+js/memory-ui.js	541	entry.querySelector('.save-word').addEventListener('click',()=>{
+js/memory-ui.js	564	more.onclick=append;
+js/memory-ui.js	593	dialog.showModal();
+js/memory-ui.js	597	function open(){
+js/memory-ui.js	599	openWords({bilan:true});
+js/memory-ui.js	601	document.getElementById('memory-open').onclick=open;
+js/memory-ui.js	602	document.getElementById('my-words').onclick=openWords;
+js/memory-ui.js	607	else openWords({back});
+js/memory-ui.js	611	if(items.length)openExpress(items,'learn',st,save,{title:'Sens des verbes',infinitives:true,back});
+js/memory-ui.js	612	else openWords({view:'all',pos:'Verbe',back});
+js/memory-ui.js	656	all.onclick=()=>{
+js/memory-ui.js	662	apply.onclick=()=>finish(placeWords(st,selection,level.value));
+js/memory-ui.js	684	const {dialog,body}=shell('Tri express','word-sort');
+js/memory-ui.js	691	undo.onclick=()=>{deck.undo(); save(); draw()};
+js/memory-ui.js	693	done.onclick=()=>dialog.close();
+js/memory-ui.js	695	review.onclick=()=>{dialog.close();practise(deck.added)};
+js/memory-ui.js	718	if(current)add(stage,'button','Continuer →','sort-next').onclick=()=>draw();
+js/memory-ui.js	719	else if(added.length)add(stage,'button','De mémoire','sort-next').onclick=review.onclick;
+js/memory-ui.js	720	else add(stage,'button','Terminer','sort-next').onclick=done.onclick;
+js/memory-ui.js	735	replay.onclick=()=>speak(current.es,st.settings.rate);
+js/memory-ui.js	740	action.onclick=()=>{
+js/memory-ui.js	748	dialog.showModal();
+js/mic.js	279	button.onclick = () => {
+js/notebook-ui.js	70	form.querySelector('header button').onclick = () => dialog.close();
+js/notebook-ui.js	79	dialog.showModal();
+js/notebook-ui.js	115	bullet.onclick = () => {
+js/notebook-ui.js	132	export function editNote({ title, note, save }) {
+js/notebook-ui.js	146	export function editWord({ card, categories = [], initial = {}, cards = [], openExisting, save }) {
+js/notebook-ui.js	203	open.onclick = () => {
+js/notebook-ui.js	205	openExisting(item);
+js/notebook-ui.js	268	choice.onclick=()=>choose(match);
+js/notebook-ui.js	357	choice.onclick = () => {
+js/notebook-ui.js	366	manual.onclick = () => setMode(false);
+js/notebook-ui.js	367	importer.onclick = () => setMode(true);
+js/offline.js	37	button.onclick=async()=>{
+js/offline.js	98	action.onclick=prepareSpeech;
+js/offline.js	136	addEventListener('hashchange',applyWhenIdle);
+js/offline.js	160	updateButton.onclick=()=>readyVersion?refresh():findUpdate(true);
+js/offline.js	242	action.onclick=()=>{
+js/part-practice.js	121	listen.onclick=()=>speak(repair.target,st.settings.rate);
+js/path-ui.js	25	b.onclick=fn;
+js/path-ui.js	45	const start=button(route,'',()=>openPath(st,save),'cali-start');
+js/path-ui.js	53	const b=button(list,'',()=>openPath(st,save,i));
+js/path-ui.js	67	export function openPath(st,save,index,{guided=false}={}){
+js/path-ui.js	71	const {dialog,body}=shell('Parler à Cali','cali');
+js/path-ui.js	78	dialog.showModal();
+js/placement.js	22	b.onclick=action;
+js/placement.js	191	dialog.showModal();
+js/plan-calendar.js	14	b.type='button';b.onclick=fn;
+js/plan-calendar.js	34	const b=unit?button('',()=>unit.open(task),'plan-unit'):node('div');
+js/plan-calendar.js	87	export function openCalendar(st,slots=[],agenda,start,links,initialDay){
+js/plan-calendar.js	186	dialog.showModal();
+js/prompt-gloss.js	119	button.onclick=()=>button.dispatchEvent(new CustomEvent('promptlookup',{bubbles:true,detail:token.word}));
+js/pronunciation.js	68	btn.onclick=()=>openSounds(sound);
+js/pronunciation.js	72	export function openSounds(initial=0) {
+js/pronunciation.js	139	record.onclick=()=>{
+js/pronunciation.js	145	take.onclick=()=>{
+js/pronunciation.js	164	task.querySelectorAll('.sound-pairs button').forEach((btn,i)=>btn.onclick=()=>{
+js/pronunciation.js	167	task.querySelectorAll('.sound-models button').forEach((btn,i)=>btn.onclick=()=>{
+js/pronunciation.js	178	else if (q('.sound-example button')) q('.sound-example button').onclick=()=>{
+js/pronunciation.js	183	next.onclick=()=>change(mode+1);
+js/pronunciation.js	195	listen.onclick=()=>play(pairs[0][answer][0],()=>{
+js/pronunciation.js	199	buttons.forEach((btn,i)=>btn.onclick=()=>{
+js/pronunciation.js	213	next.onclick=()=>{
+js/pronunciation.js	222	next.onclick=()=>change(2);
+js/pronunciation.js	255	tabs.forEach((btn,i)=>btn.onclick=()=>{if(mode!==i) change(i);});
+js/pronunciation.js	256	q('.sound-close').onclick=()=>box.close();
+js/pronunciation.js	258	box.addEventListener('click',e=>{if(e.target.closest('.quick-gear,.lookup-open,.sound-example [lang=es]')) silence();},true);
+js/pronunciation.js	271	box.showModal();
+js/quick-settings.js	41	diagnostics.onclick = () => {
+js/quick-settings.js	68	toggle.onclick=()=>expand(panel.hidden);
+js/quick-settings.js	79	modal.querySelector('button').onclick = () => modal.close();
+js/quick-settings.js	84	function open(owner) {
+js/quick-settings.js	104	modal.showModal();
+js/quick-settings.js	145	button.onclick = () => open(owner);
+js/quick-settings.js	174	link.addEventListener('click', event => {
+js/quick-settings.js	179	open(view);
+js/quiz.js	69	export function openQuiz(group,st,save,onAttempt) {
+js/quiz.js	71	return openRecall(st,save,group.items.map(item=>item.source ∣∣ item),false,onAttempt);
+js/quiz.js	87	close.onclick = () => modal.close();
+js/quiz.js	118	if(weak)add(body,'button','Revoir mes erreurs','quiz-next').onclick=()=>{
+js/quiz.js	120	openQuiz({...group,items:quiz.missed()},st,save,onAttempt);
+js/quiz.js	122	if(st) add(body, 'button', 'Ces mots de mémoire', weak?'quiz-back':'quiz-next').onclick = () => {
+js/quiz.js	124	openRecall(st,save,quiz.studied(),false,onAttempt);
+js/quiz.js	126	if(!weak)add(body, 'button', 'Rejouer', st?'quiz-back':'quiz-next').onclick = begin;
+js/quiz.js	127	add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
+js/quiz.js	151	button.onclick = () => {
+js/quiz.js	179	next.onclick = advance;
+js/quiz.js	187	modal.showModal();
+js/recall.js	40	export function openRepairs(st,persist,rows=st.repairs) {
+js/recall.js	42	return openRecall(st,persist,cards,true);
+js/recall.js	58	button.onclick=()=>openRepairs(st,persist,pending())?.addEventListener('close',refresh,{once:true});
+js/recall.js	63	export function openRecall(st, persist, cards, repair = false, onAttempt, limit = roundLength(st.settings)) {
+js/recall.js	80	modal.querySelector('header button').onclick = () => modal.close();
+js/recall.js	116	end.onclick=()=>modal.close();
+js/recall.js	125	if(weak)add(body,'button','Revoir mes erreurs · '+again.length,'quiz-next').onclick=()=>{
+js/recall.js	149	ready.onclick=()=>next(true);
+js/recall.js	255	if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full ∣∣ [card.es,sample.example].filter(Boolean),st.settings.rate);
+js/recall.js	270	go.onclick = ()=>next();
+js/recall.js	299	go.onclick=()=>{
+js/recall.js	322	add(actions,'button','Voir la réponse').onclick = () => reveal('',{right:false});
+js/recall.js	325	modal.showModal();
+js/related-books.js	47	link.onclick=()=>{
+js/related-books.js	62	drill.onclick=()=>{
+js/related-books.js	86	back.onclick=restore;
+js/rules.js	65	b.onclick=action;
+js/rules.js	92	b.onclick=()=>openRules(st,save,id);
+js/rules.js	95	export function openRules(st,save,id,resume,requested,embedded,fromMap=false){
+js/rules.js	218	openFree(pack.id,st,save,'mix',{...pack,priority,selectedModes:['words','recall']});
+js/rules.js	642	}else assist.onclick=offerChoices;
+js/rules.js	687	modal.showModal();
+js/search.js	24	const patch = data => history.replaceState({...history.state,...data},'');
+js/search.js	25	const page = (hash, state) => {history.pushState(state,'',hash); route()};
+js/search.js	28	resultsBack.onclick = back;
+js/search.js	29	document.getElementById('search-back').onclick = () => {
+js/search.js	31	else location.hash = '#accueil';
+js/search.js	38	link.onclick = e => {
+js/search.js	58	else if (hit.kind==='sounds') openSounds();
+js/search.js	60	else if (hit.kind==='drill') openDrill(st,startDrill,hit);
+js/search.js	61	else openGate(st,startCourse,hit.unit,hit.round ?? 0);
+js/search.js	75	history.pushState({...history.state,layer:i},'');
+js/search.js	119	link.onclick=()=>page('#lexique',{fromSearch:true,lexicon:{query:input.value}});
+js/search.js	123	add.onclick=()=>{
+js/search.js	145	btn.onclick=()=>choose(hit,i);
+js/search.js	173	window.addEventListener('popstate',()=>{
+js/sprint.js	21	export function openSprint(group, st = load(), persist = () => save(st), onAttempt, onStudyAttempt) {
+js/sprint.js	38	close.onclick = () => modal.close();
+js/sprint.js	103	mute.onclick = () => {
+js/sprint.js	108	pause.onclick = () => {
+js/sprint.js	117	resume.onclick = () => {
+js/sprint.js	164	next.onclick=present;
+js/sprint.js	168	const recall = openRecall(st, persist, originals, false, onStudyAttempt, originals.length);
+js/sprint.js	189	add(body, 'button', 'Reprendre le sprint', 'quiz-next').onclick = continueSprint;
+js/sprint.js	190	add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
+js/sprint.js	213	add(body, 'button', 'Découvrir les mots', 'quiz-next').onclick = () => {
+js/sprint.js	215	openQuiz({...group, items:cards}, st, persist, onStudyAttempt);
+js/sprint.js	220	add(body, 'button', 'De mémoire', 'sprint-warmup').onclick = () => study(practice, intro);
+js/sprint.js	231	add(body,'button','Démarrer · '+size+' questions','quiz-next').onclick=()=>begin(pool,size);
+js/sprint.js	233	if(size!==5)add(lengths,'button','Court · 5','sprint-short').onclick=()=>begin(pool,5);
+js/sprint.js	234	if(size!==30)add(lengths,'button','Long · 30','sprint-short sprint-long').onclick=()=>begin(pool,30);
+js/sprint.js	235	add(lengths,'button','Continu','sprint-short sprint-continuous').onclick=()=>begin(pool,Infinity);
+js/sprint.js	268	add(body, 'button', 'Continuer · +'+batch, 'quiz-next sprint-more').onclick = more;
+js/sprint.js	271	add(body, 'button', 'Reprendre mes erreurs · ' + missed.length, 'sprint-short').onclick = () => {
+js/sprint.js	277	add(body, 'button', 'Rejouer', 'sprint-short').onclick = intro;
+js/sprint.js	278	add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
+js/sprint.js	303	choice.onclick = () => {
+js/sprint.js	337	add(panel, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
+js/sprint.js	340	go.onclick = () => { if (question === current && !paused) next(); };
+js/sprint.js	355	modal.showModal();
+js/stars.js	37	button.onclick = () => {
+js/topic-lobby.js	12	el.onclick=()=>action();
+js/topic-lobby.js	89	const book=button(headings.cells[0],'book','Carnet',()=>openBook('',tier),'book-open');
+js/topic-lobby.js	99	const link=button(heading,'type',label,()=>openBook(type,tier));
+js/topic-lobby.js	103	row.onclick=event=>{if(!link.contains(event.target))link.click()};
+js/topic-study.js	191	export function openScenario(st,def,sequence,resuming,save,manual=false){
+js/topic-study.js	225	export function openPass(st,pack,plan,level,sequence,generate,save,manual=false){
+js/topic-view.js	37	el.onclick=fn;
+js/topic-view.js	87	const {body,dialog}=shell('Dialogues · '+pack.title,'scenario-list');
+js/topic-view.js	121	dialog.showModal();
+js/topic-view.js	125	function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,tools,initialType,initialTier,resume}){
+js/topic-view.js	126	const {body,dialog}=shell(pack.title,'free-book tier-book');
+js/topic-view.js	193	return openExpress(additions,'learn',st,save,{title:pack.title});
+js/topic-view.js	195	openFree(pack.id,st,save,'words',{...study,practiceItems:additions,
+js/topic-view.js	235	return openFree(id,st,save,'words',{...related,title,practiceItems:subset,
+js/topic-view.js	238	dialog.showModal();
+js/topic-view.js	286	export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:requested,fromMap=view?.fromMap===true,linear=view?.linear===true}={}){
+js/topic-view.js	288	const {body,dialog}=shell(pack.title,'subject-home');
+js/topic-view.js	291	const home=openSubject(entry,st,save,{advanced,tools,visit,tier:requested,linear,fromMap,view:plan?{plan}:undefined});
+js/topic-view.js	345	return watch(openFree(pack.id,st,save,mode,authored?null:pack,settings),focus);
+js/topic-view.js	373	const book=openLibrary(entry,st,save,progress,groups,defs,{launch:scenario,tools,initialType,initialTier,resume:restoreHome});
+js/topic-view.js	381	const {body:list,dialog:picker}=shell('Séance sur mesure','subject-modes');
+js/topic-view.js	397	picker.showModal();
+js/topic-view.js	453	dialog.showModal();
+js/topics.js	48	export function openTopicById(id,st,save,view){
+js/topics.js	50	if(group)return openTopic(group,st,save,view);
+js/topics.js	63	topic.openParent=()=>openTopic(parent,st,save);
+js/topics.js	137	toggle.onclick=()=>{
+js/topics.js	177	tile.onclick=()=>openTopic(group,st,save);
+js/topics.js	182	export function openPractice(id,st,save,mode='mix'){
+js/topics.js	190	return openTopic(group,st,save,'talk');
+js/topics.js	191	return venue ? openTopic(group,st,save,{plan:{mode,manual:true}}) : openFree(id,st,save,mode);
+js/topics.js	196	export function openTopic(group,st,save,view='overview') {
+js/topics.js	204	def=>openTopic(group,st,save,{dialogue:def.id,preview:def.preview,back:view.back}),
+js/topics.js	205	()=>openTopic(group,st,save,'guided'));
+js/topics.js	215	if(owner && group!==owner)return openTopic(owner,st,save,view);
+js/topics.js	218	return openSubject(source,st,save,{view,visit:target=>openTopic(target,st,save),advanced:()=>openTopic(group,st,save,'advanced'),
+js/topics.js	219	tools:(body,modal)=>mountRelated(body,group,next=>{modal.close();openTopic(next,st,save)})});
+js/topics.js	221	if(entry.authored)return openFree(topic.id,st,save,'mix',null,{manual:true});
+js/topics.js	222	if(scene)return openFree(topic.id,st,save,'mix',{...topic,scene},{manual:true});
+js/topics.js	231	close.onclick=()=>modal.close();
+js/topics.js	234	mountRelated(body,group,next=>{modal.close();openTopic(next,st,save)});
+js/topics.js	304	test.onclick=()=>{
+js/topics.js	305	const check=openPlacement(pack,st,save,progress,launch);
+js/topics.js	325	const round=openFree(topic.id,st,save,mode,selection,{manual:true,level});
+js/topics.js	334	mix.onclick=()=>launch(filtered && tenses.length?'recall':'mix');
+js/topics.js	335	if(!filtered && allows(topic,cards,'talk',level))add(actions,'button','Dialogue','topic-talk').onclick=()=>launch('talk');
+js/topics.js	336	if(allows(pack,cards,'gap')) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
+js/topics.js	341	quiz.onclick=()=>openQuiz({title:topic.title,items:pool},st,save,attempt);
+js/topics.js	344	recall.onclick=()=>{
+js/topics.js	347	openRecall(st,save,queue,false,attempt);
+js/topics.js	351	sprint.onclick=()=>openSprint({title:topic.title,items:cards},st,save,
+js/topics.js	359	more.onclick=()=>{levels.value='0';levels.onchange();};
+js/topics.js	388	if(hasVoice()) add(tools,'button','Écouter').onclick=()=>speak(item.es,st.settings.rate);
+js/topics.js	399	modal.showModal();
+js/topics.js	416	else chip.onclick=()=>open(list);
+js/verb-sheet.js	156	button.onclick = event => {
+js/verb-sheet.js	169	dialog.querySelector('.verb-close').onclick = close;
+js/verb-sheet.js	179	window.addEventListener('hashchange', close);
+js/verb-sheet.js	193	dialog.showModal();
+js/verb-sheet.js	270	listen.onclick = () => {
+js/verb-sheet.js	293	switchTurn.onclick=()=>{
+js/verb-sheet.js	302	line.onclick = event => {
+js/verb-sheet.js	338	get('.verb-prev').onclick = () => draw(-1);
+js/verb-sheet.js	339	get('.verb-next').onclick = () => draw(1);
+js/verb-start.js	12	b.onclick=run;
+js/verb-wall.js	53	el.onclick=click;
+js/verb-wall.js	220	button('open-uses','Verbes en contexte  ›',()=>import("./independent-ui.js").then(m=>m.openObjectives(st,true))));
+js/voice-input.js	221	button.onclick = () => {
+js/voyage.js	28	el.onclick=run;
+js/voyage.js	66	function open(wanted){
+js/voyage.js	167	const back=()=>open(focus.id);
+js/voyage.js	170	if(!eligible.length)return openWordReview(st,save,cards.slice(0,4),place.task,null,back);
+js/voyage.js	171	openExpress(eligible.slice(0,Math.max(4,focus.total-focus.count)),'learn',st,save,
+js/voyage.js	217	frame.onclick=e=>{if(!e.target.closest('button'))help()};
+js/voyage.js	251	panel.showModal();
+js/voyage.js	254	entry.onclick=()=>open();
+js/welcome.js	28	b.onclick=fn;
+js/welcome.js	53	invite.querySelector('.welcome-skip').onclick=()=>{
+js/welcome.js	57	invite.querySelector('.welcome-open').onclick=()=>open(0,true);
+js/welcome.js	58	invite.querySelector('.welcome-level').onclick=()=>open(1,true);
+js/welcome.js	60	byId('v-home').addEventListener('click',e=>{
+js/welcome.js	64	byId('welcome-settings').onclick=()=>open(2);
+js/welcome.js	65	function open(index=2,fromInvite=false){
+js/welcome.js	77	const push=()=>history.pushState({...history.state,welcome:true},'');
+js/welcome.js	86	dialog.querySelector('button').onclick=close;
+js/welcome.js	90	const route=hash=>launch(()=>{location.hash=hash});
+js/welcome.js	91	const lesson=id=>()=>{activity=id==='meeting'?openMeeting():openStop(stops.findIndex(s=>s.id===id))};
+js/welcome.js	153	next.onclick=lesson(id);
+js/welcome.js	191	window.addEventListener('popstate',back);
+js/welcome.js	197	if(afterClose)window.addEventListener('popstate',afterClose,{once:true});
+js/welcome.js	202	dialog.showModal();
+js/word-cue.js	75	button.onclick=()=>{
+js/word-cue.js	81	button.onclick=offerChoices;
+js/word-home.js	98	button.onclick=()=>open(row.id,def.id,()=>button.focus({preventScroll:true}),focus);
+js/word-home.js	118	button.onclick=()=>open(row.id,row.rule,button);
+js/word-home.js	157	export function openWordHome(st,save,memory){
+js/word-home.js	158	const {dialog,body}=shell('Mots','word-home');
+js/word-home.js	201	const back=()=>openWordHome(st,save,memory);
+js/word-home.js	203	const guided=row=>openTopicById(row.id,st,save,{guided:true,back});
+js/word-home.js	210	openExpress(cards,mode,st,save,{later,discover:freshOnly?cards.length+later.length:0,id:row.id,title:row.title,back,talk,guided:()=>guided(row),
+js/word-home.js	229	button.onclick=()=>{
+js/word-home.js	258	freshButton.onclick=open(()=>express(pick,'learn',true));
+js/word-home.js	264	fast.onclick=hasWork(pick)?open(()=>express(pick,'learn')):
+js/word-home.js	265	next?open(()=>express(next,'learn')):()=>themeButton.click();
+js/word-home.js	267	current.onclick=open(()=>{
+js/word-home.js	268	const home=openTopicById(pick.id,st,save);
+js/word-home.js	270	home.querySelector('header [aria-label="Fermer"]').onclick=leave;
+js/word-home.js	273	get('.word-custom').onclick=()=>{
+js/word-home.js	282	get('.word-guided').onclick=open(()=>guided(pick));
+js/word-home.js	290	get('.word-review').onclick=open(()=>{
+js/word-home.js	293	openFree(pack.id,st,save,'mix',{...pack,back},{manual:true,review:true});
+js/word-home.js	306	flags.onclick=open(()=>openFlagged(difficult,st,save,back));
+js/word-home.js	308	get('.word-library').onclick=open(()=>{
+js/word-home.js	310	memory.openWords({back,shelf,view:shelf?'all':'seen'});
+js/word-home.js	314	similar.onclick=()=>{
+js/word-home.js	326	openSimilar(group,st,save,back,run);
+js/word-home.js	336	get('.word-infinitives').onclick=open(()=>memory.reviewVerbs(back));
+js/word-home.js	339	placement.onclick=open(()=>memory.place(back));
+js/word-home.js	340	dialog.showModal();
+js/word-links.js	150	b.onclick=run;
+js/word-start-ui.js	19	el.onclick=action;
+js/word-start-ui.js	24	const {dialog,body}=shell('Mes acquis','word-start');
+js/word-start-ui.js	39	close.onclick=returnTo ∣∣ stay;
+js/word-start-ui.js	102	const b=button(grid,g.title,()=>open(g));
+js/word-start-ui.js	110	const b=button(list,g.title,()=>open(g),'place-group');
+js/word-start-ui.js	263	dialog.showModal();
