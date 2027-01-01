@@ -1,10 +1,10 @@
 # Ruleta roadmap
 
-**1.97.0 candidate · [Word meanings](WORD-SENSES.md).** Review contextual links at every vocabulary import. Check grouped search, per-meaning production and offline additions together. The branch awaits release approval.
+**1.97.0 · [Word meanings](WORD-SENSES.md).** Review contextual links at every vocabulary import. Check grouped search, per-meaning production and offline additions together. Released together with the city and unit changes.
 
 [Delivery check](DELIVERY-CHECK.md) · [Next design pass](REDESIGN.md)
 
-**1.96.2 · [City relief](UI-BOARD.md#city-relief--1962) · Local candidate.** Keep the country overview and route geometry. Each city uses a different Blender landscape. Carry the earned medal across the path, sheet and return. Check visual hierarchy with an existing phone profile before release. <!-- areas F -->
+**1.96.2 · [City relief](UI-BOARD.md#city-relief--1962) · Included in 1.97.0.** Keep the country overview and route geometry. Each city uses a different Blender landscape. Carry the earned medal across the path, sheet and return. Check visual hierarchy with an existing phone profile. <!-- areas F -->
 
 **1.96.1 · [Vocabulary routes](UI-BOARD.md#vocabulary--1961).** Connect lessons, topic practice and personal progress. Continue the [action audit](ACTION-AUDIT.md) in small groups. Expand transparent phrase coverage with bilingual checks.
 

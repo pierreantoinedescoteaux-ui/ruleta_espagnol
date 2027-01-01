@@ -1,6 +1,6 @@
-# Word meanings · 1.97.0 candidate
+# Word meanings · 1.97.0
 
-R105, R113 and R287. [Step 1](../scripts/research/word-links/README.md) found 92 correct choices among 100 proposed links in the stronger confirmation sample. The 98% target remains unverified. The decision after that trial was to proceed with contextual review and leave unclear offline links undecided. Only the word grouping in Lexique and Mes mots changes the layout. Approval for release is separate.
+R105, R113 and R287. [Step 1](../scripts/research/word-links/README.md) found 92 correct choices among 100 proposed links in the stronger confirmation sample. The 98% target remains unverified. The decision after that trial was to proceed with contextual review and leave unclear offline links undecided. Only the word grouping in Lexique and Mes mots changes the layout. See the release decision below.
 
 ## What counts as a link
 
@@ -70,6 +70,4 @@ The [first parallel run](https://github.com/pierreantoinedescoteaux-ui/ruleta_es
 
 ## Release decision
 
-The designated deployment chat owns integration and release. The branch is based on b4c6b81. Before release, recheck the tip of main and reconcile concurrent UI changes, the service worker version and inventory. Repeat integration checks on the combined tree. No production or physical phone verification is implied by a local mobile run.
-
-**2. Do you approve having the deployment chat merge this work with the latest main and deploy Ruleta once the combined checks pass?**
+Deployment approved on 2027-01-01 after [321 checks on the combined release](test-runs/2027-01-01T194205Z-full.md). See [verification and rollback](DELIVERY-CHECK.md). The mobile runs used synthetic profiles. Physical phone checks remain open.
