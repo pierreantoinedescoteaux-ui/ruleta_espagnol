@@ -380,7 +380,7 @@ export function renderUnitMap(st,select,chooseTense,view){
     return button;
   }
   groups.forEach((group,i)=>{
-    const city=map.querySelector(`[data-city="${i}" data-number="${i+1}"]`);
+    const city=map.querySelector(`[data-city="${i}"]`);
     const pin=map.querySelector(`[data-pin="${i}"]`);
     city.disabled=!group.units.length;
     if(city.disabled){pin.style.pointerEvents='none';return}
