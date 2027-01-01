@@ -6760,6 +6760,15 @@ def offline_speech(page,url):
     assert 'interrompue' in page.inner_text('#pack-result')
     page.wait_for_selector('#offline-kit[data-state=ready]',timeout=45000)
     assert 'réessayer' in page.inner_text('#offline-plan')
+    # Hold only the second course check. The speech pack can finish first.
+    page.evaluate('''()=>{
+      const send=ServiceWorker.prototype.postMessage;
+      ServiceWorker.prototype.postMessage=function(data,...args){
+        if(data.type!=='ruleta-offline')return send.call(this,data,...args);
+        ServiceWorker.prototype.postMessage=send;
+        window.finishCourseCheck=()=>send.call(this,data,...args);
+      }
+    }''')
     page.click('#offline-action',timeout=45000)
     page.wait_for_selector('#pack-test')
     assert page.evaluate('installs===2 && captures===0')
@@ -6787,6 +6796,10 @@ def offline_speech(page,url):
     page.click('#device-speech > summary')
     page.wait_for_function('!window.rec')
     assert page.is_visible('#offline-action')
+    assert page.is_disabled('#offline-action')
+    page.evaluate('window.finishCourseCheck()')
+    page.wait_for_selector('#offline-kit[data-state=ready]',timeout=45000)
+    assert page.is_enabled('#offline-action')
     page.click('#device-speech > summary')
     page.click('#pack-test')
     page.wait_for_function('!!window.rec')

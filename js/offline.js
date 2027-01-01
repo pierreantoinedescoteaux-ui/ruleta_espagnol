@@ -63,7 +63,9 @@ export function setupOffline(refresh,canReload){
     const speechOnly=state==='unsupported';
     const update=state==='update';
     action.hidden=update || (!courseAction && !pack);
-    action.disabled=!update && (!speech.state || speech.state==='installing');
+    // A speech pack can finish before the parallel course check. Keep the
+    // control in place, but prevent a second check until the first returns.
+    action.disabled=!update && (!speech.state || speech.state==='installing' || (state==='pending' && !pack));
     action.textContent=update?courseAction
       : speech.state==='installing'?'Téléchargement de la dictée…'
       : pack?(speechOnly?'Télécharger la dictée':'Télécharger pour le mode hors ligne')
@@ -196,7 +198,8 @@ export function setupOffline(refresh,canReload){
     }
     repairing=repair;
     const fixing=repair && kit.dataset.state==='missing';
-    show('pending',fixing?'Réparation…':'Vérification…',fixing?download:'Vérification des fichiers sur cet appareil.');
+    show('pending',fixing?'Réparation…':'Vérification…',fixing?download:'Vérification des fichiers sur cet appareil.',
+      fixing?'Réparation…':'Vérification…');
     try{
       const status=await inspect(worker,repair,verify);
       if(current!==step || worker!==sw.controller)return;
