@@ -3003,7 +3003,13 @@ def rumba(page,url):
     page.click('.session-sprint')
     page.wait_for_selector('.sprint-lengths')
     page.click('.sprint header [aria-label="Fermer le sprint"]')
-    page.locator('.guided-session').get_by_text('Terminer',exact=True).click()
+    finish=page.locator('.guided-session').get_by_text('Terminer',exact=True)
+    # Sample after the click handler, before the delayed dialog close event.
+    finish.evaluate('''el=>el.addEventListener("click",()=>{
+        window.resumeAtFinish=document.querySelector("#session-start").getClientRects().length;
+    },{once:true})''')
+    finish.click()
+    assert page.evaluate('window.resumeAtFinish')==0
     more_activities(page)
     assert not page.is_visible('#session-start')
     page.click('#session-pick')

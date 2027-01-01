@@ -144,7 +144,7 @@ export function setupJourney(st,save,custom){
     const state={stage:0,cursor:0,results:[],aided:!!tasks[0].item.aided};
     const round={route:owner.route,pack:owner.pack,state,
       stages:[{tasks,cards:[],scene:{title:owner.route.title}}]};
-    const options=guidedSession(round,st,save,null,true);
+    const options=guidedSession(round,st,save,{reviewing:true});
     const view=openFree(owner.route.id,st,save,'mix',null,{journey:options});
     view.addEventListener('close',refresh,{once:true});
   }
@@ -155,7 +155,7 @@ export function setupJourney(st,save,custom){
     if(previous && !replay && Number.isInteger(stage) && previous.stages[stage] && sceneDone(previous,stage)){
       const state={stage:0,cursor:0,results:[],aided:false};
       const copy={...previous,stages:[previous.stages[stage]],state};
-      const options=guidedSession(copy,st,save,null,false,null,true);
+      const options=guidedSession(copy,st,save,{repeating:true});
       const view=openFree(route.id,st,save,'mix',null,{journey:options});
       view.addEventListener('close',refresh,{once:true});
       return view;
@@ -171,7 +171,9 @@ export function setupJourney(st,save,custom){
     sessions[route.id]=plan.state;
     st.settings.sessions=sessions;
     save();
-    const options=guidedSession(plan,st,save,()=>start(route,true),false,tasks=>revisit(plan,tasks));
+    const options=guidedSession(plan,st,save,{
+      replay:()=>start(route,true),revisit:tasks=>revisit(plan,tasks),refresh
+    });
     const view=openFree(route.id,st,save,'mix',null,{journey:options});
     view.addEventListener('close',refresh,{once:true});
     return view;
@@ -191,7 +193,7 @@ export function setupJourney(st,save,custom){
 
 // One session uses the existing free-practice renderer, speaking controls,
 // assessor, corrections and scheduling. It only supplies the next task.
-function guidedSession(plan,st,save,replay,reviewing,revisit,repeating=false){
+function guidedSession(plan,st,save,{replay,reviewing=false,revisit,repeating=false,refresh}){
   const {state,route,stages}=plan;
   let dialog,ask,title,progress,active;
   const repairs=new Set();
@@ -301,6 +303,9 @@ function guidedSession(plan,st,save,replay,reviewing,revisit,repeating=false){
         const next=order.find(j=>!complete(journeyFor(st,j.id))) || order[0];
         st.settings.sessionId=next.id;
         save();
+        // Native close events are queued. Do not expose a completed session
+        // as resumable while returning focus to Home.
+        refresh();
       }
       dialog.close();
     });
