@@ -191,6 +191,8 @@ class Tour:
             self.start()
             tap('#tabs [data-v=map]')
             shot('map','[data-path=theme-25]')
+            tap('[data-city="0"]')
+            shot('city-path','#stops-0 .path-unit','Can you tell the next stop and progress without reading a status line on every unit?')
             tap('[data-path=theme-25]')
             shot('unit','.lobby-modes','Compare active tier, visible totals and the start action')
             tap('.lobby-modes')

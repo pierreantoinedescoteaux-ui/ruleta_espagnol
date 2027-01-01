@@ -139,6 +139,9 @@ def build(out, manifest, reference=None):
     <select aria-label="View" id="result"><option value="">All screens</option><option value="delta">New or changed</option>
     <option value="flag">Review flags</option><option value="error">Layout errors</option></select><span id="count" aria-live="polite"></span></nav>
     <p>Open any image to inspect it. Taps count scripted clicks since the last page load. Flags call for inspection. Italics mark design questions.</p>
+    <p><b>For each changed screen</b> · Hide repeated explanations. Is the action still clear?
+    Could an existing control, familiar icon, progress cue or short label carry the meaning?
+    Keep necessary teaching, consent and consequences explicit.</p>
     <details><summary>Review prompts grouped by wording · {len(prompts)}</summary><ul>{links}</ul></details>
     <main>{''.join(card(i,r) for i,r in enumerate(rows,1))}</main>'''+TAIL
     (out/'index.html').write_text(html)

@@ -12,6 +12,21 @@ from visual_report import compare, build, blind
 
 
 class VisualChecks(unittest.TestCase):
+    def test_repeated_status_on_short_map(self):
+        from smoke import sync_playwright, which
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path=which('chromium'))
+            p=browser.new_page(viewport={'width':320,'height':660})
+            stops=''.join(f'<button>Unité {i}<small>En cours · {i} / 10 vus</small></button>' for i in range(3))
+            p.set_content(f'<section id="v-map" class="view">{stops}</section>')
+            errors,notes=assess(p.evaluate(METRICS))
+            self.assertFalse(errors)
+            self.assertTrue(any(n.startswith('Repeated visible text') for n in notes))
+            p.add_style_tag(content='small{display:none}')
+            p.evaluate("""()=>document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-label',b.textContent))""")
+            self.assertFalse(any(n.startswith('Repeated visible text') for n in assess(p.evaluate(METRICS))[1]))
+            browser.close()
+
     def test_live_dom_boundary(self):
         from smoke import sync_playwright, which
         with sync_playwright() as pw:

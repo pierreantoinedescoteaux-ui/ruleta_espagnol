@@ -293,7 +293,6 @@ function cityTrail(units,city,add){
       if(j%3===1){
         const img=document.createElement('img');
         img.alt='';
-        img.loading='lazy';
         img.src='assets/tour/'+souvenirs[city][Math.floor(j/3)%2]+'.webp';
         scenery.append(img);
       }else if(city===0 || city===4 || city===1 || city===3){

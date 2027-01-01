@@ -32,6 +32,23 @@ async () => {
   }
   // Report a likely orientation problem even when the button works after scrolling.
   const orient = [];
+  // A short status repeated on every card can dominate even a short page.
+  // Inspect only drawn text, never the accessible descriptions of icons.
+  const repetitions=new Map();
+  for(const node of root.querySelectorAll('button small, a small, [role="button"] small, .path-progress, p')){
+    const box=node.getBoundingClientRect();
+    if(box.width<10 || box.height<10 || !visible(node))continue;
+    const copy=node.innerText.trim().replace(/\s+/g,' ');
+    if(node.matches('p') && copy.split(' ').length>=32){
+      if(!orient.includes('Long visible paragraph · can the control explain itself?'))
+        orient.push('Long visible paragraph · can the control explain itself?');
+    }
+    if(copy.split(' ').length<3)continue;
+    const key=copy.toLowerCase().replace(/\d+/g,'#');
+    repetitions.set(key,1+(repetitions.get(key)||0));
+  }
+  if([...repetitions.values()].some(count=>count>=3))
+    orient.push('Repeated visible text · could one label, icon or progress cue replace it?');
   // overflow-wrap can break a word without increasing scrollWidth. Check
   // rendered lines of individual words, allowing normal multi-line labels.
   const split=new Set(), range=document.createRange();
