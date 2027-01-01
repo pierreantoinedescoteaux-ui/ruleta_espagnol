@@ -8,7 +8,7 @@ import { uniqueCards } from './catalog.js';
 import { variants, synonymGroupOf } from './phrase-variants.js';
 import { keyFor } from './stars.js';
 import { contractionIndex, grammarWord, timeSpans } from './word-parts.js';
-import { sentenceCards } from './sentence-memory.js';
+import { sentenceCards, observeSentence } from './sentence-memory.js';
 import { difficultDue, observe, recordWord, evidenceFor, checkWord, recallModel, recallText } from './review.js';
 
 // Match only the part between the common prefix and suffix. This stays
@@ -170,7 +170,10 @@ export function creditVariant(st,card,answer,assisted,helped){
     return;
   }
   solved(st,card,answer);
-  if(other)recordWord(st,other,'recalled');
+  if(other){
+    recordWord(st,other,'recalled');
+    if(answer.includes(' '))observeSentence(st,answer,{kind:'context',exclude:other,helped});
+  }
 }
 
 // The sentence itself must authorize the substitution AND the corresponding

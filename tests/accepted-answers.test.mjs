@@ -196,7 +196,7 @@ test('Every licensed vocabulary card and example works through the real grader, 
   }
 });
 
-test('each reviewed alternative retires just its prompt, keeps a lower form score and reopens on a lapse',async()=>{
+test('each reviewed alternative retires just its prompt, leaves its form uncredited and reopens on a lapse',async()=>{
   const {formStrength,wordStrength,recordWord,reviewDate,availableWord,sprintReady,dueWords}=await import('../js/review.js');
   const {lessonStage}=await import('../js/word-lesson.js');
   const {reviewableWords}=await import('../js/adaptive-review.js');
@@ -211,7 +211,8 @@ test('each reviewed alternative retires just its prompt, keeps a lower form scor
       assert.equal(applyTurn(user,task,r),'right',c.es);
       assert.equal(evidenceFor(user,c).synonym,answer,c.es);
       assert.equal(sprintReady(user,c),false,c.es);
-      assert.ok(wordStrength(user,c)>=85 && formStrength(user,c)<70,c.es);
+      assert.equal(formStrength(user,c),0,c.es);
+      assert.equal(wordStrength(user,c),0,c.es);
       assert.equal(availableWord(user,c),false,c.es);
     }
   }

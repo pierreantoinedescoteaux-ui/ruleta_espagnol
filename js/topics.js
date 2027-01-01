@@ -25,7 +25,7 @@ import { openQuiz } from './quiz.js';
 import { openRecall } from './recall.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability, sprintMinimum } from './sprint-plan.js';
-import { practiceWords, wordStrength } from './review.js';
+import { estimatedFromParts, practiceWords, wordStrength } from './review.js';
 import { today } from './store.js';
 import { starButton } from './stars.js';
 import { verbButton } from './verb-sheet.js';
@@ -376,7 +376,7 @@ export function openTopic(group,st,save,view='overview') {
         const value=wordStrength(st,item);
         const weak=progress.weak(item);
         score.hidden=!value && !weak;
-        score.textContent=value+' %'+(weak?' · À revoir':'');
+        score.textContent=value+' %'+(estimatedFromParts(st,item,value)?' · estimation':'')+(weak?' · À revoir':'');
         score.classList.toggle('needs-review',weak);
       }
       studyEntry(row,st,save,item,refresh);

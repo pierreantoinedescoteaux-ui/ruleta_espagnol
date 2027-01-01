@@ -192,7 +192,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R102 · Documented · Intermediate curriculum** — [Plan](INTERMEDIATE.md) a small number of broad units with speaking goals from A1 through B1, then B2. Show checks for real communication and keep map size manageable.
 - **R103 · Live · Category foundations** — Check [the 13 priority categories](A1-A2.md). Each should lead to at least 20 distinct playable meanings. A smaller specialist filter can keep its natural size.
 - **R104 · Live · Word difficulty evidence** — Run the [reading evidence scan](DATA-ENRICHMENT.md) over the dictionary without assigning mastery, inserting cards or confusing homonyms.
-- **R105 · Requested · Stable meaning IDs** — Group a word’s meanings for search. Keep separate stable identities, category links, dialogue permissions and progress per meaning when glosses change.
+- **R105 · Partial · Stable meaning IDs** — [1.97.0 candidate](WORD-SENSES.md) groups meanings under one word in Lexique and Mes mots. Open banco and practise the bench, then check the bank remains unchanged. Stable references coexist with the original progress keys, so a future rewrite of a keyed gloss still needs an explicit legacy key.
 - **R106 · Requested · Growing foundations** — Distinguish the original medal and current coverage as vocabulary changes. Decide how to treat new core requirements before changing earned results.
 - **R107 · Requested · Load on demand** — Measure startup and offline use before splitting content. Search must keep finding unopened units.
 - **R108 · Live · Bilingual verb explanations** — In Verbes → Verbes en contexte, read the French purpose, Spanish name and a translation. Compare *estoy estudiando*, *llevo dos horas estudiando* and *entiendo*.
@@ -558,5 +558,5 @@ Each request counts once. Live means available in the installed release. Preview
 - **R284 · In progress · Silent search** — Typing, editing and clearing never speak or mark suggestions seen. Keep deliberate playback.
 - **R285 · In progress · Browse or practise** — Compact bilingual rows, a clear lesson route and grouped options for the displayed words. Keep the full unit separate from a filtered drill.
 - **R286 · In progress · Word selection and Back** — Give the word list and lesson room to fill the phone. Cancel selection before leaving. Preserve filters and existing scores.
-- **R287 · Partial · Find words and understand combinations** — Find nadar by its Spanish, French and English cues. Show linked parts and inherit their weakest score. Coverage is limited to reviewed combinations.
+- **R287 · Partial · Find words and understand combinations** — Find nadar by its Spanish, French and English cues. Open comprar un piso and verify the apartment meaning. The 1.97.0 candidate covers every course expression, labels estimates and keeps set phrases independent. Private additions may leave uncertain meanings open.
 - **R288 · Partial · Consolidate equivalent actions** — [Audit destinations and return paths](ACTION-AUDIT.md), including the difference between viewing a card and recording an answer. Preserve the remaining routes for follow-up.

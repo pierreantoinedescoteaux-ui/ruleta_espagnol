@@ -1,3 +1,4 @@
+import { observeSentence } from './sentence-memory.js';
 import { grammarAttempt } from './grammar-evidence.js';
 import { grammarMiss } from './repair-practice.js';
 import { gradeComponent } from './part-practice.js';
@@ -92,7 +93,10 @@ export function placementPlan(pack,st,progress,random=Math.random) {
       return result;
     }
     if(assessment.equivalent)creditVariant(st,card,assessment.expected,assisted);
-    else if(result==='right')recordWord(st,card,'recalled');
+    else if(result==='right'){
+      recordWord(st,card,'recalled');
+      if(text.includes(' '))observeSentence(st,text,{kind:'context',exclude:card});
+    }
     else {
       // Preserve old intervals and successful recall. Mark the current
       // difficulty separately so it still surfaces in Mémoire and practice.

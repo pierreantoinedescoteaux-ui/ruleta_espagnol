@@ -681,6 +681,80 @@ def notebook(page, url):
     assert page.evaluate('document.body.scrollWidth <= innerWidth')
 
 
+def word_meanings(page,url):
+    # A grouped heading opens without enrolling any of its meanings.
+    page.goto(url+'#lexique')
+    page.wait_for_selector('.lex-section')
+    page.evaluate("""async()=>{
+        const {load,save}=await import('./js/store.js');
+        const {recordWord}=await import('./js/review.js');
+        const {uniqueCards}=await import('./js/catalog.js');
+        const st=load();
+        st.settings.autoMic=false; st.settings.autoplay=false;
+        const item=uniqueCards.find(c=>c.es==='la entrada' && c.fr.includes('premier plat'));
+        recordWord(st,item,'recalled');
+        save(st);
+    }""")
+    page.reload()
+    def history():
+        return page.evaluate("""()=>{
+            const {evidence,wordReview}=JSON.parse(localStorage['ruleta.v1']);
+            return {evidence,wordReview};
+        }""")
+    def expand(root):
+        heading=page.locator(root+' > details[data-lemma="entrada"]')
+        assert heading.count()==1
+        assert not heading.evaluate('e=>e.open')
+        heading.locator(':scope > summary b').click()
+        rows=heading.locator(':scope > details')
+        rows.first.wait_for()
+        assert rows.count()>=3
+        assert heading.evaluate('e=>e.scrollWidth<=e.clientWidth')
+        assert rows.evaluate_all('rows=>rows.every(r=>r.firstElementChild.getBoundingClientRect().height>=44)')
+        assert 'Non vu' in rows.filter(has_text='(lieu)').locator('summary').first.inner_text()
+        known=rows.filter(has_text='premier plat').first
+        score=known.locator('.grade-short').first
+        assert score.is_visible() and '%' in score.inner_text()
+        return heading,rows
+    page.click('.lex-toggle')
+    page.fill('#lex-query','la entrada')
+    before=history()
+    heading,rows=expand('.lex-results')
+    assert history()==before
+    ticket=rows.filter(has_text='le billet d’entrée').first
+    ticket.locator('.place-word').click()
+    assert '60%' in ticket.locator('.grade-short').inner_text()
+    assert history()['wordReview']==before['wordReview']
+    heading.locator(':scope > summary b').click()
+    assert not heading.evaluate('e=>e.open')
+    page.reload()
+    page.click('.lex-owned')
+    assert page.inner_text('.words-count strong')=='1 mot'
+    page.fill('.words-find input','entrada')
+    before=history()
+    heading,rows=expand('.words-list')
+    assert history()==before
+    assert '60%' in rows.filter(has_text='le billet d’entrée').first.locator('.grade-short').inner_text()
+    page.fill('.words-find input','premier plat')
+    assert not page.locator('.words-list [data-lemma="entrada"]').count()
+    assert 'la entrada' in page.inner_text('.words-list')
+    page.click('.my-words header [aria-label=Fermer]')
+    assert page.is_visible('.lex-owned') and history()==before
+    # Reading a newly split-off meaning isn't practice. Its own card must
+    # stay unscored and out of Vus, even after it has been opened.
+    page.click('.lex-toggle')
+    page.fill('#lex-query','el banco')
+    group=page.locator('.lex-results > details[data-lemma="banco"]')
+    group.locator(':scope > summary').click()
+    bench=group.locator(':scope > details').filter(has_text='le banc pour')
+    bench.locator(':scope > summary').click()
+    bench.locator('.word-difficult').wait_for()
+    assert 'Non vu' in bench.locator(':scope > summary').inner_text()
+    assert history()['wordReview']==before['wordReview']
+    page.click('.lex-owned')
+    assert page.inner_text('.words-count strong')=='1 mot'
+
+
 def quiet_search(page,url):
     page.add_init_script("""window.said=[]; speechSynthesis.speak=u=>said.push(u.text);
       if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
@@ -5009,6 +5083,7 @@ def shared_mastery(page,url):
     mark.click()
     assert mark.get_attribute('data-level')=='none'
     page.fill('#lex-query','la entrada')
+    page.click('.lex-results details[data-lemma="entrada"] > summary')
     meanings=page.locator('.lex-results summary').filter(has=page.get_by_text('la entrada',exact=True)).locator('.place-word')
     assert len(set(meanings.evaluate_all('els=>els.map(e=>e.dataset.knownKey)')))>=2
     meanings.first.click()
@@ -8098,7 +8173,7 @@ def visual_gallery(page, url):
     run(page.context.browser)
 
 
-CHECKS = [quiet_search, unit_connections, visual_gallery, appearance, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, shared_marks, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [word_meanings, quiet_search, unit_connections, visual_gallery, appearance, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, shared_marks, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

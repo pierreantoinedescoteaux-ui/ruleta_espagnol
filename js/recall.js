@@ -29,8 +29,9 @@ export function observeRecall(st,card,model,sample,answer,helped) {
   const options={exclude:card};
   if(model.includes(' '))observeSentence(st,model,options);
   if(sample && sample!==model)observeSentence(st,sample,options);
-  if(answer && answer.trim().includes(' ') && checkWord(answer,{es:model})==='exact'){
-    observeSentence(st,model,{...options,kind:'context',helped});
+  if(answer && answer.trim().includes(' ') &&
+      (checkWord(answer,{es:model})==='exact' || checkWord(answer,card)==='exact')){
+    observeSentence(st,answer,{...options,kind:'context',helped});
   }
 }
 
@@ -227,7 +228,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       if(!repair && !right && !self && !helped && !result.example && !result.localized && !result.uncertain && result.scope!=='other')
         rememberChoice(st,card,text);
       const model=result.example?.es || (repair || cue.full ? card.example : card.es);
-      if(!repair && !result.example && !result.localized)observeRecall(st,card,model,sample.example,unaided && !studied ? text : '',task.helped);
+      if(!repair && !result.example && !result.localized && !result.review && !result.equivalent)observeRecall(st,card,model,sample.example,unaided && !studied ? text : '',task.helped);
       persist();
       bar.value++;
       form.remove();

@@ -98,7 +98,8 @@ test('unbound function words get a cloze, while a reviewed preposition keeps its
     assert.deepEqual(st.repairs.map(r=>r.target),[token],text);
     assert.equal(task.targetOutcome,'self');
     if(es==='la botella de agua'){
-      for(const noun of ['la botella','el agua'])assert.equal(evidenceFor(st,find(noun)).context,1);
+      // The cue is « la gourde ». It tests the fixed term as a whole.
+      for(const noun of ['la botella','el agua'])assert.equal(evidenceFor(st,find(noun)).context,undefined);
     }
   }
 });

@@ -70,7 +70,9 @@ test('a spelling slip schedules a lighter check even alongside a genuine verb er
   assert.equal(sprintReady(st,task.card),false);
   assert.deepEqual(st.repairs.map(r=>r.target),['botella']);
   const water=sentenceCards(st,'el agua').find(c=>c.es==='el agua');
-  assert.equal(evidenceFor(st,water).context,1);
+  // This cue means a flask (la gourde). A slip in a fixed expression
+  // cannot demonstrate the standalone meaning of agua.
+  assert.equal(evidenceFor(st,water).context,undefined);
   const single=model(bottle,'recall'),slip=load();
   applyTurn(slip,single,assessTurn(single,'la botellla de agua'));
   assert.equal(single.targetOutcome,'self');

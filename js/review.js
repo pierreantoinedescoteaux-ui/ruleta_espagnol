@@ -1,6 +1,6 @@
 import { pref, intervals } from './learning-policy.js';
 import { practiced, evidenceFor } from './word-evidence.js';
-export { evidenceFor, practiced } from './word-evidence.js';
+export { evidenceFor, practiced, hasAttempt } from './word-evidence.js';
 import { firstWord } from './goal-words.js';
 import { validDate } from './goal-calendar.js';
 import { measureComponents, wordParts, patternSources } from './word-parts.js';
@@ -394,7 +394,7 @@ export function observe(st,item,result,now=Date.now()) {
     if(!row.verify || result!=='recalled')delete row.knownDue;
     if(result!=='recalled')delete row.verify;
   }
-  // An incidental mention counts in Mes mots but does not teach the pair.
+  // Exposure is useful for introductions but earns no score or production.
   if(result==='mention'){
     if(!row.shown)row.incidental=true;
     row.shown=true;
@@ -476,22 +476,20 @@ export function formStrength(st,item){
     70+10*Math.max(0,(e.wordRun||1)-1),65+10*(r?.level||0),
     context ? 70+context*10 : 0)) : 0;
   return Math.max(earned,fluent(e)?85:0,[0,70,80,90][context]||0,e.known || familiar?60:0,
-    e.recognized?30:e.assisted?20:e.shown||r?10:0);
+    e.recognized?30:e.assisted?20:0);
 }
-function directStrength(st,item){
-  const form=formStrength(st,item);
-  return solvedByVariant(item,evidenceFor(st,item))?Math.max(form,85):form;
-}
+// An accepted alternative can retire a redundant prompt (reviewDate), but
+// only the form the learner actually produced may contribute to a score.
 // An exposure alone must never turn borrowed strength into a claimed recall.
 export function estimatedFromParts(st,item,score){
-  return score>0 && wordParts(item).length>0 && score>directStrength(st,item);
+  return score>0 && wordParts(item).length>0 && score>formStrength(st,item);
 }
 export function wordStrength(st,item){
-  const own=directStrength(st,item);
+  const own=formStrength(st,item);
   if(own===100)return own;
   const parts=wordParts(item);
   if(!parts.length)return own;
   // A phrase can be known in its own right. Its score does not write
   // evidence in reverse or cross a private card / different meaning.
-  return Math.max(own,Math.min(...parts.map(c=>directStrength(st,c))));
+  return Math.max(own,Math.min(...parts.map(c=>formStrength(st,c))));
 }

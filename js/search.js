@@ -95,8 +95,8 @@ export function setupSearch({st,route,tools,startMeeting,startSession,startPath,
       case 'memory': return startMemory();
       case 'roulette': return startFree();
       case 'section': case 'topic': case 'collection': {
-        const {section,group,item,collection,pos,cardId}=hit;
-        return page('#lexique',{...state,lexicon:{section,group,item,collection,pos,cardId}});
+        const {section,group,item,collection,pos,cardId,query}=hit;
+        return page('#lexique',{...state,lexicon:{section,group,item,collection,pos,cardId,query}});
       }
       default: throw new Error('Destination inconnue');
     }

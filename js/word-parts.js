@@ -1,3 +1,4 @@
+import { decomposition } from './word-senses.js';
 import { quantityTopic } from './quantities.js';
 import { dailyTopic } from './daily.js';
 import { sentenceTerms } from './sentence-terms.js';
@@ -234,12 +235,14 @@ function combination(card){
   if(pair && pair.fr===fr)return pair;
 }
 
-export function wordParts(card){
+export function reviewedPatternParts(card){
   return combination(card?.source || card)?.components || [];
 }
 
-export function phraseSpans(card){
-  const pair=combination(card);
+// Keep the reviewed surface boundaries used in repairs, while replacing
+// inferred homographs with the exact sense of this bilingual expression.
+function legacySpans(card,pair){
+
   if(!pair)return [];
   const forms=pair.forms || pair.es.split(' ');
   let cursor=card.es.startsWith('¿')?1:0;
@@ -341,4 +344,47 @@ export function componentChange(card,text,index){
   if(!slot && !repairOnly)return;
   return {localized:true,repairOnly:!!repairOnly,componentSurface,component:repairOnly?undefined:slot.card,
     intact:spans.filter(s=>s!==slot).map(s=>s.card),affected:slot?.card};
+}
+
+// Time frames and reviewed multiword subunits keep their original
+// scheduling keys. The detailed decomposition always exposes all words.
+export function phraseSpans(card){
+  if(!card?.es)return [];
+  const pair=combination(card);
+  const spans=legacySpans(card,pair);
+  const recipe=decomposition(card);
+  if(!recipe || timePattern(card))return spans;
+  if(recipe.fixed || !recipe.reviewed || recipe.parts.some(p=>!p.card))return [];
+  if(spans.length){
+    return spans.map(span=>{
+      const covered=recipe.parts.filter(p=>p.start>=span.start && p.end<=span.end && p.card.pos!=='Article');
+      return covered.length===1 ? {...span,card:covered[0].card} : span;
+    });
+  }
+  // Group a noun's article into its repair span. A pronoun with the
+  // same spelling remains an independent word.
+  const out=[];
+  let start;
+  for(const part of recipe.parts){
+    if(part.card.pos==='Article' && part!==recipe.parts.at(-1)){
+      start=part.start;
+      continue;
+    }
+    out.push({start:start??part.start,end:part.end,card:part.card});
+    start=undefined;
+  }
+  return out;
+}
+
+const contentParts=new WeakMap();
+export function wordParts(item){
+  const card=item?.source || item;
+  if(!card?.es || !card.es.includes(' '))return [];
+  // The catalogue is immutable. Never cache mutable notebook drafts or
+  // unrecognised bilingual pairs across edits.
+  const cached=contentParts.get(card);
+  if(cached && card.es===cached.es && card.fr===cached.fr && card.id===cached.id)return cached.parts;
+  const parts=phraseSpans(card).map(span=>span.card);
+  if(!card.id?.startsWith('mine-'))contentParts.set(card,{es:card.es,fr:card.fr,id:card.id,parts});
+  return parts;
 }

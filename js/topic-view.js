@@ -5,9 +5,8 @@ import { settleMarks } from './mark-cycle.js';
 import { grammarPatterns } from './grammar-patterns.js';
 import { ruleButton } from './rules.js';
 import { multiSelect } from './filter-menu.js';
-import { wordStrength } from './review.js';
+import { estimatedFromParts, wordStrength } from './review.js';
 import { placementDelay } from './learning-policy.js';
-import { knownCombination } from './measures.js';
 import { tagFeedback } from './feedback.js';
 import { byFrequency, mountFrequency, showRank } from './frequency.js';
 import { dialogueList, dialogueSuggestion, sampleDialogue, manualContinuation, topicGroups, metals } from './topic-study.js';
@@ -216,8 +215,8 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
             const {entry:row,copy}=bookEntry(box,item.card,st,save,{title:label,weak:progress.weak(item.card) && !secure(item.card),onPlace:update,draw:refresh});
             const score=node(copy,'small','','word-score');
             function refresh(){
-              const linked=knownCombination(st,item.card);
-              score.textContent=wordStrength(st,item.card)+' %'+(linked?' · éléments connus':'');
+              const value=wordStrength(st,item.card);
+              score.textContent=value+' %'+(estimatedFromParts(st,item.card,value)?' · estimation':'');
               row.dataset.state=secure(item.card)?'mastered':item.seen?'seen':'fresh';
             }
             refresh();

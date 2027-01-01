@@ -4,7 +4,8 @@ import { topics, uniqueCards } from '../js/catalog.js';
 import { createCard } from '../js/notebook.js';
 import { exportData, importData, load, grade } from '../js/store.js';
 import { listWords, memorySnapshot, placeWords } from '../js/memory.js';
-import { libraryItems } from '../js/library.js';
+import { libraryItems, libraryResults } from '../js/library.js';
+import { groupMeanings, supportingWords } from '../js/sense-library.js';
 import { sentenceTerms } from '../js/sentence-terms.js';
 import { wordStrength } from '../js/sentence-memory.js';
 import { keyFor } from '../js/stars.js';
@@ -17,6 +18,44 @@ const day=86400000;
 const word=es=>uniqueCards.find(c=>c.es===es);
 const [water,machine,happy,run]=['el agua','la máquina','feliz','correr'].map(word);
 const keys=rows=>new Set(rows.map(row=>keyFor(row.card)));
+
+test('a new banco sense stays unseen until practice and has its own score after restore',()=>{
+  const st=load();
+  const bank=word('el banco');
+  const bench=supportingWords.items.find(c=>c.es==='el banco' && c.fr.includes('s’asseoir'));
+  assert.ok(bench);
+  assert.notEqual(keyFor(bank),keyFor(bench));
+  assert.equal(libraryResults([],'banco',[])[0].query,'banco');
+  recordWord(st,bank,'recalled',now);
+  observe(st,bench,'mention',now);
+  observe(st,bench,'shown',now);
+  st.saved.push(keyFor(bench));
+  const {fresh,inventory,items}=memorySnapshot(st,now);
+  const row=inventory.find(r=>r.card===bench);
+  assert.ok(row.unseen && row.favorite);
+  assert.equal(row.score,null);
+  assert.ok(!items.includes(bench) && !fresh.includes(bench));
+  assert.equal(wordStrength(st,bench,now),0);
+  const bankScore=wordStrength(st,bank,now);
+  recordWord(st,bench,'context',now);
+  const restored=importData(exportData(st));
+  const seen=listWords(memorySnapshot(restored,now).inventory,'all','banco','',{view:'seen'});
+  const words=groupMeanings([...seen,...seen]);
+  assert.equal(words.length,1);
+  assert.equal(words[0].lemma,'banco');
+  assert.deepEqual(keys(words[0].entries),new Set([keyFor(bank),keyFor(bench)]));
+  assert.equal(words[0].entries.find(r=>r.card===bank).score,bankScore);
+  const earned=words[0].entries.find(r=>r.card===bench).score;
+  assert.ok(earned>0 && earned!==bankScore);
+});
+
+test('grouping keeps accents and distinct phrases but shares a heading across genders',()=>{
+  const spellings=['el cometa','la cometa','sí','si','de una vez','de una vez'];
+  const grouped=groupMeanings(spellings.map((es,i)=>({card:{es,fr:'sens '+i}})));
+  assert.deepEqual(grouped.map(w=>[w.lemma,w.entries.length]),[
+    ['cometa',2],['sí',1],['si',1],['',1],['',1]
+  ]);
+});
 
 test('Vus and Non vus partition the complete course, verb roster and private senses without credit',()=>{
   const st=load();

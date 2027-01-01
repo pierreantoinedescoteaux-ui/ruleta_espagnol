@@ -75,8 +75,23 @@ dialog.lex-quiz header button.library-help {color:var(--sun);font:900 24px/1 Nun
 }
 :is(#v-lexicon .lex-results details:not([open]),.my-words .words-list details:not([open]),.my-words .words-choice) .word-status::before,
 :is(#v-lexicon .lex-results details:not([open]),.my-words .words-list details:not([open]),.my-words .words-choice) .grade-long,
-:is(#v-lexicon .lex-results,.my-words .words-list) details[open] .grade-short {display:none}
+:is(#v-lexicon .lex-results,.my-words .words-list) details[open]>summary .grade-short {display:none}
 :is(#v-lexicon .lex-results,.my-words .words-list) .word-status .grade-short {
   color:var(--quiet);font:800 13px/1.2 Nunito,sans-serif;margin:0
 }
 #v-lexicon .lex-results .word-status .grade-long{display:inline;font-size:14px}
+
+/* A shared spelling opens the same bilingual rows as individual matches. */
+:is(#v-lexicon .lex-results,.my-words .words-list) .library-meanings>summary svg{color:var(--teal-ink);margin-inline:11px}
+:is(#v-lexicon .lex-results,.my-words .words-list) .library-meanings[open]>summary svg{transform:rotate(180deg)}
+:is(#v-lexicon .lex-results,.my-words .words-list) .library-meanings>details{
+  margin-inline-start:6px;padding-inline-start:12px;border-inline-start:2px solid var(--rule);
+}
+:is(#v-lexicon .lex-results,.my-words .words-list) .library-meanings>details:last-child{border-bottom:0}
+
+/* Keep different articles visible (el cometa / la cometa). When identical,
+   show the headword once, restoring it on the card opened for study. */
+:is(#v-lexicon .lex-results,.my-words .words-list) .shared-label>details:not([open])>summary>span>b{display:none}
+:is(#v-lexicon .lex-results,.my-words .words-list) .shared-label>details:not([open])>summary>span>span:first-of-type{
+  color:var(--ink);grid-row:1/3
+}

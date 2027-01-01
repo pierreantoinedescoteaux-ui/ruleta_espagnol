@@ -110,7 +110,13 @@ test('22 time cards and larger packs sample across categories then extend uncert
   }
   assert.equal(metadata(tested.at(-1)).category,metadata(first).category);
   assert.equal(new Set(tested.map(c=>metadata(c).category)).size,new Set(timeCards.map(c=>metadata(c).category)).size);
-  assert.equal(Object.keys(st.evidence).length,11);
+  // Only the sampled cards receive direct placement results. Words
+  // inside independently produced expressions retain separate context.
+  const direct=new Set(tested.map(keyFor));
+  assert.equal(direct.size,11);
+  for(const key of direct)assert.ok(st.evidence[key]);
+  const parts=Object.entries(st.evidence).filter(([key])=>!direct.has(key));
+  assert.ok(parts.length && parts.every(([,e])=>e.context && !e.recalled));
   assert.equal(plan.summary().untested.length,11);
   const larger=load();
   larger.settings.spins=10;

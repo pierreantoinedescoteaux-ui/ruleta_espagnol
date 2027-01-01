@@ -22,7 +22,7 @@ test('production of small words counts once per answer, never for exposure, hint
   const a=card('a'),tu=card('tú');
   const line='Voy a Cali, ¿y tú? ¿Y tú?';
   observeSentence(st,line);
-  assert.equal(wordStrength(st,tu),10);
+  assert.equal(wordStrength(st,tu),0);
   observeSentence(st,line,{kind:'guided'});
   observeSentence(st,'Voy a correr.',{kind:'context'});
   assert.equal(evidenceFor(st,a).context,undefined);

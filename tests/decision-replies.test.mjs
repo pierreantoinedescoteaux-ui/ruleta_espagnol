@@ -122,11 +122,11 @@ test('R234 · blind learner replies, changed meeting facts, pronoun agreement an
 });
 
 test('R234 · an accepted paraphrase cannot claim a contrasting or unsaid sense',()=>{
-  for(const [n,task,answer,expected,exclude] of [
+  for(const [n,task,answer,expected,exclude,meaning] of [
     [53,'arrival','Todavía no, ya casi llego.',['todavía no'],'ya'],
     [53,'arrival','Ya casi llego.',[],'ya'],
     [53,'arrival','Acabo de llegar.',[],'acabar'],
-    [53,'distance','Estoy aquí mismo.',['aquí mismo'],'mismo'],
+    [53,'distance','Estoy aquí mismo.',['aquí mismo'],'mismo','même (pour insister)'],
     [58,'owner','Es de Laura.',[],'es suyo'],
     [58,'witness','No veo a nadie.',['nadie'],'alguien']
   ]){
@@ -136,7 +136,8 @@ test('R234 · an accepted paraphrase cannot claim a contrasting or unsaid sense'
     assert.deepEqual(result.hits||[],expected,answer);
     const targets=dialogueTargets(topic.items,result.hits);
     const cards=replyEvidence(st,turn,answer,false,new Set(),new Set(),targets);
-    assert.ok(!cards.some(c=>c.es===exclude),answer);
+    // The emphatic mismo is distinct from mismo meaning identical.
+    assert.deepEqual(cards.filter(c=>c.es===exclude).map(c=>c.fr),meaning?[meaning]:[],answer);
     for(const es of expected)assert.ok(cards.some(c=>c.es===es),answer);
   }
   assert.ok(sentenceCards({},'Ya llegué.').some(c=>c.es==='ya'));

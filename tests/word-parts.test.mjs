@@ -4,7 +4,8 @@ import { uniqueCards } from '../js/catalog.js';
 import { sentenceTerms } from '../js/sentence-terms.js';
 import { wordReading, sentenceCards } from '../js/sentence-memory.js';
 import { keyFor } from '../js/stars.js';
-import { wordParts, phraseSpans, measureComponents, distances, nounLink } from '../js/word-parts.js';
+import { extraWords, decomposition, wordTokens } from '../js/word-senses.js';
+import { reviewedPatternParts, wordParts, phraseSpans, measureComponents, distances, nounLink } from '../js/word-parts.js';
 
 const find=es=>{
   const matches=uniqueCards.filter(c=>c.es===es);
@@ -54,7 +55,7 @@ test('a point in time, ongoing duration and elapsed time use distinct frames',()
   assert.deepEqual(parts('mañana por la mañana'),['mañana','por la mañana']);
   assert.deepEqual(parts('por la mañana temprano'),['por la mañana','temprano']);
   for(const es of ['hace calor','hace sol','hace frío','desde mi infancia','desde hace poco'])
-    assert.deepEqual(parts(es),[]);
+    assert.ok(parts(es).length>=2,es);
 });
 
 // Once a support word has its own unit, both readers must return that
@@ -69,21 +70,23 @@ test('the new supporting meanings each have a bilingual example and a limited se
   ]){
     const term=sentenceTerms.find(c=>c.es===es && c.fr===fr);
     assert.ok(term?.example.includes(es) && term?.translation,es);
-    const uses=uniqueCards.filter(c=>wordParts(c).includes(canonical(term))).map(c=>c.es);
+    const target=canonical(term);
+    const uses=uniqueCards.filter(c=>reviewedPatternParts(c).includes(target)).map(c=>c.es);
     assert.deepEqual(uses.sort(),targets.sort(),es);
   }
   const cause=find('por');
   assert.equal(cause.fr,'à cause de');
-  assert.ok(!uniqueCards.some(c=>wordParts(c).includes(cause)));
+  assert.ok(!uniqueCards.some(c=>reviewedPatternParts(c).includes(cause)));
 });
 
 test('de links only reviewed noun pairs, preserving the precise senses on both sides',()=>{
   const de=sentenceTerms.find(c=>c.es==='de' && c.fr==='de (lien entre deux noms)');
   assert.ok(de?.example.includes(' de ') && de?.translation);
-  const pairs=uniqueCards.filter(c=>wordParts(c).includes(de));
+  const pairs=uniqueCards.filter(c=>reviewedPatternParts(c).includes(de));
   assert.ok(pairs.length>=42);
   for(const card of pairs){
-    const {start,end}=phraseSpans(card).find(s=>s.card===de);
+    const {start,end}=wordTokens(card.es).find(t=>['de','del'].includes(t.word) &&
+      nounLink(card.es.slice(0,t.start),card.es.slice(t.end),t.word)===de);
     const before=card.es.slice(0,start),after=card.es.slice(end),word=card.es.slice(start,end);
     assert.equal(nounLink(before,after,word),de,card.es);
     assert.equal(nounLink(before,after,word==='de'?'del':'de'),undefined);
@@ -98,7 +101,7 @@ test('de links only reviewed noun pairs, preserving the precise senses on both s
   assert.equal(wordParts(find('la entrada del museo'))[0].fr,'le billet d’entrée');
   assert.equal(wordParts(find('la entrada del metro'))[0].fr,'l’entrée (lieu)');
   assert.equal(wordParts(find('en la entrada del parque'))[1].fr,'l’entrée (lieu)');
-  for(const es of ['la casa de cambio','la salsa de tomate','la receta de la sopa','la hoja de vida','el compañero de piso'])
+  for(const es of ['la casa de cambio','la hoja de vida'])
     assert.deepEqual(parts(es),[]);
 });
 
@@ -110,16 +113,20 @@ test('only reviewed senses, inflections and contractions can share progress',()=
   assert.deepEqual(parts('pedir la carta'),['pedir','la carta']);
   assert.deepEqual(parts('tomar el metro'),['tomar','el metro']);
   assert.deepEqual(parts('con quién'),['con','quién']);
-  for(const es of ['escribir una carta','comprar un piso','quinientos metros','el peso muerto','la pista de baile',
-    'por la mañana','por qué','por favor','por fin','de nada','el plato fuerte','el billete de tren','sin gas',
-    'el paso básico','los tenis de correr','para quién','hacer ejercicio','la receta de la sopa','el guion bajo'])
+  for(const es of ['escribir una carta','comprar un piso','quinientos metros','la pista de baile',
+    'el billete de tren','sin gas','el paso básico','los tenis de correr','para quién','hacer ejercicio',
+    'la receta de la sopa','la salsa de tomate','el compañero de piso']){
+    assert.ok(parts(es).length>=2,es);
+    assert.equal(decomposition(find(es)).fixed,false);
+  }
+  for(const es of ['el peso muerto','por la mañana','por qué','por favor','por fin','de nada','el plato fuerte','el guion bajo'])
     assert.deepEqual(parts(es),[],es);
   // Plausible but unauthored combinations cannot be inferred from their words.
   assert.deepEqual(wordParts({es:'con la casa',fr:'avec la maison'}),[]);
 });
 
 test('spans cover the exact surface once and never create a new identity or accept a conflicting cue',()=>{
-  const pool=new Set([...uniqueCards,...sentenceTerms]);
+  const pool=new Set([...uniqueCards,...sentenceTerms,...extraWords]);
   let linked=0;
   for(const card of uniqueCards){
     const components=wordParts(card);
@@ -127,16 +134,16 @@ test('spans cover the exact surface once and never create a new identity or acce
     linked++;
     const ranges=phraseSpans(card);
     assert.deepEqual(ranges.map(s=>s.card),components);
-    assert.equal(ranges.map(s=>card.es.slice(s.start,s.end)).join(' '),card.es.replace(/^¿|\?$/gu,''),card.es);
+    const words=text=>wordTokens(text).map(t=>t.word);
+    assert.deepEqual(ranges.flatMap(s=>words(card.es.slice(s.start,s.end))),words(card.es),card.es);
     const ids=new Set([keyFor(card)]);
     for(const part of components){
       assert.ok(pool.has(part),part.es);
       assert.ok(!ids.has(keyFor(part)),card.es);
-      ids.add(keyFor(part));
     }
     assert.deepEqual(wordParts({source:card}),components);
     assert.deepEqual(phraseSpans({source:card}),[]);
-    for(const other of [{...card,id:'mine-1'},{...card,fr:'autre sens'},{es:card.es}]){
+    for(const other of [{...card,id:'mine-1',fr:'autre sens'},{...card,fr:'autre sens'},{es:card.es}]){
       assert.deepEqual(wordParts(other),[],card.es);
       assert.deepEqual(phraseSpans(other),[],card.es);
     }

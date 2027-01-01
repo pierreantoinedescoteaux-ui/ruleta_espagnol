@@ -1,7 +1,8 @@
 import { attachWordLinks } from './word-links.js';
 import { tagFeedback } from './feedback.js';
 import { wordCue } from './word-cue.js';
-import { filterIcon, showGrade } from './library-row.js';
+import { appendWord, filterIcon, showGrade } from './library-row.js';
+import { supportingWords, awaitsPractice, groupMeanings } from './sense-library.js';
 import { libraryItems, verbList } from './library.js';
 import { toolsFor } from './choices.js';
 import { soundLink } from './pronunciation.js';
@@ -73,9 +74,14 @@ async function wordEditor(card, initial={}) {
   const categories = [...new Set([...book.cards.map(c=>c.category), ...collections.map(c=>c.title),
     ...facets.filter(f=>f.field!=='type').map(f=>f.title), ...topics.map(t=>t.title)])];
   const entries=book.cards.concat(book.drafts || []);
-  const inventory=entries.concat(uniqueCards);
+  const inventory=entries.concat(uniqueCards,supportingWords.items);
   editWord({card, categories, initial, cards:inventory, openExisting(item) {
     if (item.id?.startsWith('mine-')) return showWord(item);
+    const supporting=supportingWords.items.indexOf(item);
+    if(supporting>=0){
+      history.pushState({...history.state,lexicon:{collection:supportingWords.id,item:supporting}},'');
+      return renderLexicon();
+    }
     const group = topics.findIndex(topic=>topic.items.includes(item));
     if (group<0) return;
     history.pushState({...history.state,lexicon:{group,item:topics[group].items.indexOf(item)}},'');
@@ -217,12 +223,13 @@ function entry(item, expanded, rule, tense) {
     function draw(){
       const row=evidenceFor(progress,item);
       const reviewed=progress.wordReview[keyFor(item)];
-      const band=row.shown || row.known || reviewed ? memoryBand(progress,item) : '';
+      const band=!awaitsPractice(progress,item) && (row.shown || row.known || reviewed || row.context) ? memoryBand(progress,item) : '';
       status.dataset.band=band;
       const label=retired(row)?'∞ Sans rappel':band===0?'À revoir':band===3?'Ancré':
         row.known?'Assez bien':row.synonym?'Variante acceptée':row.context?'Rappelé en phrase':
           row.recognized?'Reconnu':band===2?'Rappelé':'Vu';
       const score=wordStrength(progress,item);
+      if(band==='' && !score)return showGrade(status,'Non vu','Non vu');
       const estimate=band==='' || estimatedFromParts(progress,item,score);
       const full=estimate ? (score?score+' % estimé':'') : score+' % · '+label+(sprintReady(progress,item)?' · Sprint':'');
       showGrade(status,full,retired(row)?'Sans rappel':(estimate?'≈':'')+score+'%');
@@ -270,7 +277,7 @@ function topicLink(group, i, open) {
     button.prepend(miniature(i));
     addTopicRing(button,group,progress);
   }
-  button.onclick = () => open(group.id?.startsWith('mine:') ? {collection:group.id} : { group: i });
+  button.onclick = () => open(group===supportingWords || group.id?.startsWith('mine:') ? {collection:group.id} : { group: i });
   return button;
 }
 
@@ -289,9 +296,9 @@ export function renderLexicon(st, persist) {
   const personal = progress.notebook.cards;
   const groups = personalGroups(personal);
   const overlays = new Map(personal.filter(c=>c.catalogKey).map(c=>[c.catalogKey,c]));
-  const favorites = [...new Map(uniqueCards.concat(personal).filter(saved).map(c=>[keyFor(c),c])).values()];
+  const favorites = [...new Map(uniqueCards.concat(supportingWords.items,personal).filter(saved).map(c=>[keyFor(c),c])).values()];
   const mine = groups.find(group=>group.id===state.collection);
-  const collection = mine || collections.find(group => group.id === state.collection) || facets.find(group => group.id === state.collection);
+  const collection = mine || (state.collection===supportingWords.id && supportingWords) || collections.find(group => group.id === state.collection) || facets.find(group => group.id === state.collection);
   const base = state.group === 'saved'
     ? { title: 'Favoris', items: favorites }
     : collection || topics[state.group];
@@ -530,7 +537,7 @@ export function renderLexicon(st, persist) {
     const search = clean(input.value);
     const pos = selected && wordClass(search);
     const allowed=filters && filters.active()?new Set(filters.filter()):null;
-    const found=[];
+    const matches=[];
     const terms = search.split(' ');
     const browse = !selected && !search;
     clear.hidden = !input.value;
@@ -569,16 +576,13 @@ export function renderLexicon(st, persist) {
       }
       return;
     }
-    let hits = 0;
-    const shownPrivate=new Set();
-    const visible = special ? [selected] : topics.concat(groups);
+    const visible = special ? [selected] : topics.concat(groups,supportingWords);
     const targetItem=selected && !state.cardId && !state.pos ? base.items[state.item] : null;
     visible.forEach((group, i) => {
       if (selected && group !== selected) return;
       if (section && (i < state.section || i >= end)) return;
       const list = section ? libraryItems(group,personal) : group.items;
       const entries = special ? specialIndex : list===group.items && index[i] || searchIndex({...group,items:list});
-      let showTitle = !selected;
       const order=list.map((_,j)=>j);
       if(base===verbList || group===verbList)order.sort((a,b)=>list[a].es.localeCompare(list[b].es,'es'));
       byFrequency(order,frequency?.value,j=>list[j]).forEach(j => {
@@ -590,26 +594,42 @@ export function renderLexicon(st, persist) {
         // Search both the original and user labels, with one editable result
         // even when a private copy also belongs to several course shelves.
         const display=overlays.get(keyFor(item)) || item;
-        if(!selected && display.id?.startsWith('mine-')){
-          if(shownPrivate.has(display.id))return;
-          shownPrivate.add(display.id);
-        }
-        if (showTitle) {
-          results.append(topicLink(group, i, open));
-          showTitle = false;
-        }
-        found.push(item);
-        hits++;
         const label = clean([group.title, item.es, item.fr].join(' '));
         const direct = selected && (state.cardId ? state.cardId===item.id : targetItem===item || state.item===j) && !search;
-        const card = entry(display, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(base || group),filters && filters.tenseFor(item));
-        if(frequency?.value)showRank(card.querySelector('summary > span'),item);
-        card.dataset.item = j;
-        if (direct) card.classList.add('lex-target');
-        results.append(card);
+        matches.push({card:display,item,group,i,j,direct,expanded:direct || (!pos && terms.some(term=>!label.includes(term)))});
       });
     });
+    const words=groupMeanings(matches);
+    function draw(parent,{card:display,item,group,i,j,direct,expanded}){
+      const card=entry(display,expanded,wordGroups.includes(base || group),filters && filters.tenseFor(item));
+      if(frequency?.value)showRank(card.querySelector('summary > span'),item);
+      card.dataset.item=j;
+      if(direct)card.classList.add('lex-target');
+      // A word can span several themes. Keep the original topic reachable
+      // from each meaning without suggesting they all belong to one unit.
+      if(!selected && parent!==results)card.querySelector('.lex-example').append(topicLink(group,i,open));
+      parent.append(card);
+    }
+    const shownGroups=new Set();
+    for(const word of words){
+      if(!selected && word.entries.length>1)continue;
+      const [{group,i}]=word.entries;
+      if(!selected && !shownGroups.has(group)){
+        shownGroups.add(group);
+        results.append(topicLink(group,i,open));
+      }
+      appendWord(results,word,draw,word.entries.some(r=>r.direct));
+    }
+    if(!selected){
+      const multiple=document.createDocumentFragment();
+      for(const word of words)if(word.entries.length>1)appendWord(multiple,word,draw);
+      results.prepend(multiple);
+    }
+    // A grouped row never becomes a learning target. Drills still receive
+    // the individual meanings surviving all current filters.
+    const found=words.flatMap(word=>word.entries.map(r=>r.item));
     if(selected)practiceControls({...selected,items:found});
+    const hits=found.length;
     heading.textContent = hits ? `${hits} fiche${hits > 1 ? 's' : ''}` : 'Aucun résultat';
     if(hits && selected && root.querySelector('.free-launch'))heading.textContent+=' · Tous niveaux';
     if (!hits && state.group === 'saved' && !search && !frequency.value) heading.textContent='Aucun favori';
@@ -642,7 +662,7 @@ window.addEventListener('popstate', () => {
 document.addEventListener('wordschange', () => {
   if (location.hash !== '#lexique') return;
   const count = document.querySelector('#lex-saved span');
-  if (count) count.textContent = new Set(uniqueCards.concat(progress.notebook.cards).filter(saved).map(keyFor)).size;
+  if (count) count.textContent = new Set(uniqueCards.concat(supportingWords.items,progress.notebook.cards).filter(saved).map(keyFor)).size;
   if (history.state?.lexicon?.group === 'saved') {
     const lexicon = { ...history.state.lexicon, query: document.getElementById('lex-query').value, scroll: window.scrollY };
     // Removing a favorite shifts the remaining indices. Keep the list at the same height.

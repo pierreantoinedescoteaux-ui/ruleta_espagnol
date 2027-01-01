@@ -1,4 +1,5 @@
-import { wordParts, nounLink, timePattern, timeSpans } from './word-parts.js';
+import { decomposition, isExpression, wordTokens } from './word-senses.js';
+import { reviewedPatternParts, nounLink, timePattern, timeSpans } from './word-parts.js';
 import { nounReading } from './sense-context.js';
 import { uniqueCards } from './catalog.js';
 import { supplemental } from './rule-words.js';
@@ -486,22 +487,38 @@ function exampleFocus(text,translation){
   return examples.get(id(text,translation));
 }
 
-export function sentenceCards(st,text,{translation,support}={}){
+// The old calendar/clock grammar identifies a reviewed frame and number.
+// For other expressions a pinned bilingual record wins over the prose
+// reader, including homographs and prepositions. Keep independently
+// practised subphrases, e.g. "cerca de", under their original keys.
+function componentCards(card){
+  const links=decomposition(card);
+  if(links?.fixed)return [];
+  if(!links || timePattern(card))return reviewedPatternParts(card);
+  return links.parts.map(p=>p.card).filter(Boolean)
+    .concat(reviewedPatternParts(card).filter(c=>isExpression(c.es)));
+}
+export function sentenceCards(st,text,{translation,support,occupied}={}){
   if(typeof text!=='string')return [];
   const personal=personalIndex(st.notebook?.cards);
   const found=new Map();
-  function add(card){
+  function add(card,bilingual=false){
     if(!card)return;
-    const parts=wordParts(card);
+    // Free text has no French cue. Only explicit bilingual slots may
+    // expand the larger sense table. Legacy time and route patterns have
+    // their own local grammar checks.
+    const parts=bilingual?componentCards(card):reviewedPatternParts(card);
     for(const part of parts)found.set(keyFor(part),part);
     if(parts.length && timePattern(card))return;
-    if(!knownCombination(st,card))found.set(keyFor(card),card);
+    if(occupied || !knownCombination(st,card))found.set(keyFor(card),card);
   }
   // A reviewed bilingual slot can identify a bare noun that free text
   // alone cannot. Verify both labels against the catalog independently of
   // the recipe's source ID. Keep resolving any components of longer slots.
   if(typeof translation==='string' && translation){
-    add(single(text,translation));
+    const exact=single(text,translation);
+    add(exact,true);
+    if(exact && decomposition(exact))return [...found.values()];
     add(exampleFocus(text,translation));
   }
   // Keep punctuation and repeated occurrences for the same reading as a tap.
@@ -520,9 +537,15 @@ export function sentenceCards(st,text,{translation,support}={}){
   }
   const timed=timeSpans(text);
   for(const token of text.matchAll(/\p{L}[\p{L}\p{M}]*/gu)){
+    if(occupied?.has(token.index))continue;
     add(bound.get(normalize(token[0])) || timed.get(token.index)?.card || resolve({word:token[0],before:text.slice(0,token.index),after:text.slice(token.index+token[0].length)},personal).card);
   }
-  for(const clause of text.split(/[.,?!;:¡¿…]/)){
+  // Covered slots cannot also supply a different noun or overlapping
+  // expression through the free-text scanner. Preserve surrounding context
+  // for the single-token resolver above.
+  const remainder=occupied?.size?text.replace(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu,
+    (word,offset)=>occupied.has(offset)?'.':word):text;
+  for(const clause of remainder.split(/[.,?!;:¡¿…]/)){
     const words=tokens(clause);
     for(let i=0;i<words.length;i++)for(let n=Math.min(maxPhrase,words.length-i);n>=2;n--){
       // « Desde hace dos días » is ongoing, not « hace dos días ».
@@ -543,20 +566,112 @@ export function sentenceCards(st,text,{translation,support}={}){
   return [...found.values()];
 }
 
-// Store no transcript. Repeated mentions within one turn count only once.
-// A supporting word shares the review clock but keeps its own production channel.
-export function observeSentence(st,text,{kind='shown',exclude,matched,helped,targets=[],support}={}){
-  const cards=sentenceCards(st,text,{support});
-  // Authored slots may have an inflected surface the prose reader doesn't
-  // know. Merge by bilingual identity before recording a single utterance.
-  const seen=new Set(cards.map(keyFor));
+// Align a reviewed meaning to words actually submitted. A missing, repeated
+// or partially matched surface cannot establish an intended meaning. Explicit
+// offsets allow two different senses of the same spelling in one sentence.
+const lexicalTokens=text=>wordTokens(text).map(t=>({word:normalize(t.word),offset:t.start}));
+// Questions, interjections and conjugated examples are intentionally absent
+// from the free-text phrase index. Only an entire utterance can identify
+// one (e.g. the farewell "¡Nos vemos!" vs. "nos vemos el sábado").
+let utterances;
+const surfaceLabel=words=>words.map(t=>t.word).join(' ');
+function completeUtterance(spoken,personal){
+  if(!utterances){
+    utterances=new Map();
+    for(const card of uniqueCards){
+      if(!isExpression(card.es) || !(/[¡!¿?,]/.test(card.es) || metadata(card).pos==='Verbe conjugué'))continue;
+      const key=surfaceLabel(lexicalTokens(card.es));
+      utterances.set(key,utterances.has(key)?null:card);
+    }
+  }
+  const key=surfaceLabel(spoken);
+  const found=utterances.get(key);
+  if(found && !personal?.some(c=>c.es && surfaceLabel(lexicalTokens(c.es))===key && c.fr!==found.fr))return found;
+}
+function productionCards(st,text,{focus,targets=[],support=[],translation,helped}){
+  if(!text?.trim())return [];
+  const spoken=lexicalTokens(text);
+  const occupied=new Set(),found=new Map();
+  function add(card){
+    if(!card)return;
+    const key=keyFor(card);
+    if(!helped?.has(key) && !helped?.has('hint:'+card.es))found.set(key,card);
+  }
+  function bind(card,surface=card.es,start,repeat=false){
+    if(!surface)return;
+    const words=lexicalTokens(surface);
+    if(!words.length)return;
+    const hits=[];
+    for(const [i,token] of spoken.entries()){
+      if(start!=null && token.offset!==start)continue;
+      if(words.every(({word},j)=>spoken[i+j]?.word===word))hits.push(i);
+    }
+    // Accepted alternatives can omit the article. Keep the same noun or
+    // expression sense, never credit the missing article (e.g. "sala de estar").
+    if(!hits.length && start==null && surface===card.es && words.length>1 &&
+        articles.has(words[0].word))return bind(card,words.slice(1).map(t=>t.word).join(' '));
+    if(!hits.length)return;
+    const spans=hits.map(i=>spoken.slice(i,i+words.length));
+    if(spans.some(span=>span.some(t=>occupied.has(t.offset))))return;
+    for(const span of spans)for(const t of span)occupied.add(t.offset);
+    // Withhold a repeated, unaligned slot, including fallback guesses.
+    if((!repeat && hits.length!==1) || helped?.has(keyFor(card)) || helped?.has('hint:'+card.es))return;
+    if(!timePattern(card))add(card);
+    // A different accepted surface may omit some words. It can identify
+    // the slot, but is not proof of the original components.
+    const original=lexicalTokens(card.es);
+    if(original.length===words.length && original.every(({word},i)=>word===words[i].word)){
+      for(const part of componentCards(card))add(part);
+    }else if(original.length===words.length+1 && articles.has(original[0].word) &&
+        words.every(({word},i)=>word===original[i+1].word)){
+      const links=decomposition(card);
+      if(links && !links.fixed && links.parts[0].card?.pos==='Article')
+        for(const part of links.parts.slice(1))add(part.card);
+    }
+  }
+  // A generated/support slot takes precedence over a spelling match. Its
+  // bilingual identity was selected by the author, not by the prose reader.
+  for(const slot of support || [])if(slot.card && slot.surface)
+    bind(slot.card.source || slot.card,slot.surface,slot.start);
+  if(focus && (decomposition(focus) || reviewedPatternParts(focus).length))bind(focus.source || focus);
   for(const target of targets){
     const card=target.source || target;
-    if(!seen.has(keyFor(card))){seen.add(keyFor(card));cards.push(card)}
+    bind(card);
+    for(const [surface] of card.agreement || [])bind(card,surface);
   }
+  if(translation){
+    const exact=single(text,translation);
+    if(exact)bind(exact);
+  }
+  if(!occupied.size && !translation){
+    const whole=completeUtterance(spoken,st.notebook?.cards);
+    if(whole)bind(whole);
+  }
+  // A reviewed phrase embedded in running text must supersede conflicting
+  // readings for its constituent tokens. Retain the scanner's checks for
+  // negation, time and ambiguous uses such as "la entrada del museo".
+  const read=()=>sentenceCards(st,text,{occupied});
+  if(occupied.size<spoken.length){
+    let loose=read();
+    const before=occupied.size;
+    const phrases=loose.filter(c=>c.es.includes(' ') && decomposition(c));
+    for(const card of phrases.sort((a,b)=>b.es.length-a.es.length))bind(card,card.es,undefined,true);
+    if(occupied.size!==before)loose=read();
+    for(const card of loose)add(card);
+  }
+  return [...found.values()];
+}
+
+// Store no transcript. Repeated mentions within one turn count only once.
+// A supporting word shares the review clock but keeps its own production channel.
+export function observeSentence(st,text,{kind='shown',exclude,matched,helped,targets=[],support,translation}={}){
+  const focus=typeof exclude==='object' && matched==null?exclude:null;
+  const options={focus,targets,support,translation,helped};
+  const whole=focus?.es && text && normalize(text)===normalize(focus.es) && decomposition(focus);
+  const cards=kind==='context' || whole?productionCards(st,text,options):sentenceCards(st,text,{support,translation});
   // A partially correct answer can contain several independent successes.
   // Require the same reviewed sense in the model and in the actual answer.
-  const keys=matched!=null && new Set(sentenceCards(st,matched,{support}).map(keyFor));
+  const keys=matched!=null && new Set(productionCards(st,matched,options).map(keyFor));
   const skip=exclude && (typeof exclude==='string'?exclude:keyFor(exclude.source||exclude));
   for(const card of cards){
     if(helped?.has(keyFor(card)) || keyFor(card)===skip || (keys && !keys.has(keyFor(card))))continue;
@@ -578,7 +693,9 @@ export function contextWeight(st,cards){
     if(needsMeaning(st,card) || resting(st,card))continue;
     const e=evidenceFor(st,card);
     if(e.missed && !e.knownDue)return 5;
-    best=Math.max(best,5-wordStrength(st,card)/20);
+    // Reserve the highest priority for an actual miss. An exposure earns
+    // no points, but it does not outrank a word the learner just missed.
+    best=Math.max(best,Math.min(4.5,5-wordStrength(st,card)/20));
   }
   return best;
 }

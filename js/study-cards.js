@@ -1,4 +1,4 @@
-import { sentenceTerms } from "./sentence-terms.js";
+import { supportingWords } from './sense-library.js';
 import { supplemental } from './rule-words.js';
 // Resolve a stable review key exactly once. Venue answers belong in due review
 // and errors, but a whole scripted reply is not a flashcard for a single word.
@@ -25,7 +25,7 @@ export function studyCards(st){
   const cards=new Map(catalog);
   // A supporting term can later receive a full practice card. Keep the
   // richer catalogue entry and its example under the original review ID.
-  for(const card of sentenceTerms){
+  for(const card of supportingWords.items){
     const key=keyFor(card);
     if(!cards.has(key) && (st.evidence?.[key] || st.wordReview?.[key] || st.saved?.includes(key)))cards.set(key,card);
   }

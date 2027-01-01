@@ -1,4 +1,5 @@
 // Prepare reviewed cards offline. Candidate lists are never runnable imports.
+import { validateSenses } from './word-senses.mjs';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {entries} from '../js/dictionary-data.js';
@@ -128,6 +129,7 @@ export function compile(input,drafts=trial()){
     }
     for(const link of b.related)if(link===b.unit || !/^theme-\d+$/.test(link) || !merged[Number(link.slice(6))])fail('Unknown related unit '+link);
   }
+  validateSenses(merged.flatMap(group=>group.items),undefined,undefined,{partial:true});
   return batches;
 }
 // A saved draw stores option indices. The append-only import path must not
@@ -154,6 +156,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   if(args.length>1 || ![undefined,'--write','--check'].includes(args[0]))fail('Use --check, --write or no arguments for a dry run');
   const rows=compile(source()),data=render(rows),output=file('../js/content-batches.js');
   checkContinuity(rows);
+  if(args.includes("--check"))validateSenses();
   if(args.includes('--write'))writeFileSync(output,data);
   if(args.includes('--check') && readFileSync(output,'utf8')!==data)fail('Stale content. Run node scripts/content-batch.mjs --write');
   console.log(rows.map(b=>[b.unit,b.title,b.cards.length+' new',b.reuse.length+' shared'].join(' · ')).join('\n'));

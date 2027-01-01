@@ -1,0 +1,102 @@
+[
+  {
+    "text": "Esta tarde mi vecino va a retirar dinero en el banco.",
+    "senseId": "w0116",
+    "fr": "la banque"
+  },
+  {
+    "text": "Esta tarde mis amigos van a descansar en el banco del parque.",
+    "senseId": "s0490",
+    "fr": "le banc pour s’asseoir"
+  },
+  {
+    "text": "Necesitamos pedir la carta en el restaurante.",
+    "senseId": "w0603",
+    "fr": "la carte des plats"
+  },
+  {
+    "text": "Podemos enviar la carta por correo.",
+    "senseId": "s0042",
+    "fr": "la lettre (message)"
+  },
+  {
+    "text": "Mi abuela va a estudiar la regla de gramática.",
+    "senseId": "w2057",
+    "fr": "la règle"
+  },
+  {
+    "text": "Vamos a medir la mesa con la regla.",
+    "senseId": "s0367",
+    "fr": "la règle (instrument de mesure)"
+  },
+  {
+    "text": "Puedo llevar la receta a la farmacia.",
+    "senseId": "w1843",
+    "fr": "l’ordonnance médicale"
+  },
+  {
+    "text": "Esta tarde voy a seguir la receta de la sopa.",
+    "senseId": "s0442",
+    "fr": "la recette de cuisine"
+  },
+  {
+    "text": "Podemos subir al último piso.",
+    "senseId": "w1441",
+    "fr": "l’étage"
+  },
+  {
+    "text": "Esta tarde voy a comprar el piso en Madrid.",
+    "senseId": "s0162",
+    "fr": "l’appartement (Espagne)"
+  },
+  {
+    "text": "Mañana voy a escuchar salsa en Cali.",
+    "senseId": "w0746",
+    "fr": "la salsa"
+  },
+  {
+    "text": "Necesito preparar la salsa de tomate.",
+    "senseId": "s0432",
+    "fr": "la sauce"
+  },
+  {
+    "text": "Mi vecino necesita comprar la entrada para el concierto.",
+    "senseId": "w2356",
+    "fr": "le billet d’entrée"
+  },
+  {
+    "text": "Voy a esperar en la entrada del hotel.",
+    "senseId": "s0292",
+    "fr": "l’entrée (lieu)"
+  },
+  {
+    "text": "Necesito escribir en la hoja de papel.",
+    "senseId": "w1806",
+    "fr": "la feuille de papier"
+  },
+  {
+    "text": "Puedes mirar la hoja del árbol.",
+    "senseId": "s0044",
+    "fr": "la feuille d’un arbre"
+  },
+  {
+    "text": "Voy a ver el partido de fútbol.",
+    "senseId": "w0471",
+    "fr": "le match"
+  },
+  {
+    "text": "Mi abuela tiene que dirigir el partido de la oposición.",
+    "senseId": "s0425",
+    "fr": "le parti (organisation politique)"
+  },
+  {
+    "text": "Mañana mi hermana va a pedir la cuenta después de cenar.",
+    "senseId": "w0170",
+    "fr": "l’addition"
+  },
+  {
+    "text": "Mi hermana puede abrir una cuenta en el banco.",
+    "senseId": "s0392",
+    "fr": "le compte bancaire"
+  }
+]

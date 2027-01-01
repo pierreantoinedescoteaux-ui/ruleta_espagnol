@@ -92,7 +92,8 @@ test('a prompted variant clears a difficult reminder only when produced unaided'
   assert.ok(dueWords(st,[card]).length);
   assert.equal(applyTurn(st,task,assessTurn(task,'el coche')),'right');
   assert.ok(!dueWords(st,[card]).length);
-  assert.ok(formStrength(st,card)<wordStrength(st,card));
+  assert.equal(formStrength(st,card),0);
+  assert.equal(wordStrength(st,card),0);
   assert.equal(evidenceFor(st,card).difficultWins,undefined);
   recordWord(st,card,'miss');
   assert.ok(resting(st,card));

@@ -292,13 +292,16 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     task.skipForm=true;
     return 'miss';
   }
-  if(type==='recall' && !task.context?.gap && independent && !self && text && model!==expected && checkWord(text,{es:model})==='exact')
-    observeSentence(st,model,context);
+  if(producedSlot && independent && !self && right && !result.amber && text &&
+      (task.context?.gap || type==='gap') && text.includes(' ') && !row?.inf)
+    observeSentence(st,text,context);
+  else if(type==='recall' && !task.context?.gap && independent && !self && text && model!==expected && checkWord(text,{es:model})==='exact')
+    observeSentence(st,text,context);
   else if((type==='full' || type==='recall' && !task.context?.gap) && independent && !self && text && expected?.includes(' ')){
     // The answer, never the whole displayed example, supplies credit.
     // Exclude the unmatched span entirely, even when it is just one letter.
     const [a,b]=comparison.expectedRange || [];
-    const matched=comparison.exact ? expected : comparison.expectedWord && b>a
+    const matched=comparison.exact ? text : comparison.expectedWord && b>a
       ? expected.slice(0,a).replace(/\p{L}+$/u,'')+'. '+expected.slice(b).replace(/^\p{L}+/u,'') : '';
     if(matched)observeSentence(st,matched,context);
   }

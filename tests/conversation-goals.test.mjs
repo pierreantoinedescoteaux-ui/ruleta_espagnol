@@ -77,7 +77,9 @@ test('R231 · time, place and motive are distinct and a short question earns no 
   assert.deepEqual(time.hits,['a qué hora']);
   const targets=dialogueTargets(topicEntry('theme-0',st).topic.items,time.hits);
   const heard=replyEvidence(st,t,'¿A qué hora?',false,new Set(),new Set(),targets);
-  assert.deepEqual(heard.map(c=>c.es),['a qué hora']);
+  assert.deepEqual(heard.map(c=>c.es),['a qué hora','a','qué','la hora']);
+  assert.match(heard.at(-1).fr,/horloge/);
+  assert.ok(!heard.some(c=>c.es==='una hora'));
   assert.deepEqual(st.items,{});
   byPlace.choose(1);
   assert.match(byTime.turn.prompt.es,/A las seis/);

@@ -7,6 +7,7 @@ import {wordGroups} from './word-building.js';
 import {relatedLists,exampleLines,scenes} from './group-practice.js';
 import {personalResults} from './notebook.js';
 import {keyFor} from './stars.js';
+import {supportingWords} from './sense-library.js';
 
 const clean=s=>(s || '').trim().toLowerCase().normalize('NFD').replace(/n\u0303/g,'ñ')
   .replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -140,8 +141,26 @@ export function withLibrary(pack,group,cards) {
   return {...pack,extraWords,extraRows};
 }
 
+const extraIndex=new Map();
+for(const card of supportingWords.items)for(const value of [card.es,card.fr,withoutArticle(card.es),withoutArticle(card.fr)]){
+  const key=clean(value);
+  if(!extraIndex.has(key))extraIndex.set(key,card);
+}
 export function libraryResults(cards,query,results) {
   const q=clean(query);
+  // Keep established shortcuts in first place. A literal lookup that
+  // also has a supporting sense can open the complete grouped result.
+  if(q===clean(supportingWords.title)){
+    return [{kind:'collection',collection:supportingWords.id,title:supportingWords.title,
+      subtitle:'Lexique · '+supportingWords.items.length+' fiches',icon:'books'}];
+  }
+  if(q.length>=3){
+    const match=extraIndex.get(q);
+    if(match){
+      const hit={kind:'collection',title:match.es,query:query.trim(),subtitle:'Lexique · Mots des expressions',icon:'books'};
+      results=[...results.slice(0,1),hit,...results.slice(1,3)];
+    }
+  }
   const type=wordClass(q);
   const facet=type && facets.find(g=>g.field==='type' && g.title===type);
   // An Expressions section is a collection of lessons. The word-class

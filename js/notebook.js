@@ -1,3 +1,4 @@
+import { extraWords } from './word-senses.js';
 // Private vocabulary is an overlay. Keep the shipped catalog and its indices immutable.
 import { uniqueCards } from './catalog.js';
 import { metadata } from './taxonomy.js';
@@ -21,7 +22,7 @@ export function catalogSense(card) {
   if(!card.es || !card.fr)return;
   if(!candidates){
     candidates=new Map();
-    for(const item of uniqueCards){
+    for(const item of [...uniqueCards,...extraWords]){
       const key=headword(item.es);
       if(!candidates.has(key))candidates.set(key,[]);
       candidates.get(key).push(item);

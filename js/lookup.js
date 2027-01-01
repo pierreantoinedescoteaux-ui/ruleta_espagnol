@@ -1,6 +1,6 @@
 import { multiSelect } from './filter-menu.js';
 import { feedbackTools } from './feedback.js';
-import { sentenceTerms } from "./sentence-terms.js";
+import { supportingWords } from './sense-library.js';
 import { supplemental } from './rule-words.js';
 import { uniqueCards, topics } from './catalog.js';
 import { collections, facets, metadata } from './taxonomy.js';
@@ -25,7 +25,7 @@ function link(text,url) {
 // A modal stacked above the active question holds the automatic advance clock.
 // Returning to the question never submits a reply or silently restarts the mic.
 export function setupLookup(st,persist,pauseMic,welcome) {
-  const cards = () => st.notebook.cards.concat(uniqueCards,supplemental,sentenceTerms);
+  const cards = () => st.notebook.cards.concat(uniqueCards,supplemental,supportingWords.items);
   const box = document.createElement('dialog');
   box.id = 'word-lookup';
   box.setAttribute('closedby','any');

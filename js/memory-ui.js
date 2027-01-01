@@ -1,4 +1,5 @@
-import { filterIcon, showGrade } from './library-row.js';
+import { appendWord, filterIcon, showGrade } from './library-row.js';
+import { groupMeanings } from './sense-library.js';
 import { settleMarks } from './mark-cycle.js';
 import { wordStart } from './word-start-ui.js';
 import { bands, needsMeaning, reviewDate } from './review.js';
@@ -33,7 +34,8 @@ export function setupMemory(st,save,conjugate){
   const bar=document.getElementById('memory-bar');
   function refresh(){
     const {items,groups}=memorySnapshot(st);
-    count.textContent=items.length ? items.length+' mot'+(items.length>1?'s':'') : 'Premiers mots';
+    const words=groupMeanings(items.map(card=>({card}))).length;
+    count.textContent=words ? words+' mot'+(words>1?'s':'') : 'Premiers mots';
     bar.replaceChildren();
     for(const {cards,band} of groups){
       if(!cards.length)continue;
@@ -353,7 +355,8 @@ export function setupMemory(st,save,conjugate){
           refresh();
         });
       };
-      total.textContent=rows.length+' mot'+(rows.length>1?'s':'');
+      const words=groupMeanings(rows);
+      total.textContent=words.length+' mot'+(words.length>1?'s':'');
       const eligible=rows.filter(row=>!row.card.base);
       note.hidden=editing || !eligible.length;
       selectRows.hidden=!eligible.length;
@@ -472,6 +475,10 @@ export function setupMemory(st,save,conjugate){
       const choices=editing && editWords(edit,st,eligible,selection,finishSelection,rows.length-eligible.length);
       function paintStatus(status,row){
         status.dataset.band=row.band;
+        if(row.unseen && row.score==null && !row.expected){
+          showGrade(status,'Non vu','Non vu');
+          return;
+        }
         if(row.estimated){
           showGrade(status,row.score+' % estimé','≈'+row.score+'%');
           return;
@@ -484,68 +491,72 @@ export function setupMemory(st,save,conjugate){
         status.title=row.expected?'Tu connais déjà un indice. Essaie sans aide pour vérifier.':row.sprint?'Rappel réussi sans aide. Admis au Sprint.':wordStates[row.band];
       }
 
-      const shown=editing?eligible:rows;
-      function append(){
-        for(const row of shown.slice(cursor,cursor+40)){
-          const {card}=row;
-          if(editing){
-            const copy=choices(list,row);
-            paintStatus(add(copy,'span','','word-status'),row);
-            continue;
-          }
-          const key=keyFor(card);
-          // Keep the next result under the same fingertip when a mark
-          // changes the sort order or removes a filtered card. Keep every
-          // loaded page, even at a page boundary with more matches beyond.
-          function redraw(){
-            const index=Array.prototype.indexOf.call(list.children,entry);
-            const y=entry.getBoundingClientRect().top;
-            const position=body.scrollTop;
-            render(cursor);
-            body.scrollTop=position;
-            const anchor=list.children[index];
-            if(anchor)body.scrollTop+=anchor.getBoundingClientRect().top-y;
-          }
-          function describe(){
-            const context=[row.pos,row.category,...row.units];
-            if(row.due!=null && Number.isFinite(new Date(row.due).getTime()))context.push('Rappel le '+date.format(row.due));
-            meta.textContent=[...new Set(context.filter(Boolean))].join(' · ');
-          }
-          function update(){
-            reloadInventory();
-            const current=inventory.find(r=>keyFor(r.card)===key);
-            if(!current)return;
-            Object.assign(row,current);
-            updatePool();
-            // Keep an open card in place until the learner closes it.
-            paintStatus(status,row);
-            describe();
-          }
-          const {entry,summary,copy}=bookEntry(list,card,st,save,{title:'Mes mots',draw:update});
-          if(card.fr)copy.querySelector(':scope > span').textContent=card.fr;
-          if(row.personal)add(copy,'small','Mon ajout','personal-tag');
-          const meta=entry.querySelector(':scope > small') || document.createElement('small');
-          summary.after(meta);
-          describe();
-          const status=add(copy,'span','','word-status');
-          if(frequency.value)showRank(copy,card);
-          for(const eye of summary.querySelectorAll('.word-known'))eye.addEventListener('click',()=>{
-            update();
-            if(band.length || facets.score.length || facets.mark.length || sort.value ||
-              !listWords([row],scope,search.value,band,{...options,view}).length)settleMarks(list,()=>{if(entry.isConnected)redraw()});
-          });
-          entry.querySelector('.save-word').addEventListener('click',()=>{
-            update();
-            if(scope.includes('favorite') || exclude.scope.includes('favorite'))redraw();
-          });
-          entry.addEventListener('difficultychange',()=>{
-            update();
-            if(scope.includes('difficult') || exclude.scope.includes('difficult'))redraw();
-          });
-          entry.addEventListener('toggle',()=>{
-            if(entry.isConnected && !entry.open && !listWords([row],scope,search.value,band,{...options,view}).length)redraw();
-          });
+      // Group before pagination so sorting by score cannot split a word.
+      // Bulk selection remains at the individual meaning level.
+      const shown=editing?eligible:words;
+      function draw(parent,row){
+        const {card}=row;
+        const key=keyFor(card);
+        // Keep the next result under the same fingertip when a mark
+        // changes the sort order or removes a filtered card. Keep every
+        // loaded page, even at a page boundary with more matches beyond.
+        function redraw(){
+          const anchorRow=parent===list ? entry : parent;
+          const index=Array.prototype.indexOf.call(list.children,anchorRow);
+          const y=anchorRow.getBoundingClientRect().top;
+          const position=body.scrollTop;
+          render(cursor);
+          body.scrollTop=position;
+          const anchor=list.children[index];
+          if(anchor)body.scrollTop+=anchor.getBoundingClientRect().top-y;
+        }
+        function describe(){
+          const context=[row.pos,row.category,...row.units];
+          if(row.due!=null && Number.isFinite(new Date(row.due).getTime()))context.push('Rappel le '+date.format(row.due));
+          meta.textContent=[...new Set(context.filter(Boolean))].join(' · ');
+        }
+        function update(){
+          reloadInventory();
+          const current=inventory.find(r=>keyFor(r.card)===key);
+          if(!current)return;
+          Object.assign(row,current);
+          updatePool();
+          // Keep an open card in place until the learner closes it.
           paintStatus(status,row);
+          describe();
+        }
+        const {entry,summary,copy}=bookEntry(parent,card,st,save,{title:'Mes mots',draw:update});
+        if(card.fr)copy.querySelector(':scope > span').textContent=card.fr;
+        if(row.personal)add(copy,'small','Mon ajout','personal-tag');
+        const meta=entry.querySelector(':scope > small') || document.createElement('small');
+        summary.after(meta);
+        describe();
+        const status=add(copy,'span','','word-status');
+        if(frequency.value)showRank(copy,card);
+        for(const eye of summary.querySelectorAll('.word-known'))eye.addEventListener('click',()=>{
+          update();
+          if(band.length || facets.score.length || facets.mark.length || sort.value ||
+            !listWords([row],scope,search.value,band,{...options,view}).length)settleMarks(list,()=>{if(entry.isConnected)redraw()});
+        });
+        entry.querySelector('.save-word').addEventListener('click',()=>{
+          update();
+          if(scope.includes('favorite') || exclude.scope.includes('favorite'))redraw();
+        });
+        entry.addEventListener('difficultychange',()=>{
+          update();
+          if(scope.includes('difficult') || exclude.scope.includes('difficult'))redraw();
+        });
+        entry.addEventListener('toggle',()=>{
+          if(entry.isConnected && !entry.open && !listWords([row],scope,search.value,band,{...options,view}).length)redraw();
+        });
+        paintStatus(status,row);
+      }
+      function append(){
+        for(const entry of shown.slice(cursor,cursor+40)){
+          if(editing){
+            const copy=choices(list,entry);
+            paintStatus(add(copy,'span','','word-status'),entry);
+          }else appendWord(list,entry,draw);
         }
         cursor+=40;
         more.hidden=cursor>=shown.length;

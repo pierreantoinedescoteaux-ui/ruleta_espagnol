@@ -272,6 +272,8 @@ test('a transparent phrase inherits the weakest part without granting the revers
   for(const c of wordParts(sea).slice(1))observe(st,c,'known');
   assert.equal(knownCombination(st,sea),false);
   observe(st,card('bañarse'),'known');
+  assert.equal(knownCombination(st,sea),false,'a bath at home is not a swim in the sea');
+  observe(st,wordParts(sea)[0],'known');
   assert.equal(knownCombination(st,sea),true);
   assert.equal(wordStrength(st,sea),60);
   const estimate=()=>memorySnapshot(st).inventory.find(row=>row.card.es===sea.es).estimated;

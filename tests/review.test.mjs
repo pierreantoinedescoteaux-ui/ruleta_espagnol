@@ -85,14 +85,15 @@ test('a recalled gap, model, or hint cannot promote visible words as independent
   const target=cards.find(c=>c.es==='cerca del puente');
   const bridge=cards.find(c=>c.es==='el puente');
   assert.ok(target && bridge);
-  observeRecall(st,target,model,'',target.es);
-  assert.deepEqual(evidenceFor(st,bridge),{shown:true,incidental:true});
   observeRecall(st,target,model,'','');
   assert.deepEqual(evidenceFor(st,bridge),{shown:true,incidental:true});
+  observeRecall(st,target,model,'',target.es);
+  assert.equal(evidenceFor(st,bridge).context,1);
+  assert.equal(evidenceFor(st,cards.find(c=>c.es==='estar')).context,undefined);
   observeRecall(st,target,model,'',model);
   const {firstWin,...e}=evidenceFor(st,bridge);
   assert.ok(firstWin);
-  assert.deepEqual(e,{shown:true,context:1,sentenceRun:1,recalled:false,missed:false});
+  assert.deepEqual(e,{shown:true,context:2,sentenceRun:2,recalled:false,missed:false});
   assert.deepEqual(evidenceFor(st,target),{});
   assert.equal(st.wordReview[keyFor(bridge)].level,1);
   assert.equal(st.wordReview[keyFor(target)],undefined);

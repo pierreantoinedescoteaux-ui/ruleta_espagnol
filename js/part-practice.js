@@ -184,6 +184,13 @@ export function gradeComponent(st,card,result,helped,repairs){
   // Without a recipe, use only senses independently recognized in both
   // lines. Never infer new words by splitting the model around the error.
   if(!affected)observeSentence(st,expected,{kind:'context',exclude:card,matched:text,helped});
-  for(const part of intact)if(!helped?.has(keyFor(part)))recordContext(st,part);
+  const credited=new Set(helped);
+  if(affected)credited.add(keyFor(affected));
+  for(const part of intact){
+    const id=keyFor(part);
+    if(credited.has(id))continue;
+    recordContext(st,part);
+    credited.add(id);
+  }
   return component || true;
 }

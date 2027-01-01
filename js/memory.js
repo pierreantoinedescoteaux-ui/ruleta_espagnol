@@ -18,7 +18,7 @@ import { byFrequency } from './frequency.js';
 import { wordStrength } from './sentence-memory.js';
 import { estimateFor } from './transfer-evidence.js';
 import { wordParts } from './word-parts.js';
-import { sentenceTerms } from './sentence-terms.js';
+import { supportingWords, awaitsPractice } from './sense-library.js';
 import { genderFor } from './word-hints.js';
 
 export { reviewableWords } from './adaptive-review.js';
@@ -47,6 +47,7 @@ function priorEncounters(st){
 // Units are actual book memberships. A topical tag can be broader than the
 // book (e.g. Course à pied), so keep the two filters independent.
 const course=new Map(uniqueCards.map(c=>[keyFor(c),c]));
+const support=new Set(supportingWords.items);
 const unitIndex=new Map();
 for(const topic of topics)for(const card of libraryItems(topic)){
   const key=keyFor(card);
@@ -63,10 +64,8 @@ export function memorySnapshot(st,now=Date.now()){
   const cards=studyCards(st);
   // Include the reviewed supporting senses in the browser even before the
   // first encounter. Keep the existing study and review pools unchanged.
-  const extra=new Set();
-  for(const card of sentenceTerms)if(!cards.has(keyFor(card))){
+  for(const card of support)if(!cards.has(keyFor(card))){
     cards.set(keyFor(card),card);
-    extra.add(card);
   }
   for(const card of cards.values()){
     if(card.contextOnly)continue;
@@ -80,7 +79,7 @@ export function memorySnapshot(st,now=Date.now()){
     const conjugable=!!sense && keyFor(sense)===key;
     const fromForm=conjugable && graded.has(inf);
     const personal=!!card.id?.startsWith('mine-');
-    const seen=!!((card.base && st.settings['rule:'+card.es]) || st.wordReview[key] || e.shown || e.known || e.recalled || e.assisted ||
+    const seen=!awaitsPractice(st,card) && !!((card.base && st.settings['rule:'+card.es]) || st.wordReview[key] || e.shown || e.known || e.recalled || e.assisted ||
       e.recognized || e.missed || e.context || e.sentenceRun || fromForm || ((!personal || original) && prior.has(key)));
     const favorite=saved.has(key);
     const known=!!(card.base ? st.settings['rule:'+card.es] : e.known);
@@ -106,7 +105,7 @@ export function memorySnapshot(st,now=Date.now()){
       sortable:!seen && kind!=='sentence' && !card.base});
     if(kind==='sentence')continue;
     if(!seen){
-      if(['Nom','Verbe','Adjectif'].includes(pos) && !card.base && !personal && !extra.has(card))fresh.push(card);
+      if(['Nom','Verbe','Adjectif'].includes(pos) && !card.base && !personal && !support.has(card))fresh.push(card);
       continue;
     }
     items.push(card);

@@ -4,6 +4,8 @@ import { senseFor, conceptCards } from './connections.js';
 import { usageNotes } from './meaning-map.js';
 import { nearbyPairs } from './nearby-data.js';
 import { keyFor, starButton } from './stars.js';
+import { observeSentence } from './sentence-memory.js';
+import { decomposition } from './word-senses.js';
 import { wordParts } from './word-parts.js';
 import { wordStrength, checkWord, evidenceFor, observe, recordWord, reviewPriority } from './review.js';
 import { speak, hasVoice } from './audio.js';
@@ -127,7 +129,10 @@ export function synonymRound(st,card){
     if(result==='miss')return {result};
     finished=true;
     if(reveal)observe(st,target,'shown');
-    else recordWord(st,target,result==='exact'?'recalled':'corrected');
+    else{
+      recordWord(st,target,result==='exact'?'recalled':'corrected');
+      if(result==='exact' && text.trim().includes(' '))observeSentence(st,text,{kind:'context',exclude:target});
+    }
     return {result,target};
   };
 }
@@ -164,17 +169,24 @@ function linkRow(parent,card,st,save){
 
 export function attachWordLinks(details,parent,card,st,save){
   if(!st || !save)return;
-  const parts=wordParts(card);
+  const recipe=decomposition(card);
+  const parts=recipe?.parts || wordParts(card).map(card=>({card,word:card.es}));
   if(parts.length){
     const box=add(parent,'div','library-parts');
     const draw=()=>{
       if(!details.open)return;
       box.replaceChildren();
-      for(const word of parts){
+      if(recipe?.fixed)add(box,'span','','Expression figée · score indépendant');
+      for(const {card:word,word:surface} of parts){
         const part=add(box,'span','');
-        add(part,'b','',word.es).lang='es';
+        add(part,'b','',surface).lang='es';
+        if(!word){
+          part.append(' · sens à préciser');
+          continue;
+        }
+        if(recipe)part.append(' · '+word.fr);
         const score=wordStrength(st,word);
-        part.append(' · '+(score==null?'À essayer':score+' %'));
+        part.append(' · '+(!score?'Non vu':score+' %'));
       }
     };
     details.addEventListener('toggle',draw);
