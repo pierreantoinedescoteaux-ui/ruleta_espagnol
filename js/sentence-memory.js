@@ -616,7 +616,9 @@ function productionCards(st,text,{focus,targets=[],support=[],translation,helped
     for(const span of spans)for(const t of span)occupied.add(t.offset);
     // Withhold a repeated, unaligned slot, including fallback guesses.
     if((!repeat && hits.length!==1) || helped?.has(keyFor(card)) || helped?.has('hint:'+card.es))return;
-    if(!timePattern(card))add(card);
+    // A reusable frame (a las) is a real target. Only the complete
+    // generated clock reading (a las ocho) delegates to its parts.
+    if(!timePattern(card) || !reviewedPatternParts(card).length)add(card);
     // A different accepted surface may omit some words. It can identify
     // the slot, but is not proof of the original components.
     const original=lexicalTokens(card.es);

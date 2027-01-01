@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { load, importData, exportData } from '../js/store.js';
+import { decomposition } from '../js/word-senses.js';
+import { keyFor } from '../js/stars.js';
 import { trackPart } from '../js/part-practice.js';
 import { validRepairs, repairModel } from '../js/repairs.js';
 import { recallResult } from '../js/correction.js';
@@ -53,7 +55,7 @@ test('a slip, skipped answer, assisted attempt or ambiguous change cannot trigge
   assert.equal(attempt({}),undefined);
 });
 
-test('free practice schedules the failed expression without creating unrelated vocabulary or verb misses',()=>{
+test('free practice schedules only the failed meaning when the expression has reviewed links',()=>{
   const st=load(), task={type:'recall',card};
   for(let i=0;i<2;i++){
     const result=assessTurn(task,wrong);
@@ -62,7 +64,10 @@ test('free practice schedules the failed expression without creating unrelated v
   }
   assert.equal(st.repairs.length,1);
   assert.equal(Object.values(st.wordReview).filter(r=>r.missed).length,1);
-  assert.equal(st.wordReview[JSON.stringify([card.es,card.fr])]?.errors,2);
+  const runner=decomposition(card).parts.at(-1).card;
+  assert.equal(runner.fr,'le coureur');
+  assert.equal(st.wordReview[keyFor(runner)]?.errors,2);
+  assert.equal(st.wordReview[keyFor(card)],undefined);
   assert.deepEqual(st.items,{});
 });
 

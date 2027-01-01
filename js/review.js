@@ -152,8 +152,12 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
 // Personal placement is reversible and separate from earned recall and Sprint.
 export function knownCombination(st,card){
   if(!st)return false;
-  // An explicit reminder can target a phrase even if its parts are familiar.
-  if(evidenceFor(st,card).difficultSince!=null)return false;
+  // A private card and a deliberate reminder keep their own schedules.
+  const e=evidenceFor(st,card);
+  if((card.source || card).id?.startsWith('mine-') || e.difficultSince!=null)return false;
+  // Producing a phrase supplies immediate evidence for all of its parts.
+  // Do not let that evidence end a lesson after its first recall.
+  if(e.recognized && e.wordRun && !e.known && !e.sentenceRun && productions(e)<3)return false;
   const parts=wordParts(card);
   const measurement=measureComponents((card.source||card).es);
   return !!parts.length && parts.every(c=>{
