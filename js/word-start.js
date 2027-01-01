@@ -8,7 +8,7 @@ import { libraryItems } from './library.js';
 
 import { marks } from './mark-cycle.js';
 export { marks };
-export function placement(st){
+export function placement(st,keys){
   const rows=memorySnapshot(st).inventory.filter(r=>!r.card.base && !r.card.contextOnly && r.kind!=='sentence');
   const titles=new Map(topics.map((t,i)=>[t.title,topicTitle('theme-'+i,t.title)]));
   const overrides=new Set();
@@ -20,6 +20,7 @@ export function placement(st){
   }
   for(const row of rows){
     row.key=keyFor(row.card);
+    if(keys && !keys.has(row.key))continue;
     entries.set(row.key,row);
     if(row.pos==='Numéral'){
       if(row.category==='Compter de 0 à 10')include('quick','De 0 à 10',row);

@@ -51,7 +51,7 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     const heading = panel.previousElementSibling;
     const key = panel.querySelector('[data-k=spins]') ? 'practice'
       : panel.matches('.learning-options') ? 'learning'
-      : panel.querySelector('[data-k=musicVolume]') ? 'audio' : 'voice';
+      : 'voice';
     panel.dataset.group = key;
     const toggle=document.createElement('button');
     toggle.className='pref-toggle';

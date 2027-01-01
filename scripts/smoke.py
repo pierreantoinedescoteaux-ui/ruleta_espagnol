@@ -1627,7 +1627,7 @@ def rituales(page,url):
       }""")
     page.goto(url+'#reglages')
     assert not page.is_checked('[data-k=spokenCheers]')
-    page.click('.pref-toggle[aria-controls=prefs-audio]:visible')
+    page.click('.pref-toggle[aria-controls=prefs-voice]:visible')
     page.check('[data-k=spokenCheers]')
     buttons=page.locator('#cheer-clips button')
     assert buttons.count()>=6
@@ -1684,7 +1684,8 @@ def seleccion(page,url):
     practice_filter(page,'words-theme','Musculation')
     page.click('.words-toggle')
     page.click('.words-options')
-    assert '5' in page.inner_text('.words-quick')
+    page.click('.my-words .word-placement')
+    assert '5' in page.inner_text('.word-start .words-quick')
     page.click('.words-quick')
     assert page.locator('.word-sort').evaluate('el=>el.scrollWidth<=el.clientWidth')
     first=page.locator('.word-sort h2').evaluate('el=>el.firstChild.data')
@@ -1708,6 +1709,7 @@ def seleccion(page,url):
     page.click('.words-active button')
     practice_filter(page,'words-pos','Verbe')
     page.click('.words-options')
+    page.click('.my-words .word-placement')
     page.click('.words-quick')
     for i in range(10):
         page.click('.sort-known')
@@ -1834,7 +1836,8 @@ def shared_talk(page,url):
     page.wait_for_selector('.free-round .exchange-input')
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.memorySequence") == 1
     page.click('.free-round header [aria-label=Fermer]')
-    exit_subject(page)
+    page.wait_for_selector('.my-words .word-bilan[open]')
+    page.click('.my-words .shell-back')
     page.click('#app-search')
     for term in ['conversation famille','conversation quartier']:
         page.fill('#global-query',term)
@@ -2012,8 +2015,13 @@ def memoria(page,url):
     page.click('#app-search')
     page.fill('#global-query','mémoire')
     page.locator('.find-result').first.click()
-    assert page.locator('.memory-sheet details').count()==4
+    # The memory shortcut now opens the real, filterable library with its summary expanded.
+    assert page.locator('.my-words .word-bilan[open]').is_visible()
+    assert page.locator('.my-words .words-list details').count()==4
     page.click('.memory-groups [data-band="0"]')
+    assert page.locator('.memory-groups [data-band="0"][aria-pressed=true]').is_visible()
+    assert 'la máquina' in page.inner_text('.words-list')
+    page.click('[aria-label="Pratiquer ces mots"]')
     # The correct recognition above now earns a recall prompt.
     page.wait_for_selector('.free-round .free-say input')
     flow_mode(page,'recall')
@@ -2025,13 +2033,14 @@ def memoria(page,url):
     page.goto(url+'#accueil')
     more_activities(page)
     page.click('#memory-open')
-    page.get_by_role('button',name='Mots + rappel',exact=True).click()
+    page.click('.words-custom')
+    page.click('.format-card[data-mode=words]')
+    page.click('.format-card[data-mode=recall]')
+    page.click('.run-formats')
     page.wait_for_selector('.free-round .flow-compose[aria-pressed=true]')
     assert page.locator('.flow-pace').is_hidden()
     page.click('.free-round header [aria-label=Fermer]')
-    exit_subject(page)
-    more_activities(page)
-    page.click('#memory-open')
+    page.wait_for_selector('.my-words .word-bilan[open]')
     assert page.locator('.memory-groups [data-band="0"]').is_disabled()
     assert page.evaluate("""!JSON.parse(localStorage['ruleta.v1']).topicProgress.memory""")
     page.get_by_role('button',name='Conjuguer',exact=True).click()
@@ -2896,6 +2905,15 @@ def session_search(page,url):
     more_activities(page)
     page.wait_for_selector('#session-start progress')
     assert 'Trouver une table' in page.inner_text('#session-start')
+    saved=page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.sessions")
+    page.click('#session-pick')
+    page.click('.session-custom')
+    page.click('.format-card[data-mode=recall]')
+    page.click('.run-formats')
+    page.wait_for_selector('.free-round .free-say')
+    page.click('.free-round .shell-back')
+    assert page.is_visible('.session-custom')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.sessions")==saved
 
 
 def rumba(page,url):
@@ -4118,9 +4136,9 @@ def map_music(page,url):
     active(True)
     assert page.evaluate('tunes.length===1')
     page.click('#tabs [data-v=settings]')
-    page.click('[aria-controls=prefs-audio]')
+    page.click('[aria-controls=prefs-voice]')
     page.select_option('[data-k=worldTheme]','journey')
-    page.click('[aria-controls=prefs-audio]')
+    page.click('[aria-controls=prefs-voice]')
     page.click('#tabs [data-v=home]')
     page.wait_for_function('tunes[1]?.seconds > 36 && tunes[1].seconds < 36.2 && tunes[1].offset>0')
     page.wait_for_timeout(220)
@@ -5283,7 +5301,7 @@ def word_learning(page,url):
     page.goto(url)
     page.click('#memory-play')
     assert page.inner_text('.word-fast').startswith('Découvrir · ') and not page.is_visible('.word-fresh')
-    assert not page.is_visible('.word-quiz') and not page.is_visible('.word-similar')
+    assert not page.is_visible('.word-custom') and not page.is_visible('.word-similar')
     assert page.locator('.word-home').evaluate('n=>n.scrollWidth<=n.clientWidth')
     page.click('.word-fast')
     def preview():
@@ -5331,7 +5349,7 @@ def word_learning(page,url):
     page.reload()
     page.click('#memory-play')
     page.click('.word-more>summary')
-    assert page.is_visible('.word-quiz') and page.is_visible('.word-guided')
+    assert page.is_visible('.word-custom') and page.is_visible('.word-guided')
     page.click('.word-infinitives')
     verbs=preview()
     assert len(verbs)==4
@@ -5341,7 +5359,9 @@ def word_learning(page,url):
     assert not data()['items']
     page.click('.free-round .shell-back')
     page.click('.word-more>summary')
-    page.click('.word-quiz')
+    page.click('.word-custom')
+    page.click('.format-card[data-mode=words]')
+    page.click('.run-formats')
     if page.is_visible('.pass-preview'):
         assert len(preview())>0
     else:
@@ -7601,13 +7621,117 @@ def grammar_in_lesson(page,url):
     assert not page.is_visible('.rule-room')
 
 
+def integrated_review(page,url):
+    page.goto(url)
+    page.evaluate("""async()=>{
+        const {load,save}=await import('./js/store.js');
+        const {uniqueCards}=await import('./js/catalog.js');
+        const {recordWord,setDifficult}=await import('./js/review.js');
+        const st=load(), past=Date.now()-30*86400000;
+        st.settings.autoMic=false; st.settings.autoplay=false; st.settings.advanceSeconds=0;
+        const card=es=>uniqueCards.find(c=>c.es===es);
+        recordWord(st,card('la máquina'),'miss',past);
+        for(const es of ['feliz','el agua','el pie','correr'])recordWord(st,card(es),'recalled',past);
+        setDifficult(st,card('el agua'),true,past);
+        save(st);
+    }""")
+    page.reload()
+    page.click('#tabs [data-v=errors]')
+    page.wait_for_selector('#due-review')
+    assert '5 mots' in page.inner_text('#due-review'),page.inner_text('#review-desk')
+    page.click('#due-review')
+    assert page.inner_text('.free-round .deck-size')=='5 fiches'
+    page.click('.free-round .shell-back')
+    page.click('#flag-review')
+    assert 'el agua' in page.inner_text('.words-list')
+    assert page.inner_text('.words-count strong')=='1 mot'
+    page.click('.my-words .shell-back')
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.lex-owned')
+    page.click('.word-bilan summary')
+    page.click('.memory-groups button[data-band="0"]')
+    page.fill('.words-find input','maquina')
+    assert 'la máquina' in page.inner_text('.words-list')
+    page.click('.words-custom')
+    page.click('.format-card[data-mode=recall]')
+    page.click('.run-formats')
+    assert page.inner_text('.deck-size')=='1 fiche'
+    assert 'machine' in page.inner_text('.free-round').lower()
+    page.click('.free-round .shell-back')
+    assert page.input_value('.words-find input')=='maquina'
+    assert page.is_visible('.memory-groups [aria-pressed=true][data-band="0"]')
+    page.click('.my-words .shell-back')
+    page.click('#v-lexicon .word-placement')
+    page.click('[data-group="quick|Les couleurs"]')
+    page.click('.place-bulk .cycle-group')
+    row=page.locator('.place-line').filter(has_text='rojo')
+    row.locator('.place-exclude').click()
+    assert page.inner_text('.place-foot .primary')=='Aperçu · 12',page.inner_text('.place-foot')
+    page.click('.place-foot .primary')
+    assert 'rojo' not in page.inner_text('.place-list')
+
+def integrated_routes(page,url):
+    page.goto(url)
+    page.click('#choose')
+    page.click('.verb-rounds')
+    assert page.inner_text('#v-map .route-swap')=='‹ Verbes'
+    page.wait_for_selector('#map-resume')
+    page.click('.route-swap')
+    page.wait_for_selector('#drill .verb-meaning-play')
+    page.click('.verb-rounds')
+    page.click('#v-map [data-step="0"]')
+    page.wait_for_selector('#r-subj.land')
+    page.click('#btn-quit')
+    page.click('#v-map .route-swap')
+    page.wait_for_selector('#drill .verb-meaning-play')
+    assert page.is_hidden('#v-play')
+    page.keyboard.press('Escape')
+    page.click('#goal-open')
+    page.click('.goal-method [value=answers]')
+    page.fill('#daily-number','27')
+    page.click('.level-report')
+    page.wait_for_selector('#objectives .goals-body')
+    page.click('#objectives header button')
+    assert page.input_value('#daily-number')=='27'
+    page.keyboard.press('Escape')
+    page.click('#speaking')
+    page.click('#speech-shelf a[href="#plaza"]')
+    page.wait_for_selector('#town-path .cali-start')
+    page.fill('#talk-search','dire son nom')
+    page.click('#town-path .cali-list button:visible')
+    assert 'Cómo te llamas' in page.inner_text('.cali .partner')
+    page.click('.cali .shell-back')
+    assert page.input_value('#talk-search')=='dire son nom'
+    page.goto(url+'#accueil')
+    more_activities(page)
+    page.click('#rules-open')
+    page.fill('.rule-filter','pronoms')
+    page.click('.rule-row:visible')
+    page.click('.rule-return')
+    assert page.input_value('.rule-filter')=='pronoms'
+    page.fill('.rule-filter','')
+    page.click('.rule-return')
+    page.fill('.rule-filter','pronoms')
+    if not page.is_visible('.decision-detail .decision-line'):
+        page.click('.decision-detail summary')
+    page.click('.decision-line:visible')
+    page.wait_for_selector('.rule-room .rule-form, .rule-room .rule-pass, .rule-room .quiz-choices')
+    page.keyboard.press("Escape")
+    page.goto(url+'#reglages')
+    page.wait_for_selector('#btn-export')
+    page.click('[aria-controls=prefs-voice]')
+    assert page.is_visible('#voice-diagnostics') and page.is_visible('[data-k=worldMusic]')
+    page.click('#voice-diagnostics')
+    assert page.is_visible('#device-speech[open] #pack-language')
+
+
 def visual_gallery(page, url):
     # Own loopback server with a restrictive CSP, isolated contexts and test data.
     from visual_gallery import run
     run(page.context.browser)
 
 
-CHECKS = [visual_gallery, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [visual_gallery, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

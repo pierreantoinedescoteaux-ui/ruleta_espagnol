@@ -326,8 +326,8 @@ R254 learner-decisions word-lesson @mixed_recall @word_learning @manual_return @
 R255 trip-plan plan-days @trip_planner @plan_calendar @learning_goals @visual_gallery
 R256 @visual_gallery !review
 R257 @welcome @guide_routes @account_link @minimal_settings @offline_speech @visual_gallery !review
-R258 verb-selection @verb_wall @simple_routes @guided_retry @grammar_practice @manual_return @precise_repairs @visual_gallery !review
-R259 @unit_finish @word_scroll @shared_mastery @seleccion @manual_return @visual_gallery !review
+R258 verb-selection @integrated_routes @verb_wall @simple_routes @guided_retry @grammar_practice @manual_return @precise_repairs @visual_gallery !review
+R259 @integrated_review @unit_finish @word_scroll @shared_mastery @seleccion @manual_return @visual_gallery !review
 R260 plan-links trip-plan plan-days @trip_planner @plan_calendar @learning_goals @visual_gallery !review
 R261 @answer_keyboard @precise_repairs @visual_gallery !device
 R262 plan-days trip-plan @overnight_plan @plan_calendar @visual_gallery !device

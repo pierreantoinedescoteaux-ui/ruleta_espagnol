@@ -189,6 +189,7 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
       host.closest('dialog')?.close();
       document.dispatchEvent(new Event('verbvocabulary'));
     }));
+    options.append(button('verb-rounds','Rondes  ›',()=>document.dispatchEvent(new Event('verbrounds'))));
     const choices=node('div','verb-suggestions');
     for (const c of suggestions) {
       const b=button('verb-next-step',null,()=>lesson(c,home));

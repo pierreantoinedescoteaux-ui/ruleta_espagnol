@@ -54,7 +54,7 @@
 .trip.scheduled .trip-today small:empty{display:none}
 .plan-extra{padding:9px 12px;border-radius:13px;font-size:14px;background:var(--card);color:var(--teal-ink)}
 .plan-extra p{margin:2px 0}
-.daily-editor .activity-history{color:var(--teal-ink);margin-top:6px;width:100%}
+.daily-editor .level-report,.daily-editor .activity-history{color:var(--teal-ink);margin-top:6px;width:100%}
 .day-review summary{min-height:44px;display:list-item;font-weight:900;cursor:pointer;padding:10px 0}
 .day-review p{margin:4px 0}
 .goals-body button.day-link{background:none;text-decoration:underline;font-size:15px;padding:0 8px}

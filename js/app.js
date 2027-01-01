@@ -5,7 +5,7 @@ import { setupOffline } from './offline.js';
 import { scoreDetails } from './bilan.js';
 import { mountTour, refreshTour } from './chiva.js';
 import { learningControls } from './learning-settings.js';
-import { filterTiles } from './choices.js';
+import { filterTiles, fold } from './choices.js';
 import { swapNote } from './verb-attribution.js';
 import { updateAlbum } from './postcards.js';
 import { mountVoyage } from './voyage.js';
@@ -22,7 +22,7 @@ import { setupJourney } from './journey-ui.js';
 import { priority } from './coach.js';
 import { suggest } from './coach-ui.js';
 import { pathState, stops as caliStops } from './path.js';
-import { showPath, openPath } from './path-ui.js';
+import { showPath, openPath, renderPath } from './path-ui.js';
 import { homeTopicPlan, rulePlan } from './next-step.js';
 import { topicArt } from './topic-art.js';
 import { openWordReview, openFree, openExpress } from './free.js';
@@ -52,7 +52,8 @@ import { renderContexts } from './contexts.js';
 import { studyCards } from './study-cards.js';
 import { conversationShelves, conversationMenu, searchDialogues, openWordHome } from './word-home.js';
 import { setupMemory } from './memory-ui.js';
-import { dueWords, recordWord } from './review.js';
+import { keyFor } from './stars.js';
+import { dueWords, recordWord, evidenceFor } from './review.js';
 import { openRecall, openRepairs } from './recall.js';
 import { setupStars, normalizeSaved } from './stars.js';
 import { openCafe } from './cafe.js';
@@ -136,7 +137,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('rules-open').onclick=()=>openRules(st,persist);
   mountTopics($('free-topics'),st,persist);
 
-  const sessions=setupJourney(st,persist);
+  const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
+  const sessions=setupJourney(st,persist,memory.custom);
   const shelf=$('speech-shelf');
   const startMeeting=()=>openMeeting(st,persist);
   $('meeting-start').onclick=()=>{shelf.close();startMeeting()};
@@ -151,9 +153,21 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       // The chooser belongs to the list that launched it. Keep the query and scroll intact.
       openTopicById(id,st,persist,{chooser:true,back:()=>source.focus({preventScroll:true})});
     });
-    if(!inShelf)filterTiles($('talk-search'),host,$('talk-empty'),
-      searchDialogues($('talk-matches'),rows,(id,dialogue,back,focus)=>openTopicById(id,st,persist,{dialogue,back,focus})));
-    else{
+    if(!inShelf){
+      const path=$('town-path');
+      const dialogues=searchDialogues($('talk-matches'),rows,(id,dialogue,back,focus)=>openTopicById(id,st,persist,{dialogue,back,focus}));
+      renderPath(path,st,persist);
+      filterTiles($('talk-search'),host,$('talk-empty'),parts=>{
+        let count=dialogues(parts),found=0;
+        for(const b of path.querySelectorAll('[data-terms]')){
+          b.hidden=!parts.every(t=>fold(b.dataset.terms).includes(t));
+          if(!b.hidden)found++;
+        }
+        path.hidden=!found;
+        path.querySelector('.cali-start').hidden=!!parts[0];
+        return count+found;
+      });
+    }else{
       shelf.querySelector('.talk-continue')?.remove();
       const pending=rows.find(r=>r.continuation);
       if(!pending)return;
@@ -194,7 +208,6 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   document.addEventListener('continue-dialogue',continueDialogue);
   $('speaking').onclick=()=>{conversations(true);shelf.showModal();shelf.scrollTop=0};
   shelf.querySelector('header button').onclick=()=>shelf.close();
-  const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
   document.addEventListener('verbvocabulary',()=>memory.reviewVerbs(chooseTense));
   document.addEventListener('learnwords',()=>openWordHome(st,persist,memory));
   $('word-placement').onclick=()=>memory.place();
@@ -208,6 +221,13 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if(plan)repeatDrill(plan);
   });
   $('memory-play').onclick=()=>openWordHome(st,persist,memory);
+  // All due-review links draw from the same schedule, including one-word recalls.
+  function startDue(){
+    const cards=dueWords(st,studyCards(st).values());
+    if(!cards.length)return refreshReview();
+    return cards.length===1 && reviewFormat(st,cards[0],true)==='recall'
+      ? openRecall(st,persist,cards) : openWordReview(st,persist,cards);
+  }
   function refreshReview() {
     if (sceneView==='home' || sceneView==='done') renderGoal();
     if(sceneView==='home') memory.refresh();
@@ -225,11 +245,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if (!button) continue;
       button.hidden = count === 0;
       button.textContent = 'Révision · ' + count + (count === 1 ? ' mot' : ' mots');
-      button.onclick = () => {
-        const cards=dueWords(st,studyCards(st).values());
-        // A single short correction already has a dedicated recall screen.
-        return cards.length===1 && reviewFormat(st,cards[0],true)==='recall' ? openRecall(st,persist,cards) : openWordReview(st,persist,cards);
-      };
+      button.onclick = startDue;
     }
   }
   window.addEventListener('word-choice', ({detail})=>{
@@ -241,7 +257,13 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   document.addEventListener('reviewchange',()=>{
     refreshReview();
     if (sceneView==='home') renderHome();
-    else refreshTopicRings(st);
+    else {
+      refreshTopicRings(st);
+      if(sceneView==='town'){
+        renderPath($('town-path'),st,persist);
+        $('talk-search').oninput();
+      }
+    }
   });
   document.addEventListener('wordschange',refreshReview);
   // Keep open agendas in sync with the home button, including after mobile sleep.
@@ -439,7 +461,22 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     else if (!busy && !$('ask').hidden && game.mode === 'voice') mic.ready(true);
     if (v === 'lexicon') renderLexicon(st, persist);
     if (v === 'map') {
-      if(location.hash==='#rondes')renderMap(st,startCourse,chooseTense,mapReturn);
+      if(location.hash==='#rondes'){
+        renderMap(st,startCourse,chooseTense,mapReturn);
+        if(returnToVerbs){
+          const link=$('v-map').querySelector('.route-swap');
+          link.textContent='‹ Verbes';
+          link.href=returnToVerbs;
+          link.onclick=e=>{
+            e.preventDefault();
+            if(!playedFromWall)return history.back();
+            // A played round has inserted #jouer or #fin before this map.
+            // The labelled return goes to the wall, never back into a round.
+            history.replaceState(null,'',returnToVerbs);
+            route();
+          };
+        }
+      }
       else showUnits();
     } // Keep the map anchor with its filters while switching tabs.
     if (v !== 'play' && v !== 'done') mapReturn = null;
@@ -480,11 +517,23 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const v = VIEWS[location.hash.slice(1)] || 'home';
     if ((v === 'play' && !game) || (v === 'done' && !finished)) { location.replace('#accueil'); return show('home'); }
     show(v);
+    if(returnToVerbs && location.hash!=='#rondes' && v!=='play' && v!=='done'){
+      const restore=returnToVerbs===location.href;
+      returnToVerbs=null;
+      if(restore)chooseTense();
+    }
   }
   addEventListener('hashchange', route);
 
   // ---------- home ----------
   const currentStop = () => chapters.findLastIndex((_, i) => isUnlocked(st, i));
+  // A visit from the verb wall has a different return destination from Carte.
+  let returnToVerbs,playedFromWall;
+  document.addEventListener('verbrounds',()=>{
+    returnToVerbs=location.href;
+    playedFromWall=false;
+    location.hash='#rondes';
+  });
   $('route-open').onclick = () => { location.hash = '#rondes'; };
   $('stories').onclick = () => openJourney(st, startTrip);
   const cities = stops.map(([name]) => name);
@@ -787,6 +836,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       $('mission-name').textContent = chapter.name + ' · ' + (lesson?.title ?? 'Défi');
       $('mission-tip').textContent = lesson?.tip ?? 'Réussis au moins 4 phrases sur 5. Évalue chaque réponse après avoir vérifié le verbe.';
     }
+    if(returnToVerbs)playedFromWall=true;
     location.hash = '#jouer';
     show('play');
     renderCombo(false);
@@ -1419,7 +1469,22 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   function renderErrors({forms,words,repairs,total}=mistakes(st)) {
     suggest($('focus-review'),priority(st,{forms,words,repairs}),startFocus);
     const host=$('review-groups');
-    $('review-empty').hidden=!!total;
+    const catalog=studyCards(st);
+    const due=dueWords(st,catalog.values());
+    const flagged=[...catalog.values()].filter(c=>evidenceFor(st,c).difficultSince!=null && !c.contextOnly);
+    const missed=new Set(words.map(keyFor));
+    const alsoMissed=due.filter(c=>missed.has(keyFor(c))).length;
+    const dueAction=$('due-review'),flagAction=$('flag-review');
+    const count=n=>n+(n===1?' mot':' mots');
+    dueAction.hidden=!due.length;
+    dueAction.querySelector('small').textContent=count(due.length)+(alsoMissed?' · dont '+alsoMissed+(alsoMissed===1?' erreur':' erreurs'):'');
+    dueAction.onclick=startDue;
+    flagAction.hidden=!flagged.length;
+    flagAction.querySelector('small').textContent=count(flagged.length)+' dans Mes mots';
+    flagAction.onclick=()=>memory.openWords({view:'all',difficult:true});
+    $('review-desk').hidden=dueAction.hidden && flagAction.hidden;
+    $('mistake-title').hidden=!total;
+    $('review-empty').hidden=!!total || !$('review-desk').hidden;
     function group(id,label,subtitle,art,items,launch,describe) {
       let section=$(id);
       if(!section){

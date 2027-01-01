@@ -1,5 +1,5 @@
-#cali-route{background:var(--sun);margin-bottom:14px;box-shadow:0 4px #cd8733;border-radius:21px;overflow:hidden}
-#cali-route button{border:0;background:none;color:var(--plum);font-weight:900;min-height:44px}
+:is(#cali-route,#town-path){background:var(--sun);margin-bottom:14px;box-shadow:0 4px #cd8733;border-radius:21px;overflow:hidden}
+:is(#cali-route,#town-path) button{border:0;background:none;color:var(--plum);font-weight:900;min-height:44px}
 .cali-start{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 17px 5px;width:100%}
 .cali-start span{display:grid}
 .cali-start b{font:800 24px/1.1 'Baloo 2',sans-serif}
@@ -11,7 +11,7 @@
 #speech-shelf .cali-start span{min-width:0}
 @media (max-width:430px){.cali-list{grid-template-columns:repeat(2,1fr)}}
 .cali-list img{width:44px;height:40px;object-fit:contain}
-#cali-route [aria-current]{background:#fff8e6;border-radius:16px}
+:is(#cali-route,#town-path) [aria-current]{background:#fff8e6;border-radius:16px}
 .cali-list i{position:absolute;top:2px;right:7%;border-radius:50%;background:#00685f;color:white;font-style:normal;width:19px}
 #launch #next-step{background:#f6e8d2;box-shadow:none}
 #launch #next-step[hidden]{display:none}
@@ -54,3 +54,8 @@
 .cali-tray:not(:has(button:not([hidden]))){display:none}
 .cali .cali-work .quiz-next{margin:8px 0 0}
 .cali .cali-work form>button{color:var(--plum)}
+
+#town-path{margin-top:12px}
+#town-path [hidden]{display:none}
+#town-path .cali-start{padding-inline:11px}
+#town-path .cali-start i{padding-inline:10px}

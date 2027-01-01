@@ -20,18 +20,19 @@ function button(parent,text,action,cls=''){
   return el;
 }
 
-export function wordStart(st,save,back,initial){
+export function wordStart(st,save,back,initial,scope){
   const {dialog,body}=shell('Mes acquis','word-start');
   const close=dialog.querySelector('header button');
   const title=dialog.querySelector('header strong');
   const top=add(body,'div','','place-top');
   const list=add(body,'div','','place-list');
   const foot=add(body,'div','','place-foot');
-  let fromPreview, draft=placement(st),tab='unit',query='',scroll=0,changed=false;
+  let sorting=false;
+  let fromPreview, draft=placement(st,scope?.keys),tab='unit',query='',scroll=0,changed=false;
   const stay=()=>dialog.close();
   dialog.addEventListener('close',()=>{
     if(changed)document.dispatchEvent(new Event('reviewchange'));
-    back?.(changed);
+    if(!sorting)back?.(changed);
   });
   function screen(name,returnTo){
     title.textContent=name;
@@ -73,7 +74,7 @@ export function wordStart(st,save,back,initial){
   }
   function browse(){
     fromPreview=browse;
-    screen('Mes acquis',confirmExit);
+    screen(scope?.keys?'Ma sélection':'Marquer en groupe',confirmExit);
     const tabs=add(top,'div','','place-tabs');
     for(const [id,label] of [['unit','Par unité'],['type','Par type']]){
       const b=button(tabs,label,()=>{tab=id;query='';scroll=0;browse()});
@@ -82,6 +83,15 @@ export function wordStart(st,save,back,initial){
     search(tab==='unit'?'Chercher une unité':'Chercher un type',query,value=>{query=value;scroll=0;draw()});
     function draw(){
       list.replaceChildren();
+      if(!query && !draft.pending.size && scope?.rows.length){
+        const quick=button(list,'Tri express',()=>{
+          // Leave no pending group changes behind the individual triage.
+          sorting=true;
+          dialog.close();
+          scope.run();
+        },'words-quick');
+        add(quick,'small',scope.rows.length+' non vus  ›');
+      }
       const groups=draft.groups.filter(g=>g.tab===tab && normal(g.title).includes(normal(query)))
         .sort((a,b)=>a.title.localeCompare(b.title,'fr'));
       const quick=tab==='unit'?draft.groups.filter(g=>g.tab==='quick' && normal(g.title).includes(normal(query))):[];
@@ -94,14 +104,14 @@ export function wordStart(st,save,back,initial){
           add(b,'small',count(g));
         }
       }
-      if(!query && tab==='unit')add(list,'h3','Toutes les unités');
+      if(!query && tab==='unit' && groups.length)add(list,'h3',scope?.keys?'Unités de la sélection':'Toutes les unités');
       for(const g of groups){
         if(quick.some(q=>q.title===g.title))continue;
         const b=button(list,g.title,()=>open(g),'place-group');
         b.dataset.group=g.id;
         add(b,'small',count(g)+'  ›');
       }
-      if(!groups.length && !quick.length)add(list,'p','Aucun résultat');
+      if(!groups.length && !quick.length && !list.querySelector('.words-quick'))add(list,'p','Aucun résultat');
       list.scrollTop=scroll;
     }
     function count(g){return g.rows.filter(draft.mark).length+' / '+g.rows.length}
@@ -152,7 +162,8 @@ export function wordStart(st,save,back,initial){
     },'primary');
     let painted=[];
     function refresh(){
-      for(const {row,b} of painted){
+      for(const {row,b,exclude} of painted){
+        exclude.hidden=!level || draft.overrides.has(row.key) || baseline.get(row.key)===draft.mark(row);
         const value=draft.mark(row);
         if(b.dataset.level!==(value || 'none'))paintMark(b,value,row.card.es+' · '+row.card.fr);
       }
@@ -180,7 +191,13 @@ export function wordStart(st,save,back,initial){
             draft.set(row,nextMark(draft.mark(row)));
             refresh();
           },'place-word');
-          painted.push({row,b});
+          const exclude=button(line,'Exclure',()=>{
+            draft.set(row,baseline.get(row.key));
+            refresh();
+            b.focus({preventScroll:true});
+          },'place-exclude');
+          exclude.setAttribute('aria-label','Exclure du groupe · '+row.card.es);
+          painted.push({row,b,exclude});
         }
         i+=size;
         if(i<visible.length){
@@ -223,13 +240,13 @@ export function wordStart(st,save,back,initial){
       add(list,'p','Tes prochaines séances tiendront compte de ces choix.');
       button(list,'Choisir un autre groupe',()=>{
         const prior=draft.overrides;
-        draft=placement(st);
+        draft=placement(st,scope?.keys);
         for(const key of prior)draft.overrides.add(key);
         browse();
       });
       const cancel=button(list,'Annuler les changements',()=>{
         if(undo(save)===false){cancel.textContent='Réessayer l’annulation';return}
-        draft=placement(st);
+        draft=placement(st,scope?.keys);
         browse();
       });
       button(foot,'Terminer',stay,'primary');

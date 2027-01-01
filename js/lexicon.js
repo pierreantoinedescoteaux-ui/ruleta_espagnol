@@ -324,7 +324,7 @@ export function renderLexicon(st, persist) {
     root.querySelector('.lex-learn').onclick=()=>document.dispatchEvent(new Event('learnwords'));
     const words=el('button','Mes mots','lex-owned');
     words.onclick=()=>document.dispatchEvent(new Event('wordbook'));
-    const placement=el('button','Indiquer mes acquis  ›','word-placement');
+    const placement=el('button','Marquer en groupe  ›','word-placement');
     placement.onclick=()=>document.dispatchEvent(new Event('placewords'));
     root.querySelector('header').append(words,placement);
     const extra=toolsFor('Règles et prononciation','lex-extras');

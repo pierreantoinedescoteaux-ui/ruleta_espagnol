@@ -26,7 +26,7 @@ function button(parent,text,fn,cls=''){
   return b;
 }
 export function showPath(st,save){
-  const {pos,steps,turn,helped}=pathState(st);
+  const {pos,turn,helped}=pathState(st);
   const route=document.getElementById('cali-route');
   const speaking=document.getElementById('speaking');
   const heading=document.getElementById('cali-heading');
@@ -36,6 +36,11 @@ export function showPath(st,save){
   else document.getElementById('meeting-start').before(heading,route);
   speaking.classList.toggle('in-progress',resume);
   speaking.ariaLabel=turn || helped?'Parler · Reprendre '+stops[pos].title:'Parler';
+  renderPath(route,st,save);
+}
+export function renderPath(route,st,save){
+  const {pos,steps,turn,helped}=pathState(st);
+  const resume=!!(turn || helped);
   route.replaceChildren();
   const start=button(route,'',()=>openPath(st,save),'cali-start');
   const top=add(start,'span');
@@ -46,6 +51,7 @@ export function showPath(st,save){
   const list=add(route,'div','','cali-list');
   stops.forEach((s,i)=>{
     const b=button(list,'',()=>openPath(st,save,i));
+    b.dataset.terms=[s.title,s.short,'Cali',...s.prompt].join(' ');
     const image=add(b,'img');
     image.alt='';
     image.src=topicArt(s.topic);

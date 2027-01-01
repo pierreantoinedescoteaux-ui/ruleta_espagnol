@@ -102,9 +102,9 @@ def recovery(p):
     p.wait_for_selector('#join-settings')
     assert p.is_hidden('#backup-files') and p.is_visible('#join-install #offline-install')
     p.click('#join-settings')
-    p.wait_for_selector('#backup-files summary')
+    p.wait_for_selector('#backup-files #btn-export')
     assert p.is_hidden('#join-settings') and p.locator('#offline-kit #offline-install').count()==1
-    p.click('#backup-files summary')
+    assert p.is_visible('#file-warning') and p.is_visible('#btn-copy')
     p.click('#btn-copy')
     p.wait_for_function("!!window.syntheticCopy")
     with p.expect_download() as download:p.click('#btn-export')

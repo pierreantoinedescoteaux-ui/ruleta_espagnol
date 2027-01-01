@@ -306,6 +306,10 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,adap
   const meter = add(levels || controls,'div','flow-progress');
   const track = add(meter,'progress','');
   track.setAttribute('aria-label','Progression vers le prochain palier');
+  if(subset && pack.reviewOnly && !pack.express){
+    meter.classList.add('deck-count');
+    add(meter,'span','deck-size',subset.length+(subset.length===1?' fiche':' fiches'));
+  }
   add(meter,'span','meter-unit','Questions');
   const tally = add(meter,'b','');
   function applicable(){

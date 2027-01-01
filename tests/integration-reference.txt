@@ -10,12 +10,12 @@
 - topic-art ← app, bilan, flow-controls, lexicon, map, path-ui, plan-calendar, search-index, topic-view, topics, word-home, word-start
 - topic-view ← free, topics, voyage
 - unit-path ← app, free, map, topic-view, word-home
-- Also inspect · coach-ui, index.html, journey-ui, rules, search, welcome
+- Also inspect · choices, coach-ui, index.html, journey-ui, rules, search, welcome
 - Suggested checks · R161
 ## filters
 - filter-menu ← frequency, lookup, lookup-index, map, memory, topic-view, unit-path, verb-filters, word-home
 - verb-filters ← app, contexts, flow-controls, lexicon, memory-ui, topics, verb-wall
-- Also inspect · advance, answer-parts, chiva, drill, feedback, free, goal-ui, independent-ui, index.html, known, mark-cycle, mic, notebook-ui, path-ui, plan-calendar, pronunciation, quick-settings, sprint, stars, topic-lobby, verb-sheet, verb-start, voyage, welcome, word-start-ui
+- Also inspect · advance, answer-parts, chiva, choices, drill, feedback, free, goal-ui, independent-ui, index.html, known, mark-cycle, mic, notebook-ui, path-ui, plan-calendar, pronunciation, quick-settings, sprint, stars, topic-lobby, verb-sheet, verb-start, voyage, welcome, word-start-ui
 - Suggested checks · R158 R184
 ## exercises
 - flow-controls ← free, topics
@@ -24,7 +24,7 @@
 - recall ← app, contexts, free, journey-ui, lexicon, placement, quiz, rules, sprint, topics
 - repair-practice ← correction, flow-feedback, part-practice, placement-plan, recall, rules
 - word-lesson ← free, guided-pass, memory, topic-view, word-home
-- Also inspect · advance, bilan, blocks, coach-ui, exchange-ui, feedback, grammar-menu, introduce, meeting, path-ui, related-books, transfer-ui
+- Also inspect · advance, bilan, blocks, choices, coach-ui, exchange-ui, feedback, grammar-menu, introduce, meeting, path-ui, related-books, transfer-ui
 - Suggested checks · R160 R179 R251
 ## corrections
 - accepted-answers ← correction, flow-feedback, phrase-variants, verb-attribution, word-links

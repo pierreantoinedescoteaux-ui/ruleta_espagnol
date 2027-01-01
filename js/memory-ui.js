@@ -1,7 +1,7 @@
 import { settleMarks } from './mark-cycle.js';
 import { wordStart } from './word-start-ui.js';
-import { needsMeaning, reviewDate } from './review.js';
-import { toolsFor } from './choices.js';
+import { bands, needsMeaning, reviewDate } from './review.js';
+import { toolsFor, formatPicker } from './choices.js';
 import { multiSelect } from './verb-filters.js';
 import { mountFrequency, showRank } from './frequency.js';
 import { wordCue } from './word-cue.js';
@@ -15,7 +15,7 @@ import { speak,hasVoice } from './audio.js';
 import { sortDeck, placeWords, verbVocabulary, listWords, wordStates, memoryPack, memorySnapshot, reviewableWords } from './memory.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
-import { openExpress, openFlagged, expressPicker, book, bookEntry, openFree, shell } from './free.js';
+import { openExpress, openFlagged, expressPicker, bookEntry, openFree, shell } from './free.js';
 import { pauseVoice } from './voice-input.js';
 
 function add(parent,tag,text='',cls=''){
@@ -50,6 +50,22 @@ export function setupMemory(st,save,conjugate){
     const batch=shuffle(fresh).slice(0,size);
     openExpress(batch,'learn',st,save);
   }
+  // Each launcher freezes the actual cards. A stand-alone practice round
+  // never advances the source lesson or the saved conversation cursor.
+  function custom(items,title,back,leave,context=title,single){
+    const picker=shell('Séance sur mesure','subject-modes');
+    const pack=memoryPack(st,items,title);
+    const amount=items.length+(items.length===1?' fiche':' fiches');
+    add(picker.body,'p',amount+(context?' · '+context:''),'selection-caption');
+    formatPicker(picker.body,mode=>allows(pack,items,mode),chosen=>{
+      picker.dialog.close();
+      leave();
+      const mode=chosen.length===1?chosen[0]:'mix';
+      if(single && ['words','recall'].includes(mode))return single(mode);
+      start({...pack,back,selectedModes:chosen.length>1?chosen:undefined},mode);
+    });
+    picker.dialog.showModal();
+  }
   function openWords(initial){
     const {dialog,body}=shell('Mes mots','free-book my-words');
     if(initial?.back){
@@ -57,6 +73,16 @@ export function setupMemory(st,save,conjugate){
       dialog.querySelector('header [aria-label="Fermer"]').onclick=leave;
       dialog.oncancel=event=>{event.preventDefault();leave()};
     }
+    const bilan=toolsFor('Ma progression','word-bilan');
+    const summary=bilan.querySelector('summary');
+    summary.firstChild.textContent='Progression';
+    const totals=add(summary,'span');
+    const bars=add(summary,'span','','bilan-strip');
+    bars.ariaHidden='true';
+    const groups=add(bilan,'div','','memory-groups');
+    const modes=add(bilan,'div','','memory-modes');
+    bilan.open=initial?.restore?.bilan ?? !!initial?.bilan;
+    body.append(bilan);
     const tools=add(body,'div','','words-tools');
     const views=add(tools,'div','','words-view');
     views.setAttribute('role','group');
@@ -65,7 +91,10 @@ export function setupMemory(st,save,conjugate){
     const restore=initial?.restore;
     const request=initial?.view || initial;
     let view=['all','unseen'].includes(request)?request:'seen';
-    let inventory,selection=null;
+    let inventory,discovery,selection=null;
+    function reloadInventory(){
+      ({inventory,fresh:discovery}=memorySnapshot(st));
+    }
     const date=new Intl.DateTimeFormat('fr',{day:'numeric',month:'short'});
     for(const [id,label] of [['seen','Vus'],['unseen','Non vus'],['all','Tous']]){
       const button=add(views,'button',label);
@@ -104,7 +133,7 @@ export function setupMemory(st,save,conjugate){
     }
     function select(key,title,options=[]){
       const el=field(key,title,[['',title],...options]);
-      const menu=multiSelect(el,key==='kind'?['word']:[],render,document,
+      const menu=multiSelect(el,key==='kind' && !initial?.bilan?['word']:[],render,document,
         {direct:true,tri:true,search:['unit','theme','family'].includes(key)});
       menus.set(key,{el,menu});
     }
@@ -141,7 +170,7 @@ export function setupMemory(st,save,conjugate){
       // A private edit in the dictionary can replace the queued objects.
       selection=null;
       const first=!inventory;
-      inventory=memorySnapshot(st).inventory;
+      reloadInventory();
       for(const [key,get] of [['pos',r=>r.pos],['unit',r=>[...r.units]],['theme',r=>[...r.themes]],['family',r=>r.family]]){
         const {el,menu}=menus.get(key);
         el.replaceChildren(el.options[0]);
@@ -165,6 +194,7 @@ export function setupMemory(st,save,conjugate){
     practise.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>';
     practise.setAttribute('aria-label','Pratiquer ces mots');
     practise.title='Pratiquer ces mots';
+    const customize=add(body,'button','Séance sur mesure  ›','words-custom');
     const moreTools=add(actions,'button','•••','words-options');
     moreTools.setAttribute('aria-label','Autres actions sur les mots');
     const extras=add(body,'div','','words-extras');
@@ -177,11 +207,9 @@ export function setupMemory(st,save,conjugate){
       if(!filters.hidden)toggle.click();
       showExtras(extras.hidden);
     };
-    const onboard=add(extras,'button','Indiquer mes acquis par groupe  ›','word-placement');
-    onboard.onclick=()=>place(changed=>{if(changed && dialog.open)refreshInventory()});
+    const onboard=add(extras,'button','Marquer en groupe  ›','word-placement');
     const launch=add(extras,'div','','words-discover');
-    const quick=add(launch,'button','Tri express','words-quick');
-    const source=add(quick,'span');
+
     const fast=add(launch,'div','','word-express');
     const sprint=add(extras,'button','♫ Sprint','words-sprint');
     const edit=add(body,'div','','words-edit');
@@ -230,7 +258,7 @@ export function setupMemory(st,save,conjugate){
       }
       selection=null;
       if(change?.count){
-        inventory=memorySnapshot(st).inventory;
+        reloadInventory();
         feedback.replaceChildren();
         add(feedback,'span',change.count+(change.count===1?' fiche modifiée':' fiches modifiées'));
         const undo=add(feedback,'button','↶ Annuler','words-undo');
@@ -238,7 +266,7 @@ export function setupMemory(st,save,conjugate){
           const restored=change.undo(save);
           if(restored===false){undo.textContent='Réessayer l’annulation';return}
           feedback.textContent=restored===change.count ? 'Modification annulée.' : restored+' sur '+change.count+' rétablies. Les changements plus récents sont conservés.';
-          inventory=memorySnapshot(st).inventory;
+          reloadInventory();
           render();
         };
       }
@@ -254,7 +282,7 @@ export function setupMemory(st,save,conjugate){
       const editing=!!selection;
       if(editing && !filters.hidden)toggle.click();
       if(editing)showExtras(false);
-      tools.hidden=head.hidden=editing;
+      tools.hidden=head.hidden=bilan.hidden=editing;
       edit.hidden=!editing;
       feedback.hidden=editing;
       const {scope,band,...facets}=Object.fromEntries([...menus].map(([key,{menu}])=>[key,menu.values()]));
@@ -262,6 +290,7 @@ export function setupMemory(st,save,conjugate){
       const options={...facets,exclude,frequency:frequency.value,sort:sort.value,shelf:shelf?.keys};
       const singles=facets.kind.length===1 && facets.kind[0]==='word' && !exclude.kind.length;
       const narrowed=active.childElementCount>Number(singles);
+      let cursor=0;
       const rows=listWords(inventory,scope,search.value,band,{...options,view});
       const items=rows.map(row=>row.card);
       // Discovery always offers unseen items. All the explicit vocabulary
@@ -272,11 +301,17 @@ export function setupMemory(st,save,conjugate){
         fast.replaceChildren();
         launch.hidden=editing || !fresh.length || (view==='seen' && !narrowed && !search.value);
         if(!launch.hidden)expressPicker(fast,fresh.map(r=>r.card),st,save,()=>dialog.close(),returnToList);
-        quick.hidden=!fresh.length;
-        source.textContent='Non vus · '+fresh.length;
+
       }
       updatePool();
-      quick.onclick=()=>{
+      onboard.onclick=()=>place(changed=>{if(changed && dialog.open)refreshInventory()},null,{
+        // Group changes use the visible result. The separately labelled
+        // triage offers unseen cards matching the same explicit filters.
+        keys:narrowed || search.value.trim() || view==='unseen'?
+          new Set(items.map(c=>keyFor(c.source || c))):null,
+        rows:fresh,run:()=>quick()
+      });
+      const quick=()=>{
         const deck=sortDeck(st,fresh);
         const view=triage(deck,st,save,items=>{
           const back=returnToList();
@@ -284,7 +319,7 @@ export function setupMemory(st,save,conjugate){
           start({...memoryPack(st,items,'Mes ajouts'),back},'recall');
         });
         view.addEventListener('close',()=>{
-          inventory=memorySnapshot(st).inventory;
+          reloadInventory();
           if(dialog.open)render();
           refresh();
         });
@@ -305,11 +340,68 @@ export function setupMemory(st,save,conjugate){
       // Only a deliberate Back reopens this filtered list. Keep identifiers
       // and controls, then recompute scores and membership on return.
       function returnToList(){
-        const restore={query:search.value,sort:sort.value,frequency:frequency.value,
+        const restore={bilan:bilan.open,query:search.value,sort:sort.value,frequency:frequency.value,
           include:{scope,band,...facets},exclude,top:body.scrollTop,limit:cursor,extras:!extras.hidden,filters:!filters.hidden};
         const parent=initial?.back;
-        return ()=>openWords({back:parent,shelf,view,restore});
+        return ()=>openWords({back:parent,bilan:initial?.bilan,shelf,view,restore});
       }
+      // Band totals follow the current search and filters, except the band itself.
+      const seen=band.length || exclude.band.length || view!=='seen' ?
+        listWords(inventory,scope,search.value,[],{...options,view:'seen',exclude:{...exclude,band:[]}}) : rows;
+      const counts=bands.map((_,i)=>seen.filter(r=>r.band===i).length);
+      totals.textContent=counts[0]+' à revoir';
+      bars.replaceChildren();
+      groups.replaceChildren();
+      bands.forEach((title,i)=>{
+        const n=counts[i];
+        if(n){
+          const fill=add(bars,'i');
+          fill.dataset.band=i;
+          fill.style.flex=String(n);
+        }
+        const key=String(i);
+        const chosen=view==='seen' && band.length===1 && band[0]===key && !exclude.band.length;
+        const btn=add(groups,'button');
+        btn.dataset.band=key;
+        btn.disabled=!n && !chosen;
+        btn.setAttribute('aria-pressed',String(chosen));
+        add(btn,'strong',String(n));
+        add(btn,'small',title);
+        btn.onclick=()=>{
+          view='seen';
+          menus.get('band').menu.refresh(chosen?[]:[key],[]);
+          render();
+          body.scrollTop=0;
+          groups.children[i].focus({preventScroll:true});
+        };
+      });
+      // Expensive practice pools only need building when the learner asks.
+      const offerModes=()=>{
+        modes.replaceChildren();
+        if(!bilan.open || !initial?.bilan)return;
+        const launch=(label,fn)=>{
+          const b=add(modes,'button',label);
+          b.onclick=()=>{dialog.close();fn()};
+        };
+        const active=rows.filter(row=>row.seen);
+        const deck=active.map(r=>r.card);
+        const pool=automatic?discovery:fresh.map(r=>r.card);
+        if(deck.length){
+          const pack={...memoryPack(st,deck),studyPool:pool};
+          // Single formats and combinations use the picker below the filters.
+          if(allows(pack,deck,'talk'))launch(flowModes.talk.label,()=>start({...pack,back:returnToList()},'talk'));
+          if(sprintAvailability(deck,st).available)launch('♫ Sprint',()=>openSprint({title:'Mémoire',items:deck,studyPool:pool},st,save));
+          const verbs=[...new Set(active.filter(r=>r.conjugable).map(r=>r.card.es.trim().normalize().toLowerCase()))];
+          if(verbs.length)launch('Conjuguer',()=>conjugate(verbs));
+        }
+        if(pool.length && !band.length && !exclude.band.length){
+          batchButtons(modes,pool.length,n=>{dialog.close();discover(pool,n)}).classList.add('memory-discover');
+        }
+      };
+      bilan.ontoggle=offerModes;
+      offerModes();
+      customize.hidden=editing || !items.length;
+      customize.onclick=()=>custom(items,'Mes mots',returnToList(),()=>dialog.close(),context.textContent);
       practise.onclick=()=>{
         const back=returnToList();
         dialog.close();
@@ -352,7 +444,7 @@ export function setupMemory(st,save,conjugate){
         status.textContent=row.expected?'Probablement facile · à essayer':score+(row.due===Infinity?'∞ Sans rappel':wordStates[row.band])+(row.sprint?' · Sprint':'');
         status.title=row.expected?'Tu connais déjà un indice. Essaie sans aide pour vérifier.':row.sprint?'Rappel réussi sans aide. Admis au Sprint.':wordStates[row.band];
       }
-      let cursor=0;
+
       const shown=editing?eligible:rows;
       function append(){
         for(const row of shown.slice(cursor,cursor+40)){
@@ -381,7 +473,7 @@ export function setupMemory(st,save,conjugate){
             meta.textContent=[...new Set(context.filter(Boolean))].join(' · ');
           }
           function update(){
-            inventory=memorySnapshot(st).inventory;
+            reloadInventory();
             const current=inventory.find(r=>keyFor(r.card)===key);
             if(!current)return;
             Object.assign(row,current);
@@ -422,9 +514,14 @@ export function setupMemory(st,save,conjugate){
       do{append()}while(cursor<limit && cursor<shown.length);
     }
     refreshInventory();
+    if(initial?.difficult){
+      menus.get('kind').menu.refresh([]);
+      menus.get('scope').menu.refresh(['difficult']);
+      render();
+    }
     // Offer group placement on a learner's first visit only. A zero-result
     // filter should never open or close an unrelated menu under the finger.
-    if(!restore && view==='seen' && !inventory.some(row=>row.seen))showExtras(true);
+    if(!initial?.bilan && !restore && view==='seen' && !inventory.some(row=>row.seen))showExtras(true);
     if(restore){
       for(const [key,{menu}] of menus)menu.refresh(restore.include[key],restore.exclude[key]);
       search.value=restore.query;
@@ -435,7 +532,7 @@ export function setupMemory(st,save,conjugate){
     dialog.addEventListener('learningchange',()=>{
       const top=body.scrollTop,loaded=list.childElementCount;
       // Preserve the exact rows in a pending bulk edit.
-      if(!selection)inventory=memorySnapshot(st).inventory;
+      if(!selection)reloadInventory();
       else for(const row of inventory)row.due=reviewDate(st,row.card);
       render(loaded);
       body.scrollTop=top;
@@ -448,48 +545,10 @@ export function setupMemory(st,save,conjugate){
     dialog.showModal();
     if(restore)body.scrollTop=restore.top;
   }
+  // Bilan and Mes mots share one list, one filter state and one return path.
   function open(){
     pauseVoice();
-    const {items,verbs,fresh,groups}=memorySnapshot(st);
-    const pack={...memoryPack(st,items),studyPool:fresh};
-    book(pack,st,save,null,null,(dialog,body)=>{
-      dialog.classList.add('memory-sheet');
-      dialog.addEventListener('close',refresh);
-      const button=(parent,label,run)=>{
-        const btn=add(parent,'button',label);
-        btn.type='button';
-        btn.onclick=()=>{dialog.close();run()};
-        return btn;
-      };
-      if(!items.length){
-        add(body,'p','Les mots que tu découvres ici et dans les autres activités reviendront dans Mémoire.');
-      }else{
-        const groupsRow=add(body,'div','','memory-groups');
-        for(const {band,cards,title} of groups){
-          const btn=button(groupsRow,'',()=>start(memoryPack(st,cards,title)));
-          btn.dataset.band=band;
-          btn.disabled=!cards.length;
-          add(btn,'strong',String(cards.length));
-          add(btn,'small',title);
-        }
-        add(body,'p','Ancrés · mots solides ou marqués comme maîtrisés. Le Sprint exige un rappel sans aide.','memory-note');
-      }
-      const modes=add(body,'div','','memory-modes');
-      if(items.length){
-        const ready=reviewableWords(st,items);
-        if(ready.length)button(modes,'Réviser',()=>start({...memoryPack(st,ready),studyPool:fresh}));
-        button(modes,'Mots + rappel',()=>start({...pack,selectedModes:['words','recall']},'mix'));
-        for(const mode of ['words','recall','full','talk']){
-          if(allows(pack,items,mode))button(modes,mode==='full'?'Phrases':flowModes[mode].label,()=>start(pack,mode));
-        }
-        if(sprintAvailability(items,st).available)button(modes,'♫ Sprint',()=>openSprint({title:'Mémoire',items,studyPool:fresh},st,save));
-        if(verbs.length)button(modes,'Conjuguer',()=>conjugate(verbs));
-      }
-      if(fresh.length)batchButtons(modes,fresh.length,n=>{
-        dialog.close();
-        discover(fresh,n);
-      }).classList.add('memory-discover');
-    });
+    openWords({bilan:true});
   }
   document.getElementById('memory-open').onclick=open;
   document.getElementById('my-words').onclick=openWords;
@@ -504,8 +563,22 @@ export function setupMemory(st,save,conjugate){
     if(items.length)openExpress(items,'learn',st,save,{title:'Sens des verbes',infinitives:true,back});
     else openWords({view:'all',pos:'Verbe',back});
   }
-  const place=(back,group)=>wordStart(st,save,back,group);
-  return {refresh,open,openWords,review,reviewVerbs,place};
+  function place(back,group,scope){
+    // The word-by-word alternative is scoped to the open list when there is one.
+    if(!group && !scope){
+      const rows=memorySnapshot(st).inventory.filter(r=>r.sortable && !r.seen);
+      scope={rows,run:()=>{
+        let practising=false;
+        const sheet=triage(sortDeck(st,rows),st,save,items=>{
+          practising=true;
+          start({...memoryPack(st,items,'Mes ajouts'),back},'recall');
+        });
+        sheet.addEventListener('close',()=>{refresh();if(!practising)back?.(true)});
+      }};
+    }
+    return wordStart(st,save,back,group,scope);
+  }
+  return {refresh,open,openWords,review,reviewVerbs,place,custom};
 }
 
 // A selection is scoped to one frozen result, including rows past the

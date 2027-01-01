@@ -8,6 +8,7 @@ import { complete, sceneDone, selectScene, nextScene, queueReturn, returnTasks, 
 import { openFree, shell } from './free.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
+import { keyFor } from './stars.js';
 import { memorySnapshot } from './memory.js';
 import { needsIntro, observe } from './review.js';
 import { pauseVoice } from './voice-input.js';
@@ -34,7 +35,7 @@ const picture=(host,art)=>{
   img.alt='';
 };
 
-export function setupJourney(st,save){
+export function setupJourney(st,save,custom){
   const main=document.getElementById('session-start');
   const switcher=document.getElementById('session-pick');
   const review=document.getElementById('session-review');
@@ -90,6 +91,12 @@ export function setupJourney(st,save){
         mark.ariaHidden='true';
         add(jump,'b','',scene.title);
         if(done)jump.ariaLabel=scene.title+' · Bilan';
+      }
+      if(existing && custom){
+        const cards=[...new Map(existing.stages.flatMap(s=>s.cards).map(c=>[keyFor(c.source || c),c])).values()];
+        button(group,'Séance sur mesure · '+cards.length+' mots  ›','session-custom',()=>{
+          custom(cards,route.title,()=>switcher.click(),()=>dialog.close());
+        });
       }
     }
     dialog.showModal();

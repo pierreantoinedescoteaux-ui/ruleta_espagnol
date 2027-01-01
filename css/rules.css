@@ -169,3 +169,6 @@
 .rule-work .rule-boundary .quiz-back{margin-left:6px;font-size:15px}
 .rule-work .quiz-choices[tabindex="-1"]:focus{outline:none}
 .rule-work #transfer-missing{margin:10px 0}
+/* Keep the search box stationary when many results collapse to one. */
+dialog.rule-room[open]:has(.rule-filter){height:min(78dvh,690px)}
+.rule-room .rule-filter{margin-bottom:12px}

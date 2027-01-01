@@ -137,7 +137,7 @@
     </button>
     <div class="resume-card">
       <button id="topic-link" aria-haspopup="dialog" hidden><img alt=""><span></span><i aria-hidden="true">›</i></button>
-      <button id="next-step" aria-haspopup="dialog"><img alt=""><span><small></small><b></b></span><i aria-hidden="true">▶︎</i></button>
+      <button id="next-step" aria-haspopup="dialog"><img alt=""><span><small></small><b></b></span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M4 2L18 10 4 18Z"/></svg></i></button>
     </div>
     <div class="home-resume"><button type="button" id="other-step" hidden aria-haspopup="dialog"></button></div>
     <button type="button" id="goal-catchup" hidden aria-haspopup="dialog"></button>
@@ -227,6 +227,7 @@
     <h2>Situations</h2>
     <input id="talk-search" class="tile-search" type="search" autocomplete="off" placeholder="Thème, situation, mot…" aria-label="Chercher un thème, une situation ou un mot en français ou espagnol">
     <div id="talk-matches"></div>
+    <section id="town-path" aria-label="Parcours en phrases"></section>
     <div class="all-talk"></div>
     <p id="talk-empty" hidden role="status">Aucun dialogue trouvé.</p>
     <h3>Scènes guidées</h3>
@@ -344,13 +345,24 @@
 <!-- ERRORS -->
 <section id="v-errors" class="view" hidden>
   <div class="wrap">
-    <div class="view-heading"><h2>Mes erreurs</h2></div>
+    <div class="view-heading"><h2>Réviser</h2></div>
+    <section id="review-desk" hidden aria-label="Révisions">
+      <button id="due-review" hidden aria-haspopup="dialog">
+        <svg width="26" height="26" aria-hidden="true"><use href="assets/symbols.svg#clock-countdown"/></svg>
+        <span>Rappels du jour<small></small></span><i aria-hidden="true">▶︎</i>
+      </button>
+      <button id="flag-review" hidden aria-haspopup="dialog">
+        <svg width="26" height="26" aria-hidden="true"><use href="assets/symbols.svg#notebook"/></svg>
+        <span>Mots difficiles<small></small></span><i aria-hidden="true">›</i>
+      </button>
+    </section>
+    <h3 id="mistake-title">Mes erreurs</h3>
     <button type="button" id="focus-review" class="coach-jump" hidden></button>
     <p id="linked-reviews" hidden>Une expression · deux exercices au choix</p>
     <div id="review-groups"></div>
     <div id="review-empty" hidden>
       <img src="assets/topics/agreement.webp" width="112" height="112" alt="">
-      <h3>Tout est à jour !</h3>
+      <h3>Aucune erreur en attente</h3>
       <button class="big go" type="button">Mes mots</button>
     </div>
     <template id="review-group">
@@ -377,9 +389,9 @@
     <div id="join-intro" hidden><img src="assets/topics/coffee.webp" alt="">
       <div><h2>Bienvenue sur Ruleta</h2><span>Ton espagnol pour la Colombie</span></div>
     </div>
-    <h3 class="settings-label">Mes progrès</h3>
+    <h3 class="settings-label">Compte et sauvegarde</h3>
     <details id="cloud-panel" hidden>
-      <summary><svg class="utility-symbol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a4.5 4.5 0 0 1-.5-9A6.5 6.5 0 0 1 18 8a5 5 0 0 1 0 10M12 21V11m-4 4 4-4 4 4"/></svg><span>Sauvegarde en ligne</span><small id="cloud-status" role="status">Connexion…</small></summary>
+      <summary><svg class="utility-symbol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a4.5 4.5 0 0 1-.5-9A6.5 6.5 0 0 1 18 8a5 5 0 0 1 0 10M12 21V11m-4 4 4-4 4 4"/></svg><span>Compte en ligne</span><small id="cloud-status" role="status">Connexion…</small></summary>
       <p class="sub" id="cloud-note"></p>
       <div id="cloud-login" hidden>
         <p id="cloud-intro" class="sub">Retrouve tes progrès avec le même compte. Après activation, Ruleta conserve des copies privées de ta progression, de ton carnet et de tes réglages dans Google Firebase.</p>
@@ -402,15 +414,16 @@
         <button type="button" id="cloud-out" class="chip">Se déconnecter</button>
       </div>
     </details>
-    <details id="backup-files"><summary><svg class="utility-symbol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5Zm0 0v6h5M9 13h6m-6 4h4"/></svg>Sauvegarde sur fichier</summary>
-    <p class="sub">Garde ta copie en lieu sûr. Importer remplace les progrès de cet appareil.</p>
+    <section id="backup-files" aria-label="Sauvegarde sur fichier">
+    <h4>Sur cet appareil</h4>
     <div class="row">
       <button id="btn-export" class="chip">Exporter</button>
       <button id="btn-copy" class="chip">Copier</button>
-      <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
+      <label class="chip file">Importer<input id="imp" aria-describedby="file-warning" type="file" accept=".json,application/json"></label>
     </div>
+    <small id="file-warning">Importer remplace les progrès de cet appareil.</small>
     <p id="save-msg" role="status" class="sub"></p>
-    </details>
+    </section>
     <div id="join-install" hidden></div>
     <a id="join-settings" href="#reglages" hidden>Tous les réglages ›</a>
     <h3 class="settings-label">Mes séances</h3>
@@ -517,7 +530,7 @@
       </div>
       <p id="learning-status" role="status"></p>
     </div>
-    <h3>Voix et micro</h3>
+    <h3>Son, voix et micro</h3>
     <div class="prefs">
       <label>Réponse<select data-k="mode"><option value="voice">Voix</option><option value="type">Clavier</option></select></label>
       <label>Micro automatique<input type="checkbox" role="switch" data-k="autoMic" aria-describedby="mic-privacy"></label>
@@ -525,14 +538,12 @@
       <label>Suite automatique<select data-k="advanceSeconds"><option value="0">Manuelle</option><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option><option value="8">8 s</option><option value="12">12 s</option></select></label>
       <label>Lecture automatique<input type="checkbox" role="switch" data-k="autoplay"></label>
       <label>Débit<select data-k="rate"><option value="lent">Lent</option><option value="normal">Normal</option><option value="natif">Natif</option></select></label>
-      <button type="button" id="voice-diagnostics" class="chip" aria-controls="device-speech">Tester la dictée hors ligne ›</button>
+      <button type="button" id="voice-diagnostics" class="chip" aria-controls="device-speech">Tester l’écoute et la dictée ›</button>
       <button id="btn-test-voice" aria-label="Écouter la voix" title="Écouter la voix">
         <svg width="24" height="24" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>
         <span id="voice-info"></span>
       </button>
-    </div>
-    <h3>Musique et sons</h3>
-    <div class="prefs">
+      <h4 class="sound-heading">Musique et effets</h4>
       <label>Musique de fond<input type="checkbox" role="switch" data-k="worldMusic"></label>
       <label>Ambiance<select data-k="worldTheme"><option value="calm">Calme</option><option value="upbeat">Rythmée</option><option value="journey">Selon la page</option></select></label>
       <label>Guitare · Sprint<input type="checkbox" role="switch" data-k="sprintGuitar"></label>
@@ -553,13 +564,13 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/>
         </svg>
-        <span>Hors ligne<small id="offline-status" role="status">Vérification…</small></span>
+        <span>Installation et hors ligne<small id="offline-status" role="status">Vérification…</small></span>
       </summary>
       <div class="offline-body">
         <p id="offline-info"></p>
         <p id="offline-plan" role="status"></p>
         <button class="chip" type="button" id="offline-action" aria-describedby="offline-plan">Télécharger pour le mode hors ligne</button>
-        <details id="device-speech"><summary>Tester l’écoute et la dictée</summary>
+        <details id="device-speech"><summary>Tests sur cet appareil</summary>
           <div class="speech-card">
             <strong>Écouter l’espagnol</strong>
             <p id="device-voice" role="status"></p>

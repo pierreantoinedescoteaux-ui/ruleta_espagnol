@@ -177,14 +177,13 @@ export function openWordHome(st,save,memory){
       <summary>Modes et lexique</summary>
       <button class="word-library">Mes mots <span aria-hidden="true">›</span></button>
       <div class="word-routes">
-        <button class="word-quiz">Quiz seul</button>
-        <button class="word-recall">De mémoire</button>
+        <button class="word-custom">Séance sur mesure  ›</button>
         <button class="word-guided">Parcours guidé</button>
         <button class="word-similar">Mots proches</button>
       </div>
       <button class="word-flags" hidden></button>
       <button class="word-infinitives">Sens des verbes <span aria-hidden="true">›</span></button>
-      <button class="word-placement">Indiquer mes acquis <span aria-hidden="true">›</span></button>
+      <button class="word-placement">Marquer en groupe <span aria-hidden="true">›</span></button>
       <details class="word-chapters"><summary>Progression par chapitre</summary></details>
     </details>
     <div class="word-message" role="status"></div>`;
@@ -257,7 +256,7 @@ export function openWordHome(st,save,memory){
     freshButton.hidden=!(pending && fresh);
     freshButton.textContent=discover;
     freshButton.onclick=open(()=>express(pick,'learn',true));
-    get('.word-quiz').disabled=get('.word-recall').disabled=!hasWork(pick);
+    get('.word-custom').disabled=!pick?.words.length;
     current.disabled=get('.word-guided').disabled=!pick;
     fast.disabled=false;
     fast.textContent=pending?'Continuer · mixte':fresh?discover:
@@ -271,8 +270,15 @@ export function openWordHome(st,save,memory){
         home.querySelector('header [aria-label="Fermer"]').onclick=leave;
         home.addEventListener('cancel',e=>{e.preventDefault();leave()});
       });
-      get('.word-quiz').onclick=open(()=>express(pick,'words'));
-      get('.word-recall').onclick=open(()=>express(pick,'recall'));
+      get('.word-custom').onclick=()=>{
+        if(filter.active() && scoped.length>1){
+          const cards=[...new Map(scoped.flatMap(r=>r.words.map(c=>[keyFor(c.source || c),c]))).values()];
+          return memory.custom(cards,'Mes thèmes',back,()=>dialog.close(),scoped.length+' thèmes');
+        }
+        const pool=hasWork(pick)?(pick.fresh.length?pick.fresh:pick.pending):pick.words;
+        memory.custom(pool,pick.title,back,()=>dialog.close(),pick.title,
+          hasWork(pick)?mode=>express(pick,mode):null);
+      };
       get('.word-guided').onclick=open(()=>guided(pick));
     }
     const keys=new Set(scoped.flatMap(r=>r.words.map(c=>keyFor(c.source || c))));

@@ -16,15 +16,15 @@
 #memory-bar i{background:var(--band);min-width:3px}
 .free-book h3[data-band]::before,.word-status[data-band]:not([data-band=""])::before{display:inline-block;content:'';width:10px;height:10px;border-radius:50%;background:var(--band);margin-right:6px}
 .memory-groups,.memory-modes{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.memory-sheet.free-book .memory-groups button{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px;background:white;border:1px solid #ebd7bd;border-left:7px solid var(--band);padding:9px 10px;border-radius:14px;color:var(--plum);font:900 16px/1.15 Nunito,sans-serif}
-.memory-sheet .memory-groups strong{font:800 23px/1.1 'Baloo 2',sans-serif}
-.memory-sheet .memory-groups button:disabled{opacity:.65}
-.memory-sheet .memory-note{margin:12px 0;font:700 13px/1.3 Nunito,sans-serif}
-.memory-sheet.free-book .memory-modes button{background:var(--plum);color:var(--cream);border:none;border-radius:14px;min-height:46px;margin:0;padding:7px;font:900 16px/1.15 Nunito,sans-serif}
-.memory-sheet.free-book .memory-modes button:first-child{background:var(--sun);color:var(--plum)}
+.my-words.free-book .memory-groups button{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px;background:white;border:1px solid #ebd7bd;border-left:7px solid var(--band);padding:9px 10px;border-radius:14px;color:var(--plum);font:900 16px/1.15 Nunito,sans-serif}
+.my-words .memory-groups strong{font:800 23px/1.1 'Baloo 2',sans-serif}
+.my-words .memory-groups button:disabled{opacity:.65}
+.my-words .memory-note{margin:12px 0;font:700 13px/1.3 Nunito,sans-serif}
+.my-words.free-book .memory-modes button{background:var(--plum);color:var(--cream);border:none;border-radius:14px;min-height:46px;margin:0;padding:7px;font:900 16px/1.15 Nunito,sans-serif}
+.my-words.free-book .memory-modes button:first-child{background:var(--sun);color:var(--plum)}
 .word-batches{display:flex;gap:8px;grid-column:1/-1}
 .word-batches button{flex:1;min-width:0;min-height:44px}
-.memory-sheet.free-book .memory-modes .memory-discover button{color:var(--teal);background:#cef1e9}
+.my-words.free-book .memory-modes .memory-discover button{color:var(--teal);background:#cef1e9}
 #memory #my-words{gap:6px;padding:4px 10px;background:#ffffff15;font:900 15px/1 Nunito,sans-serif}
 @media(max-width:370px){
   #memory #my-words svg{display:none}
@@ -194,3 +194,28 @@
 .word-start .placement-note{flex-wrap:wrap;justify-content:flex-start;gap:3px 12px;line-height:1.4}
 .word-start .placement-note span{white-space:nowrap}
 .word-start .place-line div{overflow-wrap:anywhere}
+
+/* Memory is a view of the same deck. Selecting a band narrows the live list. */
+.my-words .word-bilan {border:0;margin:0}
+.my-words .word-bilan>summary {display:grid;grid-template-columns:1fr auto 18px;gap:1px 7px;
+  background:none;padding:6px 0;min-height:48px;font:900 15px/1.2 Nunito,sans-serif;color:var(--teal)}
+.my-words .word-bilan>summary::after {grid-column:3;grid-row:1}
+.my-words .bilan-strip {display:flex;gap:2px;height:7px;grid-column:1/-1;overflow:hidden;border-radius:8px;background:#ebdfd0}
+.my-words .bilan-strip i {background:var(--band);min-width:4px}
+.my-words .memory-groups {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.my-words.free-book .memory-groups button {display:grid;justify-content:center;gap:0;border:0;border-top:4px solid var(--band);padding:5px 1px;min-height:52px}
+.my-words.free-book .memory-groups button[aria-pressed=true]{background:var(--plum);color:white}
+.my-words .memory-groups small{color:inherit;font:800 12px Nunito,sans-serif;overflow-wrap:anywhere}
+.my-words .memory-modes:not(:empty) {margin:10px 0}
+.my-words.free-book .quiz-body .words-custom,.word-start .place-list .words-quick{
+  display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:10px 12px;
+  border:0;box-shadow:none;border-radius:13px;background:#dcf4ed;color:#00594e;min-height:44px;
+  font:900 16px/1.2 Nunito,sans-serif;margin:4px 0 8px}
+.word-start .place-line .place-exclude{font:800 13px Nunito,sans-serif;background:none;border:0;color:var(--teal);width:auto;flex:none;padding:4px;min-height:44px}
+.word-start .place-line .place-exclude[hidden],.my-words .word-bilan[hidden],.my-words .words-custom[hidden]{display:none}
+.word-start .place-line:has(.place-exclude:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
+.selection-caption{font-weight:800;color:var(--teal);margin:0 0 12px}
+@media(max-width:365px){
+  .my-words.free-book .memory-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .my-words.free-book .memory-groups button{display:flex;padding-inline:6px;justify-content:space-around;min-height:44px;gap:3px}
+}

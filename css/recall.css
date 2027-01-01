@@ -86,3 +86,13 @@ form.part-practice label strong{display:block;margin-top:6px;color:var(--plum);f
 #linked-reviews{font:800 16px/1.3 Nunito,sans-serif;color:var(--teal-ink);margin:16px 0 0}
 #review-groups.linked-reviews{margin-top:10px}
 .linked-reviews :is(#weak-words,#weak-phrases) .review-count{display:none}
+
+/* One review desk. Counts can overlap, never add them as a single score. */
+#review-desk:not([hidden]) {display:grid;background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden;margin:10px 0 24px}
+#review-desk button:not([hidden]) {padding:15px;display:flex;gap:14px;align-items:center;background:none;border:0;box-shadow:none;text-align:left;color:var(--ink);font:800 20px/1.15 'Baloo 2',sans-serif}
+#review-desk button:not([hidden])+button:not([hidden]) {border-top:1px solid var(--line)}
+#review-desk button#due-review {background:var(--sun);color:var(--plum)}
+#review-desk small {display:block;margin-top:3px;font:800 14px/1.3 Nunito,sans-serif}
+#review-desk i {font:900 18px Nunito,sans-serif;margin-left:auto}
+#review-desk button:focus-visible {outline-offset:-5px}
+#mistake-title {margin:16px 0 6px;font:800 21px/1.1 'Baloo 2',sans-serif}

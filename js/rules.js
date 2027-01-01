@@ -155,7 +155,9 @@ export function openRules(st,save,id,resume,requested,embedded){
     practiceTurn(st,save,{clear,body,add,button,hub,listen:fn=>{stop=fn},help:fn=>{markHelp=fn}});
   }
   function hub(){
-    clear('Règles');
+    library(null,'',true);
+  }
+  function recommendations(){
     const pending=pendingRules(st.settings);
     const chosen=pending?.round[pending.position].lesson || nextRule(st,grammarPath).lesson;
     const pick=ruleStats(st,chosen);
@@ -219,20 +221,24 @@ export function openRules(st,save,id,resume,requested,embedded){
     }
     return true;
   }
-  function library(family,query=''){
-    clear(family?.title || 'Livre des règles');
-    button(body,'‹ Règles','rule-return',hub);
+  function library(family,query='',landing=false){
+    clear(landing?'Règles':family?.title || 'Livre des règles');
+    if(!landing)button(body,'‹ Règles','rule-return',hub);
     const filter=add(body,'input','','rule-filter');
     filter.type='search';
-    filter.placeholder='Chercher · por, accords…';
+    filter.placeholder='Règles et exercices · por, accords…';
     filter.setAttribute('aria-label','Chercher une règle');
     filter.value=query;
+    if(landing)recommendations();
+    const picks=[...body.children].slice(1);
     const groups=new Map();
     const other='Autres règles';
     let searchUses;
-    if(family){
+    if(family || landing){
       const pending=pendingRules(st.settings);
       searchUses=grammarMenu(st,body,g=>g===pending?.group?restore(pending):start(null,null,g),pending);
+    }
+    if(family){
       for(const [title,ids] of [
         ['Prépositions',['lieux','temps','para','regime']],
         ['Questions et réponses',['questions','negation','liens']],
@@ -266,7 +272,14 @@ export function openRules(st,save,id,resume,requested,embedded){
       }
     }
     const empty=add(body,'p','Aucune règle trouvée. Essaie un exemple en espagnol.','rule-caption');
+    const results=landing?[...body.children].slice(1+picks.length):[];
     filter.oninput=()=>{
+      const browsing=landing && !filter.value.trim();
+      if(landing){
+        for(const item of picks)item.hidden=!browsing;
+        if(browsing){for(const node of results)node.remove();return}
+        if(!results[0].isConnected)body.append(...results);
+      }
       const sections=new Set();
       for(const {row,l,group,heading} of rows){
         row.hidden=family && group===other && !filter.value.trim() || !ruleMatches(l,filter.value,group);

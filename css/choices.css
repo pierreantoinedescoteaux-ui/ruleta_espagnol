@@ -48,7 +48,6 @@
 .pref-toggle[aria-controls=prefs-practice] {--tool-img:url('../assets/topics/writing.webp')}
 .pref-toggle[aria-controls=prefs-learning] {--tool-img:url('../assets/topics/clock.webp')}
 .pref-toggle[aria-controls=prefs-voice] {--tool-img:url('../assets/topics/meet.webp')}
-.pref-toggle[aria-controls=prefs-audio] {--tool-img:url('../assets/topics/speed.webp')}
 .topic-lobby .lobby-modes {border-top:1px solid #e7d9cd;border-radius:0;justify-content:start;gap:8px;font-size:16px;padding-inline:2px}
 .topic-lobby .lobby-modes::after {margin-left:auto}
 .topic-lobby .lobby-modes svg {width:22px;height:22px}
@@ -127,11 +126,26 @@
 #v-settings .wrap>h3:has(.pref-toggle) {margin:0;padding:0;border:0}
 #v-settings .wrap>h3 .pref-toggle {min-height:54px;border-radius:0;border-bottom:1px solid var(--line);font-size:18px}
 #v-settings .wrap>h3 .pref-toggle[aria-controls=prefs-practice] {border-radius:18px 18px 0 0}
-#v-settings .wrap>h3 .pref-toggle[aria-controls=prefs-audio][aria-expanded=false] {border-radius:0 0 18px 18px;border:0}
+#v-settings .wrap>h3 .pref-toggle[aria-controls=prefs-voice][aria-expanded=false] {border-radius:0 0 18px 18px;border:0}
 #v-settings .wrap>.prefs {margin:0;border-radius:0;border:0;border-bottom:1px solid var(--line)}
-#v-settings .wrap>#prefs-audio {border-radius:0 0 18px 18px}
+#v-settings .wrap>#prefs-voice {border-radius:0 0 18px 18px}
 #voice-diagnostics:not([hidden]) {width:100%;white-space:normal;min-height:44px}
 #v-settings #offline-kit {margin-bottom:0;border-radius:18px 18px 0 0}
 #v-settings .update-row {padding:12px 16px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px}
 #v-settings .update-row .release {margin:0 0 8px;font-weight:800}
 #v-settings.join-page #cloud-practice {border:1px solid currentColor;border-radius:14px;min-height:48px;text-decoration:none}
+
+#backup-files {padding:11px 0 12px}
+#backup-files h4,.prefs .sound-heading{margin:0 15px 8px;font:800 17px/1.25 'Baloo 2',sans-serif}
+#backup-files .row {margin-bottom:7px}
+#backup-files .chip {min-width:0;padding-inline:5px;font-size:15px}
+#backup-files #file-warning{display:block;margin:0 15px;line-height:1.25;font-size:13px}
+#backup-files #save-msg:empty{display:none}
+#backup-files #save-msg:not(:empty){margin-block:8px 0}
+#cloud-panel[hidden]+#backup-files{border-radius:18px;border-top:1px solid var(--line)}
+.prefs .sound-heading{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+#v-settings #welcome-settings{margin-top:14px}
+/* Keep a nested picker on one visual layer without losing the underlying scroll. */
+dialog:is(.word-home,.my-words,.session-picker,.subject-home):has(~.subject-modes[open]){
+  visibility:hidden
+}

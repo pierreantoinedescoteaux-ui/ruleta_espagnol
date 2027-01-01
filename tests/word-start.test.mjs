@@ -114,3 +114,21 @@ test('Home skips completed guided word selections and preserves a genuine remain
   recordWord(st,group.rows[0].card,'miss');
   assert.ok(homeTopicPlan(st,entry,goal));
 });
+
+test('a filtered group cannot mark other members of the unit or a larger type',()=>{
+  const st=load(),all=placement(st);
+  const colors=get(all,'quick|Les couleurs');
+  const subset=colors.rows.slice(0,3);
+  const keys=new Set(subset.map(r=>r.key));
+  const draft=placement(st,keys);
+  assert.deepEqual(new Set(draft.entries.keys()),keys);
+  const group=get(draft,'quick|Les couleurs');
+  assert.equal(group.rows.length,3);
+  draft.bulk(group,'known');
+  draft.set(group.rows[0],'');
+  draft.bulk(get(draft,'type|Adjectif'),'mastered');
+  const undo=draft.apply(saved);
+  assert.deepEqual(new Set(Object.keys(st.evidence)),new Set(subset.slice(1).map(r=>r.key)));
+  undo(saved);
+  assert.deepEqual(st.evidence,{});
+});

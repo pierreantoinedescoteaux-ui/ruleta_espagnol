@@ -1,3 +1,4 @@
+import { formatPicker } from './choices.js';
 import { pathOptions, unitPath } from './unit-path.js';
 import { medalMoment } from './bilan.js';
 import { settleMarks } from './mark-cycle.js';
@@ -384,34 +385,10 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:reques
       const preview=progression(pack,st);
       preview.explore(level);
       const cards=preview.scope().cards;
-      const chosen=new Set();
-      const group=node(list,'fieldset','','format-grid');
-      node(group,'legend','Un ou plusieurs exercices');
-      const captions={words:['Quiz','writing'],recall:['De mémoire','questions'],
-        gap:['À trous','bridge'],full:['Phrase entière','meet']};
-      for(const [m,[label,art]] of Object.entries(captions)){
-        if(!authored && !allows(pack,cards,m))continue;
-        const choice=button(group,label,()=>{
-          if(chosen.has(m))chosen.delete(m);else chosen.add(m);
-          choice.setAttribute('aria-pressed',String(chosen.has(m)));
-          run.textContent=chosen.size?'Pratiquer · '+chosen.size:'Tout mélanger';
-          run.dataset.mode=chosen.size?'chosen':'mix';
-        },'format-card');
-        choice.dataset.mode=m;
-        choice.setAttribute('aria-pressed','false');
-        const icon=node(choice,'img','');
-        icon.alt='';
-        icon.src='assets/topics/'+art+'.webp';
-        choice.prepend(icon);
-      }
-      // A custom set is local to this round. A single choice uses the same
-      // route as before. Multiple choices use the in-lesson mix engine.
-      const run=button(list,'Tout mélanger',()=>launch(()=>{
-        const selected=[...chosen];
+      formatPicker(list,m=>authored || allows(pack,cards,m),selected=>launch(()=>{
         play(selected.length===1?selected[0]:'mix',
           {manual:true,level,selected:selected.length>1?selected:[]},'.lobby-modes');
-      }),'quiz-next run-formats');
-      run.dataset.mode='mix';
+      }));
       button(list,'Recommencer la leçon',()=>launch(()=>start('words')),'quiz-back lobby-learn');
       if(talks)button(list,'Choisir un dialogue',()=>launch(talks));
       // Authored and venue packs already have Mix. Their former extra button

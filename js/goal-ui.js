@@ -165,6 +165,7 @@ export function editGoal(st,save,render,settings=false,returnDay){
         <button type="button" class="plan-edit" hidden></button>
         <div class="goal-preview" aria-live="polite"><strong></strong><p></p></div>
         <p class="goal-note"></p>
+        <button class="level-report" type="button">Bilan par niveau · A1 à B1  ›</button>
         <button class="activity-history" type="button">Calendrier de pratique  ›</button>
       </div>
       <footer><small role="alert"></small><button type="submit" class="big go"></button></footer>
@@ -176,6 +177,11 @@ export function editGoal(st,save,render,settings=false,returnDay){
   const submit=get('[type=submit]'),alert=get('[role=alert]');
   const current=st.settings.learningGoal;
   const mode=current?.type || 'answers';
+  // Leave the draft underneath the assessment, including unsaved dates.
+  get('.level-report').onclick=async()=>{
+    const {openObjectives}=await import('./independent-ui.js');
+    if(dialog.open && !document.getElementById('objectives'))openObjectives(st);
+  };
   get('.activity-history').onclick=()=>showCalendar((mode==='trip'?current:st.settings.savedTrip)?.slots);
   let type=mode,agendaOnly=mode==='trip' && !settings;
   const values={answers:st.settings.goal,words:current?.count || 20};
