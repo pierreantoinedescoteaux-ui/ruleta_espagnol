@@ -4994,10 +4994,24 @@ def focused_repair(page,url):
     page.wait_for_selector('.recall .advance-pause')
     page.wait_for_selector('.recall .part-practice',state='detached',timeout=7000)
     assert '0 / 2' in page.inner_text('.recall h2')
-    assert 'Revoir mes erreurs' in page.inner_text('.recall .quiz-next')
+    # Both misses concern the same meaning. Offer that correction once
+    # without turning two failed attempts into two whole-expression debts.
+    progress=page.evaluate('JSON.parse(localStorage["ruleta.v1"])')
+    missed={key:r['errors'] for key,r in progress['wordReview'].items() if r['missed']}
+    assert missed=={'s0128':2},missed
+    assert [r['target'] for r in progress['repairs']]==['corredores']
+    assert 'Réessayer en contexte' in page.inner_text('.recall .quiz-next')
     page.click('.recall .quiz-next')
-    page.wait_for_selector('.recall form input')
-    assert '1 / 2' in page.inner_text('.recall .quiz-label')
+    retry=page.locator('.recall[aria-label="Phrases à compléter"]')
+    field=retry.locator('form input')
+    field.wait_for()
+    assert '1 / 1' in retry.locator('.quiz-label').inner_text()
+    assert 'en el grupo de ___' in retry.inner_text()
+    field.fill('corredores')
+    field.press('Enter')
+    assert 'Très bien' in retry.inner_text()
+    assert not page.evaluate('JSON.parse(localStorage["ruleta.v1"]).repairs')
+    assert '0 / 2' in page.inner_text('.recall[aria-label="Rappel de vocabulaire"] h2')
 
 def frequency_browse(page,url):
     page.goto(url)
