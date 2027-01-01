@@ -1,12 +1,12 @@
 #v-map, #course-gate {
-  --map-ink: var(--plum);
+  --map-ink: var(--ink);
   --mint: #087466;
   --gold: var(--sun);
-  --paper: var(--cream);
-  --slate: #695160;
+  --paper: var(--bg);
+  --slate: var(--mute);
   --edge: #dfded3;
   background: var(--paper);
-  color: var(--map-ink);
+  color: var(--ink);
 }
 #v-map {
   --mint: var(--teal-ink);
@@ -19,7 +19,7 @@
   color: var(--ink);
 }
 .atlas {
-  --paper: var(--cream);
+  --paper: var(--bg);
   background: linear-gradient(var(--bg) 6%, light-dark(#ffdfa1,#75324c) 33%, light-dark(#ffdcc1,#57304a) 68%, var(--bg));
   padding-bottom: 4%;
   padding-top: max(12px, env(safe-area-inset-top));
@@ -35,7 +35,7 @@
   min-height: 44px;
   font-size: 15px;
   background: var(--gold);
-  color: var(--map-ink);
+  color: var(--plum);
   font-weight: 800;
   text-decoration: none;
   border-radius: 24px;
@@ -88,7 +88,7 @@
   font-size: clamp(13px, 3.8vw, 19px);
   font-weight: 900;
   line-height: 1.15;
-  color: var(--map-ink);
+  color: var(--ink);
 }
 .city-stamp {
   width: 86%;
@@ -109,7 +109,7 @@
   font-weight:700;
   white-space:nowrap;
 }
-.city-label[aria-current] span { background: var(--gold); box-shadow: 0 3px var(--coral) }
+.city-label[aria-current] span { background: var(--gold); box-shadow: 0 3px var(--coral);color:var(--plum)}
 .city-label:active { transform: translateY(2px) }
 .city-label:focus-visible { border-radius: 22px; outline-color: var(--plum) }
 @media (prefers-reduced-motion:no-preference) {
@@ -138,7 +138,7 @@
 #map-tense {
   border-radius:14px;
   padding-inline:10px;
-  color:var(--mint);
+  color:light-dark(var(--mint),#80ead5);
   border:1px solid var(--line);
 }
 .map-unit { --banner: #ffc828 }
@@ -228,13 +228,13 @@
   --rim: var(--coral);
   width: 70px;
   height: 70px;
-  color: var(--map-ink);
+  color: var(--plum);
   border: 0;
   box-shadow: 0 5px var(--rim), 0 0 0 5px var(--paper), 0 0 0 8px #f8dc81;
 }
 .map-stop.play svg, .map-row:last-child .map-stop svg { width: 29px; height: 29px }
 .map-row:last-child .map-stop .map-dot { border-radius: 20px }
-.map-row:last-child .map-stop.play .map-dot { background: var(--banner); color: var(--map-ink); border-color: var(--map-ink); --rim: var(--map-ink) }
+.map-row:last-child .map-stop.play .map-dot { background: var(--banner); color: var(--plum); border-color: var(--plum); --rim: var(--plum) }
 .map-row:last-child .map-stop.pass .map-dot { background: #087466; color: white }
 .map-caption {
   position: absolute;
@@ -245,14 +245,13 @@
   line-height: 1.2;
 }
 .on-right .map-caption { left: 0; right: calc(100% - var(--x) + 54px); text-align: right }
-.map-caption small { color: var(--mint); font-size: 13px; font-weight: 800 }
+.map-caption small { color: light-dark(var(--mint),#80ead5); font-size: 13px; font-weight: 800 }
 .map-caption b { display: block; font-weight: 800; font-size: 17px; margin-top: 4px; text-wrap: balance }
 .map-caption b span { white-space: nowrap }
 .map-stop.open small { color: var(--slate) }
-.map-finish { margin: 0; text-align: center; font-weight: 800; color: var(--mint) }
+.map-finish { margin: 0; text-align: center; font-weight: 800; color: light-dark(var(--mint),#80ead5) }
 
 #course-gate {
-  color-scheme: light;
   border: 0;
   padding: 0;
   width: min(94vw, 465px);
@@ -262,7 +261,7 @@
   overscroll-behavior: contain;
 }
 #course-gate::backdrop { background: #38152ab8 }
-#course-gate header { background: var(--map-ink); color: white; padding: 18px 20px }
+#course-gate header { background: var(--plum); color: white; padding: 18px 20px }
 #course-gate h2 { font-size: 28px; margin: 5px 0 0 }
 #course-gate header button {
   float: right;
@@ -290,8 +289,8 @@
   min-height: 44px;
   border: 1px solid var(--edge);
   border-radius: 14px;
-  background: #fff;
-  color: var(--mint);
+  background: var(--card);
+  color: light-dark(var(--mint),#80ead5);
 }
 .gate-verbs button[aria-pressed=true] { background: var(--mint); color: #fff; border-color: transparent }
 #course-gate footer { padding: 10px 20px 16px }
@@ -317,8 +316,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font: 800 21px/1.3 "Baloo 2", system-ui, sans-serif;
-}
+  font: 800 21px/1.3 "Baloo 2", system-ui, sans-serif;color:var(--plum)}
 #course-gate footer svg { flex: none; width: 20px }
 @media (max-width: 360px) {
   .map-caption b { font-size: 15px }
@@ -326,7 +324,7 @@
   .gate-body, #course-gate footer, #course-gate header { padding-inline: 14px }
   .gate-verbs button { padding-inline: 3px; font-size: 14px }
 }
-.gate-body .gate-pattern{color:var(--mint);font-weight:800;margin-top:8px}
+.gate-body .gate-pattern{color:light-dark(var(--mint),#80ead5);font-weight:800;margin-top:8px}
 
 .map-row { position: relative }
 .map-book {
@@ -342,7 +340,7 @@
 /* Shared catalog trail */
 .route-tools, .route-swap, .path-extra summary, .map-key summary {
   display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px;
-  color:var(--mint); font-weight:800; font-size:15px; cursor:pointer;
+  color:light-dark(var(--mint),#80ead5); font-weight:800; font-size:15px; cursor:pointer;
 }
 .route-swap { text-decoration:none; text-align:center; padding:5px 10px }
 .route-tools { margin:16px 5%; flex-wrap:wrap }
@@ -351,7 +349,7 @@
   border:1px solid var(--line); border-radius:14px; min-height:44px; font:inherit; font-weight:800;
 }
 .unit-head { gap:8px; padding-inline:4% }
-.unit-head select { font-size:15px; min-width:0; width:min(48%,170px); background:var(--gold); color:var(--map-ink); border:none }
+.unit-head select { font-size:15px; min-width:0; width:min(48%,170px); background:var(--gold); color:var(--plum); border:none }
 .unit-head button { font-size:15px; min-width:55px }
 .map-key { margin:4px 6% 10px }
 .map-key p { margin:6px 0 12px; font-size:15px }
@@ -377,10 +375,10 @@
   background:var(--paper); box-shadow:0 3px var(--line) }
 .path-token img { width:100%;height:100%;object-fit:cover;border-radius:50% }
 .path-kind {display:block;color:var(--slate);font:800 13px/1.3 Nunito,sans-serif;margin-bottom:2px}
-.path-progress {display:block;color:var(--mint);font:800 14px/1.35 Nunito,sans-serif;margin-top:4px}
+.path-progress {display:block;color:light-dark(var(--mint),#80ead5);font:800 14px/1.35 Nunito,sans-serif;margin-top:4px}
 .path-progress progress {display:block;width:100%;height:6px;margin:4px 0;accent-color:var(--mint)}
 .path-label {flex:1;overflow-wrap:anywhere;text-wrap:balance}
-.path-arrow {font-size:28px; color:var(--mint)}
+.path-arrow {font-size:28px; color:light-dark(var(--mint),#80ead5)}
 .path-unit[data-medal="1"] { --metal:#eba16b }
 .path-unit[data-medal="2"] { --metal:#c4d8e6 }
 .path-unit[data-medal="3"] { --metal:#ffcb3d }

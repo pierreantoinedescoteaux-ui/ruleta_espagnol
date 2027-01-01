@@ -1,14 +1,14 @@
 button.verb-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-width: 44px; min-height: 44px; width: auto; padding: 8px 11px;
-  background: #fff9e9; color: var(--mulberry); border: 1px solid #dcc998;
+  background: light-dark(#fff9e9,var(--night-soft)); color: light-dark(var(--mulberry),#ffafc1); border: 1px solid #dcc998;
   border-radius: 14px; font: 800 15px/1.25 Nunito, system-ui, sans-serif;
   vertical-align: middle; text-align: center;
 }
 button.verb-button svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor }
 button.verb-button:disabled { opacity: .55; cursor: default }
 dialog.verb-sheet {
-  color-scheme: light; color: var(--plum); background: var(--cream);
+  color: var(--ink); background: var(--bg);
   width: min(94vw, 440px); max-width: none; max-height: 92dvh; margin: auto;
   border: 0; padding: 0; border-radius: 24px; box-shadow: 0 18px 48px #38152a4d;
   font: 500 16px/1.35 Nunito, system-ui, sans-serif;
@@ -33,34 +33,34 @@ section.verb-sheet { touch-action:pan-y pinch-zoom }
 .verb-sheet .verb-close:focus-visible { outline-color: #ffda67 }
 .verb-sheet section { padding: 12px clamp(10px, 4vw, 20px) 16px }
 .verb-nav { display: flex; align-items: center; justify-content: space-between; text-align: center; gap: 6px }
-.verb-nav b { font: 800 24px/1.15 "Baloo 2", Nunito, sans-serif; color: var(--mulberry) }
-.verb-nav span { display: block; color: #695160; font-size: 14px; font-weight: 700 }
+.verb-nav b { font: 800 24px/1.15 "Baloo 2", Nunito, sans-serif; color: light-dark(var(--mulberry),#ffafc1) }
+.verb-nav span { display: block; color: var(--mute); font-size: 14px; font-weight: 700 }
 .verb-sheet table {
-  width: 100%; margin: 14px 0 10px; border-spacing: 0; border: 1px solid #eadcbf;
-  background: #fffefa; border-radius: 15px; overflow: hidden; table-layout: fixed;
+  width: 100%; margin: 14px 0 10px; border-spacing: 0; border: 1px solid var(--line);
+  background: light-dark(#fffefa,var(--night-card)); border-radius: 15px; overflow: hidden; table-layout: fixed;
 }
 .verb-sheet th, .verb-sheet td { padding: 5px 10px; text-align: left; overflow-wrap: anywhere }
-.verb-sheet th { width: 43%; padding:0; color: #695160; font-size: 14px; font-weight: 700 }
+.verb-sheet th { width: 43%; padding:0; color: var(--mute); font-size: 14px; font-weight: 700 }
 .verb-sheet td { font-size: clamp(16px, 4.6vw, 20px); font-weight: 800 }
-.verb-sheet tr + tr > * { border-top: 1px solid #ede4cf }
-.verb-sheet tr[aria-current] { background: #fff0c1 }
-.verb-sheet tr[aria-current] th { box-shadow: inset 5px 0 #d08c00; font-weight: 800; color: var(--plum) }
-.verb-sheet .verb-ending, .verb-sheet .verb-auxiliary { color: var(--mulberry); border-bottom: 2px solid currentColor }
-.verb-sheet .verb-variant { color: #9c2142; border-bottom: 2px dashed currentColor }
+.verb-sheet tr + tr > * { border-top: 1px solid var(--line) }
+.verb-sheet tr[aria-current] { background: light-dark(#fff0c1,var(--night-amber)) }
+.verb-sheet tr[aria-current] th { box-shadow: inset 5px 0 #d08c00; font-weight: 800; color: var(--ink) }
+.verb-sheet .verb-ending, .verb-sheet .verb-auxiliary { color: light-dark(var(--mulberry),#ffafc1); border-bottom: 2px solid currentColor }
+.verb-sheet .verb-variant { color: light-dark(#9c2142,#ffafc1); border-bottom: 2px dashed currentColor }
 .verb-sheet .verb-key {
   display: flex; justify-content: center; gap: 6px 12px; flex-wrap: wrap;
   font-weight: 800; font-size: 13px;
 }
-.verb-sheet .verb-rule { margin-top: 10px; border-radius: 14px; background: #f2e7ca; padding: 8px 10px; font-size:14px; font-weight: 700 }
+.verb-sheet .verb-rule { margin-top: 10px; border-radius: 14px; background: light-dark(#f2e7ca,var(--night-soft)); padding: 8px 10px; font-size:14px; font-weight: 700 }
 .verb-sheet .verb-rule + table {margin-top:8px}
 .verb-reference {margin-bottom:8px;font-size:14px}
-.verb-reference summary {padding:11px 4px;min-height:44px;color:#00695c;font-weight:900;cursor:pointer}
+.verb-reference summary {padding:11px 4px;min-height:44px;color:var(--teal-ink);font-weight:900;cursor:pointer}
 .verb-reference summary:focus-visible {outline:3px solid var(--mulberry)}
 .verb-reference .verb-comparison {margin:8px 0;table-layout:auto}
 .verb-reference .verb-comparison :is(th,td) {padding:5px 2px;font-size:14px;width:auto;text-align:center}
 .verb-reference .verb-comparison tbody th {text-align:left;padding-left:5px}
 .verb-reference .verb-comparison .model-verbs {display:block;font-size:13px;font-weight:600}
-.verb-reference .verb-comparison .highlight {background:#fff0c1;color:#00695c}
+.verb-reference .verb-comparison .highlight {background:light-dark(#fff0c1,var(--night-amber));color:var(--teal-ink)}
 .verb-reference .verb-comparison tr {cursor:default}
 .verb-sheet tr { cursor:pointer }
 .verb-sheet .verb-person {
@@ -70,23 +70,23 @@ section.verb-sheet { touch-action:pan-y pinch-zoom }
 .verb-sheet .verb-person:focus-visible {outline-offset:-3px}
 .verb-sheet .verb-sample {
   display:flex; gap:8px; align-items:center; justify-content:space-between; padding:9px 12px;
-  margin-bottom:12px; border-radius:15px; color:#392039; background:#ffedc2;
+  margin-bottom:12px; border-radius:15px; color:var(--ink); background:light-dark(#ffedc2,var(--night-amber));
 }
 .verb-sample b {display:block; font-size:17px; line-height:1.25}
-.verb-sample span {display:block; color:#604252; font-size:15px; margin-top:3px}
+.verb-sample span {display:block; color:light-dark(#604252,#ecd9e6); font-size:15px; margin-top:3px}
 @media (max-width: 360px) {
   .verb-sheet td, .verb-sheet .verb-person {padding:5px 6px}
   .verb-sheet th { width: 40%; font-size: 13px }
 }
 .verb-nav .verb-family {
   display:inline-block; margin-top:5px; padding:4px 11px; border-radius:10px;
-  background:#c9f2df; color:#005a50; font:950 15px/1.2 Nunito,sans-serif;
+  background:light-dark(#c9f2df,var(--night-mint)); color:light-dark(#005a50,#80ead5); font:950 15px/1.2 Nunito,sans-serif;
 }
-.verb-family[data-pattern="Irrégulier"] {color:#941746; background:#ffdae1}
-.verb-family[data-pattern="Infinitif"] {color:var(--plum); background:#ffe5a6}
+.verb-family[data-pattern="Irrégulier"] {color:light-dark(#941746,#ffafc1); background:light-dark(#ffdae1,var(--night-rose))}
+.verb-family[data-pattern="Infinitif"] {color:var(--ink); background:light-dark(#ffe5a6,var(--night-amber))}
 .verb-sheet .verb-exchange {
   font-size:15px; line-height:1.35; margin-bottom:12px; padding:10px 12px;
-  background:#dbf4e9; border-radius:15px; color:#174c43;
+  background:light-dark(#dbf4e9,var(--night-mint)); border-radius:15px; color:light-dark(#174c43,#80ead5);
 }
 .verb-sheet .verb-exchange button {
   width:100%; height:auto; min-height:44px; margin-top:6px; border-radius:12px;

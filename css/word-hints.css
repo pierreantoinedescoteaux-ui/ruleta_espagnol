@@ -10,8 +10,8 @@ summary .word-hints, .lex-results summary .word-hints {
   margin-inline-start: .3em;
   vertical-align: middle;
   border-radius: .5em;
-  color: #00594e;
-  background: #c3efe4;
+  color: light-dark(#00594e,#80ead5);
+  background: light-dark(#c3efe4,var(--night-mint));
   font: 900 13px/1 Nunito, system-ui, sans-serif;
   text-transform: lowercase;
 }
@@ -27,8 +27,8 @@ summary .word-hints, .lex-results summary .word-hints {
 }
 .word-origin span[lang="es"] { font-size: inherit; font-weight: 850; }
 .word-origin mark {
-  color: #4a1b37;
-  background: #ffe091;
+  color: light-dark(#4a1b37,#ecd9e6);
+  background: light-dark(#ffe091,var(--night-amber));
   padding: 0 .18em;
   border-radius: .22em;
 }

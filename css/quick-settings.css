@@ -6,7 +6,7 @@ button.quick-gear, dialog header button.quick-gear, #quick-settings header butto
 button.quick-gear svg {width:24px; height:24px; pointer-events:none}
 #v-done > .quick-gear {
   position:absolute; top:max(12px,env(safe-area-inset-top)); right:14px;
-  z-index:3; color:var(--plum); background:var(--cream);
+  z-index:3; color:var(--ink); background:var(--bg);
 }
 dialog header:has(.quick-gear) {gap:6px; overflow-wrap:anywhere}
 dialog header:has(.quick-gear) > button:not(.quick-gear,.dialogue-find) {order:1; flex:none; width:44px}
@@ -55,19 +55,19 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 .prefs[hidden]{display:none}
 .pref-toggle,.mode-drawer > summary {
   display:flex; width:100%; border:0; padding:12px 16px; min-height:48px;
-  border-radius:16px; background:var(--cream); color:var(--plum);
+  border-radius:16px; background:var(--bg); color:var(--ink);
   font:800 19px/1.15 'Baloo 2',Nunito,sans-serif; align-items:center; justify-content:space-between;
   text-align:left; cursor:pointer; gap:8px; overflow-wrap:anywhere;
 }
-.pref-toggle::after,.mode-drawer > summary::after {content:'›';flex:none;font:900 23px/1 Nunito,sans-serif;color:#00685f}
+.pref-toggle::after,.mode-drawer > summary::after {content:'›';flex:none;font:900 23px/1 Nunito,sans-serif;color:light-dark(#00685f,#80ead5)}
 .pref-toggle[aria-expanded=true]::after,.mode-drawer[open] > summary::after {transform:rotate(90deg)}
 .mode-drawer,.mode-drawer .prefs {margin-top:10px}
 .prefs label {gap:8px}
 .prefs select {min-width:0;max-width:54%}
 .quick-body h3:has(.pref-toggle),#v-settings h3:has(.pref-toggle){margin:10px 0 4px}
-.quick-body .mode-drawer {--teal:#00685f;color:var(--plum)}
+.quick-body .mode-drawer {--teal:#00685f;color:var(--ink)}
 .mode-drawer .flow-options button{border:0;cursor:pointer}
-.flow-options button:not(.apply-modes){color:var(--plum)}
+.flow-options button:not(.apply-modes){color:var(--ink)}
 .flow-options .test-modes {grid-column:1/-1;justify-content:center}
 #pass-length {display:block;font-size:14px;font-weight:600;opacity:.8}
 
@@ -102,26 +102,26 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 .offline-body p {margin:0 0 10px}
 .offline-body .sub {margin:12px 0 0;text-align:left}
 #offline-kit button {width:100%;margin:4px 0 8px;color:var(--plum);background:var(--sun);border:none}
-#offline-kit #offline-action.verify {background:#cef2e5;color:#004f46}
+#offline-kit #offline-action.verify {background:light-dark(#cef2e5,var(--night-mint));color:light-dark(#004f46,#80ead5)}
 #offline-kit [hidden] {display:none}
 #offline-install {margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
 #offline-install strong {display:block;margin-bottom:4px}
-#save-warning,#startup-error {width:min(90vw,360px);border:0;border-radius:20px;background:#fff8e9;color:#392039;padding:22px;line-height:1.45}
+#save-warning,#startup-error {width:min(90vw,360px);border:0;border-radius:20px;background:light-dark(#fff8e9,var(--night-soft));color:var(--ink);padding:22px;line-height:1.45}
 #save-warning::backdrop,#startup-error::backdrop {background:#281724aa}
-#save-warning button,#startup-error button {width:100%;margin-top:6px;min-height:44px;color:#392039;background:#f3e6db;border:0}
-#save-warning #save-download,#startup-error button {background:#ffce45}
+#save-warning button,#startup-error button {width:100%;margin-top:6px;min-height:44px;color:var(--ink);background:light-dark(#f3e6db,var(--night-soft));border:0}
+#save-warning #save-download,#startup-error button {background:#ffce45;color:var(--plum)}
 #save-alert {position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;z-index:2000;min-height:44px;background:#922148;color:white;border:0;font-weight:800}
 #save-warning [hidden],#save-alert[hidden] {display:none}
 #device-speech {margin:12px 0 16px;overflow-wrap:anywhere}
-#device-speech .speech-card {margin:10px 0;padding:13px 14px;border-radius:16px;background:#e4f5ef;color:#164c48}
-#device-speech .speech-card + .speech-card {background:#f1e9fe;color:#392039}
+#device-speech .speech-card {margin:10px 0;padding:13px 14px;border-radius:16px;background:light-dark(#e4f5ef,var(--night-mint));color:light-dark(#164c48,#80ead5)}
+#device-speech .speech-card + .speech-card {background:light-dark(#f1e9fe,var(--night-lilac));color:var(--ink)}
 #device-speech strong,#device-speech label {font:800 18px/1.2 'Baloo 2',Nunito,sans-serif}
-#device-speech select,#device-speech input {display:block;width:100%;min-height:44px;font:700 16px Nunito,sans-serif;padding:8px 10px;margin-top:8px;color:#392039;background:white;border:1px solid #cebfd8;border-radius:12px}
+#device-speech select,#device-speech input {display:block;width:100%;min-height:44px;font:700 16px Nunito,sans-serif;padding:8px 10px;margin-top:8px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px}
 #device-speech p {margin:6px 0 0;font-size:15px}
 #device-speech p:empty {display:none}
-#offline-kit #device-speech button {margin:10px 0 0;background:white;color:#392039;min-height:44px;height:auto;white-space:normal}
-#keyboard-test {margin-top:12px;padding-top:12px;border-top:1px solid #cebfd8}
-#device-speech #keyboard-setup {padding:10px;border-radius:10px;background:#ffffffa6}
+#offline-kit #device-speech button {margin:10px 0 0;background:var(--card);color:var(--ink);min-height:44px;height:auto;white-space:normal}
+#keyboard-test {margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#device-speech #keyboard-setup {padding:10px;border-radius:10px;background:light-dark(#ffffffa6,var(--night-soft))}
 #offline-kit #offline-action {white-space:normal;min-height:48px;height:auto;padding:12px;line-height:1.2}
 #offline-plan {font-size:15px;font-weight:800;color:var(--teal-ink)}
 #offline-plan:empty {display:none}

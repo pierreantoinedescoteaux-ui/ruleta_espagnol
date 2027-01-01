@@ -1,7 +1,7 @@
 /* Two independent paths with a single place to search. */
 #v-search form label {
   display:flex; align-items:center; gap:11px; min-height:48px;
-  color:#695160; background:white; border:2px solid #f6e9db; border-radius:16px;
+  color:var(--mute); background:var(--card); border:2px solid var(--line); border-radius:16px;
   text-decoration:none; font-weight:700; font-size:clamp(14px,3.9vw,17px); padding:0 14px;
 }
 #app-search svg, #v-search label svg {width:24px;height:24px;flex:none}
@@ -18,7 +18,7 @@
 #v-home .boarding .track{margin:7px 0 4px}
 #v-home #distance,#place-distance {margin:0;font-weight:700;line-height:1.45;font-size:14px}
 #v-home #btn-course,#quick-place{min-height:44px;margin:8px 0 2px;font:800 19px/1.1 "Baloo 2",sans-serif;padding:7px}
-#quick-place{background:#fffbec;box-shadow:0 4px #ed99af;color:#8a1541}
+#quick-place{background:light-dark(#fffbec,var(--night-soft));box-shadow:0 4px #ed99af;color:light-dark(#8a1541,#ffafc1)}
 #v-home #world {height:clamp(199px,29svh,320px)}
 #v-home .quick{margin-top:16px}
 #v-home .quick button {font-size:14px}
@@ -60,11 +60,11 @@
 .find-result {display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);padding:11px 12px 11px 0;
   min-height:68px;border:0;border-bottom:1px solid var(--line);background:none;scroll-margin-top:95px}
 .find-result:hover {background:#ffcb4220}
-.find-result span:first-child {display:grid;place-items:center;width:48px;height:48px;flex:none;color:var(--plum);background:#ffdfce;border-radius:15px;--symbol-fill:#ffbaa0}
+.find-result span:first-child {display:grid;place-items:center;width:48px;height:48px;flex:none;color:var(--ink);background:light-dark(#ffdfce,var(--night-amber));border-radius:15px;--symbol-fill:#ffbaa0}
 .find-result svg {width:30px;height:30px}
-.find-result:is([data-kind=venue],[data-kind=mode]) span:first-child {background:#ffd6e6;--symbol-fill:#ff6a94}
-.find-result:is([data-kind=section],[data-kind=topic],[data-kind=collection]) span:first-child {background:#bdf3e5;--symbol-fill:#45c6ac}
-.find-result:is([data-kind=drill],[data-kind=verb],[data-kind=unit]) span:first-child {background:#ffebac;--symbol-fill:var(--sun)}
+.find-result:is([data-kind=venue],[data-kind=mode]) span:first-child {background:light-dark(#ffd6e6,var(--night-rose));--symbol-fill:#ff6a94}
+.find-result:is([data-kind=section],[data-kind=topic],[data-kind=collection]) span:first-child {background:light-dark(#bdf3e5,var(--night-mint));--symbol-fill:#45c6ac}
+.find-result:is([data-kind=drill],[data-kind=verb],[data-kind=unit]) span:first-child {background:light-dark(#ffebac,var(--night-amber));--symbol-fill:var(--sun)}
 .find-result b {display:block;font:800 20px/1.12 "Baloo 2",sans-serif;overflow-wrap:anywhere}
 .find-result small {display:block;line-height:1.3;font:650 14px/1.35 Nunito,sans-serif;color:var(--mute)}
 .find-result span:last-child {margin-left:auto;font:700 22px/1 system-ui}

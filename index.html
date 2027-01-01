@@ -5,8 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ruleta · conjugaison espagnole</title>
 <meta name="claude:search" content="A gamified Spanish verb conjugation trainer with a Colombian theme. You spin three reels for a verb, a tense and a subject, say or type the conjugation, reveal the answer with a rule and an example sentence, then grade yourself. Spaced repetition brings back mistakes, with XP, combo multipliers, streaks and salsa sounds. Similar to Duolingo-style drills.">
-<meta name="theme-color" content="#281724" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fff8e9">
+<script>
+  // Apply this device's preference before first paint, even when launching offline.
+  (() => {
+    const key = 'ruleta.appearance';
+    const root = document.documentElement;
+    const bar = document.querySelector('meta[name="theme-color"]');
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    function apply(value) {
+      if (value === 'dark' || value === 'light') root.dataset.theme = value;
+      else delete root.dataset.theme;
+      const mode = root.dataset.theme || 'system';
+      bar.content = (mode === 'system' ? system.matches : mode === 'dark') ? '#281724' : '#fff8e9';
+      const option = document.querySelector('#appearance input[value="' + mode + '"]');
+      if (option) option.checked = true;
+    }
+    function restore() {
+      let value;
+      try { value = localStorage.getItem(key); } catch {}
+      apply(value);
+    }
+    restore();
+    system.addEventListener('change', () => apply(root.dataset.theme));
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) restore();
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      apply(root.dataset.theme);
+      document.getElementById('appearance').addEventListener('change', event => {
+        const value = event.target.value;
+        apply(value);
+        try {
+          if (value === 'system') localStorage.removeItem(key);
+          else localStorage.setItem(key, value);
+        } catch {} // Keep the choice for this page when storage is unavailable.
+      });
+    });
+  })();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -559,6 +597,14 @@
       <p class="sub"><a href="assets/sounds/cheers/CREDITS.txt" target="_blank" rel="noopener">Crédits des voix</a></p>
     </div>
     <h3 class="settings-label">Application</h3>
+    <fieldset id="appearance">
+      <legend>Apparence</legend>
+      <div>
+        <label><input type="radio" name="appearance" value="system" checked>Système</label>
+        <label><input type="radio" name="appearance" value="light">Clair</label>
+        <label><input type="radio" name="appearance" value="dark">Sombre</label>
+      </div>
+    </fieldset>
     <details id="offline-kit">
       <summary>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

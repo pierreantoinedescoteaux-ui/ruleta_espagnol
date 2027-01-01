@@ -1,42 +1,42 @@
 .correction {
   overflow-wrap:anywhere;
-  color:var(--plum);
+  color:var(--ink);
   line-height:1.35;
 }
 .correction .target {display:block; margin-top:6px; font:800 22px/1.2 "Baloo 2",sans-serif}
 .correction-attempt {margin-top:6px}
 .correction mark {
-  color:inherit; background:#ffc4cf; border-radius:4px;
+  color:inherit; background:light-dark(#ffc4cf,var(--night-rose)); border-radius:4px;
   text-decoration:underline solid #b82450 2px;
   text-underline-offset:.12em;
 }
 .correction .correction-attempt mark {text-decoration-line:line-through}
 /* Separate the learner's crossed-out word from the replacement in every exercise. */
 .correction[data-status="wrong"] .target mark {
-  background:#baf1df;color:#004a43;text-decoration-color:#007963;
+  background:light-dark(#baf1df,var(--night-mint));color:light-dark(#004a43,#80ead5);text-decoration-color:#007963;
 }
 .correction .correction-attempt + .target {margin-top:4px}
 .correction .recall-tip {border-left:3px solid #007963;padding-left:10px;line-height:1.4}
-.correction[data-status="close"] > b {color:#794303}
+.correction[data-status="close"] > b {color:light-dark(#794303,#ffdc88)}
 .correction[data-status="close"] mark {
-  background:#ffd367; text-decoration-color:#a55600; color:#512b00;
+  background:#ffd367; text-decoration-color:#a55600; color:light-dark(#512b00,#ffdc88);
 }
-.correction[data-status="wrong"] > b {color:#8f193a}
-.quiz-panel:has(.correction[data-status="close"]) {background:#fff0c4}
-.quiz-panel:has(.correction[data-status="wrong"]) {background:#ffeaef}
+.correction[data-status="wrong"] > b {color:light-dark(#8f193a,#ffafc1)}
+.quiz-panel:has(.correction[data-status="close"]) {background:light-dark(#fff0c4,var(--night-amber))}
+.quiz-panel:has(.correction[data-status="wrong"]) {background:light-dark(#ffeaef,var(--night-rose))}
 
 .correction[data-accepted] {
   padding:10px 14px;
   border-radius:14px;
-  background:#fff0c4;
+  background:light-dark(#fff0c4,var(--night-amber));
 }
-.quiz-panel.revise:has(.correction[data-accepted]) {background:#fff0c4}
+.quiz-panel.revise:has(.correction[data-accepted]) {background:light-dark(#fff0c4,var(--night-amber))}
 .quiz-panel .correction[data-accepted] {padding:0}
 
 .answer-parts {display:grid;gap:6px;margin:10px 0;text-align:left}
 .answer-parts label {display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
 .answer-parts span {padding:3px 6px;border-radius:5px;overflow-wrap:anywhere;font-weight:700}
 .answer-parts [data-review="meaning"] span,
-.answer-parts [data-review="error"] span {background:#ffc4cf;color:#7c1233}
-.answer-parts [data-review="slip"] span {background:#ffd367;color:#512b00}
-.answer-parts select {min-height:44px;flex:1 0 8.8em;max-width:100%;border-radius:10px;padding:4px;color:var(--plum);font:inherit;background:#fff}
+.answer-parts [data-review="error"] span {background:light-dark(#ffc4cf,var(--night-rose));color:light-dark(#7c1233,#ffafc1)}
+.answer-parts [data-review="slip"] span {background:#ffd367;color:light-dark(#512b00,#ffdc88)}
+.answer-parts select {min-height:44px;flex:1 0 8.8em;max-width:100%;border-radius:10px;padding:4px;color:var(--ink);font:inherit;background:var(--card)}

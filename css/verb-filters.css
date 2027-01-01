@@ -3,7 +3,7 @@ button.verb-select {
 }
 button.verb-select::after {content:'⌄';padding-left:5px;font-size:.9em}
 .contexts .ctx-top .verb-select {
-  background:#f4ead5;padding:5px 9px;font:800 clamp(13px,3.8vw,16px) Nunito,sans-serif;
+  background:light-dark(#f4ead5,var(--night-soft));padding:5px 9px;font:800 clamp(13px,3.8vw,16px) Nunito,sans-serif;
 }
 .contexts .verb-select[data-for=set-pick] {max-width:calc(100% - 60px)}
 .flow-settings .prefs .verb-select {
@@ -25,14 +25,14 @@ button.verb-select::after {content:'⌄';padding-left:5px;font-size:.9em}
   margin:0;
   padding:5px 3px;
   font:800 14px/1.2 Nunito,system-ui,sans-serif;
-  color:var(--plum);
-  background:var(--cream);
+  color:var(--ink);
+  background:var(--bg);
   border:1px solid #bea99b;
   border-radius:12px;
 }
 :is(#v-lexicon,.topic-hub) .verb-filters .verb-select[data-active=true] {
   border-color:var(--plum);
-  background:#ffe197;
+  background:light-dark(#ffe197,var(--night-amber));
 }
 button.verb-select:focus-visible {
   outline:3px solid var(--mulberry);
@@ -43,7 +43,7 @@ button.verb-select:focus-visible {
   :is(#v-lexicon,.topic-hub) .verb-filters .verb-select { font-size:12px; padding-inline:1px; appearance:none; text-align:center }
 }
 dialog.verb-choice {
-  color:var(--plum);background:var(--cream);border:0;border-radius:22px;
+  color:var(--ink);background:var(--bg);border:0;border-radius:22px;
   width:min(92vw,380px);max-height:85svh;padding:17px;overscroll-behavior:contain;
 }
 dialog.verb-choice::backdrop {background:#38152abb}
@@ -51,30 +51,30 @@ dialog.verb-choice h2 {font-size:22px;margin:0 0 10px}
 dialog.verb-choice div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 dialog.verb-choice .verb-options {max-height:53svh;overflow:auto;margin:0 0 14px;padding:4px}
 dialog.verb-choice button {
-  border:1px solid #d8c7bb;border-radius:12px;
-  color:var(--plum);background:white;
+  border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);background:var(--card);
   padding:7px 5px;min-height:44px;font-weight:800;font-size:15px;
 }
 dialog.verb-choice label {
   display:flex;align-items:center;gap:7px;overflow-wrap:anywhere;cursor:pointer;
   min-height:46px;padding:7px 9px;font-size:15px;font-weight:800;line-height:1.2;
-  background:white;border:1px solid #d8c7bb;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
 }
 dialog.verb-choice input {appearance:auto;width:19px;height:19px;flex:none;margin:0;accent-color:#00695c}
-dialog.verb-choice label:has(:checked) {background:#ccf4e6;color:#074a4b;border-color:#198274}
+dialog.verb-choice label:has(:checked) {background:light-dark(#ccf4e6,var(--night-mint));color:light-dark(#074a4b,#80ead5);border-color:#198274}
 dialog.verb-choice label:has(:focus-visible) {outline:3px solid var(--mulberry);outline-offset:1px}
 dialog.verb-choice :is(button:disabled,label:has(:disabled)) {opacity:.55;cursor:default}
-dialog.verb-choice div:last-child button:last-child {background:var(--sun);border-color:#e6ad22}
+dialog.verb-choice div:last-child button:last-child {background:var(--sun);border-color:#e6ad22;color:var(--plum)}
 dialog.verb-choice button.cancel {float:right;min-width:44px;margin-left:4px;font-size:21px}
 dialog.verb-choice h2 {min-height:44px;display:flex;align-items:center;line-height:1.1}
 .prefs button.verb-select[data-for=verb-pool] {max-width:56%;font-size:16px;padding:5px 9px;color:var(--teal-ink);background:transparent;border:none;overflow-wrap:anywhere}
 
 /* Exclusion is a labelled state, distinct from a native mixed-value group. */
 dialog.verb-choice .filter-key {margin:0 0 10px;color:var(--ink);font:800 14px/1.25 Nunito,sans-serif}
-dialog.verb-choice label:has([data-state=exclude]) {background:#ffe3e4;color:#8c1732;border-color:#c52843}
+dialog.verb-choice label:has([data-state=exclude]) {background:light-dark(#ffe3e4,var(--night-rose));color:light-dark(#8c1732,#ffafc1);border-color:#c52843}
 dialog.verb-choice input[data-state=exclude] {
   appearance:none;display:grid;place-items:center;cursor:pointer;
-  border:2px solid #b72142;color:#b72142;border-radius:4px;background:white;
+  border:2px solid #b72142;color:light-dark(#b72142,#ffafc1);border-radius:4px;background:var(--card);
 }
 dialog.verb-choice input[data-state=exclude]::before {content:'×';font:bold 19px/13px sans-serif}
 dialog.verb-choice .filter-key + .verb-options {max-height:min(49svh,calc(85dvh - 197px))}
@@ -85,10 +85,10 @@ dialog.verb-choice.choice-search[open] {
 }
 .verb-choice.choice-search .cancel {grid-column:2;grid-row:1}
 .verb-choice.choice-search h2 {grid-column:1;grid-row:1}
-.verb-choice.choice-search .filter-key {grid-column:1/-1;grid-row:2;color:var(--plum)}
+.verb-choice.choice-search .filter-key {grid-column:1/-1;grid-row:2;color:var(--ink)}
 dialog.verb-choice.choice-search input[type=search] {
   grid-column:1/-1;grid-row:3;width:100%;height:44px;min-width:0;padding:7px 12px;
-  font:700 16px Nunito,sans-serif;color:var(--plum);background:white;
+  font:700 16px Nunito,sans-serif;color:var(--ink);background:var(--card);
   border:1px solid #bba393;border-radius:12px;box-sizing:border-box;margin-bottom:6px
 }
 .verb-choice.choice-search :is(.verb-options,[role=status]) {grid-column:1/-1;grid-row:4}
@@ -97,7 +97,7 @@ dialog.verb-choice.choice-search .verb-options{max-height:none;align-content:sta
 .verb-choice.choice-search div:last-child {grid-column:1/-1;grid-row:5}
 dialog.verb-choice.choice-search label[hidden]{display:none}
 :is(#v-lexicon,.topic-hub,.my-words,.tier-book,#word-lookup) button.verb-select[data-excluding=true] {
-  background:#ffe3e4;color:#8c1732;border:1px solid #c52843
+  background:light-dark(#ffe3e4,var(--night-rose));color:light-dark(#8c1732,#ffafc1);border:1px solid #c52843
 }
 :is(.tier-book,.topic-hub,.my-words).lex-quiz[open] {display:flex;flex-direction:column;overflow:hidden}
 :is(.tier-book,.topic-hub,.my-words).lex-quiz[open]>.quiz-body {overflow:auto;overscroll-behavior:contain;min-height:0;scroll-padding-top:126px}
@@ -105,17 +105,17 @@ dialog.verb-choice.choice-search label[hidden]{display:none}
 :is(.tier-book,.topic-hub,.my-words,#v-lexicon,#word-lookup) .frequency-filter button.verb-select,
 .tier-book.free-book .tier-filters button.verb-select {
   display:block;width:100%;min-width:0;min-height:44px;padding:6px 8px;margin:0;border-radius:12px;
-  border:1px solid #bea99b;background:#fff;color:var(--plum);font:800 15px/1.2 Nunito,sans-serif;
+  border:1px solid #bea99b;background:var(--card);color:var(--ink);font:800 15px/1.2 Nunito,sans-serif;
 }
 .tier-book.free-book .tier-filters button.verb-select[hidden] {display:none}
 :is(.tier-book,.topic-hub,.my-words,#v-lexicon,#word-lookup) .frequency-filter button.verb-select[data-active=true],
-.tier-book.free-book .tier-filters button.verb-select[data-active=true] {background:#ffe197;border-color:var(--plum)}
+.tier-book.free-book .tier-filters button.verb-select[data-active=true] {background:light-dark(#ffe197,var(--night-amber));border-color:var(--plum)}
 :is(.tier-book,.topic-hub,.my-words,#v-lexicon,#word-lookup) :is(.frequency-filter,.tier-filters,.verb-filters) button.verb-select[data-excluding=true] {
-  background:#ffe3e4;color:#8c1732;border-color:#c52843
+  background:light-dark(#ffe3e4,var(--night-rose));color:light-dark(#8c1732,#ffafc1);border-color:#c52843
 }
 :is(.tier-book,.topic-hub) .frequency-filter {margin:0;min-width:0;grid-column:auto}
 .tier-book .tier-filters,.topic-hub .topic-filters,.my-words .words-tools {
-  position:sticky;top:0;z-index:3;background:var(--cream);padding:4px 0 9px;
+  position:sticky;top:0;z-index:3;background:var(--bg);padding:4px 0 9px;
   box-shadow:0 2px 0 #4a193219;
 }
 .topic-hub .topic-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}

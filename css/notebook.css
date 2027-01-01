@@ -1,8 +1,6 @@
 .notebook-editor {
-  --ink: var(--plum);
-  --muted: #695160;
-  --page: var(--cream);
-  color-scheme: light;
+  --muted: var(--mute);
+  --page: var(--bg);
   color: var(--ink);
   background: var(--page);
   width: min(94vw, 465px);
@@ -27,7 +25,7 @@
   justify-content: space-between;
   padding: 10px 12px 10px 19px;
   color: #fff;
-  background: var(--ink);
+  background: var(--plum);
 }
 .notebook-editor h2 { font-size: 26px; line-height: 1.14; margin: 0 }
 .notebook-editor button {
@@ -52,18 +50,18 @@
 }
 .notebook-paper > strong {
   display: block;
-  color: #00695c;
+  color: var(--teal-ink);
   font: 800 24px/1.25 "Baloo 2", Nunito, system-ui;
 }
 .notebook-modes {
-  background: #ffdfce;
+  background: light-dark(#ffdfce,var(--night-amber));
   padding: 4px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-radius: 17px;
 }
 .notebook-modes button[aria-pressed=true] {
-  background: white;
+  background: var(--card);
   box-shadow: 0 2px 5px #38152a26;
 }
 .notebook-editor label {
@@ -76,27 +74,27 @@
   display: block;
   appearance: auto;
   border-radius: 13px;
-  border: 1.5px solid #e3cfc6;
-  background: white;
-  color: var(--plum);
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
   margin-top: 4px;
   min-height: 46px;
   width: 100%;
   padding: 9px 11px;
   font: 700 16px/1.4 Nunito, system-ui, sans-serif;
 }
-.notebook-editor :is(input, textarea)::placeholder { color: #695160; opacity: 1; font-weight: 500 }
+.notebook-editor :is(input, textarea)::placeholder { color: var(--mute); opacity: 1; font-weight: 500 }
 .notebook-editor textarea { resize: vertical }
 .notebook-editor select { padding-inline: 7px }
 .notebook-editor :is(input, textarea, select):focus { outline: 2px solid #087467; outline-offset: 1px }
 .notebook-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 11px }
-.notebook-fields details { margin-top: 17px; border-top: 1px solid #e4dccb }
+.notebook-fields details { margin-top: 17px; border-top: 1px solid var(--line) }
 .notebook-fields summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 46px;
-  color: #00695c;
+  color: var(--teal-ink);
   list-style: none;
   font-weight: 900;
   cursor: pointer;
@@ -112,7 +110,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #00695c;
+  color: var(--teal-ink);
   font-size: 15px;
 }
 .notebook-dictionary { padding-bottom: 12px }
@@ -123,22 +121,22 @@
   display: grid;
   grid-template-columns: 1fr auto;
   text-align: left;
-  border: 1px solid #f6e9db;
+  border: 1px solid var(--line);
   padding: 10px 13px;
-  background: white;
+  background: var(--card);
   gap: 2px 8px;
 }
-.notebook-results b { font-size: 18px; font-weight: 900; color: #00695c }
-.notebook-results span { grid-column: 1/-1; font-weight: 600; color: var(--plum) }
+.notebook-results b { font-size: 18px; font-weight: 900; color: var(--teal-ink) }
+.notebook-results span { grid-column: 1/-1; font-weight: 600; color: var(--ink) }
 .notebook-results small { grid-area: 1 / 2; align-self: center; color: var(--muted) }
-.notebook-results button:active { background: #d6f4ef }
+.notebook-results button:active { background: light-dark(#d6f4ef,var(--night-mint)) }
 .notebook-editor footer { flex: none; padding: 8px 18px 18px }
-.notebook-editor [role=alert] { color: #9c1743; margin: 0 0 10px; font-weight: 800 }
+.notebook-editor [role=alert] { color: light-dark(#9c1743,#ffafc1); margin: 0 0 10px; font-weight: 800 }
 .notebook-editor [role=alert]:empty { display: none }
 .notebook-editor .notebook-save {
   display: block;
   background: var(--sun);
-  color: var(--ink);
+  color: var(--plum);
   box-shadow: 0 4px #df8b18;
   min-height: 50px;
   font: 800 20px "Baloo 2", Nunito, system-ui;
@@ -157,7 +155,7 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: var(--mulberry);
+  color: light-dark(var(--mulberry),#ffafc1);
   font-weight: 800;
   font-size: 14px;
   text-decoration: underline;
@@ -168,11 +166,11 @@
   padding: 10px 12px;
   border-radius: 14px;
   font-size: 15px;
-  background: #fff0c2;
+  background: light-dark(#fff0c2,var(--night-amber));
 }
 .notebook-match[data-exact=true], .notebook-results .notebook-badge[data-exact=true] {
-  color: #00584c;
-  background: #dbf5ec;
+  color: light-dark(#00584c,#80ead5);
+  background: light-dark(#dbf5ec,var(--night-mint));
 }
 .notebook-match > div { margin-top: 4px }
 .notebook-match button {
@@ -182,7 +180,7 @@
   color: inherit;
 }
 .notebook-results .notebook-badge {
-  background: #fff0c2;
+  background: light-dark(#fff0c2,var(--night-amber));
   border-radius: 8px;
   padding: 4px 8px;
   margin-top: 4px;
@@ -190,8 +188,8 @@
 }
 .notebook-editor .notebook-save:disabled {
   box-shadow: none;
-  background: #eddfd3;
-  color: #67545d;
+  background: light-dark(#eddfd3,var(--night-soft));
+  color: light-dark(#67545d,#ecd9e6);
   cursor: default;
 }
 
@@ -202,8 +200,8 @@
   margin-top: 10px;
 }
 .notebook-choices button {
-  background: #dbf5ec;
-  color: #00584c;
+  background: light-dark(#dbf5ec,var(--night-mint));
+  color: light-dark(#00584c,#80ead5);
   padding: 8px 12px;
   text-align: left;
 }
@@ -222,5 +220,5 @@
   overflow-wrap: anywhere;
 }
 .personal-draft { display: flex; gap: 6px; margin-bottom: 10px }
-#v-lexicon .personal-draft button { background: #ffdfce; min-width: 44px }
+#v-lexicon .personal-draft button { background: light-dark(#ffdfce,var(--night-amber)); min-width: 44px }
 #v-lexicon .personal-draft button:first-child { text-align: left; flex: 1 }

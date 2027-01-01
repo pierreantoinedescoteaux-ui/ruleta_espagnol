@@ -4,11 +4,11 @@
 .dialogue-prep h3 {margin:14px 0 7px}
 .dialogue-prep .prep-card {
   display:flex; align-items:center; gap:4px; margin-block:5px;
-  background:white; border-radius:14px; padding:7px 6px 7px 12px;
+  background:var(--card); border-radius:14px; padding:7px 6px 7px 12px;
 }
 .prep-card > div,.prep-card .prep-copy {flex:1; min-width:0; overflow-wrap:anywhere}
 .dialogue-prep .prep-card .prep-copy {
-  text-align:left; color:var(--plum); background:transparent; font-weight:600;
+  text-align:left; color:var(--ink); background:transparent; font-weight:600;
   padding:0; min-height:44px; line-height:1.25;
 }
 .dialogue-prep .prep-card button.place-word {width:44px; height:44px; padding:0}
@@ -16,68 +16,68 @@
 .prep-examples summary::before {content:'+'}
 .prep-examples[open] summary::before {content:'−'}
 .prep-card :is(b,small) {display:block}
-.prep-card b {color:var(--teal); font-size:17px}
+.prep-card b {color:var(--teal-ink); font-size:17px}
 .prep-card small {font-size:14px}
-.dialogue-prep .prep-card .verb-button {background:transparent; color:var(--teal); padding:0; min-width:44px}
-.prep-card mark {border-radius:4px; background:#ffe29c; color:var(--plum)}
+.dialogue-prep .prep-card .verb-button {background:transparent; color:var(--teal-ink); padding:0; min-width:44px}
+.prep-card mark {border-radius:4px; background:light-dark(#ffe29c,var(--night-amber)); color:var(--ink)}
 .dialogue-prep footer {
-  display:flex; gap:6px; position:sticky; bottom:0; background:var(--cream); padding-block:8px;
+  display:flex; gap:6px; position:sticky; bottom:0; background:var(--bg); padding-block:8px;
 }
 .dialogue-prep footer button {font-size:15px; padding:7px}
 .dialogue-prep footer .prep-finish {margin:0}
-.dialogue-prep .prep-practice {background:#cbf1e8; color:#00524b}
-.exchange {line-height:1.3; color:var(--plum)}
+.dialogue-prep .prep-practice {background:light-dark(#cbf1e8,var(--night-mint)); color:light-dark(#00524b,#80ead5)}
+.exchange {line-height:1.3; color:var(--ink)}
 .exchange-earlier summary {
   display:flex; align-items:center; min-height:44px; cursor:pointer; gap:8px;
-  font-size:14px; font-weight:800; color:var(--mulberry);
+  font-size:14px; font-weight:800; color:light-dark(var(--mulberry),#ffafc1);
 }
 .exchange-earlier summary::before {content:'+'}
 .exchange-earlier[open] summary::before {content:'−'}
-.exchange-earlier[open] {border-bottom:1px solid #e4d3c4; margin-bottom:8px}
+.exchange-earlier[open] {border-bottom:1px solid var(--line); margin-bottom:8px}
 .exchange-line {
   display:flex; align-items:center; gap:4px; padding:9px 8px 9px 14px;
-  border-radius:17px 17px 17px 4px; margin:0 6% 8px 0; background:#cbf1e8;
+  border-radius:17px 17px 17px 4px; margin:0 6% 8px 0; background:light-dark(#cbf1e8,var(--night-mint));
 }
-.exchange-mine {background:#ffe49e; border-radius:17px 17px 4px; margin:0 0 8px 6%}
+.exchange-mine {background:light-dark(#ffe49e,var(--night-amber)); border-radius:17px 17px 4px; margin:0 0 8px 6%}
 .exchange-words b {
   display:block; font-size:12px;
-  font-weight:800; color:var(--mulberry); margin-bottom:4px;
+  font-weight:800; color:light-dark(var(--mulberry),#ffafc1); margin-bottom:4px;
 }
 .exchange-words {flex:1; min-width:0; overflow-wrap:anywhere; text-wrap:pretty}
 .exchange-words span,.exchange-option span {display:block; font-size:17px; font-weight:850}
 .exchange-line small,.exchange-option small,.exchange-notice small {display:block; font-size:14px; font-weight:600; margin-top:3px}
 .lex-quiz .exchange-play {
   display:grid; place-items:center; padding:0; min-height:44px; width:44px; flex:none;
-  background:transparent; color:var(--plum); --symbol-fill:white;
+  background:transparent; color:var(--ink); --symbol-fill:white;
 }
 .exchange-heading {display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0}
 .free-round .exchange-goal {font-size:21px; margin:0; flex:1 1 155px; outline:0; text-wrap:pretty}
-.lex-quiz .exchange-grammar .verb-button {background:white; color:var(--teal); padding:8px; gap:6px; min-height:44px}
+.lex-quiz .exchange-grammar .verb-button {background:var(--card); color:var(--teal-ink); padding:8px; gap:6px; min-height:44px}
 .exchange-entry {display:flex; gap:6px}
 .exchange-input {
-  min-height:48px; width:100%; background:white; border:2px solid #cdb9ac; padding:8px 12px;
-  border-radius:14px; color:var(--plum); font:700 17px/1.25 Nunito,sans-serif;
+  min-height:48px; width:100%; background:var(--card); border:2px solid var(--line); padding:8px 12px;
+  border-radius:14px; color:var(--ink); font:700 17px/1.25 Nunito,sans-serif;
 }
 .lex-quiz .exchange-submit {background:var(--sun); color:var(--plum); padding:4px; width:48px; flex:none; font:900 24px/1 system-ui}
 .exchange-entry .exchange-input {min-width:0}
 .lex-quiz .exchange-submit.exchange-compare {width:auto;padding:6px 10px;font-size:15px}
 .lex-quiz .exchange-choices-toggle {
-  min-height:44px; color:var(--mulberry); background:transparent; font-size:15px; padding:6px 10px;
+  min-height:44px; color:light-dark(var(--mulberry),#ffafc1); background:transparent; font-size:15px; padding:6px 10px;
 }
-.lex-quiz .exchange-choices-toggle {width:100%; background:#f4e6d4}
+.lex-quiz .exchange-choices-toggle {width:100%; background:light-dark(#f4e6d4,var(--night-soft))}
 .exchange-mic .voice-input {margin:10px 0}
 .exchange-options,.exchange-intents,.exchange-farewells {display:grid; gap:7px; margin:9px 0}
 .lex-quiz .exchange-option {
-  background:white; border:1px solid #ddd1c7; text-align:left; color:var(--plum); padding:10px 12px;
+  background:var(--card); border:1px solid var(--line); text-align:left; color:var(--ink); padding:10px 12px;
 }
-.lex-quiz .exchange-option:disabled {color:#783645; background:#ffe4e4}
-.exchange-notice:not(:empty) {margin-top:10px; color:var(--mulberry); font-weight:800; font-size:15px}
+.lex-quiz .exchange-option:disabled {color:light-dark(#783645,#ffdc88); background:light-dark(#ffe4e4,var(--night-rose))}
+.exchange-notice:not(:empty) {margin-top:10px; color:light-dark(var(--mulberry),#ffafc1); font-weight:800; font-size:15px}
 @media(prefers-reduced-motion:no-preference) {
   .exchange-current .exchange-line {animation:response-in .2s ease-out}
 }
 .exchange-tools { display:grid; grid-template-columns:1fr 1fr 44px; gap:6px; margin:8px 0 }
-.lex-quiz .exchange-leave { background:#f4e6d4; color:var(--plum); min-height:44px; padding:0; font-size:22px }
-.lex-quiz .exchange-leave[aria-expanded=true] { background:var(--sun) }
+.lex-quiz .exchange-leave { background:light-dark(#f4e6d4,var(--night-soft)); color:var(--ink); min-height:44px; padding:0; font-size:22px }
+.lex-quiz .exchange-leave[aria-expanded=true] { background:var(--sun);color:var(--plum)}
 .lex-quiz .exchange-leave-next { margin-top:4px }
 .lex-quiz .exchange-unknown,
 .lex-quiz .exchange-notice button:not(.exchange-option) {
@@ -85,16 +85,16 @@
   font-size:15px;
   font-weight:800;
   min-height:44px;
-  color:var(--plum);
-  background:#f4e6d4;
+  color:var(--ink);
+  background:light-dark(#f4e6d4,var(--night-soft));
 }
 .lex-quiz .exchange-notice { display:flex; flex-wrap:wrap; gap:6px }
 .lex-quiz .exchange-notice > :is(span,b,small,div) { width:100% }
-.lex-quiz .exchange-notice .exchange-continue:not(.exchange-option) { background:var(--sun) }
-.exchange-reference { padding:10px 12px; background:white; color:var(--plum); border-radius:14px }
+.lex-quiz .exchange-notice .exchange-continue:not(.exchange-option) { background:var(--sun);color:var(--plum)}
+.exchange-reference { padding:10px 12px; background:var(--card); color:var(--ink); border-radius:14px }
 .exchange-reference [lang=es] { font-size:17px; font-weight:850 }
 .exchange-reference button { margin-top:6px }
-.exchange-correction { background:#fff0e9; border:1px solid #cf8697 }
+.exchange-correction { background:light-dark(#fff0e9,var(--night-soft)); border:1px solid #cf8697 }
 @media(max-width:380px) {
   .lex-quiz .exchange-tools button:not(.exchange-leave) { padding-inline:3px; font-size:14px }
 }
@@ -110,14 +110,14 @@
 .meeting-level {display:grid;gap:8px;font-size:16px;font-weight:700}
 .meeting-level select {
   min-height:48px;padding:8px 12px;border:2px solid var(--teal);border-radius:15px;
-  background:white;color:var(--plum);font:900 19px Nunito,sans-serif;
+  background:var(--card);color:var(--ink);font:900 19px Nunito,sans-serif;
 }
 .meeting-length {display:flex;gap:6px;margin:15px 0;padding:0;border:0;min-width:0}
 .meeting-length legend {font-weight:900;margin-bottom:6px}
 .meeting-length label {flex:1;position:relative;cursor:pointer}
 .meeting-length input {position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .meeting-length span {
-  display:grid;place-items:center;min-height:44px;background:#f4e6d4;
+  display:grid;place-items:center;min-height:44px;background:light-dark(#f4e6d4,var(--night-soft));
   border-radius:13px;font-size:18px;font-weight:900;
 }
 .meeting-length :checked + span {background:var(--teal);color:white}

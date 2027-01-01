@@ -1,29 +1,29 @@
 #repair-review, #word-review, #v-lexicon #lex-review, #v-lexicon .recall-launch {
   display:block;width:100%;padding:12px 10px;min-height:48px;
-  border:0;border-radius:14px;background:#b2f0e9;color:var(--plum);
+  border:0;border-radius:14px;background:light-dark(#b2f0e9,var(--night-mint));color:var(--ink);
   font:900 16px/1.35 Nunito,sans-serif;margin-top:12px;box-shadow:0 3px #57b6c1;
 }
 #v-lexicon #lex-review,#v-lexicon .recall-launch{margin-bottom:6px}
 .recall header{background:var(--mulberry)}
 .recall progress {display:block;width:100%;border:none;height:7px;accent-color:#bd174e}
-.recall progress::-webkit-progress-bar {background:#efe3cf}
+.recall progress::-webkit-progress-bar {background:light-dark(#efe3cf,var(--night-soft))}
 .recall progress::-webkit-progress-value{background:#bd174e}
-.recall input{width:100%;padding:12px;font:700 18px Nunito,sans-serif;border-radius:12px;color:var(--plum);background:white;border:2px solid #e3cfc6}
-.recall .recall-hint:not(:empty){margin:10px 0 0;font-weight:900;color:#a40e4a;letter-spacing:.06em}
+.recall input{width:100%;padding:12px;font:700 18px Nunito,sans-serif;border-radius:12px;color:var(--ink);background:var(--card);border:2px solid var(--line)}
+.recall .recall-hint:not(:empty){margin:10px 0 0;font-weight:900;color:light-dark(#a40e4a,#ffafc1);letter-spacing:.06em}
 .recall .recall-actions{display:flex;gap:8px;margin-top:12px}
-.recall .recall-actions button,.recall .quiz-panel button{background:white;color:var(--mulberry);border:1px solid #e3cfc6}
+.recall .recall-actions button,.recall .quiz-panel button{background:var(--card);color:light-dark(var(--mulberry),#ffafc1);border:1px solid var(--line)}
 .recall .recall-actions button{flex:1}
-.recall .recall-actions button:disabled{color:#695160;background:#f6e9db}
-.recall .quiz-panel .target{font:800 26px/1.2 "Baloo 2",sans-serif;color:var(--plum)}
-.recall .quiz-panel.revise{background:#ffe2c8}
+.recall .recall-actions button:disabled{color:var(--mute);background:light-dark(#f6e9db,var(--night-soft))}
+.recall .quiz-panel .target{font:800 26px/1.2 "Baloo 2",sans-serif;color:var(--ink)}
+.recall .quiz-panel.revise{background:light-dark(#ffe2c8,var(--night-amber))}
 .recall .recall-date,.recall .recall-tip {font-size:14px;font-weight:700}
 .recall .recall-date{text-align:center;margin:12px 0 0}
-.recall .recap{padding:8px 0;border-top:1px solid #e1d7c0;font-weight:700}
-.recall .quiz-panel .save-word[aria-pressed=true]{background:#ffe286}
-.recall .article-note {margin:-9px 0 14px;color:var(--plum);font-weight:700;font-size:15px}
+.recall .recap{padding:8px 0;border-top:1px solid var(--line);font-weight:700}
+.recall .quiz-panel .save-word[aria-pressed=true]{background:light-dark(#ffe286,var(--night-amber))}
+.recall .article-note {margin:-9px 0 14px;color:var(--ink);font-weight:700;font-size:15px}
 
 /* Keep recall and answer browsing separate across all three queues. */
-.recall .repair-meaning{margin:12px 0 4px;color:var(--teal);font:800 18px/1.25 Nunito,sans-serif}
+.recall .repair-meaning{margin:12px 0 4px;color:var(--teal-ink);font:800 18px/1.25 Nunito,sans-serif}
 .recall .repair-meaning + h2{margin:6px 0 18px}
 #review-empty{text-align:center;margin:10vh auto;max-width:320px}
 #review-empty h3{margin:6px 0 22px}
@@ -39,7 +39,7 @@
   background:none;border:0;display:flex;align-items:center;gap:10px;
   text-align:left;padding:14px 3px 14px 12px;width:calc(100% - 55px);
 }
-.review-play>img{width:clamp(42px,14vw,68px);height:auto;flex:none;background:var(--accent);border-radius:18px}
+.review-play>img{width:clamp(42px,14vw,68px);height:auto;flex:none;background:var(--accent);border-radius:18px;color:var(--plum)}
 .review-play>span:first-of-type{flex:1}
 .review-play b{font:800 20px/1.04 'Baloo 2',sans-serif;display:block}
 .review-play small{font:700 13px/1.24 Nunito,sans-serif;display:block;margin-top:4px;color:var(--mute)}
@@ -65,24 +65,24 @@
   .review-play img{border-radius:13px}
   .review-play svg{width:12px}
 }
-.lex-quiz .word-gap{margin:8px 0 12px;padding:10px 12px;border-radius:14px;background:#d7f2e9;font:800 19px/1.3 Nunito,sans-serif;color:var(--teal);overflow-wrap:anywhere}
+.lex-quiz .word-gap{margin:8px 0 12px;padding:10px 12px;border-radius:14px;background:light-dark(#d7f2e9,var(--night-mint));font:800 19px/1.3 Nunito,sans-serif;color:var(--teal-ink);overflow-wrap:anywhere}
 
 /* A short, ungraded try inside sentence or expression feedback. */
 form.part-practice {
   display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:12px;
-  border-radius:16px;background:#d9f5e8;color:#174c43;line-height:1.3
+  border-radius:16px;background:light-dark(#d9f5e8,var(--night-mint));color:light-dark(#174c43,#80ead5);line-height:1.3
 }
 form.part-practice label {width:100%;font-weight:900}
 form.part-practice input {display:block;width:100%;min-height:44px;padding:8px;margin-top:6px;border:1px solid #50816f;
-  border-radius:12px;background:white;color:var(--plum);font:700 17px/1.2 Nunito,sans-serif}
+  border-radius:12px;background:var(--card);color:var(--ink);font:700 17px/1.2 Nunito,sans-serif}
 form.part-practice button {width:auto;flex:1;min-height:44px;margin:0;padding:6px;border:0;border-radius:12px;
   background:#00695c;color:white;font:900 15px/1.2 Nunito,sans-serif}
-form.part-practice button[type=button] {background:#fff;color:#00695c}
+form.part-practice button[type=button] {background:var(--card);color:var(--teal-ink)}
 form.part-practice button:disabled {opacity:.65}
 form.part-practice p {width:100%;margin:0;overflow-wrap:anywhere;font-weight:800}
 form.part-practice p:empty {display:none}
 
-form.part-practice label strong{display:block;margin-top:6px;color:var(--plum);font-size:1.15em;overflow-wrap:anywhere}
+form.part-practice label strong{display:block;margin-top:6px;color:var(--ink);font-size:1.15em;overflow-wrap:anywhere}
 #linked-reviews{font:800 16px/1.3 Nunito,sans-serif;color:var(--teal-ink);margin:16px 0 0}
 #review-groups.linked-reviews{margin-top:10px}
 .linked-reviews :is(#weak-words,#weak-phrases) .review-count{display:none}

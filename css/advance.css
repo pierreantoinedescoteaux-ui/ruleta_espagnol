@@ -34,8 +34,8 @@ body button.advance-next + button.advance-pause {
   margin:12px 0 0 8px;
   border:1px solid #38152a40;
   border-radius:14px;
-  background:#fff8e8;
-  color:var(--plum,#38152a);
+  background:light-dark(#fff8e8,var(--night-soft));
+  color:var(--ink);
 }
 .advance-pause::before {
   content:"";
@@ -59,6 +59,6 @@ body #v-contexts button.advance-next + button.advance-pause {margin-block:10px 5
   position:sticky;
   bottom:0;
   z-index:1;
-  background:var(--cream);
+  background:var(--bg);
 }
 .goal-actions button[data-advance]:not(.advance-next) {width:100%}

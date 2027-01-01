@@ -44,8 +44,8 @@
   box-shadow:0 3px #831337;
 }
 :is(#mic,.voice-input) button[aria-pressed=true] svg {
-  background:white;
-  color:#b61948;
+  background:var(--card);
+  color:light-dark(#b61948,#ffafc1);
 }
 @keyframes mic-live {from{box-shadow:0 0 0 0 #fff9} to{box-shadow:0 0 0 7px #fff0}}
 @media(prefers-reduced-motion:no-preference) {

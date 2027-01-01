@@ -8,9 +8,9 @@
   flex:1;text-align:left;height:auto;
 }
 :is(#word-lookup,#quick-settings,#feedback-settings) .feedback-tools button[data-rating] {
-  width:48px;padding:0;font-size:22px;background:#cbf1e6;
+  width:48px;padding:0;font-size:22px;background:light-dark(#cbf1e6,var(--night-mint));
 }
-:is(#word-lookup,#quick-settings,#feedback-settings) .feedback-tools button[data-rating=down] {background:#ffdae0}
+:is(#word-lookup,#quick-settings,#feedback-settings) .feedback-tools button[data-rating=down] {background:light-dark(#ffdae0,var(--night-rose))}
 .feedback-count {color:var(--teal-ink);margin-left:4px}
 #word-lookup:has(input:not(:placeholder-shown)) .feedback-tools {display:none}
 .feedback-dialog {

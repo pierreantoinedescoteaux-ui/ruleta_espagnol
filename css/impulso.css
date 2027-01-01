@@ -19,7 +19,7 @@ dialog.round-summary {width:min(88vw,360px);max-height:90dvh}
   .round-stars span {animation:round-star .4s cubic-bezier(.17,.89,.43,1.55) backwards}
   @keyframes round-star {from{transform:scale(.2) rotate(-32deg);opacity:0}}
 }
-.choice-miss {font-weight:800; color:#94244a; margin-bottom:6px}
+.choice-miss {font-weight:800; color:light-dark(#94244a,#ffafc1); margin-bottom:6px}
 
 /* One compact result, with detail available on demand. */
 :is(.quiz-body,.sound-lab,.dialogue) .score-toggle, #v-done .score-toggle {
@@ -34,7 +34,7 @@ dialog.round-summary {width:min(88vw,360px);max-height:90dvh}
 .quiz-body .score-details .word-difficult, details .word-difficult {
   display:inline-grid; place-items:center; width:44px; height:44px; min-width:44px; min-height:44px;
   border:0; border-radius:50%; margin:4px 0 4px 6px; padding:0; box-shadow:none;
-  background:#ede0f9; color:#47253d; vertical-align:middle; touch-action:manipulation;
+  background:light-dark(#ede0f9,var(--night-lilac)); color:light-dark(#47253d,#ecd9e6); vertical-align:middle; touch-action:manipulation;
   -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
 }
 .score-details>div:has(.word-difficult) { position:relative; padding-right:52px; min-height:56px }
@@ -50,7 +50,7 @@ dialog.round-summary {width:min(88vw,360px);max-height:90dvh}
 }
 .other-actions {margin-top:8px}
 .other-actions summary {font-weight:800;cursor:pointer;min-height:44px;padding:12px 0}
-.topic-lobby .tier-tally {display:block;font-weight:800;margin:6px 0;text-align:center;color:#07645c}
+.topic-lobby .tier-tally {display:block;font-weight:800;margin:6px 0;text-align:center;color:light-dark(#07645c,#80ead5)}
 .medal-moment {display:flex;align-items:center;justify-content:center;gap:14px;font-weight:900;font-size:1.1rem;padding:10px 4px;text-align:left;--rim:#ee965a;--rim-edge:#934827}
 .medal-moment[data-medal="2"] {--rim:#ccdeef;--rim-edge:#546e89}
 .medal-moment[data-medal="3"] {--rim:#ffcd35;--rim-edge:#bf7100}
@@ -58,7 +58,7 @@ dialog.round-summary {width:min(88vw,360px);max-height:90dvh}
   flex:none; display:grid; place-items:center;width:72px;height:72px;border:5px solid var(--rim);
   background:radial-gradient(circle at 35% 25%,#fff9e5,var(--rim));
   border-radius:50%; box-shadow:0 0 0 2px var(--rim-edge),0 5px var(--rim-edge),inset 0 0 0 2px #fff9;
-  color:#391d34;overflow:hidden;
+  color:var(--ink);overflow:hidden;
 }
 .medal-moment img {width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:no-preference) {

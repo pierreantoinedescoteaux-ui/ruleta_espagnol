@@ -25,7 +25,7 @@
 .calendar-grid button small{color:var(--mute);font:800 12px/1.1 Nunito,sans-serif}
 .calendar-grid button[aria-current=date] b{text-decoration:underline;text-underline-offset:2px}
 .calendar-grid button.practised{box-shadow:inset 0 0 0 3px var(--teal-ink)}
-.calendar-grid button.won small,.star-key:before,#goal-open.day-won #goal-trip:before{color:#72400c;display:inline-grid;place-items:center;background:linear-gradient(140deg,#ffef89,#ffb01c);border-radius:50%;width:19px;height:19px;font-size:13px;border:1px solid #d59728;line-height:1;box-sizing:border-box}
+.calendar-grid button.won small,.star-key:before,#goal-open.day-won #goal-trip:before{color:light-dark(#72400c,#ffdc88);display:inline-grid;place-items:center;background:linear-gradient(140deg,#ffef89,#ffb01c);border-radius:50%;width:19px;height:19px;font-size:13px;border:1px solid #d59728;line-height:1;box-sizing:border-box}
 .calendar-grid button[aria-pressed=true]{background:var(--plum);color:var(--cream)}
 .calendar-grid button[aria-pressed=true] small:not(.won small){color:#ffe9cc}
 .calendar-grid button.practised[aria-pressed=true]{box-shadow:inset 0 0 0 3px #39c2ac}
@@ -39,8 +39,8 @@
 .calendar-detail h3:first-letter{text-transform:uppercase}
 .calendar-detail strong{display:block;color:var(--teal-ink);margin-top:12px;font-size:14px}
 .calendar-detail p{margin:4px 0;font-weight:700;font-size:14px}
-.day-prize{text-align:center;background:#ffedb3;border-radius:22px;padding:17px 10px;color:#432530}
-.day-prize b{display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#ffed86,#ffb01c);width:78px;height:78px;color:#8a4b11;font-size:45px;margin:5px auto 15px;box-shadow:inset 0 0 0 4px #ffde5b,0 5px #db8d26,0 6px 0 8px #ffdb73}
+.day-prize{text-align:center;background:light-dark(#ffedb3,var(--night-amber));border-radius:22px;padding:17px 10px;color:light-dark(#432530,#ecd9e6)}
+.day-prize b{display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#ffed86,#ffb01c);width:78px;height:78px;color:light-dark(#8a4b11,#ffdc88);font-size:45px;margin:5px auto 15px;box-shadow:inset 0 0 0 4px #ffde5b,0 5px #db8d26,0 6px 0 8px #ffdb73}
 .day-prize h3{font:800 25px/1.2 'Baloo 2',sans-serif}
 .day-prize p{font-size:15px;line-height:1.35}
 @media(prefers-reduced-motion:no-preference){
@@ -72,7 +72,7 @@
 .plan-row .plan-item .plan-state{display:flex;align-items:center;gap:4px;color:var(--teal-ink)}
 .plan-row .plan-state b{display:inline-grid;place-items:center;width:15px;height:15px;flex:none;font-size:15px;border-radius:50%}
 .plan-row[data-state=done] b{background:var(--teal-ink);color:var(--bg);font-size:12px}
-.plan-row[data-state=started] b{background:#ffdb75;color:#674003}
+.plan-row[data-state=started] b{background:light-dark(#ffdb75,var(--night-amber));color:light-dark(#674003,#ffdc88)}
 .plan-row[data-state=late] .plan-item :is(b,.plan-state){color:light-dark(#933658,#ffa3c5)}
 .plan-row[data-state=waiting] .plan-item :is(b,.plan-state){color:var(--mute)}
 .daily-editor .plan-row .plan-challenge,.plan-calendar .plan-row .plan-challenge{flex:none;min-width:48px;min-height:44px;padding:5px 9px;border:0;border-radius:13px;background:light-dark(#dcf3ec,#15453f);color:var(--teal-ink);font:900 14px/1.15 Nunito,sans-serif}

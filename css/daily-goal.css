@@ -2,8 +2,8 @@
 #goal-open .goal-top{align-items:center;gap:7px}
 #goal-open .goal-top>span:last-child,#goal-setting span{font-size:23px;line-height:1}
 #goal-open #goal-label{font-weight:900;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#goal-open .daily-fire{display:inline-flex;align-items:center;gap:2px;border-radius:18px;background:#ffe1af;padding:3px 8px 3px 5px}
-#goal-open #goal-fire{font-weight:900;color:#653322}
+#goal-open .daily-fire{display:inline-flex;align-items:center;gap:2px;border-radius:18px;background:light-dark(#ffe1af,var(--night-amber));padding:3px 8px 3px 5px}
+#goal-open #goal-fire{font-weight:900;color:light-dark(#653322,#ffdc88)}
 #goal-open .bar{display:block;background:var(--line)}
 #goal-open.met #goal-txt{color:var(--teal-ink)}
 #goal-open.met #goal-label::before{content:'✓ ';color:var(--teal-ink)}

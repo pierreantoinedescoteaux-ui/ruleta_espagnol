@@ -1,6 +1,6 @@
 @font-face {font-family:"Baloo 2";src:url(../vendor/baloo-2.woff2);font-weight:400 800;font-display:swap}
 @font-face {font-family:Nunito;src:url(../vendor/nunito.woff2);font-weight:200 1000;font-display:swap}
-:root {--paper:var(--cream)}
+:root {--paper:var(--bg)}
 #v-home,#v-town {max-width:540px;margin:auto;background:var(--bg);color:var(--ink);min-height:calc(100dvh - var(--nav-height))}
 #v-home .ticket,#v-town .ticket {margin-top:-24px;padding:14px 5% 25px;background:var(--bg);border-radius:28px 28px 0 0}
 .today {display:flex;align-items:center;justify-content:space-between;margin:0 3px 12px;font-size:13px;color:var(--mute);font-weight:800}
@@ -16,8 +16,8 @@
 #v-home #btn-course {background:var(--sun);box-shadow:0 4px #dd8114;color:var(--plum);margin:10px 0 2px;font-size:20px;min-height:44px;border-radius:14px}
 .paths,.quick,.streets {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .paths a,.streets a,.quick button {position:relative;text-decoration:none;color:inherit;border:0;font:900 15px Nunito,sans-serif;border-radius:19px;text-align:center}
-.paths a{background:#b4edec;box-shadow:0 4px #55a694;padding:0 2px 11px;color:var(--plum)}
-.paths a+a {background:#ffccbe;box-shadow:0 4px #ed8c82;color:#832744}
+.paths a{background:light-dark(#b4edec,var(--night-mint));box-shadow:0 4px #55a694;padding:0 2px 11px;color:var(--ink)}
+.paths a+a {background:light-dark(#ffccbe,var(--night-amber));box-shadow:0 4px #ed8c82;color:light-dark(#832744,#ffafc1)}
 .paths img {width:auto;height:clamp(60px,8.2svh,85px);display:block;margin:-3px auto 0;filter:drop-shadow(0 4px 4px #48265333)}
 .paths b,.streets b {display:block;font:800 23px/1.1 "Baloo 2",sans-serif}
 .paths span {font-size:13px;font-weight:800}
@@ -32,26 +32,26 @@
 #v-town p {margin:5px 0}
 .streets img {display:block;width:clamp(68px,20vw,100px);height:auto;margin:0 auto 2px}
 .streets a:active {transform:translateY(2px)}
-.streets a {color:var(--plum);padding:5px 6px 10px;font-size:13px;background:#ffd554;box-shadow:inset 0 -4px #38152a1a}
-.streets a:nth-child(2) {background:#abe8d8}
-.streets a:nth-child(3) {background:#ffbab4}
-.streets a:nth-child(4) {background:#dacdff}
-#drill {color-scheme:light;width:min(92%,445px);max-height:90svh;background:var(--cream);border:0;border-radius:24px;color:var(--plum);padding:21px}
+.streets a {color:var(--ink);padding:5px 6px 10px;font-size:13px;background:light-dark(#ffd554,var(--night-amber));box-shadow:inset 0 -4px #38152a1a}
+.streets a:nth-child(2) {background:light-dark(#abe8d8,var(--night-mint))}
+.streets a:nth-child(3) {background:light-dark(#ffbab4,var(--night-rose))}
+.streets a:nth-child(4) {background:light-dark(#dacdff,var(--night-lilac))}
+#drill {width:min(92%,445px);max-height:90svh;background:var(--bg);border:0;border-radius:24px;color:var(--ink);padding:21px}
 #drill::backdrop {background:#38152aa6}
-#drill small{line-height:38px;letter-spacing:.1em;font-weight:900;color:#a20d51}
+#drill small{line-height:38px;letter-spacing:.1em;font-weight:900;color:light-dark(#a20d51,#ffafc1)}
 #drill h2{margin:4px 0}
-#drill button:not(.go){background:white;border:1px solid #e3cfc6;padding:8px 11px;min-height:44px;font-weight:800;border-radius:14px}
+#drill button:not(.go){background:var(--card);border:1px solid var(--line);padding:8px 11px;min-height:44px;font-weight:800;border-radius:14px}
 #drill form button {float:right;min-width:44px}
 #drill .time-picks,#drill .families{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 #drill .families button{flex:1}
 #drill button[aria-pressed=true]{background:#00695c;color:white}
-#drill article{background:#f3ebda;border-radius:16px;padding:14px}
+#drill article{background:light-dark(#f3ebda,var(--night-soft));border-radius:16px;padding:14px}
 #drill article p{margin:4px 0}
 #drill summary{line-height:44px;font-weight:900;cursor:pointer}
 #drill .go {background:var(--sun);color:var(--plum)}
 #v-play .practice-tools{gap:4px;flex-wrap:wrap}
 #v-play .practice-tools button{margin:0;min-height:44px;min-width:44px}
-#v-play #r-tense.t-cond b{color:#983962}
+#v-play #r-tense.t-cond b{color:light-dark(#983962,#ffafc1)}
 #v-play #mission{background:#38152aeb}
 #v-done {padding:0 0 24px;display:block;max-width:540px;margin:auto;background:var(--plum)}
 #v-done .done{width:100%;margin:-15px auto 0;background:var(--plum)}
@@ -60,7 +60,7 @@
 #v-done .bigxp {font-size:46px;margin:4px 0 12px}
 .cheer {position:fixed;z-index:15;pointer-events:none;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%) rotate(-4deg);min-width:130px;width:max-content;padding:7px 20px;box-shadow:0 5px #8638113b;border-radius:30px 30px 30px 4px;text-align:center;color:var(--plum);background:var(--sun);border:3px solid white;animation:salto 1.24s both}
 .cheer[data-color="1"] {transform:translateX(-50%) rotate(4deg);background:#b01951;color:white}
-.cheer[data-color="2"] {background:#87ffed}
+.cheer[data-color="2"] {background:light-dark(#87ffed,var(--night-mint))}
 .cheer b,.cheer small {display:block;font:800 21px/1.05 'Baloo 2',sans-serif}
 .cheer small {font:800 14px Nunito,sans-serif}
 @keyframes salto {0%{opacity:0;scale:.8;translate:0 -16px}18%{opacity:1;scale:1.07;translate:0 0}65%{opacity:1;scale:1}100%{opacity:0;translate:0 -15px}}
@@ -73,13 +73,13 @@
 #v-home .quick button{font-weight:900}
 .cheer.streak{border-radius:25px 25px 5px 25px}
 .course-actions{display:flex;align-items:flex-end;gap:9px}
-#course-book{display:grid;place-items:center;flex:0 0 46px;min-height:44px;margin-bottom:2px;border-radius:14px;background:var(--cream);color:var(--plum);border:none;box-shadow:0 4px #e3cfc6}
+#course-book{display:grid;place-items:center;flex:0 0 46px;min-height:44px;margin-bottom:2px;border-radius:14px;background:var(--bg);color:var(--ink);border:none;box-shadow:0 4px var(--line)}
 #quick-place{display:flex;align-items:center;justify-content:center;min-height:46px;background:#ffd251;color:var(--plum);box-shadow:0 3px #e69b29;border-radius:15px;font-size:16px;font-weight:900;text-align:center;text-decoration:none;margin:16px auto 0;padding:6px}
 #v-home .quick{margin-top:12px}
 #v-home .paths{margin-top:16px}
 #v-home #world{height:clamp(242px,33svh,340px)}
 #answer-verb{margin:9px 0}
-#v-lexicon summary .verb-button{min-width:44px;flex-shrink:0;margin-left:auto;background:#f4ead5;border-radius:13px;color:var(--plum)}
+#v-lexicon summary .verb-button{min-width:44px;flex-shrink:0;margin-left:auto;background:light-dark(#f4ead5,var(--night-soft));border-radius:13px;color:var(--ink)}
 #v-lexicon .lex-results summary>span{min-width:0}
 
 /* Same poses as the Sprint finale. The sprite shares the toast's height
@@ -120,8 +120,8 @@
 @media (max-width:350px) {
   #v-play .practice-tools #btn-guide {font-size:14px}
   #v-play .practice-tools #btn-guide::before {display:none}
-  #v-play #btn-guide[aria-pressed=true] {color:#00695c;text-decoration:underline}
+  #v-play #btn-guide[aria-pressed=true] {color:var(--teal-ink);text-decoration:underline}
 }
-#help-note {display:block;color:#743156;font-weight:800;text-align:center;margin:6px 0}
+#help-note {display:block;color:light-dark(#743156,#ffafc1);font-weight:800;text-align:center;margin:6px 0}
 #help-note[hidden] {display:none}
 #v-play .grades button:disabled {opacity:.48}

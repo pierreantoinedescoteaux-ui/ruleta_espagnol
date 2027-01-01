@@ -59,7 +59,7 @@ dialog header:has(.lookup-open) > button.lookup-open {order:0}
 }
 #word-lookup .lookup-actions button:has(svg) {background:transparent; color:var(--teal-ink)}
 
-#word-lookup .lookup-actions button.word-known[aria-pressed=true]{background:#c1f1e2;color:#00685f}
+#word-lookup .lookup-actions button.word-known[aria-pressed=true]{background:light-dark(#c1f1e2,var(--night-mint));color:light-dark(#00685f,#80ead5)}
 
 #tabs button.lookup-open,dialog[open] button.corner-help,.view button.corner-help {
   display:grid;place-items:center;border:none;padding:0;border-radius:50%;
@@ -114,8 +114,8 @@ dialog[open] .practice-header > :is(strong,h2,h1) {
 .lookup-hint {font-weight:700;line-height:1.4;margin:5px 0 14px}
 #word-lookup .lookup-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px;padding:0 14px 8px}
 #word-lookup .lookup-filters .frequency-filter{grid-column:auto;margin:0}
-#word-lookup .lookup-filters button.verb-select{display:block;width:100%;border-radius:12px;font:800 14px/1.2 Nunito,sans-serif;background:white;border:1px solid var(--line);padding:4px 6px}
-#word-lookup .lookup-filters button.verb-select[data-active=true]{background:#ffe197}
-#word-lookup .lookup-filters button.verb-select[data-excluding=true]{background:#ffe3e4;color:#8c1732}
+#word-lookup .lookup-filters button.verb-select{display:block;width:100%;border-radius:12px;font:800 14px/1.2 Nunito,sans-serif;background:var(--card);border:1px solid var(--line);padding:4px 6px}
+#word-lookup .lookup-filters button.verb-select[data-active=true]{background:light-dark(#ffe197,var(--night-amber))}
+#word-lookup .lookup-filters button.verb-select[data-excluding=true]{background:light-dark(#ffe3e4,var(--night-rose));color:light-dark(#8c1732,#ffafc1)}
 #word-lookup:has(.lookup-filters button[data-active=true]) .feedback-tools{display:none}
 #word-lookup .lookup-list{min-height:0}

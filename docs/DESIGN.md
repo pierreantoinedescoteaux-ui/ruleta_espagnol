@@ -34,6 +34,8 @@ Use rounded miniatures, bold façades, Colombian landscapes and restrained motio
 
 ## Shared palette
 
+Réglages → Application → Apparence follows the device by default. Explicit Clair or Sombre applies on this device only. It is independent of learning data, export and account sync. Inherit the root color scheme in every dialog and form. Use paired background and text tokens. Keep plum text on solid yellow actions in either mode. Check a live system switch with a draft still open using `python3 scripts/smoke.py --only appearance`.
+
 Use the variables in `css/style.css`. Check light and dark modes, narrow screens and a wide browser. Preview a real exercise, its feedback and a dialog alongside the main pages.
 
 | Token | Value | Use |

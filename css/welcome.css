@@ -27,7 +27,7 @@
 .welcome-scene img{width:24%}
 .welcome-scene small{color:var(--teal-ink);font:900 12px Nunito,sans-serif;letter-spacing:.09em}
 #welcome .welcome-choice{background:var(--card);border:2px solid var(--line);min-height:54px;text-align:left;padding:10px 16px;font-size:18px}
-#welcome .welcome-choice[aria-pressed=true],#welcome fieldset [aria-pressed=true]{background:#d1f4e7;color:#00594f;border-color:#007766}
+#welcome .welcome-choice[aria-pressed=true],#welcome fieldset [aria-pressed=true]{background:light-dark(#d1f4e7,var(--night-mint));color:light-dark(#00594f,#80ead5);border-color:#007766}
 .welcome-result{padding:4px 2px}
 .welcome-result[data-reply=right]{color:var(--teal-ink)}
 #welcome .welcome-go{background:#ffcd44;color:#392138;min-height:52px;box-shadow:0 3px #d79823;font-size:17px}
@@ -36,7 +36,7 @@
 #welcome legend{font:800 15px Nunito,sans-serif;margin-bottom:4px}
 #welcome fieldset button{width:32%;background:var(--card);font-size:14px;padding:4px;border:1px solid var(--line);margin-right:1%}
 #welcome button:focus-visible,#first-visit button:focus-visible{outline:3px solid var(--teal-ink);outline-offset:1px}
-#welcome .welcome-choice[data-outcome=retry][aria-pressed=true]{background:#ffe8cb;color:#783900;border-color:#ab5300}
+#welcome .welcome-choice[data-outcome=retry][aria-pressed=true]{background:light-dark(#ffe8cb,var(--night-amber));color:light-dark(#783900,#ffdc88);border-color:#ab5300}
 .welcome-footer{padding:12px 16px 16px;border-top:1px solid var(--line)}
 .welcome-footer button{width:100%}
 #welcome .welcome-acquired{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}

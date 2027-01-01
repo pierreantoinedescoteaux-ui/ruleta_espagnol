@@ -1,5 +1,5 @@
 /* One visual language for optional tools. Native summary keeps its keyboard behaviour. */
-.pick-tools {min-width:0;border-top:1px solid var(--line,#e6d9cb)}
+.pick-tools {min-width:0;border-top:1px solid var(--line)}
 .pick-tools>summary,#v-home #more-paths>summary {
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   min-height:48px;padding:5px 3px;cursor:pointer;list-style:none;
@@ -24,7 +24,7 @@
 @media(max-width:360px){
   #v-home #more-paths .fast-tools button:has(img) {flex-direction:column;font-size:16px}
 }
-#more-paths #rules-open {background:#ffdbeb;color:var(--plum)}
+#more-paths #rules-open {background:light-dark(#ffdbeb,var(--night-rose));color:var(--ink)}
 #more-paths #music-sprint::before {content:'♫';font-size:19px}
 #more-paths .extra-sessions {margin-block:12px}
 #more-paths .boarding {box-shadow:none}
@@ -34,12 +34,12 @@
 #v-lexicon header .lex-extras {grid-column:1/-1}
 #v-lexicon header .lex-extras button {margin:0 0 6px;width:100%}
 #v-lexicon header .lex-extras .sound-entry {display:flex;align-items:center;gap:6px;padding:10px;font-size:15px}
-#drill .pick-tools>summary,.lex-quiz .pick-tools>summary,#quick-settings details.pick-tools>summary {color:#00685c}
-#drill .pick-tools {margin-top:10px;border-color:#e5d9ca}
-#drill .wall .pick-tools>button {display:block;width:100%;min-height:46px;margin:0 0 6px;padding:8px 10px;border:0;border-radius:13px;background:#e1f2ed;color:var(--plum);font:900 15px/1.22 Nunito,sans-serif}
+#drill .pick-tools>summary,.lex-quiz .pick-tools>summary,#quick-settings details.pick-tools>summary {color:light-dark(#00685c,#80ead5)}
+#drill .pick-tools {margin-top:10px;border-color:var(--line)}
+#drill .wall .pick-tools>button {display:block;width:100%;min-height:46px;margin:0 0 6px;padding:8px 10px;border:0;border-radius:13px;background:light-dark(#e1f2ed,var(--night-mint));color:var(--ink);font:900 15px/1.22 Nunito,sans-serif}
 #drill .wall .pick-tools .placement-options {text-align:left}
 #drill .wall .verb-tools button {min-height:44px}
-#drill .wall .verb-tools .verb-meaning-play {background:#ede6ff;border:0}
+#drill .wall .verb-tools .verb-meaning-play {background:light-dark(#ede6ff,var(--night-lilac));border:0}
 #drill .wall .verb-continue {box-shadow:0 3px #da991a}
 #drill .wall h3 {margin:16px 0 8px}
 .prefs .pick-tools>summary {font-size:15px;min-height:48px;padding:6px 0}
@@ -48,22 +48,22 @@
 .pref-toggle[aria-controls=prefs-practice] {--tool-img:url('../assets/topics/writing.webp')}
 .pref-toggle[aria-controls=prefs-learning] {--tool-img:url('../assets/topics/clock.webp')}
 .pref-toggle[aria-controls=prefs-voice] {--tool-img:url('../assets/topics/meet.webp')}
-.topic-lobby .lobby-modes {border-top:1px solid #e7d9cd;border-radius:0;justify-content:start;gap:8px;font-size:16px;padding-inline:2px}
+.topic-lobby .lobby-modes {border-top:1px solid var(--line);border-radius:0;justify-content:start;gap:8px;font-size:16px;padding-inline:2px}
 .topic-lobby .lobby-modes::after {margin-left:auto}
 .topic-lobby .lobby-modes svg {width:22px;height:22px}
 .subject-modes .quiz-body {display:flex;flex-direction:column;gap:7px}
 .format-grid {border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .format-grid legend {font:800 15px/1.2 Nunito,sans-serif;margin-bottom:12px}
 .format-grid .format-card {display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;
-  background:#fff;border:2px solid #ebdfcd;color:var(--plum);border-radius:16px;min-height:92px;gap:5px;padding:7px 3px;font:900 15px/1.15 Nunito,sans-serif}
+  background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:16px;min-height:92px;gap:5px;padding:7px 3px;font:900 15px/1.15 Nunito,sans-serif}
 .format-grid .format-card img {height:41px;width:46px;object-fit:contain}
-.format-grid .format-card[aria-pressed=true] {background:#dff7ef;border-color:#007261;color:#00564d}
+.format-grid .format-card[aria-pressed=true] {background:light-dark(#dff7ef,var(--night-mint));border-color:#007261;color:light-dark(#00564d,#80ead5)}
 .format-card[aria-pressed=true]::after {content:'✓';position:absolute;right:5px;top:5px;font-size:17px}
 .subject-modes .run-formats {margin:5px 0}
 .subject-modes .quiz-back {min-height:44px;margin:0}
 .flow-controls .flow-level-row {margin:4px 0 0;grid-template-columns:112px minmax(0,1fr);align-items:start}
 .flow-controls .flow-detail summary {margin:0;justify-content:flex-start;gap:4px;font-size:13px}
-.flow-controls .flow-detail .flow-level {background:white;border:1px solid #e7d9cd;padding-inline:10px}
+.flow-controls .flow-detail .flow-level {background:var(--card);border:1px solid var(--line);padding-inline:10px}
 .flow-level-row .flow-progress {grid-area:1/2;min-width:0;height:44px;margin:0;gap:6px;align-self:start}
 .flow-level-row .flow-progress progress {min-width:0;width:0}
 .flow-controls:has(.flow-level-row:not([hidden])) {margin-bottom:2px}
@@ -148,4 +148,16 @@
 /* Keep a nested picker on one visual layer without losing the underlying scroll. */
 dialog:is(.word-home,.my-words,.session-picker,.subject-home):has(~.subject-modes[open]){
   visibility:hidden
+}
+
+/* Appearance follows this device, independent of the current learner. */
+#appearance {margin:0 0 12px;padding:0;border:0}
+#appearance legend {font-weight:800;padding:0 0 6px}
+#appearance div {display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:3px}
+#appearance label {position:relative;flex:1;display:grid;place-items:center;min-height:44px;cursor:pointer;border-radius:13px;font-weight:800;font-size:15px}
+#appearance input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#appearance label:has(:checked) {background:var(--sun);color:var(--plum);box-shadow:0 2px #b17713}
+#appearance label:has(:focus-visible) {outline:3px solid var(--teal-ink);outline-offset:2px}
+@media (forced-colors:active) {
+  #appearance label:has(:checked) {border:2px solid Highlight}
 }

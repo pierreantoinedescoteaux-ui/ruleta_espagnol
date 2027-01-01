@@ -4,35 +4,35 @@
 }
 #v-lexicon .free-tiles button,#v-home .free-tiles button {
   font:900 clamp(13px,3.45vw,16px)/1.08 Nunito,sans-serif; padding:0 3px 10px;
-  color:var(--plum); border-radius:19px; background:#ffdb76;
+  color:var(--ink); border-radius:19px; background:light-dark(#ffdb76,var(--night-amber));
   box-shadow:inset 0 -4px #4e1a3520; margin:0; border:none;
   min-height:90px; display:flex; flex-direction:column; align-items:center; justify-content:center;
 }
-#v-lexicon .free-tiles button[data-free=feel],#v-home .free-tiles button[data-free=feel]{background:#ffced8}
-#v-lexicon .free-tiles button[data-free=coffee],#v-home .free-tiles button[data-free=coffee]{background:#a3e6db}
+#v-lexicon .free-tiles button[data-free=feel],#v-home .free-tiles button[data-free=feel]{background:light-dark(#ffced8,var(--night-rose))}
+#v-lexicon .free-tiles button[data-free=coffee],#v-home .free-tiles button[data-free=coffee]{background:light-dark(#a3e6db,var(--night-mint))}
 .free-tiles img {width:72px; height:66px; object-fit:contain; margin:-4px 0 -2px;filter:drop-shadow(0 4px 3px #55273828)}
 .free-tiles button:active {transform:translateY(2px)}
 .free-grammar {display:flex;gap:6px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
 .free-round .free-grammar button,.free-book button:not(header button) {
-  font-size:14px;background:#fff;box-shadow:0 2px #e9d7cb;min-height:44px;
-  color:var(--plum);padding:7px 10px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;background:var(--card);box-shadow:0 2px var(--line);min-height:44px;
+  color:var(--ink);padding:7px 10px;display:inline-flex;align-items:center;justify-content:center;
 }
 .free-round .free-grammar {margin:10px 0}
-.free-round .free-grammar button{color:var(--teal);gap:4px;width:auto}
+.free-round .free-grammar button{color:var(--teal-ink);gap:4px;width:auto}
 .free-line{font:800 22px/1.25 "Baloo 2",sans-serif;margin:8px 0 16px;color:var(--berry)}
-.free-line.correct{color:var(--teal)}
+.free-line.correct{color:var(--teal-ink)}
 .free-round h2.answered{font-size:18px}
 .free-round section img {display:block;margin:auto;width:124px}
 .free-book summary{padding:12px 0;cursor:pointer}
 .free-book summary span{display:block}
-.free-book details{border-bottom:1px solid #e7d6c2;padding:4px}
-.mini-lesson input{background:white;color:var(--plum);font-size:18px;width:100%;padding:12px;border:2px solid var(--teal);border-radius:12px}
-.new-cue {display:flex;align-items:center;gap:8px;text-align:left;background:#ffedbb;
-  padding:10px 12px;border-radius:14px;color:var(--plum);font-size:15px;line-height:1.3;margin:8px 0 12px}
+.free-book details{border-bottom:1px solid var(--line);padding:4px}
+.mini-lesson input{background:var(--card);color:var(--ink);font-size:18px;width:100%;padding:12px;border:2px solid var(--teal);border-radius:12px}
+.new-cue {display:flex;align-items:center;gap:8px;text-align:left;background:light-dark(#ffedbb,var(--night-amber));
+  padding:10px 12px;border-radius:14px;color:var(--ink);font-size:15px;line-height:1.3;margin:8px 0 12px}
 .new-cue div{flex:1}
-.new-cue strong{color:#982348}
-.new-cue div small{display:block;font-size:14px;letter-spacing:0;color:var(--plum);text-transform:none;font-weight:600;margin-top:4px}
-.new-cue button,.lex-quiz .new-cue button{font-size:13px;min-height:44px;background:#fff8e9;border:0;border-radius:12px;padding:6px;color:var(--plum);font-weight:800}
+.new-cue strong{color:light-dark(#982348,#ffafc1)}
+.new-cue div small{display:block;font-size:14px;letter-spacing:0;color:var(--ink);text-transform:none;font-weight:600;margin-top:4px}
+.new-cue button,.lex-quiz .new-cue button{font-size:13px;min-height:44px;background:light-dark(#fff8e9,var(--night-soft));border:0;border-radius:12px;padding:6px;color:var(--ink);font-weight:800}
 .word-status:not(:empty){color:var(--berry);font-weight:900;font-size:12px}
 @media(prefers-reduced-motion:no-preference){
  .free-tiles button:focus-visible img,.free-tiles button:hover img {transform:rotate(-6deg) scale(1.1)}
@@ -50,41 +50,41 @@
   .free-round .quiz-choices {gap:5px}
   .free-round .quiz-choices button{min-height:44px;padding:6px 10px}
 }
-.free-heading{grid-column:1/-1;font:800 20px/1.1 "Baloo 2",sans-serif;color:var(--plum);margin-top:4px}
+.free-heading{grid-column:1/-1;font:800 20px/1.1 "Baloo 2",sans-serif;color:var(--ink);margin-top:4px}
 .free-line[hidden]{display:none}
-.free-say input{width:100%;font-size:18px;color:var(--plum);background:white;border:2px solid var(--teal);border-radius:14px;padding:12px}
+.free-say input{width:100%;font-size:18px;color:var(--ink);background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:12px}
 #v-play #ex{display:grid;place-items:center;background:transparent;min-height:44px;min-width:44px;padding:4px}
 body .lex-quiz .save-word,#v-lexicon .save-word,body .save-word:not(.go){font:700 26px/1 Nunito,sans-serif;padding:4px;width:44px;min-width:44px;min-height:44px;border-radius:50%;vertical-align:middle}
 .cafe-word .save-word::before,.cafe-word .save-word[aria-pressed=true]::before{content:none}
 .lex-quiz .quiz-panel button.save-word, .free-round .quiz-panel .free-replay {
   display:inline-grid;place-items:center;vertical-align:middle;margin:8px 6px 0 0;
-  width:44px;min-height:44px;padding:0;border-radius:50%;color:var(--plum)
+  width:44px;min-height:44px;padding:0;border-radius:50%;color:var(--ink)
 }
-.free-round .quiz-panel .free-replay{background:white}
+.free-round .quiz-panel .free-replay{background:var(--card)}
 .free-book details small {display:block;color:var(--berry);font-weight:900;margin:4px 0}
 .free-say .flow-help,.free-round .flow-decide{display:flex;gap:6px;align-items:center;margin-top:8px}
 .free-round .flow-decide {display:grid;grid-template-columns:1fr 1fr}
 .free-round .flow-decide button {min-height:44px}
 .free-say .flow-help button,.flow-decide button.quiz-back,.flow-decide button.quiz-next{flex:1;margin:0;padding:7px;font-size:15px}
-.free-round .flow-memory{font-weight:900;color:var(--teal)}
+.free-round .flow-memory{font-weight:900;color:var(--teal-ink)}
 .free-round .article-note{margin:-8px 0 10px;font-size:14px}
 .free-round .recall-hint{margin-bottom:8px;overflow-wrap:anywhere;font-weight:900;color:var(--berry)}
-.free-attempt{color:var(--plum);margin:3px 0 10px}
+.free-attempt{color:var(--ink);margin:3px 0 10px}
 .free-round .quiz-panel>.verb-button{margin:8px 0 0 auto;vertical-align:middle}
 .free-round .quiz-panel>strong:first-child{margin-top:0}
-.free-book h3{margin:16px 0 2px;font-size:16px;color:var(--teal)}
-.support-error{display:block;margin:4px 0 10px;padding:9px 12px;border-radius:12px;background:#ffe6a2;color:var(--plum);font-weight:800}
+.free-book h3{margin:16px 0 2px;font-size:16px;color:var(--teal-ink)}
+.support-error{display:block;margin:4px 0 10px;padding:9px 12px;border-radius:12px;background:light-dark(#ffe6a2,var(--night-amber));color:var(--ink);font-weight:800}
 .exchange-local{margin-top:6px;font-size:13px;font-weight:650}
-.exchange-local summary{cursor:pointer;color:var(--mulberry);font-weight:850}
+.exchange-local summary{cursor:pointer;color:light-dark(var(--mulberry),#ffafc1);font-weight:850}
 .exchange-local div{margin-top:4px}
 .free-book .book-weak{display:inline-block;margin:0 0 0 8px;font-size:12px}
 .free-book .book-filter[aria-pressed=true]{background:var(--teal);color:white}
-.free-book h4{display:flex;gap:6px;align-items:center;justify-content:space-between;color:var(--teal);font-size:15px}
+.free-book h4{display:flex;gap:6px;align-items:center;justify-content:space-between;color:var(--teal-ink);font-size:15px}
 .free-book .book-extra{flex:none}
 .book-links{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
 dialog :is(.book-links,.book-related) > button[type=button]{
   display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 12px;
-  background:#d5f3ed;color:#00594f;border-radius:14px;font:900 14px/1.2 Nunito,sans-serif;
+  background:light-dark(#d5f3ed,var(--night-mint));color:light-dark(#00594f,#80ead5);border-radius:14px;font:900 14px/1.2 Nunito,sans-serif;
 }
-.book-links > strong{flex-basis:100%;font-size:14px;color:var(--mulberry)}
+.book-links > strong{flex-basis:100%;font-size:14px;color:light-dark(var(--mulberry),#ffafc1)}
 .book-links button::after{content:'›';font-size:20px;line-height:1}

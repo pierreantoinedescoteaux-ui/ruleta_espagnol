@@ -43,7 +43,7 @@
 #more-paths .today{margin:18px 0}
 #v-home #more-paths .boarding{margin-bottom:16px}
 #speech-shelf .talk-links,.all-talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
-#speech-shelf .talk-links button,.all-talk button{display:flex;align-items:center;text-align:left;border-radius:15px;border:0;gap:5px;padding:7px 5px;min-height:56px;background:#dff5ed;color:var(--plum);font:900 15px/1.13 Nunito,sans-serif;overflow-wrap:anywhere}
+#speech-shelf .talk-links button,.all-talk button{display:flex;align-items:center;text-align:left;border-radius:15px;border:0;gap:5px;padding:7px 5px;min-height:56px;background:light-dark(#dff5ed,var(--night-mint));color:var(--ink);font:900 15px/1.13 Nunito,sans-serif;overflow-wrap:anywhere}
 #speech-shelf .talk-links img,.all-talk img{width:clamp(35px,10vw,50px);height:44px;object-fit:contain;margin:0}
 #v-town .all-talk{clear:both}
 #v-town .all-talk button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
@@ -51,7 +51,7 @@
 #drill .verb-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #drill .verb-tools h3{grid-column:1/-1}
 #drill .verb-tools button:only-of-type{grid-column:1/-1}
-.word-home .quiz-body .word-infinitives,#v-lexicon .lex-owned{display:block;background:#e6dcff;color:var(--plum);border:0;font:900 16px/1.2 Nunito,sans-serif;border-radius:14px;min-height:46px}
+.word-home .quiz-body .word-infinitives,#v-lexicon .lex-owned{display:block;background:light-dark(#e6dcff,var(--night-lilac));color:var(--ink);border:0;font:900 16px/1.2 Nunito,sans-serif;border-radius:14px;min-height:46px}
 .word-home .word-infinitives span{float:right}
 #v-lexicon .lex-owned{width:100%;margin-block:10px}
 @media(max-width:359px){
@@ -62,7 +62,7 @@
   #v-home #doors button{font-size:16px}
 }
 .unit-head .verb-select{min-width:0;width:min(48%,178px);background:var(--sun);color:var(--plum);white-space:normal}
-.unit-head .verb-select[data-excluding=true]{background:#ffe0df;color:#9b1242}
+.unit-head .verb-select[data-excluding=true]{background:light-dark(#ffe0df,var(--night-rose));color:light-dark(#9b1242,#ffafc1)}
 .rule-room .rule-pick{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;padding:16px;margin-bottom:15px;border-radius:19px;background:var(--plum);color:var(--cream);text-align:left}
 .rule-pick :is(small,b,p,span){grid-column:1/-1}
 .rule-pick small{font-size:14px;color:#8df4df;font-weight:900}
@@ -70,10 +70,10 @@
 .rule-room .rule-pick p{margin:4px 0 0;font-size:18px;line-height:1.2;color:white;font-weight:850}
 .rule-pick span{font-size:15px;color:#fbecd4;line-height:1.25}
 .rule-room .rule-pick button{font-size:16px;font-weight:900;min-height:46px;border:0;margin:8px 0 0;padding:7px 5px;border-radius:14px;background:var(--sun);color:var(--plum)}
-.rule-room button.rule-preview{background:#fff2dc;color:var(--plum)}
+.rule-room button.rule-preview{background:light-dark(#fff2dc,var(--night-soft));color:var(--ink)}
 .rule-room .rule-family img{max-width:52px}
 .rule-room .rule-family b{font-size:19px}
-#verb-followup button.verb-transfer{flex:1 0 100%;background:#9df0d9}
+#verb-followup button.verb-transfer{flex:1 0 100%;background:light-dark(#9df0d9,var(--night-mint))}
 .unit-head .verb-select{border-radius:14px;min-height:44px;padding-block:4px}
 #v-map .atlas h1{font-size:clamp(23px,8vw,36px)}
 #v-lexicon header:has(.lex-owned){display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:center}
@@ -82,11 +82,11 @@
 #v-lexicon header:has(.lex-owned) .rule-launch{background:light-dark(#ffdfed,#593451);border-radius:14px}
 
 /* Use the same activity shortcuts from the speaking shelf and its directory. */
-#v-home #usage-open,#speech-shelf .quiz-back{display:flex;gap:10px;align-items:center;padding:8px 12px;min-height:48px;border-radius:14px;background:#e8dfff;color:#38213d;font:900 16px/1.2 Nunito,sans-serif;width:100%;margin:10px 0}
+#v-home #usage-open,#speech-shelf .quiz-back{display:flex;gap:10px;align-items:center;padding:8px 12px;min-height:48px;border-radius:14px;background:light-dark(#e8dfff,var(--night-lilac));color:light-dark(#38213d,#ecd9e6);font:900 16px/1.2 Nunito,sans-serif;width:100%;margin:10px 0}
 #usage-open img{width:32px;height:32px}
 #speech-shelf .quiz-back span{margin-left:auto;font-size:22px}
 #speech-shelf .quiz-back{color:#fff;background:#00665d}
-#speech-shelf .talk-links [data-rule],#v-town .all-talk [data-rule]{background:#ebe2ff;color:#412953}
+#speech-shelf .talk-links [data-rule],#v-town .all-talk [data-rule]{background:light-dark(#ebe2ff,var(--night-lilac));color:light-dark(#412953,#ecd9e6)}
 #v-town .ticket #talk-search{position:sticky;top:0;z-index:3;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 0 var(--bg);min-height:48px;color:var(--ink)}
 #v-town .all-talk button{scroll-margin-top:60px}
 #v-town .home-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}

@@ -1,10 +1,10 @@
 #journey {
-  --muted: #695160;
+  --muted: var(--mute);
   padding: 0;
   width: min(94vw, 475px);
   max-height: 93dvh;
-  background: var(--cream);
-  color: var(--plum);
+  background: var(--bg);
+  color: var(--ink);
   box-shadow: 0 16px 40px #38152a59;
   overscroll-behavior: contain;
 }
@@ -71,10 +71,10 @@
   box-shadow: 0 0 0 4px #ffcb423d;
 }
 .itinerary .locked { color: var(--muted) }
-.itinerary .locked .stop-number { background: #e5e4d8; color: var(--muted) }
+.itinerary .locked .stop-number { background: light-dark(#e5e4d8,var(--night-soft)); color: var(--muted) }
 .itinerary strong { font: 800 20px/1.1 "Baloo 2", system-ui }
 .itinerary small { font-weight: 700; font-size: 13px; margin-left: auto; white-space: nowrap }
-.itinerary summary small { color: #056c60 }
+.itinerary summary small { color: light-dark(#056c60,#80ead5) }
 .itinerary summary::after, .itinerary button::after {
   content: "";
   width: 7px;
@@ -94,8 +94,8 @@
 }
 .itinerary button {
   border-radius: 15px;
-  border: 1px solid #dedbc9;
-  background: #fff;
+  border: 1px solid var(--line);
+  background: var(--card);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -108,13 +108,13 @@
 .itinerary button:active { transform: translateY(2px) }
 .itinerary button small { color: var(--muted); display: block; margin-bottom: 3px; white-space: normal }
 .itinerary button b { font-weight: 800 }
-.itinerary .challenge { background: var(--sun); border-color: transparent; box-shadow: 0 3px #d99011 }
+.itinerary .challenge { background: var(--sun); border-color: transparent; box-shadow: 0 3px #d99011;color:var(--plum)}
 .itinerary .challenge small { color: var(--plum) }
-.itinerary .earned { background: #dbf1e5; border-color: #b3dac8; color: #035a50; box-shadow: none }
+.itinerary .earned { background: light-dark(#dbf1e5,var(--night-mint)); border-color: var(--line); color: light-dark(#035a50,#80ead5); box-shadow: none }
 .itinerary p { color: var(--muted); font-size: 14px; padding-top: 5px }
-#journey footer { border-top: 1px dashed #cac4ae; margin: 0 18px; padding: 13px 0 17px }
+#journey footer { border-top: 1px dashed var(--line); margin: 0 18px; padding: 13px 0 17px }
 #journey footer > div:first-child { display: flex; justify-content: space-between; font-weight: 800 }
-#journey footer .bar { height: 7px; background: #e6e1d3; margin: 5px 0 3px }
+#journey footer .bar { height: 7px; background: light-dark(#e6e1d3,var(--night-soft)); margin: 5px 0 3px }
 #journey footer i { background: #098571 }
 #journey footer small { color: var(--muted) }
 @media (max-width: 360px) {

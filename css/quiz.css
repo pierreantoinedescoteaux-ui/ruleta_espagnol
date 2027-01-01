@@ -1,8 +1,7 @@
 .lex-quiz {
   --teal: #00685f;
-  color-scheme: light;
-  color: var(--plum);
-  background: var(--cream);
+  color: var(--ink);
+  background: var(--bg);
   width: min(94vw, 460px);
   max-height: 92dvh;
   padding: 0;
@@ -40,7 +39,7 @@
 }
 .lex-quiz .quiz-body { padding: clamp(14px, 5vw, 24px) }
 .lex-quiz .quiz-label {
-  color: var(--teal);
+  color: var(--teal-ink);
   font-size: 12px;
   font-weight: 900;
   text-transform: uppercase;
@@ -49,23 +48,23 @@
 .lex-quiz h2 { margin: 8px 0 18px; font-size: 28px; line-height: 1.18 }
 .lex-quiz .quiz-choices { display: grid; gap: 8px }
 .lex-quiz .quiz-choices button {
-  background: white;
-  border: 1px solid #c7d3d3;
-  color: var(--plum);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
   text-align: left;
 }
 .lex-quiz button:disabled { opacity: 1; cursor: default }
 .lex-quiz button.quiz-right { background: var(--teal); color: white; border-color: var(--teal) }
-.lex-quiz button.quiz-wrong { background: #ffebe6; color: #912338; border-color: #ba3644 }
+.lex-quiz button.quiz-wrong { background: light-dark(#ffebe6,var(--night-rose)); color: light-dark(#912338,#ffafc1); border-color: #ba3644 }
 .lex-quiz .quiz-panel {
   padding: 14px;
   border-radius: 14px;
-  background: #e2f2eb;
+  background: light-dark(#e2f2eb,var(--night-mint));
   margin-top: 16px;
   line-height: 1.4;
 }
 .lex-quiz .quiz-panel p { margin: 6px 0 }
-.lex-quiz .quiz-panel strong { display: block; margin-top: 10px; color: var(--teal) }
+.lex-quiz .quiz-panel strong { display: block; margin-top: 10px; color: var(--teal-ink) }
 .lex-quiz .quiz-next { width: 100%; margin-top: 16px; background: var(--sun); color: var(--plum) }
-.lex-quiz .quiz-back.review-phrases {background:#d8f2eb;color:#07584e;border:1px solid #83c6bb}
-.lex-quiz .quiz-back { width: 100%; background: transparent; color: var(--plum) }
+.lex-quiz .quiz-back.review-phrases {background:light-dark(#d8f2eb,var(--night-mint));color:light-dark(#07584e,#80ead5);border:1px solid #83c6bb}
+.lex-quiz .quiz-back { width: 100%; background: transparent; color: var(--ink) }

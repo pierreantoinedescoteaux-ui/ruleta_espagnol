@@ -2,12 +2,12 @@
 #v-lexicon summary button.word-known, dialog.lex-quiz summary button.word-known, dialog summary button.word-known {
   display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; min-height:44px;
   padding:0; margin:0; border:0; border-radius:50%; background:transparent;
-  color:#856b79; box-shadow:none;
+  color:light-dark(#856b79,#ecd9e6); box-shadow:none;
 }
 button.word-known .eye-check,button.word-known[aria-pressed=true] circle {display:none}
 button.word-known[aria-pressed=true] .eye-check {display:block}
 #v-lexicon summary button.word-known[aria-pressed=true], dialog.lex-quiz summary button.word-known[aria-pressed=true],dialog summary button.word-known[aria-pressed=true] {
-  background:#b6f1d9; color:#00594f;
+  background:light-dark(#b6f1d9,var(--night-mint)); color:light-dark(#00594f,#80ead5);
 }
 .pass-preview>div:not(.quiz-label)>div:first-child {flex:1;min-width:0}
 .word-known:focus-visible {outline:3px solid var(--mulberry);outline-offset:1px}
@@ -15,7 +15,7 @@ button.word-known[aria-pressed=true] .eye-check {display:block}
   display:flex; gap:4px; align-items:center; list-style:none; padding-block:9px;
 }
 :is(.topic-word,.free-book,.book-word) summary::-webkit-details-marker {display:none}
-:is(.topic-word,.free-book,.book-word) summary::after {content:'+';color:var(--teal);font-size:22px}
+:is(.topic-word,.free-book,.book-word) summary::after {content:'+';color:var(--teal-ink);font-size:22px}
 :is(.topic-word,.free-book details,.book-word)[open] summary::after {content:'−'}
 .lex-results summary > span:first-child,summary > .word-copy {flex:1; min-width:0; overflow-wrap:anywhere; text-align:left}
 summary > .word-copy > span {display:block}
@@ -31,7 +31,7 @@ summary > .word-copy > span {display:block}
 .lex-explore .topic-model {width:36px;height:36px}
 .topic-hub header strong {display:flex;align-items:center;gap:8px}
 .topic-hub header .topic-model {width:38px;height:38px}
-.topic-hub .topic-actions .topic-phrases {background:#e2d5ff}
+.topic-hub .topic-actions .topic-phrases {background:light-dark(#e2d5ff,var(--night-lilac))}
 .topic-hub .topic-actions button:last-child:nth-child(odd) {grid-column:1/-1}
 .flow-subset {font-weight:800}
 
@@ -40,14 +40,14 @@ summary > .word-copy > span {display:block}
 }
 #v-lexicon .topic-children button, .topic-hub .topic-children button {
   width:auto; flex-shrink:0; min-height:44px; font-size:.88rem; padding:6px 12px; margin:0;
-  color:#66324e; border-radius:20px; border:1px solid #ead3c3; background:#fffaf1;
+  color:light-dark(#66324e,#ecd9e6); border-radius:20px; border:1px solid var(--line); background:light-dark(#fffaf1,var(--night-soft));
   box-shadow:none;
 }
 #v-lexicon .topic-children [aria-current], .topic-hub .topic-children [aria-current] {
   background:#60334e; color:white; border-color:#60334e;
 }
 
-.known-note{font-size:.94rem;color:var(--teal);font-weight:700;margin:.65rem 0}
+.known-note{font-size:.94rem;color:var(--teal-ink);font-weight:700;margin:.65rem 0}
 .pass-preview button.place-word[aria-pressed=true],.new-cue button.place-word[aria-pressed=true]{background:var(--teal);color:white;border-radius:16px}
 .new-cue{flex-wrap:wrap}
 .new-cue>div:first-child{min-width:min(100%,165px);overflow-wrap:anywhere}
@@ -58,8 +58,8 @@ summary > .word-copy > span {display:block}
   touch-action:manipulation; min-width:44px;min-height:44px;flex:none;
   font:800 20px/1 system-ui;letter-spacing:normal;border-radius:50%;
 }
-:is(dialog,#v-lexicon,#word-lookup) button.place-word[data-level=none]{color:#806775;background:transparent;font-size:26px}
-:is(dialog,#v-lexicon,#word-lookup) button.place-word[data-level=known]{background:#bcefe5;color:#005a4d}
+:is(dialog,#v-lexicon,#word-lookup) button.place-word[data-level=none]{color:light-dark(#806775,#ecd9e6);background:transparent;font-size:26px}
+:is(dialog,#v-lexicon,#word-lookup) button.place-word[data-level=known]{background:light-dark(#bcefe5,var(--night-mint));color:light-dark(#005a4d,#80ead5)}
 :is(dialog,#v-lexicon,#word-lookup) button.place-word[data-level=mastered]{letter-spacing:-4px;text-indent:-4px;background:#00685f;color:white}
 :is(dialog,#v-lexicon,#word-lookup) button.place-word[data-level=retired]{background:var(--plum);color:var(--cream);font-size:24px}
 .word-start .cycle-group{touch-action:manipulation}

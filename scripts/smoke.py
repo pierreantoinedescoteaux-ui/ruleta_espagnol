@@ -7621,6 +7621,59 @@ def grammar_in_lesson(page,url):
     assert not page.is_visible('.rule-room')
 
 
+def appearance(page, url):
+    """Device preference, live system changes, and an in-progress edit."""
+    def check(mode, color, surface='body'):
+        page.wait_for_function("""([mode,color,surface])=>{
+            const bar = document.querySelector('meta[name="theme-color"]');
+            return document.querySelector('#appearance :checked')?.value===mode
+              && bar.content===color
+              && getComputedStyle(document.querySelector(surface)).backgroundColor===
+                  (color==='#281724'?'rgb(40, 23, 36)':'rgb(255, 248, 233)');
+        }""", arg=[mode,color,surface])
+
+    dark,light='#281724','#fff8e9'
+    page.emulate_media(color_scheme='dark')
+    page.goto(url+'#reglages')
+    page.wait_for_selector('#appearance')
+    check('system',dark)
+    page.locator('#appearance label',has_text='Clair').click()
+    check('light',light)
+    page.reload()
+    check('light',light)
+    page.emulate_media(color_scheme='light')
+    page.locator('#appearance label',has_text='Sombre').click()
+    check('dark',dark)
+    page.reload()
+    check('dark',dark)
+    page.emulate_media(color_scheme='dark')
+    page.emulate_media(color_scheme='light')
+    check('dark',dark)
+    page.locator('#appearance label',has_text='Système').click()
+    check('system',light)
+    assert page.evaluate("localStorage.getItem('ruleta.appearance')") is None
+    page.click('a[data-v=lexicon]')
+    page.click('.add-word')
+    page.fill('[name=es]', 'el paraguas')
+    check('system',light,'.notebook-editor')
+    page.emulate_media(color_scheme='dark')
+    check('system',dark,'.notebook-editor')
+    assert page.input_value('[name=es]')=='el paraguas'
+    assert page.locator('.notebook-editor header').evaluate(
+        "el=>getComputedStyle(el).backgroundColor==='rgb(57, 32, 57)'")
+    assert page.locator('.notebook-save').evaluate(
+        "el=>getComputedStyle(el).color==='rgb(57, 32, 57)'")
+    page.keyboard.press('Escape')
+    page.goto(url+'#accueil')
+    page.click('#choose')
+    check('system',dark,'#drill')
+    page.emulate_media(color_scheme='light')
+    check('system',light,'#drill')
+    page.evaluate("localStorage.setItem('ruleta.appearance','invalid')")
+    page.reload()
+    check('system',light)
+
+
 def integrated_review(page,url):
     page.goto(url)
     page.evaluate("""async()=>{
@@ -7736,7 +7789,7 @@ def visual_gallery(page, url):
     run(page.context.browser)
 
 
-CHECKS = [visual_gallery, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [visual_gallery, appearance, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():
