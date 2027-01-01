@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.97.0 candidate · [Word meanings](WORD-SENSES.md).** Review contextual links at every vocabulary import. Check grouped search, per-meaning production and offline additions together. The branch awaits release approval.
+
 **1.96.1 · [Vocabulary routes](UI-BOARD.md#vocabulary--1961).** Connect lessons, topic practice and personal progress. Continue the [action audit](ACTION-AUDIT.md) in small groups. Expand transparent phrase coverage with bilingual checks.
 
 **1.96.0 · City paths and promotions.** [R280–R283, screenshots and journeys](UI-BOARD.md#city-routes--1960). Keep the geographic overview, winding unit paths and focused lesson sheets connected. Real Pixel judgment remains open.

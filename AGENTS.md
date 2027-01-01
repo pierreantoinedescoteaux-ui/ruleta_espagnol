@@ -34,6 +34,8 @@ For ordinary edits, iterate with the selected visual journeys and related functi
 
 ## Content review on every resume
 
+For every course vocabulary addition, including one expression outside a batch, follow [word meaning review](docs/WORD-SENSES.md#import-and-editing). Run the importer or `node scripts/word-senses.mjs --check` for proposals. As the editing agent, read the full French cue, resolve every word, create missing meanings, flag set phrases and check same-spelling alternatives. Preserve existing IDs and learning keys. Run the check again before release. Do not leave this work to the learner.
+
 Use [recurring content checks](docs/CONTENT-CHECKS.md) for every vocabulary addition, including one form or sense, and both sections for new or expanded subjects. When the learner shares Mes retours, follow the report steps there. Separate local mistakes from reusable failure patterns. Add the regression to the relevant workflow and never commit private exports or notes.
 
 Run `python3 scripts/checkpoint.py` first. It compares the catalog and related meanings with the reviewed baseline. For changed, added or deleted groups, follow [the review protocol](docs/RELATED.md) one group at a time. Review linked vocabulary, ambiguity, teaching goals and Spanish/French fit. Try `node scripts/preview-subject.mjs Gym --summary` with the relevant title, then inspect actual sample turns before accepting a group. Record the trial result and any rule improved for the next subject. Only a human or agent editing the repository can review an exported draft. Never read personal browser data or publish candidate links automatically.

@@ -10,7 +10,7 @@ Own the meaning, provenance and relationships behind a French cue and its Spanis
 
 ## Evidence and gaps
 
-R105 and R113 concern meaning identity. R128–129 explored related words. The [verb importer](../VERB-DATA.md) covers 9,896 infinitives but reproducing a form cannot establish its meaning. The [production trial](../PRODUCTION-TRIAL.md) measured dictionary suggestions. The prototype still hand-picks compatible objects. A high frequency estimate for scrambled words exposed a false shortcut. R273 remains open.
+R105 and R113 concern meaning identity. Use the [word registry and import checks](../WORD-SENSES.md) before introducing new expressions. For a location like *al lado de la fuente*, keep the spatial unit intact and let the place vary. R128–129 explored related words. The [verb importer](../VERB-DATA.md) covers 9,896 infinitives but reproducing a form cannot establish its meaning. The [production trial](../PRODUCTION-TRIAL.md) measured dictionary suggestions. The prototype still hand-picks compatible objects. A high frequency estimate for scrambled words exposed a false shortcut. R273 remains open.
 
 ## Dependencies
 

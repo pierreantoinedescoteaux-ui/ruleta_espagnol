@@ -48,7 +48,36 @@ export function validateSenses(cards=uniqueCards,base=catalogSenses,extra=addedS
   }
   const required=new Set(cards.map(c=>pair(c.es,c.fr)));
   for(const key of required)if(!seen.get(key)?.startsWith('w'))pending.push(key);
-  if(pending.length)throw Error('Unprocessed vocabulary. Review the bilingual pairs before import with scripts/word-senses.mjs --draft\n'+pending.join('\n'));
+  if(pending.length){
+    const drafts=draftSenses(pending.map(key=>{
+      const [es,fr]=JSON.parse(key);
+      return {es,fr};
+    }),base);
+    const rows=drafts.map(row=>JSON.stringify(row)+',');
+    const unresolved=new Set();
+    for(const [,es,,recipe] of drafts){
+      if(!recipe)continue;
+      const tokens=wordTokens(es);
+      recipe.split(' ').forEach((id,i)=>{
+        if(id==='?')unresolved.add(tokens[i].word.normalize().toLowerCase());
+      });
+    }
+    // Show every plausible reading without choosing the first homograph.
+    // Restrict the candidate list to shipped or concurrently reviewed words.
+    const choices=[];
+    for(const surface of unresolved){
+      const options=[];
+      for(const [id,es,fr] of registry.values()){
+        const lemma=lemmaFor({es});
+        if(lemma && (surface===lemma || forms.has(surface+'='+lemma)))
+          options.push(id+' '+es+' · '+fr);
+      }
+      choices.push(surface+' → '+(options.join(' | ') || 'no existing meaning for this surface'));
+    }
+    throw Error(['Unprocessed vocabulary. Review the French and the draft links in js/word-sense-data.js.',
+      'Replace ? with a reviewed ID and null with a fixed-phrase decision. See docs/WORD-SENSES.md.',
+      ...rows,...choices].join('\n'));
+  }
   if(!partial)for(const [id,es,fr] of base)if(!required.has(pair(es,fr)))throw Error('Stale meaning. Retain its ID when editing '+id+' '+es);
   const terms=new Set([...sentenceTerms,...supplemental].map(c=>pair(c.es,c.fr)));
   for(const key of terms)if(!seen.has(key))throw Error('Unprocessed supporting term '+key);
@@ -56,15 +85,15 @@ export function validateSenses(cards=uniqueCards,base=catalogSenses,extra=addedS
   return {cards:required.size,expressions,links,fixed,added:extra.length,frames,frameLinks};
 }
 
-export function draftSenses(cards){
-  const prior=new Map(catalogSenses.map(([id,es,fr])=>[pair(es,fr),id]));
-  let next=Math.max(...catalogSenses.map(([id])=>Number(id.slice(1))))+1;
+export function draftSenses(cards,base=catalogSenses){
+  const prior=new Map(base.map(([id,es,fr])=>[pair(es,fr),id]));
+  let next=Math.max(0,...base.map(([id])=>Number(id.slice(1))))+1;
   const rows=[];
   for(const {es,fr} of cards){
     if(!valid(es) || !valid(fr))throw Error('Missing bilingual label');
     const k=pair(es,fr);
     if(prior.has(k))continue;
-    const id='w'+next++;
+    const id='w'+String(next++).padStart(4,'0');
     prior.set(k,id);
     const row=[id,es,fr];
     if(isExpression(es)){

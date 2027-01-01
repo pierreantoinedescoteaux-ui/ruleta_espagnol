@@ -1,5 +1,7 @@
 # Resume Ruleta
 
+**1.97.0 candidate · [Permanent word links](WORD-SENSES.md).** R105, R113, R287. The first approval covered implementation. Keep this branch separate pending the second decision. The deployment chat owns the merge and release. Check [local evidence](TEST-STATUS.md), then reconcile any UI changes on main and the offline inventory before release. The previous app at b4c6b81 uses the same storage.
+
 **1.96.1 · [Vocabulary](UI-BOARD.md#vocabulary--1961)** · Check the learner’s own restaurant and swimming searches on a phone. Next use the [duplicate-action audit](ACTION-AUDIT.md) to compare Parler and Situations with the same café session and two return paths. Keep the older map and award device checks open.
 
 **1.96.0 · [City paths and awards](UI-BOARD.md#city-routes--1960)** · [Full checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53166918085). Verify on a physical Pixel. Check both Home controls, tap a verb, return to its spot, fold and reopen a city. No changes to account or progress storage. Rollback reference **ruleta-v1.95.1-pre-map** (6e36cca). Restore the previous app as a new commit on the same origin. Keep device storage intact.

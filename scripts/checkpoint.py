@@ -88,6 +88,7 @@ def verify(check_tests=True):
     print(run('node','scripts/check-pilots.mjs'))
     print(run('node','scripts/study-composition.mjs'))
     run(sys.executable,'-B','tests/areas_test.py')
+    run(sys.executable,'-B','tests/word_import_test.py')
     run(sys.executable,'-B','tests/acceptance_test.py')
     run(sys.executable,'-B','tests/visual_gallery_test.py')
     run(sys.executable,'-B','tests/ui_review_test.py')

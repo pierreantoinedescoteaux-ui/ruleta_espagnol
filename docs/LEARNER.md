@@ -1,5 +1,7 @@
 # Learner decisions
 
+- **R105 and R287 · [Word meanings](WORD-SENSES.md).** Group the meanings of one word in Lexique and Mes mots, with a separate score per meaning. Credit the words supplied in a correct answer. Leave uncertainty visible, mark estimates and preserve independent phrase scores. Review new course expressions before release.
+
 - **Vocabulary and controls · R284–288.** A topic leads to its lesson. My words searches across topics. Keep common actions compact and group related choices behind one recognizable control. Use full pages for sustained work and small prompts for short choices. Back cancels the current edit first. Search quietly. Find individual words even before practice. Show the contribution of known parts to a transparent expression. Do not give unrelated senses or skills credit.
 
 - **Confirmed [learning north star](LEARNING-DESIGN.md#north-star) · R276–277.** Keep teaching me new vocabulary, expressions and patterns. Use what I know to make them easier to learn. Preserve deliberate review while practising. When it is complete, [Continue moves me forward](LEARNING-DESIGN.md#what-continue-means). Keep the curriculum ordered and adapt the mix of new material, review and targeted work. Roughly 60–80% correct is a guide for comparable attempts. Build scenarios from reusable parts. A sentence can be silly and still teach a lot when it is grammatical and understandable. Rank everyday fits higher, allow unusual valid answers and adjust complexity as I learn. <!-- areas BCDFX -->

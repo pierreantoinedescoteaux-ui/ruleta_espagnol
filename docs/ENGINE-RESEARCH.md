@@ -122,6 +122,8 @@ Before replacing or rebuilding a capability, check the original survey, the rele
 
 ## Evidence for the north star
 
+**[Meaning transfer · R105, R113, R287](WORD-SENSES.md).** A learner can retrieve *banco* for banking or for sitting in a park. In 20 generator trials across ten words, only the intended reading of the target gained contextual evidence. Display alone and sibling readings stayed at zero after reload. Contexts were authored and senses supplied before generation. This checks attribution across changed contexts. No independent learner transfer or 98% automatic precision has been demonstrated.
+
 Read the [learning north star](LEARNING-DESIGN.md#north-star) first. R276 records the direction. R277 adds the requirement to keep teaching new material. R273–275 and R277 remain open. Track each research claim separately.
 
 | Test of reuse | Evidence so far | What would change the decision |

@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 import re
 import sys
+import subprocess
 
 
 def refresh(root, check=False):
@@ -26,4 +27,9 @@ def refresh(root, check=False):
 
 
 if __name__ == '__main__':
-    refresh(Path(__file__).resolve().parents[1], '--check' in sys.argv)
+    root = Path(__file__).resolve().parents[1]
+    # Direct edits outside the batch importer also need a complete review
+    # before the release cache can be issued. Preview copies use refresh().
+    if '--check' not in sys.argv:
+        subprocess.run(['node','scripts/word-senses.mjs','--check'],cwd=root,check=True)
+    refresh(root, '--check' in sys.argv)

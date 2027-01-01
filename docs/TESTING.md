@@ -1,5 +1,7 @@
 # How to check Ruleta
 
+**R105 and R287 · [Candidate word links](WORD-SENSES.md).** Run `node scripts/word-senses.mjs --check`, then `python3 -B scripts/acceptance.py run R105 R287` for the focused checks. Include the wrong-sense counterexamples, hidden frame text, reload and offline import boundaries.
+
 **R257–260 · local integration checks.** Run `python3 -B scripts/smoke.py --only integrated_review integrated_routes session_search shared_talk memoria seleccion word_placement word_learning minimal_settings`. Use `node --test tests/word-start.test.mjs` for scoped group marks and undo. Run `scripts/navigation_audit.py` with Python separately using `--settings` and `--extras` on the same app revision. Check the [original audit](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01) even if the individual review IDs are green. Save a phone check separately from simulated evidence.
 
 **Local 1.95.1 · R257–258 and R260–261.** Run `python3 -B scripts/smoke.py --only welcome minimal_settings practice_routes account_link plan_calendar precise_repairs`. The welcome route now reloads after a guided café turn, verifies the second exchange, dismisses quick settings, uses Back and compares the entire saved profile. The settings route verifies the offline device destination and update row. Use [the gallery](VISUAL-QA.md) at both widths to compare the entry points, colors and adjoining screens.

@@ -68,6 +68,8 @@ These are Node module loads under varying system load. The test omits mobile ren
 
 ## Repeat a small batch
 
+[Review word links](WORD-SENSES.md#import-and-editing) when the dry run prints new bilingual rows. Check every word against the expression’s French and resolve each question mark before writing. Preserve every established identity.
+
 1. Take a baseline with `python3 -B scripts/acceptance.py audit`, `node scripts/unit-path.mjs --all` and `node scripts/audit-replay.mjs`. Draft the goal with `node scripts/topic-brief.mjs "Au marché" fruit --kind situation --goal "Modifier la commande."`. Review [topic checks](CONTENT-CHECKS.md) for previous failure cases.
 2. Use the pinned [lexical sources](LEXICAL-SOURCES.md) for candidates. Keep suggestions offline. Check the matching Spanish and French sense, register, example, class and gender. Reuse an existing bilingual key before adding a card. Use the [metadata workflow](METADATA.md) for patches.
 3. Edit [the reviewed source](../data/content-batches.json). Keep one row per unit. Append to existing lists, preserve indices, and include an explicit category path, related IDs, compatible pattern if applicable and any art. Dry-run the compiler before touching generated files.
