@@ -14,8 +14,6 @@
 #speaking.in-progress:after{content:'↻';position:absolute;right:5px;top:5px;font:900 16px/22px Nunito,sans-serif;color:white;background:#075a52;border-radius:50%;width:22px}
 #session-pick{display:grid;place-items:center;width:44px;height:44px;background:#fff5cf99;border-radius:15px}
 .session-option{width:100%;text-align:left;margin-bottom:14px;gap:9px}
-.session-group:nth-child(2) .session-option{background:light-dark(#ffbb9f,var(--night-amber));box-shadow:0 4px #ce7c72}
-.session-group:nth-child(3) .session-option{background:light-dark(#9de5dc,var(--night-mint));box-shadow:0 4px #499e91}
 .session-option i{font:900 25px Nunito,sans-serif;margin-right:6px}
 #doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
 #doors button{border:none;display:flex;align-items:center;color:var(--ink);padding:2px 5px 2px 2px;gap:5px;border-radius:18px;font:800 clamp(17px,5vw,21px)/1.1 'Baloo 2',sans-serif;min-height:64px;background:light-dark(#ffd1bb,var(--night-amber));box-shadow:0 3px #e9ac94}

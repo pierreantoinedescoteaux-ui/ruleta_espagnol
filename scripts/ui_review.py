@@ -30,7 +30,7 @@ AREAS={
     'grammar':('intermediate mistake','rules grammar-context grammar-drills rule-session','grammar_families'),
     'vocabulary':('returning mastered','word-home guided-pass word-lesson memory topic-study','word_learning manual_return'),
     'calendar':('returning behind ahead','daily-goal goal-ui goal-words','trip_planner plan_calendar overnight_plan'),
-    'units':('returning mastered','map path topic-lobby topics','unit_finish'),
+    'units':('returning mastered','map path topic-lobby topics journey-ui lexicon','unit_finish unit_connections'),
     'settings':('new returning offline','settings learning-settings quick-settings','minimal_settings appearance'),
     'corrections':('mistake returning intermediate','recall repair-practice repairs voice-input cafe','answer_keyboard precise_repairs'),
     'navigation':('new returning intermediate','lookup itinerary plaza','compact_navigation search_navigation'),

@@ -2,7 +2,7 @@
 - goal-calendar ← backup-data, goal-ui, goal-words, grammar-drills, grammar-memory, independent, independent-ui, objective-evidence, plan-calendar, plan-days, review, souvenirs, store, transfer-path, trip-plan, trip-ui, voyage
 - plan-calendar ← goal-ui, trip-ui
 - plan-days ← goal-ui, independent, plan-calendar, store, trip-plan
-- trip-plan ← goal-ui, independent, independent-ui, plan-calendar, trip-ui
+- trip-plan ← free, goal-ui, independent, independent-ui, journey-ui, plan-calendar, trip-ui
 - trip-ui ← goal-ui
 - Also inspect · app
 - Suggested checks · R227 R228 R229

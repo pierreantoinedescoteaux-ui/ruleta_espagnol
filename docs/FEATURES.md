@@ -10,7 +10,7 @@
 
 [R257–260 · Clear first steps, practice choices, word progress and the daily calendar](UI-BOARD.md). Use the [journey review](REVIEW-194.md) for remaining device checks.
 
-[R265–266 · Learn through units and check actual destinations](PRODUCT-PLAN.md). The main row opens its named unit. The independent challenge still earns the scheduled credit. Changing that policy remains open.
+[R265–266 · Learn through units and check actual destinations](PRODUCT-PLAN.md). The main row opens its named unit. On the local 1.95.1 branch a completed series earns scheduled credit. Daily challenges are removed. Approval of the threshold is pending before release.
 
 [R263–264 · Catch up and answer on mobile](UI-BOARD.md). Start the named late lesson from Home and return there with Back. Check tomorrow against actual assignments. Keep typed answers and Vérifier together in plan lessons and mini-exams.
 

@@ -13,6 +13,7 @@ import { byFrequency, mountFrequency, showRank } from './frequency.js';
 import { dialogueList, dialogueSuggestion, sampleDialogue, manualContinuation, topicGroups, metals } from './topic-study.js';
 import { allows, flowModes, practicePack, filteredLines } from './group-practice.js';
 import { topicPlan } from './next-step.js';
+import { guidedLink } from './journey-ui.js';
 import { mountLobby } from './topic-lobby.js';
 import { progression } from './levels.js';
 import { miniature, topicArt } from './topic-art.js';
@@ -418,6 +419,7 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:reques
         body.querySelector('.lobby-main').before(help);
       }
     }
+    guidedLink(body,pack.id,st);
     const rank=st.topicProgress?.[pack.id]?.earned || 0;
     if(rank>displayed){
       medalMoment(body,pack,rank);

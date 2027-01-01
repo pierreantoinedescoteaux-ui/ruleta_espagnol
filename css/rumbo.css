@@ -99,3 +99,48 @@
 #guided-routes>summary{color:var(--teal-ink);font-weight:900;cursor:pointer}
 #more-paths[open] #guided-routes:not([open])>summary:after{content:'＋'}
 #more-paths .boarding> :is(#place-open,#route-open){min-height:48px}
+
+/* Home keeps one destination per row. The same stage list opens from the
+   matching unit, the vocabulary book, and the speaking shelf. */
+#v-home #more-paths #memory {margin:0;border-radius:18px 18px 0 0;background:var(--card);border:0;border-bottom:1px solid var(--line)}
+#more-paths .practice-list {background:var(--card);border-radius:0 0 18px 18px;overflow:hidden}
+#v-home #more-paths .practice-list>button,
+#v-home #more-paths .practice-games button,#speech-shelf #talk-sessions {
+  display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:8px 14px;min-height:53px;
+  background:var(--card);color:var(--ink);box-shadow:none;border:none;border-radius:0;
+  font:850 16px/1.25 Nunito,system-ui;text-align:left
+}
+#v-home #more-paths .practice-list>button+button {border-top:1px solid var(--line)}
+.practice-list>button img {width:32px;height:32px;object-fit:contain}
+.practice-list>button i,#speech-shelf #talk-sessions span {font:800 21px Nunito,sans-serif;color:var(--teal-ink);margin-left:auto}
+#more-paths .practice-games {display:flex;gap:10px;margin-top:12px}
+#v-home #more-paths .practice-games button {border-radius:15px;min-height:46px;justify-content:center;text-align:center}
+#more-paths .session-hero {margin:0;padding:0 14px 12px;box-shadow:none;min-height:0;background:none}
+#more-paths #session-start {background:var(--bg);border-radius:12px;padding:7px 8px;min-height:50px;color:var(--ink)}
+#more-paths #session-start img {width:34px;height:34px}
+#more-paths #session-start b {font:800 16px/1.2 Nunito,sans-serif}
+#more-paths #session-start small,#v-home #more-paths .practice-list #session-review {color:var(--teal-ink);font-size:14px}
+#more-paths #session-start progress {accent-color:var(--teal-ink)}
+#more-paths #session-start i {border-left-color:var(--teal-ink)}
+#speech-shelf #talk-sessions {border-radius:14px;margin:10px 0}
+#v-lexicon .lex-topic .topic-ring {width:44px}
+#v-lexicon .lex-topic .topic-ring img {width:76%;height:76%;object-fit:contain;margin:0}
+#v-lexicon .lex-topic .topic-ring svg {width:100%;height:100%}
+#v-lexicon .lex-topic b {flex:1}
+.guided-link {background:var(--card);color:var(--ink);border:1px solid var(--line);margin:12px 0;border-radius:16px}
+.guided-link summary {display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;padding:9px 12px;min-height:54px}
+.guided-link summary::after {content:'＋';color:var(--teal-ink)}
+.guided-link[open] summary::after {content:'−'}
+.guided-link summary b {margin-right:auto;font:900 16px/1.2 Nunito,sans-serif}
+.guided-link summary img {width:38px;height:38px;object-fit:contain}
+.guided-link small,.session-scene small {font:800 13px/1.2 Nunito,sans-serif;color:var(--teal-ink);white-space:nowrap}
+.guided-link .session-scene,.session-picker .session-scene,#v-lexicon .guided-link .session-scene {
+  padding:8px 11px;min-height:50px;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left
+}
+.session-scene b {flex:1;font-size:15px}
+.session-scene span {aspect-ratio:1;height:26px}
+.session-picker .session-option {background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.session-picker .session-option small {color:var(--teal-ink)}
+.session-scene span.done {min-height:26px;height:26px;width:26px;font-size:0;padding:0}
+.session-scene span.done::before {content:"";width:10px;height:6px;border-left:2px solid white;border-bottom:2px solid white;transform:translateY(-1px) rotate(-45deg)}
+.plan-earned {color:var(--teal-ink);font-weight:900}

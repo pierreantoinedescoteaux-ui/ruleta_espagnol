@@ -4,13 +4,13 @@ Own what is scheduled, what counts for a day, and what happens when dates or pac
 
 ## Principles
 
-- Use the shared lesson identifier and the familiar artwork. Named units open the unit. Label any optional independent challenge separately. Opening a route earns nothing.
+- Use the shared lesson identifier and the familiar artwork. Named units open the unit. Keep separate level assessments out of the daily lesson list. Opening a route earns nothing.
 - Track the assigned day separately from the actual practice day. Early completion may earn tomorrow's badge without creating a practice streak for tomorrow. Show partial work. Keep estimates transparent and the deadline under learner control.
 - Rebuild remaining work when a date changes. Preserve earned history and explain future changes. After completion offer advancing, free practice or stopping.
 
 ## Evidence and gaps
 
-R227–229 cover the plan and calendar. R260 fixed a route where only the companion button reached the named unit. **R265 and UX25 are still open.** A separate demonstration can still decide daily completion. Do not infer unit-based credit from a correct destination. R262 covers the overnight transition.
+R227–229 cover the plan and calendar. R260 fixed a route where only the companion button reached the named unit. **R265 and UX25 are still open.** The 1.95.1 working branch removes daily challenges. One finished series in the assigned unit earns one plan slot. Check early work, overdue work, legacy credit and replay with tests/unit-plan.test.mjs and the plan_calendar mobile journey. This records attendance in practiceDays, with no claim of independent assessment. R262 covers the overnight transition.
 
 ## Dependencies
 

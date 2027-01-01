@@ -185,7 +185,7 @@
       <button id="speaking" aria-haspopup="dialog"><img alt="" src="assets/topics/meet.webp"><b>Parler</b></button>
     </nav>
     <details id="more-paths" class="pick-tools">
-      <summary>Règles et autres activités</summary>
+      <summary>Autres entraînements</summary>
     <div id="memory" role="group" aria-label="Mémoire">
       <button id="my-words" aria-haspopup="dialog">
         <svg aria-hidden="true" width="22" height="22"><use href="assets/symbols.svg#book-open"/></svg>Mes mots
@@ -195,22 +195,16 @@
       </button>
       <span class="memory-copy"><small id="memory-size"></small><span id="memory-bar"></span></span>
     </div>
-    <div class="fast-tools">
-      <button id="rules-open" aria-haspopup="dialog"><img alt="" src="assets/topics/bridge.webp"><b>Règles</b></button>
-      <button type="button" id="usage-open" aria-haspopup="dialog"><img alt="" src="assets/topics/questions.webp"><b>Grammaire en phrase</b></button>
+    <div class="practice-list">
+      <button id="rules-open" aria-haspopup="dialog"><img alt="" src="assets/topics/bridge.webp">Règles et grammaire <i>›</i></button>
+      <button id="session-pick" aria-haspopup="dialog"><img alt="" src="assets/topics/run.webp">Séances guidées <i>›</i></button>
+      <div class="session-hero"><button id="session-start" aria-haspopup="dialog"></button></div>
+      <button id="session-review" aria-haspopup="dialog" hidden></button>
+    </div>
+    <div class="practice-games">
       <button id="btn-play">Roulette</button>
       <button id="music-sprint" aria-haspopup="dialog">Sprint</button>
     </div>
-    <button id="objectives-open" aria-haspopup="dialog">Compétences · A1 → B1  ›</button>
-    <section class="extra-sessions" aria-label="Séances guidées">
-    <div class="session-hero">
-      <button id="session-start" aria-haspopup="dialog"></button>
-      <button id="session-pick" aria-label="Choisir ma séance" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><path stroke-width="5" d="M9 6h.1M15 12h.1M9 18h.1"/></svg>
-      </button>
-    </div>
-    <button id="session-review" aria-haspopup="dialog" hidden></button>
-    </section>
     <details id="guided-routes">
     <summary>Rondes et scènes guidées</summary>
     <div class="boarding">
@@ -235,11 +229,6 @@
       <a id="quick-place" href="#situations/cafe"></a>
     </div>
     </details>
-    <div class="extra-review">
-    <button id="repair-review" hidden></button>
-    <button id="word-review" hidden></button>
-    <button id="btn-review" class="big alt">Erreurs <span id="weak-n" class="pill">0</span></button>
-    </div>
     <div class="today"><span id="score"><i>★</i> <b id="st-xp"></b> XP</span><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
       <p class="due" id="due-line"></p>
     </details>
@@ -252,6 +241,7 @@
     <h3>Dialogues par thème</h3>
     <div class="talk-links"></div>
     <a href="#plaza" class="quiz-back"><svg aria-hidden="true" width="21" height="21"><use href="assets/symbols.svg#magnifying-glass"/></svg>Chercher un dialogue <span aria-hidden="true">›</span></a>
+    <button id="talk-sessions" class="quiz-back" aria-haspopup="dialog">Séances guidées <span>›</span></button>
     <h3 id="cali-heading">Parcours en phrases</h3>
     <div id="cali-route" role="group" aria-label="Parcours en phrases"></div>
     <button id="meeting-start"><img alt="" src="assets/topics/meet.webp"><span>Se revoir</span><i aria-hidden="true">›</i></button>

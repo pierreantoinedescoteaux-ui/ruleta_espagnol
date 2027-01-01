@@ -1,6 +1,7 @@
+import { companionTopic } from './trip-sections.js';
 import { openCalendar } from './plan-calendar.js';
 import { archiveDays,practiceRun } from './plan-days.js';
-import { addDays, tripPace } from './trip-plan.js';
+import { addDays, selectLesson, tripPace } from './trip-plan.js';
 import { tripEditor, tripSummary } from './trip-ui.js';
 // Home, the Android shortcut and the settings drawer share one editor.
 // Drafts live only in the sheet. A preview is never a learning event.
@@ -42,15 +43,20 @@ export function progressToday(st,plan=st.settings.learningGoal,day=today()){
 function summary(row){
   return row.status || row.done+' / '+row.total+' '+row.unit;
 }
-export function resumePlan(st,back,lateId){
+function openLesson(st,save,id,task){
+  const dialog=openTopicById(id,st,save);
+  if(dialog)selectLesson(st,id,task,dialog);
+  return dialog;
+}
+export function resumePlan(st,back,lateId,save){
   const plan=st.settings.learningGoal;
   if(plan?.type!=='trip')return;
   const pace=tripPace(st,plan);
   // Recheck eligibility at launch. An old shortcut must never start a different lesson.
-  const queue=lateId?(pace.agenda?.catchup || []).filter(t=>t.id===lateId):pace.queue;
+  const queue=lateId?[...pace.queue,...(pace.agenda?.catchup || [])].filter(t=>t.id===lateId):pace.queue;
   if(pace.finished || !queue.length)return byId('goal-open').click();
-  import('./independent-ui.js').then(m=>m.openObjectives(st,false,null,{tasks:queue,exam:false,back,
-    viewPlan:()=>byId('goal-open').click()}));
+  const dialog=openLesson(st,save,companionTopic(queue[0]),queue[0]);
+  dialog?.addEventListener('close',back,{once:true});
 }
 export function drawGoal(st){
   const r=progressToday(st);
@@ -70,7 +76,7 @@ export function drawGoal(st){
     if(!r.finished && late && late!==r.queue[0]){
       shortcut.hidden=false;
       shortcut.dataset.task=late.id;
-      shortcut.textContent='Défi à rattraper · '+late.title;
+      shortcut.textContent='Rattraper · '+(mapTopics(st).find(t=>t.id===companionTopic(late))?.title || late.title);
     }
     let status=r.status;
     if(!shortcut.hidden && r.agenda.late.length===1 && r.days && r.readyBy<=st.settings.learningGoal.by)status='';
@@ -204,7 +210,17 @@ export function editGoal(st,save,render,settings=false,returnDay){
     topic(id){
       catalog??=new Map(mapTopics(st).map(row=>[row.id,row.title]));
       const title=catalog.get(id);
-      return title && {title,open:()=>openTopicById(id,st,save)};
+      return title && {title,open:task=>{
+        const completed=()=>current?.slots?.filter(x=>x.done).length;
+        const before=completed();
+        const unit=openLesson(st,save,id,task);
+        unit?.addEventListener('close',()=>{
+          if(!dialog.open || completed()===before)return;
+          const expanded=get('.plan-late')?.open;
+          update();
+          if(expanded && get('.plan-late'))get('.plan-late').open=true;
+        },{once:true});
+      }};
     }
   };
   function showCalendar(slots,agenda,start){
@@ -216,17 +232,15 @@ export function editGoal(st,save,render,settings=false,returnDay){
     calendar.addEventListener('close',()=>{
       if(!dialog.isConnected)return;
       suspended=false;
-      if(opened!==today())refreshDate();
+      if(opened!==today())refreshDate();else update();
       dialog.showModal();
       const target=dialog.contains(origin)?origin:get('.calendar-open');
       target?.focus({preventScroll:true});
     });
   }
 
-  function launchTrip(tasks,exam=false,selectedDay){
-    if(suspended)dialog.remove();
-    else close();
-    import('./independent-ui.js').then(m=>m.openObjectives(st,false,null,{tasks,exam,back:()=>editGoal(st,save,render,settings,selectedDay)}));
+  function launchTrip([task]){
+    links.topic(companionTopic(task))?.open(task);
   }
   const trip=tripEditor(st,dialog,current?.type==='trip'?current:st.settings.savedTrip,update,launchTrip,links);
   function choices(){
@@ -265,6 +279,7 @@ export function editGoal(st,save,render,settings=false,returnDay){
   function update(){
     alert.textContent='';
     const plan=draft();
+    get('footer').hidden=false;
     const isTrip=type==='trip';
     get('.goal-preview').hidden=get('.goal-note').hidden=isTrip;
     get('.activity-history').hidden=isTrip || !st.settings.practiceDays;
@@ -273,12 +288,13 @@ export function editGoal(st,save,render,settings=false,returnDay){
       const row=valid?tripPace(st,plan):null;
       const dirty=changed(plan);
       trip.render(plan,row,dirty,agendaOnly);
+      // A single destination per row. Retain the footer only for editing
+      // or an adaptive assignment without its own visible row.
+      get('footer').hidden=agendaOnly && !dirty && (!row?.queue.length ||
+        [...get('.plan-day').querySelectorAll('[data-assignment]')].some(r=>r.dataset.assignment===row.queue[0].id));
       submit.disabled=!valid;
       submit.textContent=dirty?'Enregistrer':!agendaOnly?(settings?'Fermer':'Retour au programme'):!row?.queue.length?'Fermer':
-        row.queue.length===row.exam.length && row.queue.every((t,i)=>t===row.exam[i])?'Mini-bilan · '+row.queue.length:
-        row.queue.length===1?(row.agenda?.catchup.includes(row.queue[0])?'Rattraper le défi':'Défi')+
-          ' · '+row.queue[0].title:
-        'Lancer les '+row.queue.length+' défis';
+        'Ouvrir · '+links.topic(companionTopic(row.queue[0])).title;
       return;
     }
     if(type==='words'){
@@ -368,8 +384,8 @@ export function editGoal(st,save,render,settings=false,returnDay){
         else setAgenda(true);
         return;
       }
-      const {queue,exam}=tripPace(st,plan);
-      if(queue.length)launchTrip(queue,queue.length===exam.length && queue.every((t,i)=>t===exam[i]));
+      const {queue}=tripPace(st,plan);
+      if(queue.length)launchTrip(queue);
       else close();
       return;
     }
@@ -397,6 +413,7 @@ export function editGoal(st,save,render,settings=false,returnDay){
     dialog.classList.toggle('agenda-only',show);
     get('#daily-heading').textContent=show?'Mon programme':'Mon objectif';
     edit.hidden=!show;
+    get('.level-report').hidden=show;
     edit.textContent='Modifier le plan · '+shortDate(current.by);
     edit.onclick=()=>setAgenda(false);
     get('.daily-options').scrollTop=0;

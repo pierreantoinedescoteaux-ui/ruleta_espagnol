@@ -78,7 +78,7 @@ R36 audio @sprint !device
 R37 next-step topic-lobby @guided_pass @session_search
 R38 topic-lobby @ritmo
 R39 topic-lobby @guided_pass
-R40 @minimal_settings @compact_navigation @feedback_log
+R40 @appearance @minimal_settings @compact_navigation @feedback_log
 R41 practice-modes @continuous_modes @minimal_settings
 R42 verb-selection verb-sheet @verb_resume
 R43 verb-path verb-round @verb_wall
@@ -124,7 +124,7 @@ R82 feedback @feedback_log @return_review @claves
 R83 !later
 
 # Older journeys, shared systems and tooling
-A01 journey next-step @vuelta @rumba @seguir
+A01 journey next-step @unit_connections @vuelta @rumba @seguir
 A02 daily-goal @vuelta
 A03 journey frames @vuelta @session_search
 A04 search-index lookup @category_search @search_navigation @dialogue_lookup
@@ -328,7 +328,7 @@ R256 @visual_gallery !review
 R257 @welcome @guide_routes @account_link @minimal_settings @offline_speech @visual_gallery !review
 R258 verb-selection @integrated_routes @verb_wall @simple_routes @guided_retry @grammar_practice @manual_return @precise_repairs @visual_gallery !review
 R259 @integrated_review @unit_finish @word_scroll @shared_mastery @seleccion @manual_return @visual_gallery !review
-R260 plan-links trip-plan plan-days @trip_planner @plan_calendar @learning_goals @visual_gallery !review
+R260 plan-links unit-plan trip-plan plan-days @trip_planner @plan_calendar @learning_goals @visual_gallery !review
 R261 @answer_keyboard @precise_repairs @visual_gallery !device
 R262 plan-days trip-plan @overnight_plan @plan_calendar @visual_gallery !device
 R263 plan-days trip-plan @plan_calendar @overnight_plan @trip_planner @visual_gallery !device

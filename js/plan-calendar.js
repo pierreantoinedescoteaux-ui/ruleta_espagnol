@@ -21,32 +21,28 @@ const status=(x,day)=>{
   if(x.done)return x.done===x.day?'Réussi':(x.done<x.day?'En avance':'Rattrapé')+' · '+date(x.done);
   return x.day<day?'En retard':x.day===day?'À faire':'Prévu';
 };
-function lesson(x,day,agenda,start,links,st){
+function lesson(x,day,agenda,links,st){
   const current=agenda?.slots.includes(x);
   const task=current && agenda.available(x);
   const identity=task || taskById(x.via || x.id);
   const topic=companionTopic(identity);
   const unit=topic && links?.topic(topic);
   const row=node('div','','plan-row');
+  if(task)row.dataset.assignment=task.id;
   const started=current && identity && !x.done && st.settings.objectives?.[identity.id]?.retry;
   row.dataset.state=x.done?'done':started?'started':!task?'waiting':x.day<day?'late':'ready';
-  // The image, unit title and situation share one real map destination.
-  // Only the explicit challenge action can start an assessment.
-  const b=unit?button('',unit.open,'plan-unit'):node('div');
+  const b=unit?button('',()=>unit.open(task),'plan-unit'):node('div');
   b.classList.add('plan-item');
   const name=node('span');
   name.append(node('span',unit?.title || title(x),'plan-title'));
   let note=status(x,day);
-  if(x.done && x.via!==x.id)note+=' · '+taskById(x.via).title;
-  else if(!x.done && !task && x.day<=day && agenda?.slots.includes(x))note+=' · '+(x.review?'rappel en attente':'à réessayer plus tard');
-  else if(task && task.id!==x.id)note+=' · '+task.title;
+  if(!x.done && !task && x.day<=day && current)note+=' · rappel en attente';
+  else if(x.review)note+=' · Rappel';
   if(started)note=task?'En cours · '+(x.day<day?'En retard':'à reprendre'):'En cours · à réessayer plus tard';
   if(!x.done && agenda && !current)note='Ancien plan';
-  if(x.original && x.original!==x.id)note+=' · initialement « '+taskById(x.original).title+' »';
   if(unit){
     b.setAttribute('aria-haspopup','dialog');
     b.append(miniature(topic));
-    if(title(x)!==unit.title)name.append(node('small',title(x),'plan-situation'));
   }
   const state=node('small',note,'plan-state');
   const icon=node('b',x.done?'✓':started?'◐':x.review?'↻':'•');
@@ -56,20 +52,7 @@ function lesson(x,day,agenda,start,links,st){
   b.append(name);
   if(unit)b.append(node('i','›'));
   row.append(b);
-  if(task && start){
-    const check=button('Défi',()=>start([task]),'plan-challenge');
-    check.ariaLabel='Défi · '+task.title+' · '+note;
-    check.setAttribute('aria-haspopup','dialog');
-    row.append(check);
-  }
   return row;
-}
-
-// Only explain the distinction where both destinations are offered.
-function explainDay(list){
-  if(list.querySelector('.plan-unit + .plan-challenge')){
-    list.append(node('p','Ouvre l’unité pour t’entraîner. Réussis le défi pour valider l’étape.','plan-guide'));
-  }
 }
 
 export function drawDay(host,st,plan,pace,start,links){
@@ -78,44 +61,33 @@ export function drawDay(host,st,plan,pace,start,links){
   host.replaceChildren();
   const top=node('div','','plan-top');
   const count=info.items.length?' · '+info.done+'/'+info.items.length:'';
-  top.append(node('b','Défis du jour'+count),button('Calendrier  ›',()=>links.calendar(slots,agenda,start),'calendar-open'));
+  top.append(node('b','Séances'+count),button('Calendrier  ›',()=>links.calendar(slots,agenda,start),'calendar-open'));
   host.append(top);
   const list=node('div','','plan-list');
   if(!info.items.length)list.append(node('p',pace.finished?'Plan terminé.':'Pas de séance attribuée aujourd’hui.'));
-  for(const x of info.items)list.append(lesson(x,now,agenda,start,links,st));
-  const extra=agenda?.list.filter(t=>!info.items.some(x=>agenda.available(x)===t)) || [];
-  if(extra.length){
-    const more=node('div','','plan-extra');
-    more.append(node('b','Aussi dans ta séance'));
-    for(const t of extra){
-      const overdue=agenda.late.find(x=>agenda.available(x)===t);
-      more.append(node('p',(overdue?'Rattrapage du '+date(overdue.day):'En plus')+' · '+t.title));
-    }
-    list.prepend(more);
-  }
-  explainDay(list);
+  for(const x of info.items)list.append(lesson(x,now,agenda,links,st));
+  if(info.items.length && !info.complete)list.append(node('p','Une série terminée valide une séance.','plan-guide'));
   host.append(list);
   if(agenda?.late.length){
     const late=node('details','','plan-late');
-    late.open=agenda.late.length<=2;
+    late.open=agenda.late.length<=2 || agenda.catchup.includes(pace.queue[0]);
     late.append(node('summary','À rattraper · '+agenda.late.length));
-    late.append(node('p','Chaque défi valide sa date d’origine.','catchup-note'));
     for(const x of agenda.late){
-      const item=lesson(x,now,agenda,start,links,st);
+      const item=lesson(x,now,agenda,links,st);
       item.querySelector('.plan-state b').after(date(x.day)+' · ');
       late.append(item);
     }
     host.append(late);
   }
   if(start && !pace.queue.length && agenda?.next){
-    host.append(button((agenda.catchup.includes(agenda.next)?'Rattraper':'Avancer')+' · '+agenda.next.title,()=>start([agenda.next]),'day-ahead'));
+    host.append(button((agenda.catchup.includes(agenda.next)?'Rattraper':'Avancer')+' · '+links.topic(companionTopic(agenda.next)).title,()=>start([agenda.next]),'day-ahead'));
   }
 }
 
 export function openCalendar(st,slots=[],agenda,start,links,initialDay){
   let now=today(),selected=now;
-  function refreshDate(){
-    if(today()===now)return;
+  function refreshDate(event){
+    if(today()===now && event?.type!=='reviewchange')return;
     const follow=selected===now;
     now=today();
     // Only the active trip can launch assignments. A saved history stays read-only.
@@ -131,6 +103,7 @@ export function openCalendar(st,slots=[],agenda,start,links,initialDay){
   dialog.setAttribute('closedby','any');
   dialog.ariaLabel='Calendrier de pratique';
   dialog.addEventListener('daychange',refreshDate);
+  document.addEventListener('reviewchange',refreshDate);
   const head=node('div','','calendar-head');
   const close=button('×',()=>dialog.close());
   close.ariaLabel='Fermer le calendrier';
@@ -178,18 +151,20 @@ export function openCalendar(st,slots=[],agenda,start,links,initialDay){
     }
     detail.replaceChildren(node('h3',(day===now?'Aujourd’hui · ':'')+date(day,{weekday:'short',day:'numeric',month:'long'})));
     const info=dayInfo(st,slots,day);
-    const addTask=start?tasks=>{dialog.close();start(tasks,false,selected)}:null;
     if(info.items.length){
-      detail.append(node('strong','Défis validés · '+info.done+' / '+info.items.length));
-      for(const x of info.items)detail.append(lesson(x,now,agenda,addTask,links,st));
-      explainDay(detail);
+      detail.append(node('strong','Séances terminées · '+info.done+' / '+info.items.length));
+      for(const x of info.items)detail.append(lesson(x,now,agenda,links,st));
     }else detail.append(node('p','Aucune séance enregistrée pour cette date.'));
     if(day<=now){
-      const {answers=0,tasks={}}=info.history||{};
+      const {answers=0,tasks={},units={}}=info.history||{};
       detail.append(node('strong','Pratique du jour'));
       if(!info.active)detail.append(node('p','Aucune activité enregistrée.'));
       for(const [id,n] of Object.entries(tasks)){
         detail.append(node('p',taskById(id).title+(n>1?' × '+n:'')));
+      }
+      for(const id of Object.keys(units)){
+        const task=taskById(id);
+        detail.append(node('p',links.topic(companionTopic(task))?.title || task.title));
       }
       if(answers)detail.append(node('p',answers+' réponse'+(answers>1?'s':'')+' en exercice'));
     }
@@ -207,7 +182,7 @@ export function openCalendar(st,slots=[],agenda,start,links,initialDay){
   }
   draw(initialDay || now);
   document.body.append(dialog);
-  dialog.onclose=()=>dialog.remove();
+  dialog.onclose=()=>{document.removeEventListener('reviewchange',refreshDate);dialog.remove()};
   dialog.showModal();
   if(initialDay)draw(initialDay,true);
   return dialog;

@@ -65,7 +65,7 @@ def mobile_versions(source):
 
 def inventory():
     versions = mobile_versions((ROOT / 'scripts/smoke.py').read_text())
-    versions['@visual_gallery'] = fingerprint(versions['@visual_gallery'],
+    versions['@visual_gallery'] = fingerprint(versions['@visual_gallery'],versions['@plan_calendar'],
         *((ROOT/'scripts'/name).read_bytes() for name in
           ('visual_gallery.py','visual_metrics.js','visual_report.py','action_audit.py','action_trace.js')))
     for path in sorted((ROOT/'tests').glob('*.test.mjs')):

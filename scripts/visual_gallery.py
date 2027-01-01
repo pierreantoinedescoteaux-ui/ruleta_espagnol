@@ -8,6 +8,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from smoke import complete_unit_round, do_tomorrow
 from qa_run import ROOT, app_id
 from visual_report import build, blind
 from action_audit import Trace, summarize, stats
@@ -150,14 +151,14 @@ class Tour:
         if profile=='returning':
             shot('home','#next-step')
             tap('#next-step')
-            shot('resume','#objectives[open]',budget=1)
+            shot('resume','.subject-home[open][aria-label="Se présenter"]',budget=1)
             self.start()
             tap('#goal-open')
             shot('today','.calendar-open','Is today separate from editing the plan?')
             tap('.calendar-open')
             shot('calendar','.plan-calendar',budget=2)
-            tap('.calendar-detail button.plan-challenge')
-            shot('scheduled-lesson','#objectives[open]',budget=3)
+            tap('.calendar-detail button.plan-unit')
+            shot('scheduled-lesson','.subject-home[open][aria-label="Se présenter"]',budget=3)
             self.start()
             tap('#goal-open')
             tap('.plan-edit')
@@ -232,10 +233,6 @@ class Tour:
             shot('rules','.rule-room')
             tap('.rule-family[data-group=usage]')
             shot('grammar','[data-drill=duo]')
-            # Measure the direct route from home separately from inspecting the rules catalogue.
-            self.start()
-            tap('#more-paths > summary')
-            tap('#usage-open')
             tap('[data-drill=duo]')
             shot('challenge','.rule-room :text("Je ne sais pas")',budget=3)
         if profile=='mastered':
@@ -318,43 +315,35 @@ class Tour:
             check_saved()
         if profile=='behind':
             shot('late-home','#next-step')
-            if 'Faire connaissance' not in p.inner_text('#goal-catchup'): raise ValueError('Unnamed catch-up')
+            if 'Se présenter' not in p.inner_text('#goal-catchup'): raise ValueError('Unnamed catch-up')
             tap('#goal-catchup')
-            shot('catchup','#objectives .goals-body[data-task="a1-origine"]',budget=1)
-            tap('#objectives .shell-back')
-            p.wait_for_selector('#objectives',state='detached')
+            shot('catchup','.subject-home[open][aria-label="Se présenter"]',budget=1)
+            tap('.subject-home .shell-back')
+            p.wait_for_selector('.subject-home',state='detached')
             p.wait_for_selector('#goal-catchup:focus')
             if p.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.practiceDays"):
                 raise ValueError('Back without an answer counted as practice')
             tap('#goal-open')
             if not p.is_visible('.plan-late .plan-item'): tap('.plan-late summary')
             shot('overdue','.plan-late .plan-item')
-            if 'Présenter un proche' not in p.inner_text('.daily-editor footer .big'):
+            if 'Parler des autres' not in p.inner_text('.plan-list'):
                 raise ValueError('Unclear scheduled action')
-            tap('.plan-late button.plan-challenge')
-            p.wait_for_selector('#objectives .goals-body[data-task="a1-origine"]')
-            for label in ['J’ai répondu à voix haute','Objectif atteint','Résultats','Voir mon plan']:
-                p.locator('#objectives').get_by_text(label,exact=True).click()
-            p.wait_for_selector('.daily-editor[open]')
+            tap('.plan-late button.plan-unit')
+            complete_unit_round(p)
             self.start()
             if p.is_visible('#goal-catchup') or p.get_attribute('#next-step','data-trip')!='a1-proche':
                 raise ValueError('Catch-up displaced today’s lesson')
             if not p.evaluate("""()=>{
               const s=JSON.parse(localStorage['ruleta.v1']).settings;
               return s.learningGoal.slots.some(x=>x.day==='2026-07-14' && x.done==='2026-07-15')
-                && s.practiceDays['2026-07-15']?.tasks['a1-origine']===1;
+                && s.practiceDays['2026-07-15']?.units['a1-origine']===true;
             }"""): raise ValueError('Catch-up assigned to the wrong day')
         if profile=='ahead':
             tap('#next-step')
-            root=p.locator('#objectives')
-            for i in range(2):
-                for label in ['J’ai répondu à voix haute','Objectif atteint','Résultats']:
-                    root.get_by_text(label,exact=True).click()
-                    self.taps+=1
-                if not i:
-                    shot('daily-win','.day-prize')
-                    tap('#objectives .goals-body .start')
-            root.get_by_text('Arrêter ici',exact=True).click()
+            complete_unit_round(p)
+            shot('daily-win','.plan-earned')
+            self.start()
+            do_tomorrow(p)
             self.start()
             shot('early-home','#next-step')
             if 'Demain · déjà fait' not in p.inner_text('#goal-trip'): raise ValueError('Missing early completion')

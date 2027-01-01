@@ -1,3 +1,4 @@
+import { creditUnit } from './trip-plan.js';
 import { embeddedItem } from './grammar-drills.js';
 import { openRules } from './rules.js';
 import { pref as learningPref } from './learning-policy.js';
@@ -768,6 +769,10 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     // Switching modes while reading feedback starts a fresh series next time.
     if(lesson ? lesson.next() : count.n<seriesSize())return null;
     counts.delete(mode);
+    if(count.n && !pack.practiceItems && !pack.reviewOnly && !resume?.previewTier){
+      count.plan=creditUnit(st,id);
+      if(count.plan){save();document.dispatchEvent(new Event('reviewchange'))}
+    }
     return count;
   }
   function advance(gate) {
@@ -781,6 +786,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     const {dialog:summary,body:inside}=shell(pack.title,'round-summary');
     tagFeedback(summary,{topic:id,mode,level:progress.info().level,scenario:completedScene?.id});
     const card=add(inside,'section','','round-result');
+    if(gate.plan)add(card,'p',gate.plan.won?'★ Journée réussie':'Séance du plan terminée','plan-earned');
     controls.movePace(inside);
     const talk=mode==='talk';
     if(talk){

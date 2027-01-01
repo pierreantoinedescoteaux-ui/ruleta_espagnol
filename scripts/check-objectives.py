@@ -14,7 +14,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),H) as server, sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto('http://127.0.0.1:%s/'%server.server_port)
-        page.click('#objectives-open')
+        page.click('#goal-open')
+        page.click('.level-report')
         page.wait_for_selector('#objectives .shell-back')
         result=page.evaluate("""async()=>{
           const {allSituations}=await import('./js/independent-cases.js');
@@ -83,14 +84,16 @@ with ThreadingHTTPServer(('127.0.0.1',0),H) as server, sync_playwright() as p:
           localStorage['ruleta.v1']=JSON.stringify(st);
         }""")
         page.reload()
-        page.click('#objectives-open')
+        page.click('#goal-open')
+        page.click('.level-report')
         page.click('#objectives .start')
         page.wait_for_selector('#objectives [data-task="a1-famille-bis"]')
         page.locator('#objectives .goals-body :is(textarea,input)').fill('chez sa grand-mère')
         page.click('#objectives .start')
         page.wait_for_selector('#objectives .comparison')
         page.reload()
-        page.click('#objectives-open')
+        page.click('#goal-open')
+        page.click('.level-report')
         hub=page.locator('#objectives .goals-body').inner_text()
         assert 'Sans aide · 1 / 26' in hub and 'Deux situations sur deux jours · 1 / 26' in hub,hub
         assert not errors,errors

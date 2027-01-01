@@ -123,22 +123,21 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     resumePlan(st,()=>{
       renderGoal();
       (origin.hidden ? $('goal-open') : origin).focus({preventScroll:true});
-    },origin.dataset.task);
+    },origin.dataset.task || origin.dataset.trip,persist);
   };
   $('goal-catchup').onclick=startScheduled;
   $('goal-setting').onclick=()=>editGoal(st,persist,renderGoal,true);
-  $('objectives-open').onclick=()=>import('./independent-ui.js').then(m=>m.openObjectives(st));
   connectNotebook(st,persist);
   if(recoverRepairs(st))persist();
   setupStars(st, persist);
   setupPlayback(st);
   setupAdvance(st);
-  $('usage-open').onclick=()=>openRules(st,persist,null,null,'library');
   $('rules-open').onclick=()=>openRules(st,persist);
   mountTopics($('free-topics'),st,persist);
 
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
   const sessions=setupJourney(st,persist,memory.custom);
+  $('talk-sessions').onclick=()=>$('session-pick').click();
   const shelf=$('speech-shelf');
   const startMeeting=()=>openMeeting(st,persist);
   $('meeting-start').onclick=()=>{shelf.close();startMeeting()};
@@ -232,17 +231,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (sceneView==='home' || sceneView==='done') renderGoal();
     if(sceneView==='home') memory.refresh();
     const snapshot = mistakes(st);
-    $('weak-n').textContent = snapshot.total;
-    $('btn-review').hidden = !snapshot.total;
     if (sceneView === 'errors') renderErrors(snapshot);
-    const repair = document.getElementById('repair-review');
-    repair.hidden = !st.repairs.length;
-    repair.textContent = 'Phrases à compléter · ' + st.repairs.length;
-    repair.onclick = () => openRepairs(st,persist);
-    const count = dueWords(st,studyCards(st).values()).length;
-    for (const id of ['word-review','lex-review']) {
-      const button = $(id);
-      if (!button) continue;
+    const button = $('lex-review');
+    if(button){
+      const count = dueWords(st,studyCards(st).values()).length;
       button.hidden = count === 0;
       button.textContent = 'Révision · ' + count + (count === 1 ? ' mot' : ' mots');
       button.onclick = startDue;
@@ -645,8 +637,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         action.dataset.trip=task.id;
         const id=companionTopic(task);
         const topic=id && topicEntry(id,st,persist)?.topic;
-        if(topic)showUnitLink(topic,topicArt(id));
-        return showGoal(task.title,topicArt(id),startScheduled,pace.agenda?.catchup.includes(task)?'Rattraper':'Défi du jour');
+        return showGoal(topic?.title || task.title,topicArt(id),startScheduled,pace.agenda?.catchup.includes(task)?'Rattraper':'Séance du jour');
       }
     }
     // A trial can leave a real conversation in progress without a unit bookmark.
@@ -1701,7 +1692,6 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   // ---------- events ----------
   $('btn-play').onclick = () => startGame(false);
-  $('btn-review').onclick = () => { location.hash='#erreurs'; };
   $('btn-quit').onclick = () => {
     if(game?.drill?.resume)returnToPractice(game.drill.resume);
     else if (game?.fromSearch) history.back();

@@ -1,5 +1,5 @@
 import { drawDay } from './plan-calendar.js';
-import { defaultSections, sections } from './trip-sections.js';
+import { companionTopic, defaultSections, sections } from './trip-sections.js';
 import { draftTrip } from './trip-plan.js';
 import { today, validPlan } from './goal-calendar.js';
 
@@ -17,7 +17,6 @@ export function tripEditor(st,dialog,current,update,start,links){
     <label class="trip-date"><span>Échéance<br><b></b></span><input type="date" required></label>
     <div class="trip-today">
       <strong></strong><p></p><small></small>
-      <button type="button" class="trip-test"></button>
     </div>
     <div class="plan-day"></div>
     <details class="trip-scope"><summary></summary></details>
@@ -26,13 +25,13 @@ export function tripEditor(st,dialog,current,update,start,links){
 
       <h3>Plan initial · cumul</h3><ol></ol>
     </details>
-    <details class="trip-custom"><summary>Défis personnels et notes</summary>
+    <details class="trip-custom"><summary>Notes personnelles</summary>
       <small>Un par section. Les coches restent séparées du score.</small><div class="trip-notes"></div>
     </details>
     <details class="trip-method"><summary>Rythme et validation</summary>
       <label>Min par séance ≈ <input type="number" min="1" max="60" required step="1" inputmode="numeric"></label>
       <label>Conversation en plus (min)<input class="trip-extra" type="number" min="0" max="120" required step="1" inputmode="numeric"></label>
-      <p>Une séance = une situation, sa correction et une variante à improviser. Durée indicative, non chronométrée. Les autres leçons de la carte restent séparées. La conversation libre est facultative (0 pour la masquer). Le rythme s’ajuste au travail restant. Seul un changement de date ou de sélection recalcule les repères.</p>
+      <p>Termine une série dans l’unité indiquée. La durée est indicative. Les rappels commencent après deux jours. Le plan suit ta pratique, sans modifier ton niveau.</p>
       <p></p>
     </details>`;
   const deadline=get('[type=date]'),minutes=get('[type=number]'),extra=get('.trip-extra');
@@ -49,11 +48,11 @@ export function tripEditor(st,dialog,current,update,start,links){
     const card=node('div','');
     const note=document.createElement('input'),tick=document.createElement('input');
     const saved=plan?.notes.find(n=>n.id===group.id);
-    note.type='text';note.maxLength=180;note.placeholder='Ajouter un défi perso ou une note';
+    note.type='text';note.maxLength=180;note.placeholder='Ajouter une note';
     note.ariaLabel='Note · '+group.title;
     note.value=saved?.text || '';
     tick.type='checkbox';tick.checked=!!saved?.checked;
-    tick.ariaLabel='Défi personnel fait · '+group.title;
+    tick.ariaLabel='Note cochée · '+group.title;
     const title=node('b',''),line=node('div','');
     note.oninput=()=>{tick.hidden=!note.value.trim();tick.checked=false};
     tick.hidden=!note.value.trim();
@@ -69,14 +68,13 @@ export function tripEditor(st,dialog,current,update,start,links){
     notes:controls.filter(c=>c.note.value.trim()).map(c=>({id:c.group.id,text:c.note.value,checked:c.tick.checked}))
   },plan);
   function render(value,row,dirty,agendaOnly){
-    const test=get('.trip-test'), headline=get('strong'), caption=get('.trip-today p'), detail=get('small');
+    const headline=get('strong'), caption=get('.trip-today p'), detail=get('small');
     const daily=get('.plan-day');
     get('.trip-date b').textContent=deadline.value?date(deadline.value):'';
     daily.hidden=!agendaOnly || !row || dirty;
     root.classList.toggle('scheduled',!daily.hidden);
     if(!daily.hidden)drawDay(daily,st,value,row,start,links);
     else daily.replaceChildren();
-    test.hidden=true;
     caption.textContent=detail.textContent='';
     get('.trip-scope summary').textContent='Sections · '+selection().length;
     get('.trip-dates').hidden=get('.trip-custom').hidden=!row;
@@ -93,30 +91,25 @@ export function tripEditor(st,dialog,current,update,start,links){
     caption.textContent=tripSummary(row)+' · '+row.status+(value.extra && !row.finished?' · + '+value.extra+' min de conversation':'');
     get('.trip-method summary').textContent='Rythme et validation · '+Math.min(row.required,row.checked)+'/'+row.required;
     detail.textContent=(!row.finished && row.readyBy>value.by?'Reporte au moins au '+date(row.readyBy)+' pour laisser le temps aux rappels. ':
-      row.agenda?.late.length || row.balance<0?'Rythme ajusté sans retirer de défi. Tu peux changer la date. ':'')+
-      (dirty && row.queue.length?'Suite · '+row.queue[0].title:'');
-    if(agendaOnly && !dirty && !row.finished && row.exam.length){
-      test.hidden=false;
-      test.textContent='Mini-bilan · '+row.exam.length+' situation'+(row.exam.length>1?'s':'');
-      test.onclick=()=>start(row.exam,true);
-    }
+      row.agenda?.late.length || row.balance<0?'Rythme ajusté. Tu peux changer la date. ':'')+
+      (dirty && row.queue.length?'Suite · '+links.topic(companionTopic(row.queue[0]))?.title:'');
     for(const {group,title,card,box} of controls){
       card.hidden=!box.checked;
       if(card.hidden)continue;
       const rows=row.groups.find(g=>g.id===group.id).rows;
       title.textContent=group.title+' · '+rows.filter(r=>r.pass).length+'/'+rows.length;
     }
-    get('.trip-method p:last-child').textContent=row.passed+' / '+row.size+' réussis sans aide · '+Math.min(row.required,row.checked)+' / '+row.required+' confirmations. Confirme au moins 70 % des objectifs dans une autre situation après deux jours ou plus. Réponses libres autoévaluées.';
+    get('.trip-method p:last-child').textContent=row.passed+' / '+row.size+' séances terminées · '+Math.min(row.required,row.checked)+' / '+row.required+' rappels.';
     const agenda=get('.trip-agenda');
     agenda.replaceChildren();
     for(const slot of row.schedule){
       const line=node('p','');
       line.append(node('b',date(slot.day)+' · '+slot.tasks.length*value.minutes+' min'),
-        node('span',slot.tasks.map((task,i)=>(i<slot.reviews?'↻ ':'')+task.title).join(' · ')));
+        node('span',slot.tasks.map((task,i)=>(i<slot.reviews?'↻ ':'')+links.topic(companionTopic(task))?.title).join(' · ')));
       agenda.append(line);
     }
-    if(!row.finished)agenda.append(node('small','↻ Rappel dans une autre situation. Les dates supposent une réussite sans aide. Durées hors conversation libre.'));
-    else agenda.append(node('p','Tous les défis sont validés.'));
+    if(!row.finished)agenda.append(node('small','↻ Rappel · Durées hors conversation libre.'));
+    else agenda.append(node('p','Toutes les séances sont terminées.'));
     const timeline=get('ol');
     timeline.replaceChildren();
     for(const point of row.timeline){
@@ -126,7 +119,6 @@ export function tripEditor(st,dialog,current,update,start,links){
       timeline.append(li);
     }
     if(!row.timeline.length)timeline.append(node('li','Tous les repères étaient déjà atteints.'));
-    if(!dirty && row.queue.length && row.queue.length===row.exam.length && row.queue.every((t,i)=>t===row.exam[i]))test.hidden=true;
   }
   return {draft,render,changed:value=>JSON.stringify(value)!==JSON.stringify(plan),
     enable:active=>{

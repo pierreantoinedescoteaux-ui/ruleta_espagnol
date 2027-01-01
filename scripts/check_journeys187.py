@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from shutil import copy2,copytree
 from offline_integrity import refresh
 from argparse import ArgumentParser
+from smoke import complete_unit_round, do_tomorrow
 from smoke import QuietHandler, ThreadingHTTPServer, Thread, which, sync_playwright, practice_filter, choose_scenario, enter_dialogue
 
 
@@ -111,6 +112,7 @@ def schedule(page,url,late):
       const {defaultSections}=await import('./js/trip-sections.js');
       const {addDays,draftTrip}=await import('./js/trip-plan.js');
       const st=load(), start=addDays(today(),-late);
+      Object.assign(st.settings,{mode:"type",advanceSeconds:0,sound:false,autoMic:false,autoplay:false});
       st.settings.learningGoal=draftTrip(st,{by:addDays(start,60),groups:defaultSections},null,start);
       save(st);
       return [today(),addDays(today(),1),start]
@@ -119,25 +121,16 @@ def schedule(page,url,late):
     return days
 
 
-def answer(root):
-    for name in ['J’ai répondu à voix haute','Objectif atteint','Résultats']:
-        root.get_by_text(name,exact=True).click()
-
-
 def daily(page,url):
     day,tomorrow,_=schedule(page,url,0)
     capture(page,'daily-home')
     page.click('#next-step')
-    root=page.locator('#objectives')
-    root.wait_for()
+    page.wait_for_selector('.subject-home[open]')
     capture(page,'daily-start')
-    answer(root)
-    root.locator('.day-prize').wait_for()
+    assert 'Journée réussie' in complete_unit_round(page).inner_text()
     capture(page,'daily-won')
-    root.locator('.goals-body .start').click()
-    answer(root)
-    assert not root.locator('.day-prize').count()
-    root.get_by_text('Arrêter ici',exact=True).click()
+    page.reload()
+    do_tomorrow(page)
     page.reload()
     assert page.inner_text('#goal-fire')=='1'
     page.click('#goal-open')
@@ -155,12 +148,10 @@ def daily(page,url):
 def catchup(page,url):
     day,_,yesterday=schedule(page,url,1)
     page.click('#goal-open')
-    page.click('.plan-late summary')
+    if not page.is_visible('.plan-late .plan-unit'):page.click('.plan-late summary')
     capture(page,'overdue')
-    page.locator('.plan-late button.plan-challenge').first.click()
-    root=page.locator('#objectives')
-    answer(root)
-    assert '1 / 1' in root.inner_text()
+    page.locator('.plan-late button.plan-unit').first.click()
+    assert 'Séance du plan terminée' in complete_unit_round(page).inner_text()
     page.reload()
     page.click('#goal-open')
     page.click('.calendar-open')

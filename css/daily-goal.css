@@ -66,7 +66,6 @@
 .trip-today p{margin:4px 0;font-weight:900}
 .trip small{font-weight:700;display:block}
 .trip-method p{color:var(--mute)}
-.daily-editor .trip-test{background:var(--card);width:100%;margin-top:9px}
 .trip h3{font-size:17px;margin:12px 0 4px}
 .trip-notes b{display:block;padding:6px 0}
 .trip-notes>div{margin-bottom:10px}

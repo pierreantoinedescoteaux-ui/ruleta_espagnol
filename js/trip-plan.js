@@ -1,6 +1,6 @@
-import { makeSlots,dailyAgenda,dayInfo } from './plan-days.js';
-import { today, daysLeft } from './goal-calendar.js';
-import { sections, defaultSections, sessionOrder } from './trip-sections.js';
+import { creditSlot,makeSlots,dailyAgenda,dayInfo } from './plan-days.js';
+import { earnDay, today, daysLeft } from './goal-calendar.js';
+import { companionTopic, sections, defaultSections, sessionOrder } from './trip-sections.js';
 import { results, proofDays } from './objective-evidence.js';
 
 // Work in local calendar labels, including across daylight saving and flights.
@@ -8,12 +8,14 @@ export const addDays=(day,n)=>new Date(Date.parse(day)+86400000*n).toISOString()
 const gap=2;
 const byDate=(a,b)=>a.localeCompare(b);
 
-function inspect(st,{first,other},day){
+function inspect(st,{first,other},day,units){
   const now=+new Date(day+'T23:59:59.999');
   const pair=[first,other].map(task=>{
     const row=results(st,task.id);
     const {days,blocked}=proofDays(st,task.id,now);
-    return {task,row,days:row.retry || st.settings.objectives?.[task.id]?.assistedOn || (!row.self && !row.solo)?[]:days,blocked};
+    const previous=row.retry || st.settings.objectives?.[task.id]?.assistedOn || (!row.self && !row.solo)?[]:days;
+    // Plan attendance is separate from independent assessment and mastery.
+    return {task,row,days:[...previous,...(units.get(task.id)||[])].sort(),blocked};
   });
   // Either version can come first. A same-day copy or a later missed
   // answer never proves transfer. Prefer the opposite situation for a recheck.
@@ -54,8 +56,16 @@ export function draftTrip(st,{by,groups,minutes=5,notes=[],extra},previous,day=t
 }
 
 export function tripPace(st,plan,day=today()){
+  const units=new Map();
+  for(const [d,log] of Object.entries(st.settings.practiceDays || {})){
+    if(d>day || !log.units)continue;
+    for(const id of Object.keys(log.units)){
+      if(!units.has(id))units.set(id,[]);
+      units.get(id).push(d);
+    }
+  }
   const groups=sections.filter(g=>plan.groups.includes(g.id)).map(g=>({
-    id:g.id,title:g.title,rows:g.goals.map(pair=>inspect(st,pair,day))
+    id:g.id,title:g.title,rows:g.goals.map(pair=>inspect(st,pair,day,units))
   }));
   const rows=groups.flatMap(g=>g.rows);
   const size=rows.length, required=Math.ceil(.7*size);
@@ -101,7 +111,7 @@ export function tripPace(st,plan,day=today()){
   const pace={groups,passed:passes.length,size,checked:checks.length,required,credit,target,remaining,days,done,total,
     schedule,timeline,queue,exam,fresh,nextDue,balance,readyBy,finished,status,
     label:date+' · '+cap,description:cap+' · '+plan.by.split('-').reverse().join('/'),
-    unit:'défis'};
+    unit:'séances'};
   if(plan.slots){
     const agenda=dailyAgenda(st,plan,pace,day);
     pace.queue=agenda.list.slice(0,6);
@@ -155,4 +165,45 @@ function project(pending,reviews,left,day,by,done,firstToday){
     done=firstToday=0;
   }
   return schedule;
+}
+
+// Keep the selected slot scoped to its open unit. Some days assign the
+// same unit twice. Replaying a closed slot must not fill its neighbour.
+const selections=new WeakMap();
+export function selectLesson(st,topic,task,dialog){
+  const selected={topic,id:task?.id};
+  selections.set(st,selected);
+  dialog.addEventListener('close',()=>{
+    if(selections.get(st)===selected)selections.delete(st);
+  },{once:true});
+}
+
+export function creditUnit(st,topic,date=new Date()){
+  const plan=st.settings.learningGoal;
+  if(plan?.type!=='trip')return;
+  const day=today(date);
+  if(day<plan.start)return;
+  const before=tripPace(st,plan,day);
+  const {agenda,queue}=before;
+  const selected=selections.get(st);
+  const matches=t=>t && companionTopic(t)===topic;
+  const tasks=[...queue,...(agenda?.catchup || [])];
+  let task;
+  if(selected?.topic===topic){
+    if(!selected.id)return;
+    task=[...tasks,...(agenda?.slots.map(agenda.available) || []),agenda?.next]
+      .find(t=>matches(t) && t.id===selected.id);
+  }else task=tasks.find(matches);
+  if(!task)return;
+  // Calculate first, so an ineligible round never mutates saved history.
+  const log=st.settings.practiceDays || {};
+  const row={...log[day],units:{...log[day]?.units,[task.id]:true}};
+  const practiceDays={...log,[day]:row};
+  const after=tripPace({...st,settings:{...st.settings,practiceDays}},plan,day);
+  if(after.credit<=before.credit)return;
+  st.settings.practiceDays=practiceDays;
+  creditSlot(plan,before,after,task.id,day);
+  const won=!agenda?.info.complete && dayInfo(st,plan.slots,day).complete;
+  if(won && day<=plan.by)earnDay(st,date);
+  return {won,id:task.id};
 }

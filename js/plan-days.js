@@ -16,7 +16,7 @@ export function recordPractice(st,day,id){
 }
 export function activeOn(st,day){
   const r=st.settings.practiceDays?.[day];
-  return !!(r?.answers || Object.keys(r?.tasks||{}).length || st.day===day && st.dayCount>0);
+  return !!(r?.answers || Object.keys(r?.units||{}).length || Object.keys(r?.tasks||{}).length || st.day===day && st.dayCount>0);
 }
 export function practiceRun(st,day=today()){
   let n=0;
@@ -44,7 +44,7 @@ export function dayInfo(st,slots,day){
   return {items,done,complete:done>0 && done===items.length,active:activeOn(st,day),history};
 }
 
-// Only a net new independent success can fill a scheduled slot. The
+// Only a net increase in plan credit can fill a scheduled slot. The
 // confirmation target accepts any 70% of goals, so a different eligible
 // review can stand in for an assigned one. Keep the original and actual IDs.
 export function creditSlot(plan,before,after,id,day){

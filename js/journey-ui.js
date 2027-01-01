@@ -1,3 +1,4 @@
+import { creditUnit } from './trip-plan.js';
 import { tourTicket } from './chiva.js';
 import { playAnswer } from './playback.js';
 import { observeSentence } from './sentence-memory.js';
@@ -35,6 +36,47 @@ const picture=(host,art)=>{
   img.alt='';
 };
 
+// The picker, topic and vocabulary book all read the same saved route.
+const launchers=new WeakMap();
+function sceneRows(host,route,plan,open){
+  for(const [i,scene] of route.stages.entries()){
+    const done=plan && sceneDone(plan,i);
+    const active=plan && !done && (plan.state.stage===i || plan.state.results[i]);
+    const row=button(host,'','session-scene',()=>open(i));
+    const mark=add(row,'span',done?'done':active?'active':'',done?'✓':i+1);
+    mark.ariaHidden='true';
+    add(row,'b','',scene.title);
+    add(row,'small','',done?'Refaire':active?'Reprendre':'›');
+  }
+}
+export function guidedLink(host,id,st){
+  const route=journeys.find(j=>j.id===id);
+  const start=launchers.get(st);
+  if(!route || !start)return;
+  const box=add(host,'details','guided-link');
+  const summary=add(box,'summary','');
+  picture(summary,route.art);
+  add(summary,'b','',route.title);
+  const counter=add(summary,'small','');
+  const list=add(box,'div','');
+  function draw(){
+    const plan=journeyFor(st,id);
+    const count=plan?route.stages.filter((_,i)=>sceneDone(plan,i)).length:0;
+    counter.textContent=count+' / '+route.stages.length;
+    counter.ariaLabel=count+' étapes terminées sur '+route.stages.length;
+    list.replaceChildren();
+    sceneRows(list,route,plan,i=>{
+      const view=start(route,false,i);
+      view.addEventListener('close',()=>{
+        if(!box.isConnected)return;
+        draw();
+        list.children[i]?.focus({preventScroll:true});
+      },{once:true});
+    });
+  }
+  draw();
+}
+
 export function setupJourney(st,save,custom){
   const main=document.getElementById('session-start');
   const switcher=document.getElementById('session-pick');
@@ -42,7 +84,7 @@ export function setupJourney(st,save,custom){
   function refresh(){
     const current=selectedJourney(st);
     const plan=journeyFor(st,current.id);
-    const replay=complete(plan) && plan.state.finished;
+    const replay=complete(plan);
     const paused=plan && !complete(plan) && sceneDone(plan,plan.state.stage);
     const i=paused?nextScene(plan):plan?.state.stage || 0;
     const due=[current,...journeys.filter(j=>j!==current)]
@@ -50,13 +92,14 @@ export function setupJourney(st,save,custom){
       .map(p=>({plan:p,tasks:returnTasks(p,today())})).find(r=>r.tasks.length);
     review.hidden=!due;
     if(due){
-      review.textContent='↻  '+due.plan.route.title+' · '+due.tasks.length+' échange'+(due.tasks.length>1?'s':'');
+      review.textContent='Revoir · '+due.plan.route.title+' · '+due.tasks.length+' échange'+(due.tasks.length>1?'s':'');
       review.onclick=()=>revisit(due.plan,due.tasks);
     }
+    main.parentElement.hidden=!plan || complete(plan);
     main.replaceChildren();
     picture(main,current.art);
     const label=add(main,'span','');
-    add(label,'small','',replay?'Nouvelle variante':complete(plan)?'Bilan de la séance':plan?(paused?'Suite':'Reprendre'):'Ma séance · ≈ 20 min');
+    add(label,'small','',replay?'Nouvelle variante':plan?(paused?'Suite':'Reprendre'):'Ma séance · ≈ 20 min');
     add(label,'b','',complete(plan)?current.title:plan?current.stages[i].title:current.title);
     if(plan && !complete(plan)){
       const progress=add(label,'progress','');
@@ -67,6 +110,7 @@ export function setupJourney(st,save,custom){
     add(main,'i','').ariaHidden='true';
     main.onclick=()=>start(current,replay,paused?i:undefined);
   }
+  launchers.set(st,start);
   switcher.onclick=()=>{
     const {dialog,body}=shell('Choisir ma séance','session-picker');
     for(const route of journeys){
@@ -81,17 +125,10 @@ export function setupJourney(st,save,custom){
       if(complete(existing))add(copy,'small','','Nouvelle variante');
       else if(existing)add(copy,'small','',resume===undefined?'Reprendre':'Suite');
       add(option,'i','','›');
-      for(const [i,scene] of route.stages.entries()){
-        const done=existing && sceneDone(existing,i);
-        const jump=button(group,'','session-scene',()=>{
-          dialog.close();
-          start(route,false,i);
-        });
-        const mark=add(jump,'span',done?'done':existing?.state.results[i]?'active':'',done?'✓':i+1);
-        mark.ariaHidden='true';
-        add(jump,'b','',scene.title);
-        if(done)jump.ariaLabel=scene.title+' · Bilan';
-      }
+      sceneRows(group,route,existing,i=>{
+        dialog.close();
+        start(route,false,i);
+      });
       if(existing && custom){
         const cards=[...new Map(existing.stages.flatMap(s=>s.cards).map(c=>[keyFor(c.source || c),c])).values()];
         button(group,'Séance sur mesure · '+cards.length+' mots  ›','session-custom',()=>{
@@ -113,6 +150,16 @@ export function setupJourney(st,save,custom){
   }
   function start(route,replay=false,stage){
     const previous=journeyFor(st,route.id);
+    // Replaying one completed scene must not rewind the saved route, its
+    // next stage, pending returns or a partly answered question elsewhere.
+    if(previous && !replay && Number.isInteger(stage) && previous.stages[stage] && sceneDone(previous,stage)){
+      const state={stage:0,cursor:0,results:[],aided:false};
+      const copy={...previous,stages:[previous.stages[stage]],state};
+      const options=guidedSession(copy,st,save,null,false,null,true);
+      const view=openFree(route.id,st,save,'mix',null,{journey:options});
+      view.addEventListener('close',refresh,{once:true});
+      return view;
+    }
     const plan=previous && !replay?previous:sessionPlan(st,newJourney(st,route.id,previous?(previous.state.cycle+1)%100000:0));
     if(replay && previous){
       returnTasks(previous,today());
@@ -127,6 +174,7 @@ export function setupJourney(st,save,custom){
     const options=guidedSession(plan,st,save,()=>start(route,true),false,tasks=>revisit(plan,tasks));
     const view=openFree(route.id,st,save,'mix',null,{journey:options});
     view.addEventListener('close',refresh,{once:true});
+    return view;
   }
   document.getElementById('music-sprint').onclick=()=>{
     const {items,fresh}=memorySnapshot(st);
@@ -134,13 +182,16 @@ export function setupJourney(st,save,custom){
   };
   return {refresh,open(id,stage){
     const route=journeys.find(j=>j.id===id);
-    if(route)start(route,stage===undefined && complete(journeyFor(st,id)),stage);
+    if(!route)return;
+    const plan=journeyFor(st,id);
+    if(stage===undefined && plan && !complete(plan) && sceneDone(plan,plan.state.stage))stage=nextScene(plan);
+    return start(route,stage===undefined && complete(plan),stage);
   }};
 }
 
 // One session uses the existing free-practice renderer, speaking controls,
 // assessor, corrections and scheduling. It only supplies the next task.
-function guidedSession(plan,st,save,replay,reviewing,revisit){
+function guidedSession(plan,st,save,replay,reviewing,revisit,repeating=false){
   const {state,route,stages}=plan;
   let dialog,ask,title,progress,active;
   const repairs=new Set();
@@ -163,12 +214,22 @@ function guidedSession(plan,st,save,replay,reviewing,revisit){
     if(reviewing)stages[0].tasks[state.cursor].item.aided=true;
     save();
   }
+  let receipt;
   function commit(outcome){
     const result={right:'r',help:'a',miss:'m',self:'u',skip:'s'}[outcome];
     state.results[state.stage]=(state.results[state.stage] || '')+result;
     if(reviewing)finishReturn(stages[0].tasks[state.cursor].item,outcome,today());
     state.cursor++;
-    if(!reviewing && sceneDone(plan,state.stage))queueReturn(plan,state.stage,today());
+    if(!reviewing && sceneDone(plan,state.stage)){
+      if(!repeating)queueReturn(plan,state.stage,today());
+      if(/[ram]/.test(state.results[state.stage])){
+        const credit=creditUnit(st,route.id);
+        if(credit){
+          receipt={stage:state.stage,credit};
+          document.dispatchEvent(new Event('reviewchange'));
+        }
+      }
+    }
     state.aided=false;
     active=false;
     progress.value=state.cursor;
@@ -188,12 +249,13 @@ function guidedSession(plan,st,save,replay,reviewing,revisit){
     const sum=k=>parts.reduce((n,p)=>n+p[k],0);
     const earned=sum('spoken')+sum('recalled');
     const card=add(panel,'div','round-result session-score');
+    if(receipt?.stage===i)add(card,'p','plan-earned',receipt.credit.won?'★ Journée réussie':'Séance du plan terminée');
     const xp=5*earned+2*sum('helped');
     if(xp)add(card,'div','round-stars','★ +'+xp+' XP');
     tourTicket(card);
     const finished=stages.filter((_,n)=>sceneDone(plan,n)).length;
     const count=(n,noun)=>n+' '+noun+(n>1?'s':'');
-    add(card,'strong','',reviewing?'En situation':final?'Bilan de la séance':count(finished,'étape')+' sur '+stages.length);
+    add(card,'strong','',repeating?'Étape refaite':reviewing?'En situation':final?'Bilan de la séance':count(finished,'étape')+' sur '+stages.length);
     const counts=[];
     if(sum('spoken'))counts.push(count(sum('spoken'),'phrase'));
     if(sum('recalled'))counts.push(count(sum('recalled'),'mot'));
@@ -204,7 +266,7 @@ function guidedSession(plan,st,save,replay,reviewing,revisit){
       missed.length && count(missed.length,'erreur')];
     if(notes.some(Boolean))add(card,'small','',notes.filter(Boolean).join(' · '));
     findRepairs(missed);
-    if(reviewing){
+    if(reviewing || repeating){
       repairButton(panel,st,save,repairs);
       button(panel,'Terminer','quiz-next',()=>dialog.close());
       if(xp && st.settings.sound)sfx.fanfare();

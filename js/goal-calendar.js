@@ -25,6 +25,7 @@ export function validActivity(log){
   return obj(log) && Object.entries(log).every(([d,row])=>validDate(d) && obj(row) &&
     (row.answers===undefined || Number.isSafeInteger(row.answers) && row.answers>0) &&
     (row.archive===undefined || validSlots(row.archive) && row.archive.every(x=>x.day===d)) &&
+    (row.units===undefined || obj(row.units) && Object.entries(row.units).every(([id,v])=>tasks.has(id) && v===true)) &&
     (row.tasks===undefined || obj(row.tasks) && Object.entries(row.tasks).every(([id,n])=>
       tasks.has(id) && Number.isSafeInteger(n) && n>0)));
 }

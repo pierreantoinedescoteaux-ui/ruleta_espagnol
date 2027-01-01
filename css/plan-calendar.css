@@ -75,7 +75,6 @@
 .plan-row[data-state=started] b{background:light-dark(#ffdb75,var(--night-amber));color:light-dark(#674003,#ffdc88)}
 .plan-row[data-state=late] .plan-item :is(b,.plan-state){color:light-dark(#933658,#ffa3c5)}
 .plan-row[data-state=waiting] .plan-item :is(b,.plan-state){color:var(--mute)}
-.daily-editor .plan-row .plan-challenge,.plan-calendar .plan-row .plan-challenge{flex:none;min-width:48px;min-height:44px;padding:5px 9px;border:0;border-radius:13px;background:light-dark(#dcf3ec,#15453f);color:var(--teal-ink);font:900 14px/1.15 Nunito,sans-serif}
 .plan-list .plan-guide,.calendar-detail .plan-guide{margin:4px 0;font:700 14px/1.35 Nunito,sans-serif;color:var(--mute)}
 .calendar-detail .plan-row button.plan-unit{background:var(--bg)}
 .plan-row button:active{filter:brightness(.92)}
@@ -91,3 +90,8 @@
   background:light-dark(#d7f2ec,#15483f);color:var(--teal-ink);border:0;border-radius:14px;
   margin:0 0 14px;padding:6px 14px;text-align:left;font:800 15px/1.2 Nunito,sans-serif;overflow-wrap:anywhere}
 #goal-catchup::after{content:'›';font-size:22px}
+
+.plan-list .plan-row[data-state=ready]:nth-child(1 of [data-state=ready]) button.plan-unit {background:var(--sun);color:var(--plum)}
+.plan-list .plan-row[data-state=ready]:nth-child(1 of [data-state=ready]) .plan-unit :is(.plan-title,.plan-state,i) {color:var(--plum)}
+.plan-row[data-state=done] .plan-state b {font-size:0}
+.plan-row[data-state=done] .plan-state b::before {content:"";width:7px;height:4px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg)}

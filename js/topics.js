@@ -102,9 +102,15 @@ function add(parent,tag,text,cls) {
   return el;
 }
 
+export function addTopicRing(button,group,st){
+  const topic=catalog.get(group)?.topic;
+  if(!topic)return;
+  button.dataset.ring=topic.id;
+  topicRing(button,progression(topic,st).info());
+}
 export function refreshTopicRings(st) {
   for (const {topic} of catalog.values()) {
-    const tiles=document.querySelectorAll('.topic-card[data-free="'+topic.id+'"]');
+    const tiles=document.querySelectorAll('.topic-card[data-free="'+topic.id+'"],[data-ring="'+topic.id+'"]');
     if (!tiles.length) continue;
     const info=progression(topic,st).info();
     for (const tile of tiles) topicRing(tile,info);

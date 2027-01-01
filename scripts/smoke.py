@@ -321,20 +321,21 @@ def recall(page, url):
     assert 'article' in page.inner_text('.recall .quiz-panel')
     page.click('.recall .quiz-next')
     page.click('.recall .quiz-next')
-    page.click('a[data-v=home]')
-    assert page.is_hidden('#word-review')
+    page.click('a[data-v=errors]')
+    page.wait_for_selector('#v-errors')
+    assert page.is_hidden('#due-review')
     page.evaluate("""const st=JSON.parse(localStorage.getItem("ruleta.v1"));
         Object.values(st.wordReview)[0].due=1;
         localStorage.setItem("ruleta.v1",JSON.stringify(st))""")
     page.reload()
-    more_activities(page)
-    page.click('#word-review')
+    page.click('a[data-v=errors]')
+    page.click('#due-review')
     page.wait_for_function('!!window.rec')
     page.evaluate("rec.onresult({results:[[{transcript:'El gimnasio.'}]]})")
     page.wait_for_function("document.querySelector('.recall h2').innerText.includes('1 / 1')",timeout=2600)
     assert '1 / 1' in page.inner_text('.recall h2')
     page.click('.recall .quiz-next')
-    page.wait_for_selector('#word-review',state='hidden')
+    page.wait_for_selector('#due-review',state='hidden')
     assert page.evaluate('Object.values(JSON.parse(localStorage.getItem("ruleta.v1")).wordReview)[0].level') == 1
 
 
@@ -1118,18 +1119,17 @@ def voice_phrases(page, url):
     attempt=row['before']+row['answer'][0]+row['answer']+row['after']
     page.evaluate("a=>rec.onresult({results:[[{transcript:a}]]})",attempt)
     assert page.input_value('.free-say input')==attempt
-    assert page.is_hidden('#repair-review')
+    assert not page.evaluate("JSON.parse(localStorage['ruleta.v1']).repairs?.length")
     page.click('.free-say [type=submit]')
     page.wait_for_selector('.free-round .correction[data-status=close]')
     assert page.inner_text('.free-round .correction .target')==row['es']
     page.click('.free-round header button:not(.quick-gear)')
     exit_subject(page)
     page.click('#search-back')
-    more_activities(page)
-    page.wait_for_selector('#repair-review')
+    page.click('a[data-v=errors]')
+    page.wait_for_selector('#weak-phrases .review-play')
     page.reload()
-    more_activities(page)
-    page.click('#repair-review')
+    page.click('#weak-phrases .review-play')
     page.wait_for_function('!!window.rec')
     assert '___' in page.inner_text('.recall h2')
     assert_repair_translation(page,row['fr'])
@@ -1138,7 +1138,8 @@ def voice_phrases(page, url):
     page.evaluate("a=>rec.onresult({results:[[{transcript:a}]]})",target)
     page.wait_for_selector('.recall .quiz-panel')
     page.click('.recall header button:not(.quick-gear)')
-    page.wait_for_selector('#repair-review',state='hidden')
+    page.wait_for_selector('#weak-phrases',state='hidden')
+    page.click('a[data-v=home]')
     guided_routes(page)
     page.click('#course-book')
     previous=page.inner_text('.verb-sample span')
@@ -1271,11 +1272,8 @@ def impulso(page, url):
     page.wait_for_selector('.free-round .quiz-choices button')
     page.click('.free-round header button:not(.quick-gear)')
     exit_subject(page)
-    more_activities(page)
-    page.wait_for_selector('#btn-review')
-    assert page.inner_text('#weak-n')=='1'
-    more_activities(page)
-    page.click('#btn-review')
+    page.click('a[data-v=errors]')
+    assert page.inner_text('#weak-words .review-count')=='1'
     page.click('#weak-words summary')
     assert page.inner_text('#weak-words li b')==target
     page.click('#weak-words button')
@@ -2928,7 +2926,8 @@ def rumba(page,url):
     }""")
     page.reload()
     more_activities(page)
-    page.click('#session-start')
+    page.click('#session-pick')
+    page.locator('.session-option').first.click()
     def current():
         return page.evaluate("""async ()=>{
           const st=(await import('./js/store.js')).load();
@@ -2973,9 +2972,9 @@ def rumba(page,url):
     page.click('.sprint header [aria-label="Fermer le sprint"]')
     page.locator('.guided-session').get_by_text('Terminer',exact=True).click()
     more_activities(page)
-    page.wait_for_selector('#session-start:has-text("Un café à deux")')
-    more_activities(page)
+    assert not page.is_visible('#session-start')
     page.click('#session-pick')
+    assert 'Nouvelle variante' in page.locator('.session-option').first.inner_text()
     page.locator('.session-option').nth(2).click()
     page.click('.fast-forward')
     assert current()['cursor']==4 and current()['xp']==147
@@ -4484,8 +4483,8 @@ def independent(page,url):
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     page.context.set_offline(True)
     page.reload()
-    more_activities(page)
-    page.click('#objectives-open')
+    page.click('#goal-open')
+    page.click('.daily-editor .level-report')
     root=page.locator('#objectives')
     assert root.locator('.goal-tabs [aria-pressed=true]').evaluate('e=>getComputedStyle(e).backgroundColor!="rgba(0, 0, 0, 0)"')
     root.locator('.start').click()
@@ -4506,10 +4505,11 @@ def independent(page,url):
     assert 'Avec aide' in root.inner_text()
     assert root.evaluate('e=>e.scrollWidth<=e.clientWidth && e.lastChild.scrollWidth<=e.lastChild.clientWidth')
     page.reload()
-    more_activities(page)
-    page.click('#objectives-open')
+    page.click('#goal-open')
+    page.click('.daily-editor .level-report')
     assert '1 / 26' in root.inner_text()
     root.locator('.shell-back').click()
+    page.click('.daily-head button')
     page.click('#choose')
     page.click('.verb-custom > summary')
     page.click('#drill .open-uses')
@@ -6020,7 +6020,8 @@ def grammar_practice(page,url):
     assert sum(r['misses'] for r in rows)==2
     assert not state['items'] and not state['wordReview']
     more_activities(page)
-    page.click('#usage-open')
+    page.click('#rules-open')
+    page.click('.rule-family[data-group=usage]')
     assert room.locator('.rule-filter').is_visible()
     assert room.locator('.rule-row:not([hidden])').count()==18
     room.locator('.grammar-mix').click()
@@ -6761,7 +6762,7 @@ def trip_planner(page,url):
     assert not sheet.locator('.plan-item').count()
     assert submit.inner_text()=='Retour au programme'
     submit.click()
-    sheet.locator('button.plan-challenge').first.wait_for()
+    sheet.locator('button.plan-unit').first.wait_for()
     assert not sheet.locator('.goal-method').is_visible()
     sheet.locator('.plan-edit').click()
     sheet.locator('[value=answers]').click()
@@ -6774,43 +6775,18 @@ def trip_planner(page,url):
     submit.click()
     page.click('#goal-open')
     assert sheet.locator('.trip-notes input[type=checkbox]').first.is_checked()
-    submit.click()
-    root=page.locator('#objectives')
-    root.locator('textarea').fill('no')
-    root.get_by_text('Vérifier',exact=True).click()
-    root.get_by_text('Objectif atteint',exact=True).wait_for()
-    root.locator('.shell-back').click()
-    sheet.wait_for()
+    assert not sheet.locator('.plan-challenge,.trip-test').count()
+    check_unit_link(page,sheet.locator('.plan-unit').first,'Se présenter',sheet)
     page.reload()
     page.click('#next-step')
-    assert root.locator('.goals-body').get_attribute('data-task')!='a1-origine'
-    root.get_by_text('J’ai répondu à voix haute',exact=True).click()
-    root.get_by_text('Objectif atteint',exact=True).click()
-    root.locator('.trip-extension').wait_for()
-    root.get_by_text('Résultats',exact=True).click()
-    assert '1 / 1 sans aide' in root.inner_text()
-    root.get_by_text('Voir mon plan',exact=True).click()
-    assert 'Journée réussie' in sheet.locator('.trip-today').inner_text()
-    submit.click()
+    assert page.locator('.subject-home[open]').get_attribute('aria-label')=='Se présenter'
+    assert 'Journée réussie' in complete_unit_round(page).inner_text()
+    page.reload()
     assert page.inner_text('#goal-fire')=='1'
     assert '1 / 53' in page.inner_text('#goal-txt')
     assert not page.locator('#next-step').get_attribute('data-trip')
-    page.evaluate("""async()=>{
-      const {load,save}=await import('./js/store.js');
-      const {recordTask}=await import('./js/independent.js');
-      const st=load(), when=new Date();
-      when.setDate(when.getDate()-3)
-      recordTask(st,'a1-ami','solo',+when)
-      save(st)
-    }""")
-    page.reload()
-    page.click('#goal-open')
-    sheet.get_by_text('Mini-bilan',exact=False).first.click()
-    assert root.locator('.goals-body').get_attribute('data-task')=='a1-ami-bis'
-    root.get_by_text('Voir un exemple',exact=True).click()
-    root.get_by_text('Résultats',exact=True).click()
-    assert '0 / 1 sans aide' in root.inner_text()
-    # A transcript read before exiting cannot be copied for a listening win.
+    assert not page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.objectives?.['a1-origine']")
+    # Switching sections keeps progress, and visiting a listening unit does not mark it done.
     page.evaluate('''async()=>{
       const {load,save}=await import('./js/store.js')
       const {draftTrip}=await import('./js/trip-plan.js')
@@ -6819,19 +6795,13 @@ def trip_planner(page,url):
       save(st)
     }''')
     page.reload()
+    assert page.locator('#next-step').get_attribute('data-trip')=='a1-famille'
     page.click('#next-step')
-    assert root.locator('.goals-body').get_attribute('data-task')=='a1-famille'
-    root.get_by_text('Transcription',exact=True).click()
-    assert 'hermana' in root.inner_text()
-    root.locator('.shell-back').click()
+    page.click('.subject-home .shell-back')
     page.wait_for_selector('#next-step:focus')
-    assert not sheet.is_visible()
-    assert page.locator('#next-step').get_attribute('data-trip')=='a1-humeur'
     page.reload()
     assert '0 / 17' in page.inner_text('#goal-txt')
-    assert page.locator('#next-step').get_attribute('data-trip')=='a1-humeur'
-    page.click('#next-step')
-    assert root.locator('.goals-body').get_attribute('data-task')=='a1-humeur'
+    assert page.locator('#next-step').get_attribute('data-trip')=='a1-famille'
 
 
 def welcome(page,url):
@@ -7099,7 +7069,7 @@ def overnight_plan(page,url):
     assert current()=='2026-07-31'
     advance(32,'visibilitychange')
     assert current()=='2026-08-01'
-    assert 'Présenter un proche' in cal.locator('.calendar-detail').inner_text()
+    assert 'Parler des autres' in cal.locator('.calendar-detail').inner_text()
     assert not cal.locator('.practised,.won').count()
     cal.locator('[data-day="2026-08-06"]').click()
     advance(33,'pageshow')
@@ -7113,13 +7083,9 @@ def overnight_plan(page,url):
     advance(34,'focus')
     assert page.locator('.plan-late .plan-row').count()==3
     assert page.inner_text('#next-step b') in page.inner_text('.plan-day')
-    page.click('.plan-late summary')
-    check_unit_link(page,page.locator('.plan-late .plan-situation').first,'Se présenter',page.locator('.daily-editor[open]'))
-    page.locator('.plan-late button.plan-challenge').first.click()
-    page.wait_for_selector('#objectives .goals-body[data-task="a1-origine"]')
+    if not page.is_visible('.plan-late .plan-unit'): page.click('.plan-late summary')
+    check_unit_link(page,page.locator('.plan-late .plan-title').first,'Se présenter',page.locator('.daily-editor[open]'))
     assert not page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.practiceDays")
-    page.click('#objectives .shell-back')
-    page.wait_for_selector('.daily-editor[open]')
     page.click('.plan-edit')
     page.fill('.trip-date input','2026-12-05')
     advance(35,'visibilitychange')
@@ -7147,6 +7113,89 @@ def check_unit_link(page, target, expected, source):
     assert before==evidence(), 'An unattempted visit changed the plan or practice record'
 
 
+def complete_unit_round(page):
+    unit=page.locator('.subject-home[open]')
+    unit.locator('.lobby-start').click()
+    # A real practice series with both choices and imperfect typed answers.
+    # No synthetic success or direct calls to the plan's credit function.
+    panel=page.locator('.free-round[open]')
+    result=page.locator('.round-summary[open] .plan-earned')
+    for _ in range(80):
+        action=panel.locator('.study-ready:visible,.quiz-choices button:visible,.free-say input:visible:enabled,.quiz-next:visible').first
+        action.or_(result).first.wait_for()
+        if result.is_visible():
+            return result
+        if action.evaluate("e=>e.tagName==='INPUT'"):
+            action.fill('hola')
+            action.press('Enter')
+        else:
+            action.click()
+    raise AssertionError('Unit round did not reach a plan receipt')
+
+
+def do_tomorrow(page):
+    page.click('#goal-open')
+    page.click('.calendar-open')
+    grid=page.locator('.calendar-grid')
+    day=grid.locator('[aria-current=date]').get_attribute('data-day')
+    from datetime import date,timedelta
+    tomorrow=(date.fromisoformat(day)+timedelta(days=1)).isoformat()
+    if day[:7]!=tomorrow[:7]:
+        page.locator('.calendar-month button').last.click()
+    grid.locator(f'[data-day="{tomorrow}"]').click()
+    page.click('.calendar-detail .plan-unit')
+    assert 'Journée réussie' not in complete_unit_round(page).inner_text()
+
+
+def unit_connections(p,url):
+    p.goto(url)
+    p.wait_for_selector('#choose')
+    p.evaluate("""async()=>{
+    const {load,save}=await import('./js/store.js'),{newJourney,sessionPlan,queueReturn}=await import('./js/journey.js')
+    const st=load(),run=newJourney(st,'run'),size=sessionPlan(st,run).stages[0].tasks.length;
+    Object.assign(run,{stage:1,results:['r'.repeat(size),'r'],cursor:1})
+    queueReturn(sessionPlan(st,run),0,'2025-01-01')
+    const {progression}=await import('./js/levels.js'),{packs}=await import('./js/free-data.js')
+    const {recordWord}=await import('./js/review.js'),{today}=await import('./js/store.js')
+    const coffee=progression(packs.find(p=>p.id==='coffee'),st)
+    for(const c of coffee.scope().cards.slice(0,4)){
+      recordWord(st,c,'recalled')
+      coffee.record({type:'recall',targets:[c],outcome:'right',day:today()})
+    }
+    Object.assign(st.settings,{autoMic:false,autoplay:false,sound:false,sessionId:'run',sessions:{run}})
+    save(st)
+    }""")
+    p.reload()
+    more_activities(p)
+    p.click('#session-pick')
+    assert p.locator('.session-picker .session-scene .done').count()==1
+    p.keyboard.press('Escape')
+    p.click('#tabs a[data-v=lexicon]')
+    p.click('.lex-section[data-section="22"]')
+    p.wait_for_selector('.lex-topic[data-group="22"] .topic-ring')
+    # Compare every painted arc, including a partially filled level.
+    home='#free-topics [data-free=coffee] .topic-ring svg'
+    book='.lex-topic[data-group="24"] .topic-ring svg'
+    assert p.locator(home+' circle[opacity="1"]').count()>0
+    assert p.inner_html(book)==p.inner_html(home)
+    p.click('.lex-topic[data-group="22"]')
+    p.wait_for_selector('.guided-link summary')
+    p.click('.guided-link summary')
+    before=p.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.sessions.run")
+    p.click('.guided-link .session-scene:first-child')
+    p.wait_for_selector('.guided-session .session-begin')
+    assert not p.is_visible('.session-score')
+    p.keyboard.press('Escape')
+    p.wait_for_selector('.guided-session',state='detached')
+    assert p.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.sessions.run")==before
+    p.click('.free-launch')
+    p.wait_for_selector('.subject-home .guided-link')
+    p.click('.subject-home .guided-link summary')
+    p.click('.subject-home .session-scene:nth-child(2)')
+    p.wait_for_selector('.guided-session')
+    assert p.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.sessions.run.cursor")==1
+
+
 def plan_calendar(page,url):
     page.set_viewport_size({'width':320,'height':670})
     page.goto(url)
@@ -7157,19 +7206,20 @@ def plan_calendar(page,url):
       const {defaultSections}=await import('./js/trip-sections.js')
       const {addDays,draftTrip}=await import('./js/trip-plan.js')
       const st=load()
+      Object.assign(st.settings,{autoMic:false,autoplay:false,sound:false,advanceSeconds:0,mode:'type'})
       st.settings.learningGoal=draftTrip(st,{by:addDays(today(),60),groups:defaultSections})
       save(st)
       return [today(),addDays(today(),1)]
     }""")
     page.reload()
-    assert page.inner_text('#topic-link span')=='Se présenter'
-    for selector in ('#topic-link','#next-step'):
-        box=page.locator(selector).bounding_box()
-        assert min(box['width'],box['height'])>=44, (selector,box)
-    check_unit_link(page,page.locator('#topic-link span'),'Se présenter',page.locator('#next-step'))
+    assert 'Se présenter' in page.inner_text('#next-step')
+    box=page.locator('#next-step').bounding_box()
+    assert min(box['width'],box['height'])>=44
+    check_unit_link(page,page.locator('#next-step'),'Se présenter',page.locator('#next-step'))
     page.click('#goal-open')
-    page.wait_for_selector('.plan-day button.plan-challenge')
-    check_unit_link(page,page.locator('.plan-day').get_by_text('Faire connaissance',exact=True),'Se présenter',page.locator('.daily-editor[open]'))
+    page.wait_for_selector('.plan-day button.plan-unit')
+    assert not page.locator('.plan-challenge,.trip-test').count()
+    check_unit_link(page,page.locator('.plan-day .plan-title').first,'Se présenter',page.locator('.daily-editor[open]'))
     page.click('.calendar-open')
     dialog=page.locator('.plan-calendar')
     date=lambda i:dialog.locator(f'[data-day="{dates[i]}"]')
@@ -7178,18 +7228,13 @@ def plan_calendar(page,url):
     assert page.locator('dialog[open]').count()==1
     assert 'Aujourd’hui' in dialog.locator('.calendar-detail h3').inner_text()
     assert dialog.locator('.plan-unit img').get_attribute('src')==page.locator('#next-step img').get_attribute('src')
-    for target in [dialog.locator('.plan-unit img'),dialog.get_by_text('Faire connaissance',exact=True),dialog.get_by_text('Se présenter',exact=True)]:
+    for target in [dialog.locator('.plan-unit img'),dialog.locator('.plan-unit .plan-state'),dialog.get_by_text('Se présenter',exact=True)]:
         check_unit_link(page,target,'Se présenter',dialog)
         assert date(0).get_attribute('aria-pressed')=='true'
     if dates[0][:7]!=dates[1][:7]:
         dialog.locator('.calendar-month button').last.click()
     date(1).click()
-    check_unit_link(page,dialog.get_by_text('Présenter un proche',exact=True),'Parler des autres',dialog)
-    assert date(1).get_attribute('aria-pressed')=='true'
-    dialog.get_by_role('button',name='Défi · Présenter un proche',exact=False).click()
-    page.wait_for_selector('#objectives .goals-body[data-task="a1-proche"]')
-    page.click('#objectives .shell-back')
-    date(1).wait_for()
+    check_unit_link(page,dialog.locator('.plan-unit .plan-title'),'Parler des autres',dialog)
     assert date(1).get_attribute('aria-pressed')=='true'
     assert date(1).inner_text().endswith('0/1') and not dialog.locator('.practised').count()
     page.keyboard.press('Escape')
@@ -7197,22 +7242,12 @@ def plan_calendar(page,url):
     page.click('.calendar-open')
     dialog.locator('.calendar-month button').last.click()
     dialog.locator('.calendar-head button').first.click()
-    dialog.locator('.calendar-detail button.plan-challenge').click()
-    root=page.locator('#objectives')
-    def answer():
-        for name in ['J’ai répondu à voix haute','Objectif atteint','Résultats']:
-            root.get_by_text(name,exact=True).click()
-    answer()
-    root.locator('.day-prize').wait_for()
-    assert root.locator('.day-prize b').evaluate('e=>getComputedStyle(e).animationName')=='none'
+    dialog.locator('.calendar-detail .plan-unit').click()
+    assert 'Journée réussie' in complete_unit_round(page).inner_text()
+    assert 'won' in date(0).get_attribute('class')
     assert 'Demain · 1 séance à faire' in page.inner_text('#goal-trip')
-    root.locator('.goals-body .start').click()
-    assert root.locator('.goals-body').get_attribute('data-task')=='a1-proche'
-    answer()
-    assert not root.locator('.day-prize').count()
-    root.get_by_text('Pratique libre',exact=True).click()
-    root.get_by_text('Mots',exact=True).click()
-    page.wait_for_selector('.word-home[open]')
+    page.reload()
+    do_tomorrow(page)
     page.reload()
     page.wait_for_selector('#goal-open.day-won')
     assert 'Demain · déjà fait' in page.inner_text('#goal-trip')
@@ -7221,7 +7256,7 @@ def plan_calendar(page,url):
     page.click('#goal-open')
     page.click('.calendar-open')
     assert 'won' in date(0).get_attribute('class') and 'practised' in date(0).get_attribute('class')
-    assert 'Présenter un proche' in dialog.locator('.calendar-detail').inner_text()
+    assert 'Se présenter' in dialog.locator('.calendar-detail').inner_text()
     if dates[0][:7]!=dates[1][:7]:
         dialog.locator('.calendar-month button').last.click()
     date(1).click()
@@ -7789,7 +7824,7 @@ def visual_gallery(page, url):
     run(page.context.browser)
 
 
-CHECKS = [visual_gallery, appearance, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [unit_connections, visual_gallery, appearance, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

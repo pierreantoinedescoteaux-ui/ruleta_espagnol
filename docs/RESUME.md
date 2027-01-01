@@ -1,8 +1,10 @@
 # Resume Ruleta
 
+**2027-01-01 · Local UX24–25 follow-up.** First verify the daily credit threshold with the learner before any release. Open Mon programme, finish a series in the named unit and return to the calendar. Replaying a completed stage in Course à pied should leave unfinished work intact. Check the same route through Lexique and Parler. Keep 1.95.0 live until authorized. [Local verification](UI-BOARD.md#local-ux-pass--1951).
+
 **2027-01-01 · Local, unshipped non-Home follow-up.** Start with the [ten audit proposals](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01) and [targeted checks](TESTING.md). The local branch joins the practice, recovery and navigation paths. No release authorization for this iteration. A full release run and actual phone review are still required. Keep 1.95.0 as the live reference.
 
-**Local only · 1.95.1 · ui/integrated-practice-1951** · [First visit, resuming and shared controls](UI-BOARD.md#local-ux-pass--1951). Based on 1.95.0. Keep separate from Claude’s learning work. No scoring, storage schema or sync protocol changes. Check [the QA record](TEST-STATUS.md) and outstanding phone observations before release.
+**Local only · 1.95.1 · ui/integrated-practice-1951** · [First visit, resuming and shared controls](UI-BOARD.md#local-ux-pass--1951). Based on 1.95.0. Keep separate from Claude’s learning work. The local follow-up records attended units in the existing practiceDays log. No change to mastery or the sync protocol. Check [the QA record](TEST-STATUS.md) and outstanding phone observations before release.
 
 **[1.95.0 · R203 and R204](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Stage 1A](STAGE-1A.md#release-checks-and-recovery) · [311 automated checks](test-runs/2027-01-01T034849Z-full.md) · [GitHub run](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53084044346)
 

@@ -20,7 +20,8 @@ import { keyFor, saved, starButton } from './stars.js';
 import { names, directions, translateQuiz } from './directions.js';
 import { wordGroups } from './word-building.js';
 import { topics, uniqueCards } from './catalog.js';
-import { openTopic, hasTopic, mountRelated } from './topics.js';
+import { guidedLink } from './journey-ui.js';
+import { addTopicRing, openTopic, hasTopic, mountRelated } from './topics.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
 import { evidenceFor, memoryBand, sprintReady, practiceWords, retired, wordStrength } from './review.js';
@@ -262,7 +263,10 @@ function topicLink(group, i, open) {
   if (group === cafe) button.id = 'lex-cafe';
   button.innerHTML = `<b></b>${arrow}`;
   button.firstElementChild.textContent=group.title;
-  if(topics[i]===group)button.prepend(miniature(i));
+  if(topics[i]===group){
+    button.prepend(miniature(i));
+    addTopicRing(button,group,progress);
+  }
   button.onclick = () => open(group.id?.startsWith('mine:') ? {collection:group.id} : { group: i });
   return button;
 }
@@ -417,6 +421,7 @@ export function renderLexicon(st, persist) {
     const header=root.querySelector('header');
     mountRelated(header,base,group=>open(facets.includes(group)?{collection:group.id}:{group:topics.indexOf(group)}));
     header.append(root.querySelector('.lex-practice'));
+    if(base.pack)guidedLink(header,base.pack,progress);
   }
   function practiceControls(group) {
     const controls = root.querySelector('.lex-practice');
