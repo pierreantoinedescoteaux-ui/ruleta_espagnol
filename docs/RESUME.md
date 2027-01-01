@@ -1,6 +1,6 @@
 # Resume Ruleta
 
-**1.97.0 · Combined candidate**. Word review and scoring from 03217e0 with the city and unit changes from 315ba89. Both started from b4c6b81. [321 checks for the word branch](test-runs/2027-01-01T192054Z-full.md) apply to that branch alone. Check the combined app independently. Keep main and production separate until the learner approves deployment.
+**1.97.0 · Combined candidate**. Word review and scoring from 03217e0 with the city and unit changes from 315ba89. Both started from b4c6b81. [321 checks for the word branch](test-runs/2027-01-01T192054Z-full.md) apply to that branch alone. The [combined run](test-runs/2027-01-01T194205Z-full.md) passed all 321 checks on [09a0ee5](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53188968672). [Upgrade, rollback, sync and UI evidence](DELIVERY-CHECK.md#additional-checks-on-the-1970-candidate). Keep main and production separate until the learner approves deployment.
 
 [Delivery check](DELIVERY-CHECK.md) · [Next design pass](REDESIGN.md)
 
