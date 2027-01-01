@@ -37,3 +37,18 @@ Référence de lecture `3201470`. Les propositions ci-dessous concernent la navi
 - Réglages → Pratique → Mon objectif et Aujourd’hui ont ouvert le même éditeur avec la cible de 20 réponses. Le bouton final indiquait « Fermer » côté Réglages et « Continuer » côté Accueil.
 
 Les autres constats sont issus du code et de la comparaison avec docs/OLDER-FEATURES.md et le bilan 1.95.1. La branche locale évoluait pendant les essais. Les parcours n’établissent ni la réussite d’une leçon, ni le confort sur téléphone, ni la couverture complète des commandes. La suite de validation générale n’a pas été menée à son terme dans cette inspection. Aucune suppression proposée n’a été appliquée par cet audit.
+
+## Vérification ciblée · 1.96.1
+
+[Écrans et parcours de vocabulaire](UI-BOARD.md#vocabulary--1961). Chaque ligne concerne le résultat d’une action. Une carte répétée sur deux écrans peut partager sa progression tout en gardant un retour différent.
+
+| Intention | Décision | Vérification |
+| --- | --- | --- |
+| Ouvrir la leçon du thème | Leçon ouvre la même fiche d’unité. Le nombre total du lexique couvre tous les niveaux. | Choisir son plat → Bronze → retour au même thème. |
+| Travailler uniquement les fiches affichées | Pratiquer regroupe les formats. Le filtre conserve la sélection. | Quiz dans un thème et rappel sur une sélection. |
+| Chercher un mot précis | La recherche par défaut inclut les mots non vus. Un onglet choisi explicitement garde sa priorité. | *Nager* trouve *nadar*, sans *el adolescente*. La consultation automatique ne parle pas. |
+| Modifier un niveau | La coche garde le geste rapide. Le crayon regroupe les sélections et les groupes. | Annulation en haut à gauche, Échap, validation puis annulation et contrôle du score sur une autre page. |
+| Obtenir de l’aide dans le carnet | Le bouton ? réunit aide et dictionnaire en haut. | Recherche de *correr* depuis Mes mots, fermeture et vérification de la coche. |
+| Comprendre le score d’une expression | Les éléments reliés sont visibles sur la fiche ouverte. Le niveau hérité reste une estimation. | Ouverture de *bañarse en el mar* avec les trois éléments à 60 %. Aucun rappel indépendant simulé par cette ouverture. |
+
+Reproduction sur le candidat `8105618` avec `python3 scripts/action_audit.py --only quiet_search integrated_review shared_mastery simple_routes word_scroll frequency_browse seleccion`. Les sept parcours ont réussi. Le traceur a compté 254 événements dans 115 groupes utilisés, 885 autres groupes observés et 3 uniquement désactivés. Il sépare des lignes de vocabulaire et des états d’une même commande. Ces chiffres ne donnent donc aucun pourcentage de fonctionnalités couvertes. Ne pas additionner cette mesure à celle des menus ni à [l’ancien inventaire](UI-ACTIONS.md). Priorité aux destinations réellement distinctes et aux retours encore non vérifiés.

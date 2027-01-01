@@ -2,6 +2,20 @@
 
 ## Vocabulary · 1.96.1
 
+[Full verification](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53170676897) · Chromium with synthetic profiles, including 320 px in light mode and 412 px in dark mode. Real device review remains open.
+
+| My words | Restaurant | Topic practice | Cancel selection |
+| --- | --- | --- | --- |
+| ![My words at 412 px](images/words412-1961.png) | ![Choosing a dish](images/dish412-1961.png) | ![Practice options at 320 px](images/dishP320-1961.png) | ![Cancel in the upper left](images/edit320-1961.png) |
+
+The isolated learner could cancel and reopen the right topic. French *nager* also matched the end of English *teenager*, so a bulk operation could include *el adolescente*. Require a word boundary and put exact matches first. Distinguish the total across levels from the selected lesson tier.
+
+In the simulation, typing *foot* previously queued six utterances and exposed five cards. Editing or clearing now leaves speech and evidence empty. The check deliberately opens the same card twice, hears it twice and verifies just one saved exposure on reload.
+
+[The sea expression](images/swimparts-1961.png) has three parts. With three 60% placements it shows ≈60%. Opening it used to replace the estimate with a claim of recall. Keep the estimate while component scores exceed direct evidence. Verify independent recall supersedes it. *Nadar* is separate. The snapshot has 148 recognized combinations in an inventory of 2,567 entries, including individual words. This is not a measure of all expressions covered.
+
+The offline update exercise used one browser origin. Start on 1.96.0 with four marked words and a verb record, move to 1.96.1, add four more words and another verb record, then reopen 1.96.0 offline. All eight remained with the same XP, answer totals, topic state, evidence and verb records. No live account was used.
+
 [Which buttons do the same thing?](ACTION-AUDIT.md) · R284–288. Across the five tabs, compare selected content, grading, resume position and return destination before merging. The observed paths cover part of the app. Repeat the comparison for remaining controls before calling the audit complete.
 
 - Lexique browses themes. A whole unit has one lesson route. De mémoire, Quiz and Sprint practise the displayed cards. Open the funnel for subtopics, ordering or unit placement. A partial result must never quietly turn into the full lesson.
