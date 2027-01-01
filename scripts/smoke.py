@@ -6533,7 +6533,12 @@ def unit_finish(page,url):
     page.click('.lobby-all')
     page.click('.tier-next')
     page.wait_for_selector('.subject-home[aria-label="Heure et durée"]')
+    # Followstop already drew a map beneath the new modal. Closing replaces
+    # it on the next frame. Inspect the actual return, never its predecessor.
+    previous=unit.element_handle()
     page.click('.subject-home .shell-back')
+    page.wait_for_function('b=>!b.isConnected',arg=previous)
+    page.wait_for_selector('[data-path=theme-26]:focus')
     page.wait_for_selector('[data-path=theme-27][data-medal="1"] .path-medal')
     unit.scroll_into_view_if_needed()
     page.wait_for_selector('[data-path=theme-27].just-earned')
