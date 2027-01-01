@@ -1,5 +1,7 @@
 # Ruleta review log
 
+**R257–260 · Local review follow-up, 2027-01-01.** [Audit, interactions and remaining gaps](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). A prior review conflated fixing individual symptoms with delivering the original ten proposals. Review both the actual destination and the state on return. A passing screenshot check cannot close a proposal.
+
 **[Open Ruleta](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md) · [Areas A–G](areas/README.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.

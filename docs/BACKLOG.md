@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R257–260 · Non-Home follow-up** · [Original merger status](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). Verify the return after a full Ronde and real device navigation, guided venues and speech setup. Keep the shared answer/help review and R265 separate from the local route changes. Do not reopen Home styling as part of this request.
+
 [Browse by area A–G](areas/README.md) · `python3 -B scripts/areas.py E --history` lists plan-related outcomes and references. Substitute any area or ID.
 
 **R278–279 · Shared practice options.** F leads speech-free practice with G and C. D leads optional recall support with C and F. E checks scheduled attempts. Trace the existing autoMic, grammarSupport and review choices before proposing any new setting. Keep modality independent of difficulty.

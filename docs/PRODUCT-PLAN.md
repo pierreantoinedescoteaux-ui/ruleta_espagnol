@@ -1,5 +1,7 @@
 # Ruleta · From the plan to real practice
 
+**Non-Home follow-up · 1.95.1 local.** [Walk the ten original proposals](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). Blocks 2–5 now share more destinations. Keep the illustrated Home unchanged in this round. A common format chooser must preserve the exact card set and return path. An independent level check must leave the plan draft untouched. Full daily credit and app-wide answer help remain open.
+
 Use the [learning north star](LEARNING-DESIGN.md#north-star) to choose and evaluate each learning delivery. Identify the new learning opportunity or deliberate review. Record the smallest useful test of reuse and what remains uncertain.
 
 **Ordering update** · [Investigate the shared engine](ENGINE-RESEARCH.md) before building dependent navigation or expanding one exercise at a time. Use the earlier first trial as a regression case. Keep the delivery checks and unrelated fixes below.

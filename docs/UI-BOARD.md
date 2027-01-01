@@ -11,7 +11,7 @@ Pick the highest priority shared problem. Check its surrounding journey and any 
 ## Local UX pass · 1.95.1
 
 - **UX01, UX07, UX08** · A blind café walkthrough on 1.95.0 found that the answer survived a reload but Home offered an unrelated first lesson. Check **Reprendre · 2/3** after a correct first turn with no competing saved goal. The trial leads on a fresh profile, followed by Mots, Verbes and Parler. Check that a trip or bookmarked lesson still has priority. Compare both grammar entrances and their actual destinations.
-- **UX02, UX14, UX15, UX22** · Review grouped settings, local practice from the account link, and Voix et micro → Tester la dictée hors ligne. The shortcut shares the existing offline download. Try dismissing lookup and settings by tapping outside, then tap outside an active answer. Only the temporary panel should close on browsers that support light dismiss.
+- **UX02, UX14, UX15, UX22** · Review grouped settings, local practice from the account link, and Son, voix et micro → Tester l’écoute et la dictée. The shortcut shares the existing offline download. Try dismissing lookup and settings by tapping outside, then tap outside an active answer. Only the temporary panel should close on browsers that support light dismiss.
 - **UX10, UX16, UX17** · Keep physical phone verification open. The day and calendar explain unit practice and challenge credit. Contrast the crossed-out answer with its underlined replacement. Check the real keyboard, offline voice and overnight rollover on a Pixel.
 - **UX25** · No change to awarding credit. The calendar links to the unit and its separate challenge. This pass keeps the distinction visible.
 
@@ -19,22 +19,36 @@ Pick the highest priority shared problem. Check its surrounding journey and any 
 
 The queue tracks individual symptoms. A Fixed or Keep decision on a symptom does not settle the broader design. Reconcile these proposed mergers separately before calling the audit complete. Preserve old entry points until the new route can recover the same scope, credit and Back destination.
 
-| Proposed destination | Status at 1.94.3 | What remains |
+### Non-Home walkthrough · 1.95.1 local · 2027-01-01
+
+A separate synthetic learner on 1.95.0 found 12 due words through Lexique while Erreurs offered one mistake, saw one selected word jump to 15 questions with no explanation, and needed three level changes to exclude one item. These are different from the earlier screenshot findings. An illustrated route, a completed tap and a correct learning outcome are separate checks. The changes below are local. No live status change.
+
+| Proposed destination | Implementation | What to check or keep open |
 |---|---|---|
-| Lexique → Mes mots | Partial | Move memory bands and the progress summary into the working list. |
-| Marquer en groupe | Separate | Give Tri express and Indiquer mes acquis one entry with scope and exceptions. |
-| Personnaliser | Separate | Use the same practice builder from Mots, units, filtered results and saved sessions. |
-| Réviser | Separate | Bring due words, difficult words and errors together while keeping the distinctions. |
-| Grammaire | Partial | Connect reference and sentence practice through one recommendation and search. |
-| Parler → Situations | Partial | Integrate scenes and phrase paths, preserve turn and difficulty. |
-| Verbes | Partial | Place Rondes and meaning practice beside tense work without combining scores. |
-| Plan → Bilan par niveau | Separate | Connect level checks to the daily plan while retaining independent assessment. |
-| Compte et sauvegarde | Partial | Account and local backup are nearby. Check one combined recovery view without obscuring local files. |
-| Application et hors ligne, Son et voix | Partial | Consolidate installed version, update and offline controls. Bring device checks together with audio settings. |
+| Lexique → Mes mots | Shared list | Mémoire opens the same list with progress expanded. Each of four counts filters the actual rows. Search, progress band and scroll return after practice. Check personal words and large filters. |
+| Marquer en groupe | Shared entry | Tri express sorts matching unseen cards immediately. Unit and type estimates have explicit exceptions, preview and undo. A filter cannot broaden a bulk edit. Keep this saving difference visible. |
+| Personnaliser | Shared picker | Mots, units, filtered Mes mots and saved sessions share format selection. A custom round from a saved session is separate practice. Check saved stage and question before and after. Unit-only lesson restart and dialogues remain separate. |
+| Réviser | Shared destination | The Erreurs tab shows the due queue with overlap count, a difficult-word list and distinct errors. Check one due word and a due queue larger than the mistakes. Common correction and help across all activity types remains open. |
+| Grammaire | Shared search | Règles searches rule pages and specific sentence drills. Try pronoms, open its explanation, return to the query, then try a drill. Keep the direct practice and resume shortcuts. |
+| Parler → Situations | Partial | Shared Cali progress and phrase choices appear in Situations and Parler. Search the phrase prompts without resetting the scene. The illustrated venues still have separate entry points. Check a completed scene and physical Back. |
+| Verbes | Connected | Rondes uses the map and returns to the verb wall. Meaning and tense practice keep their own scores. Check Back after playing a whole round. |
+| Plan → Bilan par niveau | Connected | Opening the independent assessment keeps the draft underneath. Check a changed daily target survives. R265 daily credit is a separate decision. |
+| Compte et sauvegarde | Shared recovery view | Cloud state and direct export, copy and import in the same section. Files remain accessible without a sign-in. Check an invalid file and a valid restore with synthetic progress. The invitation remains focused on sign-in. |
+| Application et hors ligne, Son et voix | Shared controls | Version, update and installation sit together. Voice, mic and sounds share a panel. The on-device test and pack download stay linked to offline controls. Check installed Pixel, OS microphone permissions and real restart separately. |
 
 Other open design work includes replacing the catch-all activities menu, a consistent answer and help area, and checking the three proposed layouts against actual phone screens. The illustrated Home and distinct practice modes were deliberately preserved.
 
 [Delivery blocks and feedback intake](PRODUCT-PLAN.md)
+
+### Local validation · 2027-01-01
+
+The code checkpoint is `426564b` on `ui/integrated-practice-1951`. No changes to the Home layout in this checkpoint. The preceding draft remains in the branch. This is local evidence across iterations, not a release pass.
+
+- A synthetic profile with one missed word, four successful recalls and one flag after a thirty-day gap gave five due cards and one error. The difficult list had only *el agua*. Practice of *la máquina* opened a single card, displayed the separate question count, then restored the search and progress band. The 13-colour preview contained 12 after excluding *rojo*. No changes were committed in that browser path.
+- The custom session shortcut launched recall and returned to the saved café chooser with identical stored session data. Independent level assessment preserved a draft target of 27. The Cali query *dire son nom* reached the introduction and survived Back. *Pronoms* led to both the rule and a drill. Verified the map link from Verbes, both directly and after starting and leaving the first Ronde.
+- Regressions encountered in development included a missing new-word pool in Sprint and a duplicated grammar disclosure in the DOM. Restored the pool and detached inactive results. Browser checks now use the shared picker and assert the return to Mes mots. A direct navigation to the plaza timed out once during parallel runs. The learner test now clicks through Parler and the visible dialogue search link with its original time limit.
+- Twenty distinct mobile scenarios passed over the iterations. They cover selection, vocabulary, saved sessions, grammar, conversation, review, goals, verb choices and settings. Two custom synthetic journeys were also viewed at 320 and 412 CSS pixels. Seventy-eight Node tests passed across the seven selected test files. The preflight check passed before the last map return adjustment. Integration inventory and offline asset hashes were updated. Results from earlier revisions do not certify the final release.
+- Still needed before release are the complete release suite and real phone confirmation. Browser checks used synthetic data, including simulated account responses. They do not validate a real sign-in, OS speech services or an installed update.
 
 ## Work queue
 

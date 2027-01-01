@@ -1,5 +1,7 @@
 # Ruleta feature checklist
 
+**R257–260 · 1.95.1 local.** In Lexique → Mes mots, open Progression and select a band. Start a custom round and return to the same words. Compare the due, difficult and missed sets in Erreurs. Exclude one colour from group marking before saving. Try a rule and a drill from the same search. Open Rondes from Verbes, and open the independent level assessment without saving a draft goal. Check [the ten original proposals](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01).
+
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md) · [Learning design and transfer checks · R267–271](LEARNING-DESIGN.md#what-must-pass) · [Engine research · R272–275](ENGINE-RESEARCH.md) · [North star · R276](LEARNING-DESIGN.md#north-star) · [New learning · R277](LEARNING-DESIGN.md#learning-something-new)
 
 **Local 1.95.1 · R257–258 and R260–261** · Resume a paused café trial at the next exchange after reload. Find microphone checks under voice and find the version beside update. Separate temporary panels from active practice. See [the pass and remaining phone checks](UI-BOARD.md#local-ux-pass--1951).
