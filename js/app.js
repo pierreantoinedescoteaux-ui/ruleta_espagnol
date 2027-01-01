@@ -601,8 +601,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       }
     }
     // A trial can leave a real conversation in progress without a unit bookmark.
-    const {pos,turn,helped}=pathState(st);
-    if(!goal && !st.settings.transferStep && (turn || helped)){
+    const {pos,turn}=pathState(st);
+    if(!goal && !st.settings.transferStep && turn){
       const scene=caliStops[pos];
       const resume=()=>{
         const exercise=openPath(st,persist,pos,{guided:true});
