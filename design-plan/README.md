@@ -1,0 +1,15 @@
+# Ruleta · Le village
+
+**Plan du 1er janvier 2027** · Référence [main ff1a774](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/commit/ff1a7742d276876ad6c9620f217362b0a990a057), version 1.97.0, villes et unités illustrées intégrées. Ce dossier est une proposition. Aucun changement dans l’application.
+
+[Le système](04/README.md) · [Toutes les pages, jour et nuit](04/gabarits.md) · [Parcours et galerie](04/index.html) · [Vérifications](04/verification.md) · [Ordre de réalisation](04/realisation.md)
+
+|Une suite prioritaire|Unité depuis la carte|Traduction ouverte|
+|---|---|---|
+|![Aujourd’hui](04/vues/home.png)|![Cali](04/vues/unit.png)|![Dialogue](04/vues/exercise-nuit.png)|
+
+Le programme choisit la prochaine séance. La carte donne envie de la situer. La même unité s’ouvre depuis le programme, la carte ou la recherche. Une seule bibliothèque regroupe les sens, les favoris et les mots personnels. Un seul éditeur permet d’indiquer ce que l’on connaît déjà.
+
+**Essayer.** Ouvrir le fichier autonome Ruleta-Village.html fourni avec le plan. Depuis une copie de cette branche, ouvrir [04/index.html](04/index.html) dans un navigateur avec les dossiers assets et vendor à leur place. GitHub affiche le code du fichier. La maison revient au sommaire, le menu montre les états fictifs, le soleil change de thème. Le bandeau appartient à l’atelier.
+
+**Origines des décisions.** [Premier passage figé](01/README.md) · [Contrôle de la version livrée](01b/README.md) · [Diagnostic et mesures](02/README.md) · [Inventaire](02/ecrans.md) · [Trois pistes](03/README.md) · [Orientation retenue](03/direction.md). Les décisions de l’étape 4 priment sur les hypothèses des étapes précédentes.
