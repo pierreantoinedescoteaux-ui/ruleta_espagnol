@@ -537,6 +537,15 @@ def minimal_settings(page, url):
 def compact_navigation(page, url):
     page.goto(url)
     page.click('#speaking')
+    # All four links worked when the unstyled venue list filled the sheet.
+    # Check their rendered positions and usable target sizes too.
+    page.wait_for_selector('#talk-venues a')
+    for width,height,rows in [(320,660,2),(412,915,1)]:
+        page.set_viewport_size({'width':width,'height':height})
+        tiles=page.locator('#talk-venues a:visible').evaluate_all(
+            'els=>els.map(el=>[el.offsetTop,el.offsetWidth,el.offsetHeight,el.scrollWidth])')
+        assert len(tiles)==4 and len({y for y,_,_,_ in tiles})==rows,tiles
+        assert all(min(w,h)>=44 and content<=w for _,w,h,content in tiles),tiles
     page.click('#talk-venues a[href="#situations/cafe"] img')
     page.wait_for_selector('[data-place="cafe"] .ctx-prompt')
     page.click('.contexts header [aria-label="Retour à Parler"]')
