@@ -1,0 +1,537 @@
+trial	row	study_id	lemma	intended	verdict	note
+initial	1	w0765	opción	option, alternative to select	verified	-
+initial	2	w0115	discoteca	boîte de nuit, club	verified	-
+initial	3	w0544	viaje	voyage, trip covered by insurance	verified	-
+initial	4	w0381	sueño	sommeil, sleepiness instead of a dream	verified	-
+initial	5	w1199	promedio	moyenne, average speed	verified	-
+initial	6	w1010	ojo	œil, eye as body part	undecided	-
+initial	7	w1330	doler	faire mal, ache in knee	verified	-
+initial	8	w0638	idea	idée, thought	verified	-
+initial	9	w0195	baño	salle de bains, room with facilities	wrong	Bain is a bath. The room is Salle de bains.
+initial	10	w1813	sed	soif, thirst	verified	-
+initial	11	w2234	internet	Internet, network	verified	-
+initial	12	w1809	alemán	allemand, nationality rather than language	wrong	The card explicitly teaches the German language.
+initial	13	w2366	sucio	sale, dirty	verified	-
+initial	14	w1672	ofrecer	proposer, offer help	verified	-
+initial	15	w1261	oficina	bureau, office for lost property	verified	-
+initial	16	w1066	principal	principal, main street	verified	-
+initial	17	w0084	ser	être de, origin	undecided	-
+initial	18	w1326	avión	avion, aircraft	verified	-
+initial	19	w2033	tren	train, railway vehicle	verified	-
+initial	20	w1213	ocupar	occuper, take a seat	verified	-
+initial	21	w2006	mayor	principal, town's main square	undecided	-
+initial	22	w2411	bailar	danser, dance	verified	-
+initial	23	w0077	sonar	sonner, phone ringing	verified	-
+initial	24	w2216	página	page, web document	wrong	The course card is a numbered page in a book, not a web page.
+initial	25	w1176	carné	carte, identity document	undecided	-
+initial	26	w1737	largo	long, route length	verified	-
+initial	27	w1258	fin	enfin, fixed adverbial por fin	undecided	-
+initial	28	w2412	aire	air, fresh air outdoors	verified	-
+initial	29	w2505	visita	visite, tour	verified	-
+initial	30	w1473	taxi	taxi, vehicle for hire	verified	-
+initial	31	w2325	pasar	passer, spend time	verified	-
+initial	32	w0289	hacer	depuis, temporal hace	undecided	-
+initial	33	w1270	coger	prendre, use transport	verified	-
+initial	34	w2109	orilla	bord, riverbank	undecided	-
+initial	35	w1773	regla	règle, principle to learn	verified	-
+initial	36	w1637	unir	se joindre à, join a group	wrong	Joining two things differs from joining a group oneself.
+initial	37	w1781	minuto	minute, time unit	verified	-
+initial	38	w2420	espalda	dos, body part	verified	-
+initial	39	w0241	idioma	langue, spoken language	verified	-
+initial	40	w0266	atracción	attraction, amusement ride	verified	-
+initial	41	w1097	ropa	vêtements, clothing	verified	-
+initial	42	w0254	aparecer	apparaître, be visible in picture	verified	-
+initial	43	w1565	ser	être, nationality	undecided	-
+initial	44	w2127	ir	aller, go on foot	verified	-
+initial	45	w1983	agua	eau, water	verified	-
+initial	46	w0691	puente	pont, crossing	verified	-
+initial	47	w1294	ojo	œil, eye as body part	undecided	-
+initial	48	w1845	significar	vouloir dire, signify	undecided	-
+initial	49	w1463	último	en dernier lieu, discourse ordering	unclear	A final item in a series does not establish the discourse marker.
+initial	50	w1020	licencia	permis, driving licence	verified	-
+initial	51	w1150	avión	avion, flight transport	verified	-
+initial	52	w0856	tinto	rouge, wine colour	verified	-
+initial	53	w1005	compañero	colocataire, person sharing an apartment	undecided	-
+initial	54	w1215	postal	postal, mail	wrong	The card is a postcard. The code needs an adjective.
+initial	55	w1987	niño	enfant, generic child	verified	-
+initial	56	w0225	ir	s'en aller, leave	unclear	The destination example does not establish pronominal departure.
+initial	57	w1819	espera	attente, waiting	verified	-
+initial	58	w2012	plato	plat, dish served as food	verified	-
+initial	59	w1127	bar	bar, drinking establishment	verified	-
+initial	60	w1282	avión	avion, aircraft	verified	-
+initial	61	w1498	tarjeta	carte, printed business card	wrong	The card is explicitly a payment card.
+initial	62	w1270	metro	métro, urban railway	verified	-
+initial	63	w0900	mapa	carte, geographic map	verified	-
+initial	64	w0663	comunicar	annoncer, inform of a change	undecided	-
+initial	65	w1047	infancia	enfance, childhood	verified	-
+initial	66	w2241	web	web, related to the Web	undecided	-
+initial	67	w0352	lluvia	pluie, rainfall	verified	-
+initial	68	w1033	próximo	prochain, next in time	verified	-
+initial	69	w0955	valer	valoir, be worth in a set phrase	undecided	-
+initial	70	w1332	junto	près de, spatial junto a	undecided	-
+initial	71	w1110	libre	libre, unoccupied time	verified	-
+initial	72	w2001	tenis	tennis, sport	verified	-
+initial	73	w0904	mediodía	midi, noon	undecided	-
+initial	74	w0257	niño	enfant, children in general	verified	-
+initial	75	w1552	regreso	retour, return	verified	-
+initial	76	w0352	temporada	saison, rainy season	wrong	The course card specifies tourist season.
+initial	77	w2466	noche	bonsoir, evening greeting	undecided	-
+initial	78	w2444	conservar	préserver, protect a forest	verified	-
+initial	79	w0460	mesa	table, dining furniture	verified	-
+initial	80	w2443	pelo	cheveux, hair on the head	verified	-
+initial	81	w1007	kilo	kilogramme, unit of mass	undecided	-
+initial	82	w0561	gas	gaz, carbonation in drink	undecided	-
+initial	83	w0104	conocer	faire connaissance, meet someone	wrong	Knowing someone already differs from meeting them.
+initial	84	w0254	foto	photo, photograph	verified	-
+initial	85	w1489	cámara	appareil photo, still camera	verified	-
+initial	86	w1804	primero	premier, ordinal	verified	-
+initial	87	w0225	tener	devoir, tener que obligation	undecided	-
+initial	88	w0537	blanco	blanc, wine colour	verified	-
+initial	89	w0054	hacer	prendre, take a photo	undecided	-
+initial	90	w1912	moderno	moderne, modern	verified	-
+initial	91	w0919	academia	école, training institution	verified	-
+initial	92	w1195	mayor	âgé, elderly person	undecided	-
+initial	93	w2298	archivo	fichier, computer file	verified	-
+initial	94	w0025	fiesta	fête, social event	verified	-
+initial	95	w2505	guiado	guidé, led by a guide	undecided	-
+initial	96	w0468	centro	centre, sports facility	wrong	The course card means downtown.
+initial	97	w1012	paquete	paquet, package of flour	verified	-
+initial	98	w0621	escuela	école, teaching establishment	verified	-
+initial	99	w0402	sala	pièce, room for living in	verified	-
+initial	100	w1674	creer	croire, hold an opinion	undecided	-
+strict	1	w0765	opción	option, alternative to select	verified	-
+strict	2	w0115	discoteca	boîte de nuit, club	undecided	-
+strict	3	w0544	viaje	voyage, trip covered by insurance	verified	-
+strict	4	w0381	sueño	sommeil, sleepiness instead of a dream	verified	-
+strict	5	w1199	promedio	moyenne, average speed	verified	-
+strict	6	w1010	ojo	œil, eye as body part	undecided	-
+strict	7	w1330	doler	faire mal, ache in knee	undecided	-
+strict	8	w0638	idea	idée, thought	verified	-
+strict	9	w0195	baño	salle de bains, room with facilities	wrong	Bain is a bath. The room is Salle de bains.
+strict	10	w1813	sed	soif, thirst	verified	-
+strict	11	w2234	internet	Internet, network	verified	-
+strict	12	w1809	alemán	allemand, nationality rather than language	undecided	-
+strict	13	w2366	sucio	sale, dirty	verified	-
+strict	14	w1672	ofrecer	proposer, offer help	undecided	-
+strict	15	w1261	oficina	bureau, office for lost property	verified	-
+strict	16	w1066	principal	principal, main street	verified	-
+strict	17	w0084	ser	être de, origin	undecided	-
+strict	18	w1326	avión	avion, aircraft	verified	-
+strict	19	w2033	tren	train, railway vehicle	verified	-
+strict	20	w1213	ocupar	occuper, take a seat	undecided	-
+strict	21	w2006	mayor	principal, town's main square	undecided	-
+strict	22	w2411	bailar	danser, dance	verified	-
+strict	23	w0077	sonar	sonner, phone ringing	undecided	-
+strict	24	w2216	página	page, web document	wrong	The class example teaches a numbered book page.
+strict	25	w1176	carné	carte, identity document	undecided	-
+strict	26	w1737	largo	long, route length	verified	-
+strict	27	w1258	fin	enfin, fixed adverbial por fin	undecided	-
+strict	28	w2412	aire	air, fresh air outdoors	verified	-
+strict	29	w2505	visita	visite, tour	verified	-
+strict	30	w1473	taxi	taxi, vehicle for hire	verified	-
+strict	31	w2325	pasar	passer, spend time	undecided	-
+strict	32	w0289	hacer	depuis, temporal hace	undecided	-
+strict	33	w1270	coger	prendre, use transport	undecided	-
+strict	34	w2109	orilla	bord, riverbank	undecided	-
+strict	35	w1773	regla	règle, principle to learn	verified	-
+strict	36	w1637	unir	se joindre à, join a group	undecided	-
+strict	37	w1781	minuto	minute, time unit	verified	-
+strict	38	w2420	espalda	dos, body part	verified	-
+strict	39	w0241	idioma	langue, spoken language	verified	-
+strict	40	w0266	atracción	attraction, amusement ride	verified	-
+strict	41	w1097	ropa	vêtements, clothing	undecided	-
+strict	42	w0254	aparecer	apparaître, be visible in picture	verified	-
+strict	43	w1565	ser	être, nationality	undecided	-
+strict	44	w2127	ir	aller, go on foot	undecided	-
+strict	45	w1983	agua	eau, water	verified	-
+strict	46	w0691	puente	pont, crossing	undecided	-
+strict	47	w1294	ojo	œil, eye as body part	undecided	-
+strict	48	w1845	significar	vouloir dire, signify	undecided	-
+strict	49	w1463	último	en dernier lieu, discourse ordering	unclear	The train example does not establish the discourse marker.
+strict	50	w1020	licencia	permis, driving licence	verified	-
+strict	51	w1150	avión	avion, flight transport	verified	-
+strict	52	w0856	tinto	rouge, wine colour	undecided	-
+strict	53	w1005	compañero	colocataire, person sharing an apartment	undecided	-
+strict	54	w1215	postal	postal, mail	verified	-
+strict	55	w1987	niño	enfant, generic child	verified	-
+strict	56	w0225	ir	s'en aller, leave	undecided	-
+strict	57	w1819	espera	attente, waiting	verified	-
+strict	58	w2012	plato	plat, dish served as food	verified	-
+strict	59	w1127	bar	bar, drinking establishment	verified	-
+strict	60	w1282	avión	avion, aircraft	verified	-
+strict	61	w1498	tarjeta	carte, printed business card	unclear	The generic Carte does not settle the business-card reading.
+strict	62	w1270	metro	métro, urban railway	verified	-
+strict	63	w0900	mapa	carte, geographic map	verified	-
+strict	64	w0663	comunicar	annoncer, inform of a change	undecided	-
+strict	65	w1047	infancia	enfance, childhood	verified	-
+strict	66	w2241	web	web, related to the Web	undecided	-
+strict	67	w0352	lluvia	pluie, rainfall	verified	-
+strict	68	w1033	próximo	prochain, next in time	undecided	-
+strict	69	w0955	valer	valoir, be worth in a set phrase	undecided	-
+strict	70	w1332	junto	près de, spatial junto a	undecided	-
+strict	71	w1110	libre	libre, unoccupied time	undecided	-
+strict	72	w2001	tenis	tennis, sport	undecided	-
+strict	73	w0904	mediodía	midi, noon	undecided	-
+strict	74	w0257	niño	enfant, children in general	verified	-
+strict	75	w1552	regreso	retour, return	undecided	-
+strict	76	w0352	temporada	saison, rainy season	verified	-
+strict	77	w2466	noche	bonsoir, evening greeting	undecided	-
+strict	78	w2444	conservar	préserver, protect a forest	verified	-
+strict	79	w0460	mesa	table, dining furniture	verified	-
+strict	80	w2443	pelo	cheveux, hair on the head	verified	-
+strict	81	w1007	kilo	kilogramme, unit of mass	undecided	-
+strict	82	w0561	gas	gaz, carbonation in drink	undecided	-
+strict	83	w0104	conocer	faire connaissance, meet someone	undecided	-
+strict	84	w0254	foto	photo, photograph	verified	-
+strict	85	w1489	cámara	appareil photo, still camera	undecided	-
+strict	86	w1804	primero	premier, ordinal	verified	-
+strict	87	w0225	tener	devoir, tener que obligation	undecided	-
+strict	88	w0537	blanco	blanc, wine colour	verified	-
+strict	89	w0054	hacer	prendre, take a photo	undecided	-
+strict	90	w1912	moderno	moderne, modern	verified	-
+strict	91	w0919	academia	école, training institution	undecided	-
+strict	92	w1195	mayor	âgé, elderly person	undecided	-
+strict	93	w2298	archivo	fichier, computer file	verified	-
+strict	94	w0025	fiesta	fête, social event	verified	-
+strict	95	w2505	guiado	guidé, led by a guide	undecided	-
+strict	96	w0468	centro	centre, sports facility	unclear	Centre alone leaves the facility reading open.
+strict	97	w1012	paquete	paquet, package of flour	verified	-
+strict	98	w0621	escuela	école, teaching establishment	verified	-
+strict	99	w0402	sala	pièce, room for living in	undecided	-
+strict	100	w1674	creer	croire, hold an opinion	undecided	-
+refined	1	w1485	amanecer	aube, daybreak	undecided	-
+refined	2	w0791	música	musique, music as an art	verified	-
+refined	3	w1365	suelo	avoir l’habitude, soler rather than floor	undecided	-
+refined	4	w1590	llevar	s’entendre, get along	undecided	-
+refined	5	w1610	levantar	lever, raise	undecided	-
+refined	6	w2306	entrenas	s’entraîner, entrenar	undecided	-
+refined	7	w0683	hacer	faire de, exercise	undecided	-
+refined	8	w1926	turismo	tourisme, tourism industry	verified	-
+refined	9	w1276	año	an, elapsed year	undecided	-
+refined	10	w1967	jugo	jus, fruit juice	verified	-
+refined	11	w2195	salir	sortir, go out for a run	undecided	-
+refined	12	w0915	falso	faux, untrue	verified	-
+refined	13	w0101	naranja	orange, fruit	undecided	-
+refined	14	w1085	fruta	fruit, ingredient	undecided	-
+refined	15	w1813	tener	avoir, feel thirst	undecided	-
+refined	16	w1135	gusto	enchanté, social formula	undecided	-
+refined	17	w0895	ayuda	aide, assistance	verified	-
+refined	18	w1118	doler	faire mal, hurt	undecided	-
+refined	19	w1065	centro	centre, historic urban core	undecided	-
+refined	20	w2045	echar	ressentir le manque, fixed echar de menos	undecided	-
+refined	21	w2416	día	bonjour, greeting	undecided	-
+refined	22	w1869	pan	pain, bread	verified	-
+refined	23	w2223	ver	se retrouver, meet	undecided	-
+refined	24	w0639	baño	bain, bathing in the compound cuarto de baño	undecided	-
+refined	25	w0994	llamar	s’appeler, give one's name	undecided	-
+refined	26	w1874	divertir	s’amuser, have fun	undecided	-
+refined	27	w0495	ropa	vêtements, laundry	undecided	-
+refined	28	w1080	teatro	théâtre, venue	undecided	-
+refined	29	w1724	viaje	voyage, travel	verified	-
+refined	30	w2351	sucio	sale, dirty	verified	-
+refined	31	w1819	sala	salle, room	undecided	-
+refined	32	w1120	ropa	vêtements, clothing	undecided	-
+refined	33	w1971	dirigir	animer, lead a meeting	undecided	-
+refined	34	w0326	trabajo	emploi, job interview	undecided	-
+refined	35	w1610	mano	main, hand	verified	-
+refined	36	w2313	deber	devoir, retrospective obligation	undecided	-
+refined	37	w1457	presentar	se présenter, introduce oneself	undecided	-
+refined	38	w1098	agente	agent, police officer	undecided	-
+refined	39	w2006	plaza	place, public square	undecided	-
+refined	40	w0282	matemática	mathématiques, subject	undecided	-
+refined	41	w2007	alto	grand, tall	verified	-
+refined	42	w1975	cansar	se fatiguer, become tired	undecided	-
+refined	43	w1064	cumpleaños	anniversaire, birthday	undecided	-
+refined	44	w2297	correo	courrier, email as a compound	undecided	-
+refined	45	w1697	traer	apporter, bring	verified	-
+refined	46	w0623	tipo	type, kind	undecided	-
+refined	47	w1043	querer	vouloir, want	undecided	-
+refined	48	w1909	ramo	bouquet, bunch	undecided	-
+refined	49	w1236	desayuno	petit-déjeuner, breakfast	undecided	-
+refined	50	w2424	cepillo	brosse, brush	verified	-
+refined	51	w0518	nombre	prénom, given name	undecided	-
+refined	52	w1009	fotocopia	photocopie, copy	verified	-
+refined	53	w1328	sea	c’est-à-dire, o sea reformulation	undecided	-
+refined	54	w1179	compra	courses, shopping	verified	-
+refined	55	w0772	viajar	voyager, travel	verified	-
+refined	56	w0651	bailar	danser, dance	undecided	-
+refined	57	w1392	carro	voiture, car	verified	-
+refined	58	w0509	fondo	fond, far end	verified	-
+refined	59	w1419	llevar	contenir, ingredients	undecided	-
+refined	60	w0765	elegir	choisir, pick	verified	-
+refined	61	w1302	piso	appartement, dwelling	undecided	-
+refined	62	w0963	administrativo	administratif, office role	verified	-
+refined	63	w1787	practicar	pratiquer, do sport	verified	-
+refined	64	w0583	baño	toilettes, lavatory	verified	-
+refined	65	w0332	decoración	décoration, decor	verified	-
+refined	66	w0810	tener	avoir, age	undecided	-
+refined	67	w1637	grupo	groupe, group	verified	-
+refined	68	w1508	pensión	pension, board at hotel	unclear	The gloss names an amount paid. The hotel card specifies a meal plan.
+refined	69	w0675	gracia	merci, thanks	undecided	-
+refined	70	w0413	conducir	conduire, driving	verified	-
+refined	71	w0317	plancha	plancha, grill cooking	verified	-
+refined	72	w2157	receta	recette, cooking instructions	undecided	-
+refined	73	w1474	dedica	faire dans la vie, dedicarse	undecided	-
+refined	74	w2467	gran	grand, grande before noun	undecided	-
+refined	75	w0287	curso	cours, course of study	undecided	-
+refined	76	w2080	partido	parti, political party	undecided	-
+refined	77	w0909	fiesta	fête, celebration	verified	-
+refined	78	w0758	peatonal	piéton, pedestrian	undecided	-
+refined	79	w2461	coger	prendre, pick up	undecided	-
+refined	80	w2110	carné	carte, student ID	undecided	-
+refined	81	w2340	pasta	pâte, toothpaste compound	undecided	-
+refined	82	w2310	portátil	portable, laptop adjective	verified	-
+refined	83	w0782	documento	pièce, identity document	undecided	-
+refined	84	w2157	sopa	soupe, soup	verified	-
+refined	85	w2216	web	web, on the Web	undecided	-
+refined	86	w1705	acercar	rapprocher, move nearer	verified	-
+refined	87	w2222	nota	mot, written message	undecided	-
+refined	88	w2344	estrés	stress, stress	verified	-
+refined	89	w0499	ojo	œil, eye	undecided	-
+refined	90	w2037	básico	de base, basic	undecided	-
+refined	91	w0064	maleta	valise, luggage	verified	-
+refined	92	w1505	caminata	randonnée, hike	undecided	-
+refined	93	w1987	ropa	vêtements, clothing	undecided	-
+refined	94	w1383	vez	de temps en temps, frequency formula	undecided	-
+refined	95	w2033	coger	prendre, take transport	undecided	-
+refined	96	w1845	poder	pouvoir, possibility	undecided	-
+refined	97	w0501	turismo	tourisme, tourism	verified	-
+refined	98	w1310	letra	écriture, handwriting	undecided	-
+refined	99	w1192	abierto	ouvert, accessible	unclear	A shop being open does not establish inclusiveness.
+refined	100	w0685	calefacción	chauffage, heating	undecided	-
+refined	101	w1497	vez	fois, count of occurrences	verified	-
+refined	102	w0835	zapato	chaussure, footwear	verified	-
+refined	103	w0266	parque	parc, amusement venue	unclear	A neighborhood park is insufficient evidence for an amusement venue.
+refined	104	w2453	error	erreur, mistake	verified	-
+refined	105	w2469	casa	maison, house	verified	-
+refined	106	w0836	tren	train, rail transport	verified	-
+refined	107	w2384	equivocar	se tromper, make a mistake	verified	-
+refined	108	w0889	carne	viande, meat	verified	-
+refined	109	w0484	católico	catholique, religious affiliation	verified	-
+refined	110	w2175	limpiar	nettoyer, clean	verified	-
+refined	111	w0527	freír	frire, fry	verified	-
+refined	112	w1199	velocidad	vitesse, speed	verified	-
+refined	113	w0230	viaje	voyage, trip	verified	-
+refined	114	w2345	alegría	joie, happiness	verified	-
+refined	115	w0131	árbol	arbre, tree	verified	-
+refined	116	w0856	vino	vin, wine	verified	-
+refined	117	w1542	hijo	fils, male child	verified	-
+refined	118	w2021	débito	débit, bank transaction	verified	-
+refined	119	w1683	plástico	plastique, material	verified	-
+refined	120	w1512	bola	boule, scoop	verified	-
+refined	121	w2136	contar	compter, enumerate	verified	-
+refined	122	w1246	acuerdo	accord, agreement	wrong	An agreement ending in June is a deal, not concurrence.
+refined	123	w0692	bicicleta	vélo, bicycle	verified	-
+refined	124	w1878	paquete	colis, parcel	verified	-
+refined	125	w0145	seña	signe, identifying mark	verified	-
+refined	126	w1426	manzana	pomme, fruit	verified	-
+refined	127	w0553	participar	participer, take part	verified	-
+refined	128	w0619	señor	monsieur, male honorific	verified	-
+refined	129	w1026	suerte	chance, good fortune	verified	-
+refined	130	w1417	proyecto	projet, project	verified	-
+refined	131	w2331	apoyo	soutien, support	verified	-
+refined	132	w1386	alquilar	louer, rent housing	verified	-
+refined	133	w1401	tren	train, rail transport	verified	-
+refined	134	w1673	examen	examen, test	verified	-
+refined	135	w0257	proteger	protéger, protect	verified	-
+refined	136	w1281	segundo	deuxième, second in order	verified	-
+refined	137	w1231	perdón	pardon, apology	wrong	The selected record is the noun. The expression uses the apology formula.
+refined	138	w1147	crear	créer, form	verified	-
+refined	139	w0688	mesa	table, restaurant seating	verified	-
+refined	140	w1699	pista	piste, running track in the card example	unclear	The route gloss does not specify the running track in the example.
+refined	141	w2023	cultural	culturel, cultural	verified	-
+refined	142	w2425	respirar	respirer, breathe	verified	-
+refined	143	w0799	fecha	date, calendar date	verified	-
+refined	144	w0578	jugar	jouer, play sport	verified	-
+refined	145	w2187	televisión	télévision, broadcast medium	wrong	The course example switches off a TV set. Here it is a broadcast medium.
+refined	146	w1672	ayuda	aide, assistance	verified	-
+refined	147	w0484	iglesia	Église, religious institution	wrong	The course card describes a building with towers. Here it is an institution.
+refined	148	w2001	jugar	jouer, play sport	verified	-
+refined	149	w1854	parque	parc, green space	verified	-
+refined	150	w1203	agua	eau, water	verified	-
+refined	151	w1913	libro	livre, book	verified	-
+refined	152	w2376	sano	sain, healthy	verified	-
+refined	153	w0500	calambre	crampe, muscle cramp	verified	-
+refined	154	w0342	estación	station, transport stop	verified	-
+refined	155	w2079	habitación	chambre, guest room	verified	-
+refined	156	w2127	andar	marcher, travel on foot	verified	-
+refined	157	w2343	limpio	propre, clean	verified	-
+refined	158	w2384	miedo	peur, fear	verified	-
+refined	159	w2481	lago	lac, lake	verified	-
+refined	160	w1999	municipal	municipal, belonging to city	verified	-
+refined	161	w1733	seda	soie, fabric	verified	-
+refined	162	w1386	apartamento	appartement, flat	verified	-
+refined	163	w1182	responder	répondre, reply	verified	-
+refined	164	w1709	guitarra	guitare, instrument	verified	-
+refined	165	w1579	producto	produit, merchandise	verified	-
+refined	166	w1662	enviar	envoyer, send	verified	-
+confirmation	1	w1992	terminal	gare routière, bus terminal	undecided	-
+confirmation	2	w0286	camino	chemin, halfway	verified	-
+confirmation	3	w0980	corto	court, short route	verified	-
+confirmation	4	w1039	entender	comprendre, understand	undecided	-
+confirmation	5	w0697	viaje	voyage, trip	undecided	-
+confirmation	6	w1644	buen	beau, good weather	undecided	-
+confirmation	7	w0463	ser	être, identity	undecided	-
+confirmation	8	w1809	ser	être, nationality	undecided	-
+confirmation	9	w0638	relacionar	relier, connect	undecided	-
+confirmation	10	w1980	tarjeta	carte, credit card	undecided	-
+confirmation	11	w0473	grupo	groupe, group	undecided	-
+confirmation	12	w2392	público	en public, audience	undecided	-
+confirmation	13	w1552	viaje	voyage, trip	undecided	-
+confirmation	14	w0101	jugo	jus, fruit juice	undecided	-
+confirmation	15	w1335	carne	viande, meat	undecided	-
+confirmation	16	w0320	faltar	rester, time left	undecided	-
+confirmation	17	w0074	propio	propre, one's own	undecided	-
+confirmation	18	w1554	sur	sud, compass direction	undecided	-
+confirmation	19	w2201	escribir	rédiger, write	undecided	-
+confirmation	20	w0348	día	jour, time unit	verified	-
+confirmation	21	w0089	estación	gare, bus station	undecided	-
+confirmation	22	w1454	comunicado	desservi, transport access	undecided	-
+confirmation	23	w2446	repetir	répéter, say again	verified	-
+confirmation	24	w1686	tomar	prendre, have a drink	undecided	-
+confirmation	25	w1002	historia	histoire, story	undecided	-
+confirmation	26	w1683	regla	règle, measuring instrument	undecided	-
+confirmation	27	w0824	viernes	vendredi, day of week	verified	-
+confirmation	28	w1377	viajar	voyager, travel	undecided	-
+confirmation	29	w1336	semana	semaine, week	verified	-
+confirmation	30	w0993	creer	croire en, religious belief	unclear	Believing a story does not establish religious faith.
+confirmation	31	w1176	identidad	identité, identity	undecided	-
+confirmation	32	w1282	coger	prendre, travel by	undecided	-
+confirmation	33	w0683	ejercicio	exercice, physical activity	wrong	The card in En classe asks to explain an exercise. This is physical activity.
+confirmation	34	w0728	oficina	bureau, information desk	undecided	-
+confirmation	35	w1236	alojamiento	nuitée, accommodation	undecided	-
+confirmation	36	w1391	recorrido	parcours, route	undecided	-
+confirmation	37	w2445	almuerzo	déjeuner, midday meal	undecided	-
+confirmation	38	w1763	punto	sur le point de, about to	undecided	-
+confirmation	39	w0494	gana	envie, desire	undecided	-
+confirmation	40	w0313	caja	boîte, container	undecided	-
+confirmation	41	w1066	calle	rue, street	undecided	-
+confirmation	42	w0365	vivir	vivre, reside	verified	-
+confirmation	43	w0073	parte	pour ma part, viewpoint	undecided	-
+confirmation	44	w2096	ritmo	allure, pace	undecided	-
+confirmation	45	w1286	buen	bon, polite	undecided	-
+confirmation	46	w1330	rodilla	genou, joint	verified	-
+confirmation	47	w2469	construir	construire, build	verified	-
+confirmation	48	w2271	escritorio	de bureau, desktop	undecided	-
+confirmation	49	w0933	individual	simple, single occupancy	undecided	-
+confirmation	50	w2285	mandar	envoyer, send	verified	-
+confirmation	51	w1673	hacer	passer, take an exam	undecided	-
+confirmation	52	w1553	costado	côté, side of body	verified	-
+confirmation	53	w0537	vino	vin, wine	undecided	-
+confirmation	54	w0473	corredor	coureur, runner	undecided	-
+confirmation	55	w0052	nombre	nom, name	verified	-
+confirmation	56	w0449	primero	premier, title of office	unclear	The ordinal alone does not establish its role in the title.
+confirmation	57	w2420	dolor	mal, pain	undecided	-
+confirmation	58	w1009	hacer	faire, produce copies	undecided	-
+confirmation	59	w1381	mandarina	mandarine, fruit	undecided	-
+confirmation	60	w1164	escuchar	écouter, listen	verified	-
+confirmation	61	w2234	navegar	naviguer, browse online	unclear	Naviguer alone leaves browsing and nautical use unresolved.
+confirmation	62	w1545	metro	métro, transit	undecided	-
+confirmation	63	w1820	carta	carte, menu	undecided	-
+confirmation	64	w1368	caliente	chaud, temperature	undecided	-
+confirmation	65	w1284	grupo	groupe, group	verified	-
+confirmation	66	w0945	parar	s’arrêter, stop	undecided	-
+confirmation	67	w1164	canción	chanson, song	verified	-
+confirmation	68	w0425	visitar	visiter, visit	verified	-
+confirmation	69	w1904	haber	il y a, existence	undecided	-
+confirmation	70	w2280	llamar	appeler, phone	undecided	-
+confirmation	71	w0365	solo	seul, alone	verified	-
+confirmation	72	w0643	torta	gâteau, cake	undecided	-
+confirmation	73	w0063	restaurante	restaurant, dining establishment	undecided	-
+confirmation	74	w2164	grande	grand, numerical magnitude	undecided	-
+confirmation	75	w1594	social	social, welfare	verified	-
+confirmation	76	w1655	tomate	tomate, tomato sauce	undecided	-
+confirmation	77	w0290	tipo	style, kind	undecided	-
+confirmation	78	w2223	hora	heure, time of day	wrong	The selected card is a duration, not the clock time for a meeting.
+confirmation	79	w0786	chino	chinois, cuisine	undecided	-
+confirmation	80	w2121	vuelo	vol, flight	undecided	-
+confirmation	81	w0483	cambio	change, foreign exchange	undecided	-
+confirmation	82	w2361	hospital	hôpital, hospital	verified	-
+confirmation	83	w0375	curso	cours, course	undecided	-
+confirmation	84	w0355	ritmo	allure, pace	undecided	-
+confirmation	85	w1787	deporte	sport, physical activity	verified	-
+confirmation	86	w1119	hielo	glaçons, ice cubes	verified	-
+confirmation	87	w1628	amigo	ami, friend	verified	-
+confirmation	88	w0790	ser	être, stature	undecided	-
+confirmation	89	w1855	frío	froid, physical sensation	undecided	-
+confirmation	90	w1251	jugo	jus, fruit juice	undecided	-
+confirmation	91	w1277	mayor	principal, main	undecided	-
+confirmation	92	w0379	hora	heure, duration	verified	-
+confirmation	93	w2424	diente	dent, tooth	undecided	-
+confirmation	94	w0585	comprar	acheter, buy	verified	-
+confirmation	95	w0348	hacer	il y a, elapsed time	undecided	-
+confirmation	96	w0028	guía	guide, person	undecided	-
+confirmation	97	w0807	comercial	commerçant, shopping street	undecided	-
+confirmation	98	w0034	pedir	demander, request	undecided	-
+confirmation	99	w1665	colibrí	colibri, hummingbird	verified	-
+confirmation	100	w1260	cerveza	bière, drink	undecided	-
+confirmation	101	w2275	fax	fax, message	unclear	The example uses fax as a technology. Here the fax is a message.
+confirmation	102	w2444	bosque	forêt, woodland	verified	-
+confirmation	103	w1033	semana	semaine, week	verified	-
+confirmation	104	w0207	recibir	recevoir, receive	verified	-
+confirmation	105	w2151	único	unique, only child	wrong	The card describes a one-of-a-kind place. Here it means sole child.
+confirmation	106	w0562	vivir	vivre, cohabit	verified	-
+confirmation	107	w1830	informe	rapport, report	verified	-
+confirmation	108	w1965	carro	voiture, car	verified	-
+confirmation	109	w0017	metro	métro, transit	verified	-
+confirmation	110	w2476	relajar	détendre, release tension	verified	-
+confirmation	111	w0578	baloncesto	basket, sport	verified	-
+confirmation	112	w2121	internacional	international, cross-border	verified	-
+confirmation	113	w1645	apartamento	appartement, dwelling	verified	-
+confirmation	114	w2222	escribir	écrire, write	verified	-
+confirmation	115	w0753	sinagoga	synagogue, place of worship	verified	-
+confirmation	116	w1652	producir	produire, grow or produce	verified	-
+confirmation	117	w2366	mano	main, body part	verified	-
+confirmation	118	w2314	responder	répondre, reply	verified	-
+confirmation	119	w2377	suerte	chance, luck	verified	-
+confirmation	120	w1872	civil	civil, marital status	unclear	Civil alone does not establish marital status.
+confirmation	121	w2099	individual	individuel, separate heating	verified	-
+confirmation	122	w1891	barrio	quartier, neighborhood	verified	-
+confirmation	123	w1332	ventana	fenêtre, window	verified	-
+confirmation	124	w1662	postal	carte postale, postcard	wrong	The selected adjective modifies a noun. Here postal is the postcard itself.
+confirmation	125	w1941	apartamento	appartement, dwelling	verified	-
+confirmation	126	w2418	situar	situer, locate	verified	-
+confirmation	127	w1642	gramo	gramme, unit of mass	verified	-
+confirmation	128	w2119	vez	fois, occasion	verified	-
+confirmation	129	w0461	casa	maison, home	verified	-
+confirmation	130	w1536	creer	croire en, religious belief	unclear	Believing a story does not establish religious faith.
+confirmation	131	w0411	ritmo	rythme, pace	unclear	The dance card does not settle the personal-pace reading.
+confirmation	132	w0100	número	numéro, phone number	verified	-
+confirmation	133	w0064	deshacer	défaire, unpack	verified	-
+confirmation	134	w0981	kilómetro	kilomètre, distance	verified	-
+confirmation	135	w1573	archivo	fichier, computer file	verified	-
+confirmation	136	w1152	palabra	mot, word	verified	-
+confirmation	137	w0430	mostrar	montrer, show	verified	-
+confirmation	138	w0234	miedo	peur, fear	verified	-
+confirmation	139	w2242	contestar	répondre, take a call	unclear	Answering in class does not establish picking up a phone.
+confirmation	140	w2060	terraza	terrasse, outdoor area	verified	-
+confirmation	141	w0430	ejemplo	exemple, illustration	verified	-
+confirmation	142	w0289	mes	mois, duration	verified	-
+confirmation	143	w2304	navegar	naviguer, browse online	unclear	Naviguer alone leaves browsing and nautical use unresolved.
+confirmation	144	w0629	cocido	cuit, cooked	verified	-
+confirmation	145	w2285	mensaje	message, message	verified	-
+confirmation	146	w0034	nacionalidad	nationalité, citizenship	verified	-
+confirmation	147	w1705	silla	chaise, chair	verified	-
+confirmation	148	w1152	utilizar	utiliser, use	verified	-
+confirmation	149	w2484	principal	principal, main	verified	-
+confirmation	150	w1002	contar	raconter, narrate	verified	-
+confirmation	151	w1497	semana	semaine, week	verified	-
+confirmation	152	w2128	iglesia	église, church building	verified	-
+confirmation	153	w2056	hora	heure, time of day	wrong	The selected card is a duration. The question asks for clock time.
+confirmation	154	w0449	ministro	ministre, government office	verified	-
+confirmation	155	w2371	música	musique, music	verified	-
+confirmation	156	w2183	fijo	fixe, landline	unclear	Fixe alone does not establish the landline reading.
+confirmation	157	w0082	barco	bateau, boat	verified	-
+confirmation	158	w1354	eléctrico	électrique, powered by electricity	verified	-
+confirmation	159	w0398	hermano	frère, male sibling	verified	-
+confirmation	160	w1941	vender	vendre, sell	verified	-
+confirmation	161	w0900	consultar	consulter, look at for information	verified	-
+confirmation	162	w0840	italiano	italien, cuisine	verified	-
+confirmation	163	w0253	derecha	droite, direction	verified	-
+confirmation	164	w0839	hambre	faim, hunger	verified	-
+confirmation	165	w2502	observar	observer, watch	verified	-
+confirmation	166	w2275	responder	répondre, reply	verified	-
+confirmation	167	w0276	sopa	soupe, food	verified	-
+confirmation	168	w1812	fecha	date, calendar date	verified	-
+confirmation	169	w1631	barrio	quartier, neighborhood	verified	-
+confirmation	170	w2309	semana	semaine, week	verified	-
