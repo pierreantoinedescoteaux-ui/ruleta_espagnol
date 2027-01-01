@@ -34,7 +34,7 @@ For ordinary edits, iterate with the selected visual journeys and related functi
 
 ## Content review on every resume
 
-For every course vocabulary addition, including one expression outside a batch, follow [word meaning review](docs/WORD-SENSES.md#import-and-editing). Run the importer or `node scripts/word-senses.mjs --check` for proposals. As the editing agent, read the full French cue, resolve every word, create missing meanings, flag set phrases and check same-spelling alternatives. Preserve existing IDs and learning keys. Run the check again before release. Do not leave this work to the learner.
+For every course vocabulary addition, including one expression outside a batch, follow [word meaning review](docs/WORD-SENSES.md#import-and-editing). Run `node scripts/word-review.mjs --prepare > /tmp/word-review.json` for the pending course and batch. As the editing agent, read the full French cue, resolve every word, create missing meanings, flag set phrases and check same-spelling alternatives. Preserve existing IDs and learning keys. Run `node scripts/word-review.mjs --apply /tmp/word-review.json`, rebuild the batch, then verify `node scripts/word-senses.mjs --check`. Do not leave this work to the learner.
 
 Use [recurring content checks](docs/CONTENT-CHECKS.md) for every vocabulary addition, including one form or sense, and both sections for new or expanded subjects. When the learner shares Mes retours, follow the report steps there. Separate local mistakes from reusable failure patterns. Add the regression to the relevant workflow and never commit private exports or notes.
 

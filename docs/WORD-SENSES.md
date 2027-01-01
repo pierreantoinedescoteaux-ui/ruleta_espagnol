@@ -12,12 +12,32 @@ The 516 supporting word records include 15 existing cards reused under their pri
 
 ## Import and editing
 
-1. The normal import automatically prints draft rows for unprocessed cards and candidate readings for uncertain words. To prepare a separate input in advance, run `node scripts/word-senses.mjs --draft path/to/cards.json` on a JSON array of Spanish and French cards with fields `es` and `fr`. Omit the path to compare the in-tree catalog. Each new expression starts as a proposal with one ID or question mark per word and an undecided phrase flag.
-2. Compare each proposal to the French of the complete expression. Check examples and plausible competing readings. Add missing meanings in [the registry](../js/word-sense-data.js). The prefixes w, s and t identify course, supporting word and other existing teaching records. Keep IDs on edits, never regenerate them from position, and allocate a fresh one for a different meaning. Keep the prior learning key explicitly if a bilingual label used as a key changes. A promotion into the course needs the original ID and key preserved through a reviewed migration.
-3. Resolve every position and explicitly set the phrase flag to true or false. Record reviewed contractions and inflections in `reviewedForms`. A matching surface establishes spelling only. A reviewer must still distinguish the bank from the bench.
-4. Run `node scripts/content-batch.mjs --write` for a batch, then `node scripts/content-batch.mjs --check`. The compiler blocks missing reviews. Both the release check and preparation of the offline cache cover vocabulary outside batches. Run `node scripts/word-senses.mjs --check` for the coverage totals. Duplicate identities, omitted slots, unknown targets, mismatched forms, phrase targets, stale rows and incomplete decisions fail validation. These checks enforce the project import and release workflow. They do not change GitHub repository permissions.
+The chat adding content owns this entire step. Use Node 24 from the project root. Edit the course source or its pending batch first, then run the editor. Keep the review file outside the repository.
 
-Run `python3 -B tests/word_import_test.py` to repeat the release test. A temporary catalog receives *visitar el piso*. Preparation stops before rewriting the offline file, suggests visitar and lists both meanings of piso. The same test then adds the reviewed apartment ID and confirms the cache can be prepared. No test vocabulary enters the course.
+```sh
+node scripts/word-review.mjs --prepare > /tmp/word-review.json
+# Resolve every word in this JSON file, checking the full French cue.
+node scripts/word-review.mjs --apply /tmp/word-review.json
+node scripts/content-batch.mjs --write
+node scripts/content-batch.mjs --check
+node scripts/word-senses.mjs --check
+```
+
+1. Preparation includes the catalog and new records in the batch source before generated files exist. To handle a separate JSON array of cards with es and fr fields instead, supply the same input path as the last argument of both review commands. Install those cards in the course before the final checks.
+2. Each expression has its French, available examples and ordered words. Check prefilled IDs as well as blanks. Select an existing ID from options. For *visitar el piso*, French *visiter l’appartement* requires s0162, while *visiter l’étage* requires w1441. Set fixed to true for an independently scored phrase or false for a combination. Leave the original card text, ID and token order intact.
+3. For a missing meaning leave the word ID null and add a create object. For example, the final word of *tomar un tintico* can be reviewed as follows.
+
+```json
+{"word":"tintico","id":null,"options":[],"create":{"es":"el tintico","fr":"le petit café noir","pos":"Nom"}}
+```
+
+Repeat the same create object to reuse that meaning within a batch. For a previously unlisted surface, confirm the lemma explicitly with `"reviewedForm":true` on that word after checking the inflection. When a homograph already exists, compare the Spanish and French context before choosing. Neither an exact spelling nor an automated proposal establishes meaning by itself.
+
+4. Applying rechecks the source, generates missing IDs and writes the validated registry. Incomplete decisions, stale input and invalid references fail before writing. Check the diff, rerun preparation for an empty queue, then run the import and release checks. Both the release check and preparation of the offline cache cover direct course edits. They do not change GitHub repository permissions.
+
+The prefixes w, s and t identify course, supporting word and other existing teaching records. Never regenerate IDs from position. Keep IDs on label edits and maintain any old bilingual learning keys. A promotion of a supporting word into the course needs an explicit migration to preserve the old ID, key and progress. See [the registry](../js/word-sense-data.js). The lower-level `node scripts/word-senses.mjs --draft [cards.json]` emits compact proposed rows for inspection.
+
+Run `python3 -B tests/word_import_test.py` to repeat a temporary import. It blocks an unprocessed expression before the cache changes, resolves the apartment reading, creates one new meaning shared by two expressions, rejects stale input and confirms the cache can then be prepared. No test vocabulary enters the course.
 
 ## Practice and lookup
 

@@ -8,10 +8,9 @@ import { sentenceTerms } from '../js/sentence-terms.js';
 import { catalogSenses, addedSenses, supportingSenses, reviewedForms } from '../js/word-sense-data.js';
 import { decomposition, wordTokens, isExpression, lemmaFor } from '../js/word-senses.js';
 
-const forms=new Set(reviewedForms);
 const pair=(es,fr)=>JSON.stringify([es,fr]);
 const valid=value=>typeof value==='string' && value.trim() && value.trim()===value;
-export function validateSenses(cards=uniqueCards,base=catalogSenses,extra=addedSenses,{partial=false}={}){
+export function validateSenses(cards=uniqueCards,base=catalogSenses,extra=addedSenses,{partial=false,forms=new Set(reviewedForms)}={}){
   const registry=new Map(), seen=new Map(), pending=[];
   let fixed=0,expressions=0,links=0,frames=0,frameLinks=0;
   for(const [rows,prefix] of [[base,'w'],[extra,'s'],[supportingSenses,'t']]){
@@ -75,7 +74,7 @@ export function validateSenses(cards=uniqueCards,base=catalogSenses,extra=addedS
       choices.push(surface+' → '+(options.join(' | ') || 'no existing meaning for this surface'));
     }
     throw Error(['Unprocessed vocabulary. Review the French and the draft links in js/word-sense-data.js.',
-      'Replace ? with a reviewed ID and null with a fixed-phrase decision. See docs/WORD-SENSES.md.',
+      'Run node scripts/word-review.mjs --prepare > /tmp/word-review.json and follow docs/WORD-SENSES.md.',
       ...rows,...choices].join('\n'));
   }
   if(!partial)for(const [id,es,fr] of base)if(!required.has(pair(es,fr)))throw Error('Stale meaning. Retain its ID when editing '+id+' '+es);

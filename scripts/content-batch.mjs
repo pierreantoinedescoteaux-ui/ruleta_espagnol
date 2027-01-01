@@ -67,7 +67,7 @@ function foundationCards(batch,drafts,translated){
     fail('Ambiguous choice in '+unit);
   return {paths:[...paths.values()],reviewed};
 }
-export function compile(input,drafts=trial()){
+function prepare(input,drafts=trial()){
   const seen=new Set(), paths=new Map([...knownPaths].map(([name,path])=>[name,JSON.stringify(path)])), translated=new Map();
   if(!Array.isArray(input))fail('Expected reviewed batches');
   const batches=input.map(batch=>{
@@ -129,7 +129,16 @@ export function compile(input,drafts=trial()){
     }
     for(const link of b.related)if(link===b.unit || !/^theme-\d+$/.test(link) || !merged[Number(link.slice(6))])fail('Unknown related unit '+link);
   }
-  validateSenses(merged.flatMap(group=>group.items),undefined,undefined,{partial:true});
+  return {batches,cards:merged.flatMap(group=>group.items)};
+}
+// An editor can see the pending vocabulary before generated files exist.
+// Only compile() can return runnable batches.
+export function vocabularyForReview(){
+  return prepare(source()).cards;
+}
+export function compile(input,drafts){
+  const {batches,cards}=prepare(input,drafts);
+  validateSenses(cards,undefined,undefined,{partial:true});
   return batches;
 }
 // A saved draw stores option indices. The append-only import path must not
