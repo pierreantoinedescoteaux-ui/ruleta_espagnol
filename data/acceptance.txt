@@ -271,8 +271,8 @@ R199 context-priority context-attribution flow-feedback diagnosis @targeted_prog
 R200 word-start learning-controls guided-pass review library-edit @mark_cycle @word_placement @word_scroll @learning_controls @word_learning
 R201 lexical-lift content-review grammar-practice @word_learning @unit_routes
 R202 grammar-practice rule-data rule-engine puentes context-attribution @grammar_practice @grammar_exchange @puentes
-R203 grammar-practice rule-data rule-engine rule-session gloss context-attribution @grammar_practice @grammar_exchange
-R204 unit-path rule-session next-step @unit_routes @grammar_path @seguir
+R203 transfer-path transfer-scenes grammar-practice rule-data rule-engine rule-session gloss context-attribution @grammar_practice @grammar_exchange
+R204 transfer-scenes unit-path rule-session next-step @unit_routes @grammar_path @seguir
 R205 learning-controls rule-session grammar-practice @learning_controls @grammar_settings
 R206 rule-session search-index @simple_routes @grammar_path @claves
 R207 tour village @chiva @word_learning @verb_resume @grammar_practice @path_bridge

@@ -27,6 +27,7 @@ def app_id():
     paths = [ROOT / f for f in ('index.html', 'sw.js', 'manifest.webmanifest', 'update.html')]
     for folder in ('js', 'css', 'assets', 'vendor'):
         paths.extend(p for p in (ROOT / folder).rglob('*') if p.is_file())
+    paths.extend((ROOT/'checker').glob('*.js'))
     return fingerprint(*(value for path in sorted(paths)
                          for value in (path.relative_to(ROOT).as_posix(), path.read_bytes())))
 

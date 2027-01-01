@@ -1,7 +1,8 @@
+import {practice,practiceTurn} from './transfer-ui.js';
 import { grammarMenu } from './grammar-menu.js';
 import { drillRound,drillTurn,variants,eligible } from './grammar-drills.js';
 import { decisionFor,labels } from './grammar-context.js';
-import { useRecords,useScore,noteUse } from './grammar-memory.js';
+import { useRecords,useScore,noteUse,showAdverb } from './grammar-memory.js';
 import { scoreDetails } from './bilan.js';
 import { tourLane, tourTicket } from './chiva.js';
 import { rememberPair } from './similar.js';
@@ -150,6 +151,9 @@ export function openRules(st,save,id,resume,requested,embedded){
     add(note,'b',sample[0]).lang='es';
     note.append(' '+sample[1]);
   }
+  function continueTransfer(){
+    practiceTurn(st,save,{clear,body,add,button,hub,listen:fn=>{stop=fn},help:fn=>{markHelp=fn}});
+  }
   function hub(){
     clear('Règles');
     const pending=pendingRules(st.settings);
@@ -165,6 +169,14 @@ export function openRules(st,save,id,resume,requested,embedded){
     }
     button(card,pending?'Reprendre':pick.weak?'Réviser':'Pratiquer','quiz-next rule-practice',()=>pending?restore(pending):start(chosen));
     if(!pending?.group?.scope)button(card,'Voir la règle','rule-preview',()=>sheet(chosen));
+    const upcoming=practice.next(st);
+    if(upcoming){
+      const link=button(body,'','rule-family transfer-start',continueTransfer);
+      const caption=add(link,'span');
+      add(caption,'b','Continuer en contexte');
+      add(caption,'small',upcoming.topic || upcoming.name);
+      add(link,'span','›','rule-arrow');
+    }
     const ready=lessons.filter(l=>ruleStats(st,l).level>=2);
     const more=add(body,'details','','rule-more');
     add(more,'summary','Autres exercices');
@@ -341,6 +353,7 @@ export function openRules(st,save,id,resume,requested,embedded){
     add(top,'h2',l.title);
     formula(body,l);
     model(body,l.model);
+    if(l.id==='mente' && showAdverb(st,l.model.es))save();
     explain(add(body,'p','','rule-boundary'),l.boundary,l);
     const stats=ruleStats(st,l);
     if(stats.practiced)add(body,'small',stats.active+' / '+l.items.length+' sans aide · '+stages[stats.level],'rule-caption');
@@ -663,6 +676,7 @@ export function openRules(st,save,id,resume,requested,embedded){
   const saved=pendingRules(st.settings);
   if(resume && saved && saved.single===resume.lesson && saved.group===resume.group)restore(saved);
   else if(resume)start(resume.lesson,null,resume.group);
+  else if(requested==='transfer')continueTransfer();
   else if(requested==='library')library(ruleGroups.find(g=>g.id==='usage'));
   else if(lesson && requested==='exchange')start(lesson,[conversationTask(st,lesson,today())]);
   else if(lesson && requested)start(lesson,null,null,requested);

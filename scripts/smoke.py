@@ -394,8 +394,8 @@ def course_jumps(page, url):
     page.click('#tabs [data-v=home]')
     page.reload()
     page.wait_for_selector('#next-step:visible')
-    assert 'Famille -ER au passé' in page.inner_text('#next-step')
-    page.click('#next-step')
+    assert 'Famille -ER au passé' in page.inner_text('#other-step')
+    page.click('#other-step')
     for _ in range(5):
         course_turn(page, 'pret')
     page.click('#btn-again')
@@ -2238,7 +2238,7 @@ def path_bridge(page,url):
     page.locator('.cali-steps').get_by_text('Blocs').click()
     assert page.locator('.cali-tray button').count()==4
     page.click('.cali header [aria-label=Fermer]')
-    assert 'Course à pied' in page.inner_text('#next-step')
+    assert 'Course à pied' in page.inner_text('#topic-link')
 
 
 def pista(page,url):
@@ -2426,13 +2426,13 @@ def seguir(page,url):
     page.click('.free-round header [aria-label=Fermer]')
     exit_subject(page)
     page.wait_for_selector('.free-round',state='detached')
-    assert 'Course à pied' in page.inner_text('#next-step')
+    assert 'Course à pied' in page.inner_text('#topic-link')
     page.click('[data-free=feel]')
     subject_mode(page,'mix')
     page.click('.free-round header [aria-label=Fermer]')
     exit_subject(page)
     page.wait_for_selector('.free-round',state='detached')
-    assert 'Course à pied' in page.inner_text('#next-step')
+    assert 'Course à pied' in page.inner_text('#topic-link')
     target=page.evaluate("""async()=>{
         const {recordWord}=await import('./js/review.js');
         const {load,save}=await import('./js/store.js');
@@ -2451,12 +2451,12 @@ def seguir(page,url):
         return card.fr;
     }""")
     page.reload()
-    page.wait_for_selector('#next-step img[src]')
-    assert 'Course à pied' in page.inner_text('#next-step')
+    page.wait_for_selector('#topic-link img[src]')
+    assert 'Course à pied' in page.inner_text('#topic-link')
     for width in [320,360,412]:
         page.set_viewport_size({'width':width,'height':780})
         assert page.evaluate("document.body.scrollWidth<=innerWidth")
-    page.click('#next-step')
+    page.click('#other-step')
     assert page.inner_text('.free-round h2')==target
     assert 'rappel' in page.inner_text('.free-round .quiz-label').lower()
     assert page.input_value('.free-round select[data-flow-mode]')=='words'
@@ -2473,8 +2473,8 @@ def seguir(page,url):
     page.wait_for_selector('.rule-room .rule-result')
     page.click('.rule-room header [aria-label=Fermer]')
     page.wait_for_selector('.rule-room',state='detached')
-    assert 'Choisir en contexte' in page.inner_text('#next-step')
-    page.click('#next-step')
+    assert 'Choisir en contexte' in page.inner_text('#other-step')
+    page.click('#other-step')
     page.wait_for_selector('.rule-room .rule-form input')
 
 
@@ -3569,7 +3569,7 @@ def guided_pass(page,url):
         if i==3:
             page.click('.free-round .shell-back')
             page.reload()
-            page.click('#next-step')
+            page.click('#other-step')
             assert title==page.inner_text('.free-round h2')
         mode=page.locator('.free-round section[data-task]').get_attribute('data-task')
         assert not page.is_visible('.new-cue')
@@ -3591,7 +3591,7 @@ def guided_pass(page,url):
     assert '15 / 15' in page.inner_text('.round-result')
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress.run.pace")==10
     page.reload()
-    page.click('#next-step')
+    page.click('#other-step')
     assert '15 / 15' in page.inner_text('.round-result')
     page.locator('.round-summary button').filter(has_text='Dialogue').first.click()
     page.wait_for_selector('.round-summary',state='detached')
@@ -3611,7 +3611,7 @@ def guided_retry(page,url):
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
       settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0,spins:5}})""")
     page.goto(url)
-    page.click('#next-step')
+    page.click('#other-step')
     topic=page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.lastGoal.id")
     meanings=page.locator('.pass-preview>div:has(b)').evaluate_all(
         "rows=>Object.fromEntries(rows.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent]))")
@@ -3634,7 +3634,7 @@ def guided_retry(page,url):
     assert len(missed)>=3
     assert '1 / 5' in page.inner_text('.round-result')
     page.reload()
-    page.click('#next-step')
+    page.click('#other-step')
     page.click('.round-summary .score-toggle')
     assert all(meanings[fr] in page.inner_text('.score-details') for fr in missed)
     flag=page.locator('.score-details .word-difficult').first
@@ -3648,7 +3648,7 @@ def guided_retry(page,url):
     page.wait_for_selector('.free-round',state='detached')
     assert page.evaluate("id=>!JSON.parse(localStorage['ruleta.v1']).settings.activePasses[id]",topic)
     exit_subject(page)
-    page.click('#next-step')
+    page.click('#other-step')
     question=page.inner_text('.free-round .flow-progress')
     page.click('.free-round .quick-gear')
     page.click('#quick-settings [aria-controls=prefs-learning]')
@@ -3674,7 +3674,7 @@ def guided_retry(page,url):
     page.click('.mode-drawer .apply-modes')
     page.click('.free-round .shell-back')
     page.reload()
-    page.click('#next-step')
+    page.click('#other-step')
     # Exploring recall cannot displace the unfinished guided word pass.
     page.wait_for_selector('.free-round section[data-task=words], .free-round .pass-preview, .free-round section[data-task=recall]')
     assert page.evaluate("id=>JSON.parse(localStorage['ruleta.v1']).settings.activePasses[id].rolling",topic)
@@ -3776,7 +3776,7 @@ def return_review(page,url):
       save(st);
     }""")
     page.reload()
-    page.click('#next-step')
+    page.click('#other-step')
     page.wait_for_function('!!window.rec')
     page.evaluate("rec.onresult({results:[[{transcript:'hablo'}]]})")
     page.wait_for_selector('#verdict.acc')
@@ -3791,7 +3791,7 @@ def return_review(page,url):
       localStorage['ruleta.v1']=JSON.stringify(st);
     }""")
     page.reload()
-    page.click('#next-step')
+    page.click('#other-step')
     for answer in ['come','bebe']:
         page.wait_for_selector('#r-subj.land')
         page.fill('#answer',answer)
@@ -3840,7 +3840,7 @@ def verb_resume(page,url):
         page.click('#btn-quit')
         page.wait_for_selector('#next-step')
         page.reload()
-        page.click('#next-step')
+        page.click('#other-step')
         page.wait_for_selector('#r-subj.land')
     first=turn()
     page.click('#ask-verb .verb-button')
@@ -4858,7 +4858,7 @@ def practice_routes(page,url):
     assert not page.locator('#more-paths').evaluate('e=>e.open')
     assert page.locator('#tabs a').evaluate_all("""els=>els.every(e=>
       e.innerText.trim() && e.offsetWidth>=44 && e.offsetHeight>=44)""")
-    page.click('#next-step')
+    page.click('#other-step')
     page.wait_for_selector('.free-round')
     assert 'pronoms' in page.inner_text('.free-round header')
     page.reload()
@@ -5228,7 +5228,7 @@ def personal_practice(page,url):
         save(st);
     }""")
     page.reload()
-    page.click('#next-step')
+    page.click('#other-step')
     page.wait_for_selector('#r-subj.land')
     assert page.inner_text('#r-verb b')=='llegar'
     page.fill('#answer','llevo')
@@ -5571,7 +5571,7 @@ def verb_start(page,url):
         assert before.get(field)==after.get(field),field
     assert before['settings']['lastGoal']==after['settings']['lastGoal']
     page.reload()
-    assert 'Passé terminé' in page.inner_text('#next-step')
+    assert 'Passé terminé' in page.inner_text('#other-step')
     page.click('#choose')
     assert 'Passé terminé' in page.inner_text('.verb-continue')
     page.click('.verb-continue')
@@ -5594,7 +5594,7 @@ def verb_start(page,url):
     page.click('.catch-primary')
     assert state()['settings']['lastGoal']['round']['current']==current
     page.reload()
-    page.click('#next-step')
+    page.click('#other-step')
     page.wait_for_selector('#r-subj.land')
     assert state()['settings']['lastGoal']['round']['current']==current
 
@@ -5684,8 +5684,8 @@ def word_placement(page,url):
     assert count()==10
     page.reload()
     page.click('#tabs [data-v=home]')
-    assert 'Les pronoms sujets' not in page.inner_text('#next-step')
-    page.click('#next-step')
+    assert 'Les pronoms sujets' not in page.inner_text('#topic-link')
+    page.click('#other-step')
     page.wait_for_selector('.pass-preview b')
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.pauseMastered")
 
@@ -6102,7 +6102,7 @@ def grammar_path(page,url):
     page.wait_for_selector(stop+'[aria-current=step]:focus')
     page.click('#tabs [data-v=home]')
     page.reload()
-    page.click('#next-step')
+    page.click('#other-step')
     assert '2 / 5' in page.inner_text('.rule-room header')
     assert before==page.inner_text('.rule-question')
     for i in range(4):
@@ -6112,7 +6112,7 @@ def grammar_path(page,url):
     page.click('.rule-retry')
     page.click('.rule-pass')
     page.reload()
-    page.click('#next-step')
+    page.click('#other-step')
     assert '2 / 5' in page.inner_text('.rule-room header')
     assert page.inner_text('.rule-question')==before
     rows=page.evaluate("Object.values(JSON.parse(localStorage['ruleta.v1']).ruleProgress.questions)")
@@ -6912,7 +6912,7 @@ def guide_routes(page,url):
     assert '1 / 3' in page.inner_text('.cali-start')
     assert page.is_visible('#speech-shelf a[href="#plaza"]')
     page.keyboard.press('Escape')
-    page.click('#next-step')
+    page.click('#other-step')
     hint=page.locator('.pass-preview .study-hint')
     assert 'Touche le cercle' in hint.inner_text()
     assert hint.evaluate('e=>e.scrollWidth<=e.clientWidth')

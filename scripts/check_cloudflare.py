@@ -99,7 +99,7 @@ def check_installed(browser):
 
 def test_server(temp):
     app=Path(temp)
-    for folder in ('assets','js','css','vendor'):
+    for folder in ('assets','js','css','vendor','checker'):
         copytree(folder,app/folder)
     for name in ('index.html','sw.js','manifest.webmanifest'):
         copy2(name,app/name)

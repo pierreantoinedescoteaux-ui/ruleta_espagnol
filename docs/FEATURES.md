@@ -404,7 +404,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 ## Grammar on the path · 1.74.0
 
-- R203. [Teach decisions in context](GRAMMAR-LESSONS.md). All 18 adaptive rules have narrow and wide prompts and two different replies. A later exchange requires an independent first reply on a previous day. Help never grants independent evidence.
+- R203. [Continue in context](STAGE-1A.md#release-candidate--1950) with guided teaching and varied follow-up dialogues. [Teach decisions in context](GRAMMAR-LESSONS.md). All 18 adaptive rules have narrow and wide prompts and two different replies. A later exchange requires an independent first reply on a previous day. Help never grants independent evidence.
 - R204. [Keep your place](GRAMMAR-PATH.md). Place every rule across the six chapters. Return to the right map stop, restore an unfinished series by stable IDs, carry misses to retry and never score the same turn twice.
 - R205. [Choose the pace](GRAMMAR-PATH.md). Support valid custom bounds, quiz and memory preferences, optional bonus, manual pace, reset and undo. Keep older settings usable.
 - R206. [Find a specific exercise](GRAMMAR-PATH.md). Search in French or Spanish. Launch a specific quiz, recall or conversation. Keep three topic suggestions and a question shortcut in Parler. Preserve the simplified rules screen and secondary tools.

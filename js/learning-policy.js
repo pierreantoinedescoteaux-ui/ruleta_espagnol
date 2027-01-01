@@ -13,7 +13,7 @@ const choices={
   reviewChoices:[1,2,3], reviewMisses:[2,3,4], reviewSentences:[2,1,3,0],
   reviewFresh:[60,0,40,80], reviewShare:[25,0,10,50,75],
   choiceGoal:[80,70,90], recallGoal:[75,60,90], paceBand:[...bands,'off'],
-  grammarSupport:['auto','guided','recall'], grammarBonus:[true,false],
+  transferFrom:['none','fr','en','both'], grammarSupport:['auto','guided','recall'], grammarBonus:[true,false],
   grammarContext:[true,false], grammarInsert:[1,0,2], grammarFast:[true,false]
 };
 export function pref(settings,key){

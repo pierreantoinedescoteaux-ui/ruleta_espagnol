@@ -15,6 +15,8 @@ export function validRules(map){
       ['tries','guided','solo','written','misses'].every(k=>Number.isSafeInteger(v[k]) && v[k]>=0) &&
       (v.date===undefined || typeof v.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v.date)) &&
       (v.recent===undefined || Array.isArray(v.recent) && v.recent.length<=12 && v.recent.every(n=>Number.isInteger(n) && n>=0 && n<=4294967295)) &&
+      (v.forms===undefined || id==='uses' && key==='mente' && Array.isArray(v.forms) &&
+        v.forms.length<=4096 && v.forms.every(f=>typeof f==='string' && /^[a-záéíóúüñ]{1,56}mente$/u.test(f))) &&
       (v.scaffold===undefined || typeof v.scaffold==='boolean') &&
       (v.window===undefined || typeof v.window==='string' && /^[01]{1,5}$/.test(v.window)) &&
       typeof v.weak==='boolean' && Array.isArray(v.days) && v.days.length<=2 &&

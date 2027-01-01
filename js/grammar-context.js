@@ -70,6 +70,7 @@ family('pron',[
   ['object','Lo, la, los, las · objet direct',{objets:'valise billets cle dialogo'}],
   ['indirect','Le ou les · à qui ?',{objets:'message parents'}],
   ['double','Se lo, se la · deux pronoms',{objets:'donner envoyer rappel'}],
+  ['pronoun-before','Pronom devant le verbe conjugué'],
   ['infinitive','Pronom et infinitif',{objets:'voir',futur:'avant fin'}],
   ['reflexive','Me, te, se · verbe pronominal',{reflexifs:'je tu elle nous elles infinitif dialogo rappel'}],
   ['gustar','Me gusta · à qui ça plaît ?',{gustar:'moi toi elle nous eux dialogo'}],
@@ -99,6 +100,17 @@ family('link',[
   ['still','Ya no, todavía no, tampoco',{negation:'nonplus plus encore rappel'}]
 ]);
 family('other',[
+  ['mente','Former un adverbe en -mente'],
+  ['idad','De -ité à -idad'],
+  ['cion','De -tion à -ción'],
+  ['en-ant-ante','De -ant à -ante'],
+  ['en-ent-ente','De -ent à -ente'],
+  ['trap-fr-large','Largo ou ancho'],
+  ['trap-fr-subir','Subir ou sufrir'],
+  ['trap-fr-vase','Vaso ou florero'],
+  ['trap-fr-prouver','Probar en contexte'],
+  ['trap-fr-entendre','Entendre ou comprendre'],
+  ['trap-en-actual','Réel ou actuel'],
   ['question','Qué ou cuál · quelle chose ?',{questions:'quoi nom choix billets bus dialogo rappel'}],
   ['who','Quién · quelle personne ?',{questions:'personne ami proprietaire'}],
   ['sequence','Siguiente ou último · ordre',{expressions:'suivant dernier'}],
@@ -119,6 +131,33 @@ function line(key,text,fr,others,why,replies=[]){
   contrasts.push({key,es,fr,start:before.length,end:before.length+answer.length,
     choices:[answer,...others.split('|')],why,replies});
 }
+
+// These are short contrast exercises. A sentence alone cannot establish
+// which source languages a learner already knows.
+line('pronoun-before','El mapa, [lo guardo] aquí.','La carte, je la range ici.','guardo lo|guardolo','Devant le verbe conjugué, le pronom se détache.');
+line('pronoun-before','Las entradas, [las compro] hoy.','Les billets, je les achète aujourd’hui.','compro las|comprolas','Avec compro, place las devant le verbe.');
+line('mente','El equipo avanza [lentamente].','L’équipe avance lentement.','lentas|lentitud','Lenta + mente indique la manière.');
+line('mente','El tren se detuvo [suavemente].','Le train s’est arrêté en douceur.','suavidad|suaves','Suave reste identique au féminin. Ajoute -mente.');
+line('idad','Entreno en la [universidad].','Je m’entraîne à l’université.','université|universición','Université donne universidad.');
+line('idad','Cruzar con [seguridad] es importante.','Traverser en sécurité est important.','segurité|seguración','Sécurité donne seguridad. Vérifie aussi le radical.');
+line('cion','Ya pagué la [inscripción].','J’ai déjà payé l’inscription.','inscripta|inscribidad','Inscription devient inscripción, avec un accent sur le ó.');
+line('cion','Acepto la [invitación].','J’accepte l’invitation.','invitidad|invita','Invitation devient invitación.');
+line('en-ant-ante','El precio es [importante].','Le prix est important.','important|importancia','En anglais important, en espagnol importante.');
+line('en-ant-ante','Es una tienda [elegante].','C’est une boutique élégante.','elegant|elegancia','Elegant donne elegante.');
+line('en-ent-ente','Este autobús es [diferente].','Ce bus est différent.','different|diferencia','Different donne diferente, avec un seul f.');
+line('en-ent-ente','Es un corredor [excelente].','C’est un excellent coureur.','excellent|excelencia','Excellent donne excelente, avec un seul l.');
+line('trap-fr-large','El puente es muy [largo].','Le pont est très long.','ancho|alto','Largo indique la longueur. Ancho indique la largeur.');
+line('trap-fr-large','Necesito un asiento más [ancho].','Il me faut un siège plus large.','largo|alto','Pour la largeur, emploie ancho.');
+line('trap-fr-subir','Vamos a [subir] al segundo piso.','On va monter au deuxième étage.','sufrir|salir','Subir signifie monter.');
+line('trap-fr-subir','No quiero [sufrir] otra lesión.','Je ne veux pas subir une autre blessure.','subir|bajar','Subir une blessure se dit sufrir una lesión.');
+line('trap-fr-vase','Pongo las flores en el [florero].','Je mets les fleurs dans le vase.','vaso|plato','Pour les fleurs, on dit florero.');
+line('trap-fr-vase','Tomo un [vaso] de leche.','Je bois un verre de lait.','florero|plato','Un vaso sert à boire.');
+line('trap-fr-prouver','Quiero [probar] la sopa.','Je veux goûter la soupe.','demostrar|ver','Pour un plat, probar signifie goûter.');
+line('trap-fr-prouver','Voy a [probar] esta bicicleta.','Je vais essayer ce vélo.','demostrar|creer','Probar peut aussi vouloir dire essayer.');
+line('trap-fr-entendre','Desde aquí [oigo] la música.','D’ici, j’entends la musique.','entiendo|leo','Oír signifie entendre un son. Entender signifie comprendre.');
+line('trap-fr-entendre','No [entiendo] la explicación escrita.','Je ne comprends pas l’explication écrite.','oigo|escucho','Entender signifie comprendre, même à l’écrit.');
+line('trap-en-actual','¿Cuál es el precio [real]?','Quel est le prix réel ?','actual|diario','En anglais actual veut dire réel. En espagnol actual signifie actuel.');
+line('trap-en-actual','Su entrenador [actual] vive en Cali.','Son entraîneur actuel vit à Cali.','real|anterior','Actual en espagnol veut dire actuel, comme current en anglais.');
 
 // Keep gender, contraction, and the French preposition together. Avoid the
 // trap of practising al in ten consecutive copies of one sentence.

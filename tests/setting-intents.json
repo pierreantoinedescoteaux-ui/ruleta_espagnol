@@ -5,6 +5,7 @@
   "Advanced retry policy": ["retryGap", "parkAfter", "parkMinutes"],
   "Advanced first recall counts": ["recallNew", "recallKnown", "recallMastered"],
   "Review spacing and difficult words": ["spacing", "difficultDays", "difficultWins", "fluentDays", "knownDays", "masteredDays", "pauseMastered", "autoRest"],
+  "Use a familiar language for a first attempt": ["transferFrom"],
   "Grammar assistance": ["grammarSupport", "grammarFast", "grammarContext", "grammarInsert", "grammarBonus"],
   "Advanced exercise transitions": ["choiceGoal", "recallGoal", "reviewChoices", "reviewMisses", "reviewSentences"],
   "Speaking and listening": ["mode", "autoMic", "autoplay", "rate"],

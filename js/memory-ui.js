@@ -349,8 +349,8 @@ export function setupMemory(st,save,conjugate){
       function paintStatus(status,row){
         status.dataset.band=row.band;
         const score=row.score==null ? '' : row.score+(row.seen?' % · ':' % estimé · ');
-        status.textContent=score+(row.due===Infinity?'∞ Sans rappel':wordStates[row.band])+(row.sprint?' · Sprint':'');
-        status.title=row.sprint?'Rappel réussi sans aide. Admis au Sprint.':wordStates[row.band];
+        status.textContent=row.expected?'Probablement facile · à essayer':score+(row.due===Infinity?'∞ Sans rappel':wordStates[row.band])+(row.sprint?' · Sprint':'');
+        status.title=row.expected?'Tu connais déjà un indice. Essaie sans aide pour vérifier.':row.sprint?'Rappel réussi sans aide. Admis au Sprint.':wordStates[row.band];
       }
       let cursor=0;
       const shown=editing?eligible:rows;

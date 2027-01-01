@@ -1,6 +1,7 @@
 // One record per grammatical decision. No learner text, XP, tense or word
 // schedule here. The records travel with the existing validated rule backup.
 import {decisions,decisionFor,labels,families,reviewedGap} from './grammar-context.js';
+import {seenForm,formationWord} from './transfer-evidence.js';
 import {lessons} from './rule-data.js';
 import {exchangeFor} from './grammar-use.js';
 import {pref} from './learning-policy.js';
@@ -64,11 +65,27 @@ export function exampleId(es){
   for(const c of tokens(es).map(t=>t.value).join(' '))n=(31*n+c.charCodeAt(0))>>>0;
   return n;
 }
-export function noteUse(st,key,es,right,{day=today(),aided=false}={}){
+// A displayed model is exposure, never a successful attempt. Store only
+// the authored word so the same adverb cannot certify the rule a second time.
+export function showAdverb(st,es){
+  const form=formationWord(es);
+  if(!form || seenForm(st,'mente',form))return false;
+  const map=st.ruleProgress??={};
+  const uses=map.uses??=baseline(st);
+  const r=uses.mente??=empty();
+  if((r.forms?.length||0)>=4096)return false;
+  (r.forms??=[]).push(form);
+  return true;
+}
+export function noteUse(st,key,es,right,{day=today(),aided=false,guidedOnly=false}={}){
+  // Producing a familiar adverb may show recall, never another derivation.
+  const form=key==='mente' && formationWord(es);
+  if(key==='mente' && (!form || seenForm(st,key,form)))return;
   if(!Object.hasOwn(labels,key) || !es)return;
   const map=st.ruleProgress??={};
   const uses=map.uses??=baseline(st);
   const r=uses[key]??=empty();
+  if(form && !showAdverb(st,es))return;
   const id=exampleId(es);
   if(r.date!==day || !r.recent){r.recent=[];r.date=day}
   if(aided){
@@ -76,7 +93,7 @@ export function noteUse(st,key,es,right,{day=today(),aided=false}={}){
     r.scaffold=true;
     r.guided++;
     r.tries++;
-    if(!right)r.weak=true;
+    if(!right && !guidedOnly)r.weak=true;
     return;
   }
   // Repeating a success or immediately copying a corrected answer is
@@ -94,7 +111,9 @@ export function noteUse(st,key,es,right,{day=today(),aided=false}={}){
   }else r.misses++;
 }
 export function noteRule(st,lesson,item,right,options){
-  if(active(lesson))noteUse(st,decisionFor(lesson,item),item.es,right,options);
+  if(['mente','idad','cion'].includes(lesson.id) && item.kind==='regular')
+    noteUse(st,lesson.id,item.es,right,{...options,guidedOnly:true});
+  else if(active(lesson))noteUse(st,decisionFor(lesson,item),item.es,right,options);
 }
 export const hasGrammarFocus=st=>pref(st.settings,'grammarContext') &&
   Object.values(st.ruleProgress?.uses||{}).some(r=>r.weak);

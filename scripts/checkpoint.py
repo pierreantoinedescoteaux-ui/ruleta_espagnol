@@ -65,9 +65,10 @@ def verify(check_tests=True):
     print(f'{len(codex)} paired roles OK')
     worker = (ROOT/'sw.js').read_text()
     run(sys.executable,"scripts/offline_integrity.py","--check")
-    paths = set(re.findall(r"'((?:js|css|assets|vendor)/[^']+)'",worker))
+    paths = set(re.findall(r"'((?:js|css|assets|vendor|checker)/[^']+)'",worker))
     files = {p.relative_to(ROOT).as_posix() for folder in ['js','css','assets','vendor']
              for p in (ROOT/folder).rglob('*') if p.is_file() and not p.name.startswith('.')}
+    files.update('checker/'+p.name for p in (ROOT/'checker').glob('*.js'))
     if files != paths:
         raise SystemExit(f'Offline file mismatch: {sorted(files ^ paths)}')
     version = re.search(r"VERSION = 'ruleta-v([^']+)'",worker)

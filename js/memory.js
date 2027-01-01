@@ -16,6 +16,7 @@ import { classify } from './target-kind.js';
 import { accepts } from './filter-menu.js';
 import { byFrequency } from './frequency.js';
 import { wordStrength } from './sentence-memory.js';
+import { estimateFor } from './transfer-evidence.js';
 import { wordParts } from './word-parts.js';
 import { sentenceTerms } from './sentence-terms.js';
 import { genderFor } from './word-hints.js';
@@ -99,6 +100,7 @@ export function memorySnapshot(st,now=Date.now()){
       course:!!original,conjugable,owned:seen || personal || favorite,difficult:e.difficultSince!=null,
       gender:pos==='Nom' ? genderFor(card) : '', family,category,
       score:seen || score ? score : null,
+      ...(!seen && estimateFor(st,card)?{expected:true}:{}),
       due:seen ? reviewDate(st,card) : undefined,last:st.wordReview[key]?.last,
       sprint:seen && sprintReady(st,card),mark:!known || card.base ? '' : retired(e) ? 'retired' : e.mastered ? 'mastered' : 'known',
       sortable:!seen && kind!=='sentence' && !card.base});

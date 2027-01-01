@@ -150,3 +150,22 @@
 .rule-room .rule-question.sentence{font-size:23px}
 .rule-room .decision-all{width:100%;margin:2px 0}
 .decision-menu .grammar-mix{margin-top:3px}
+.rule-room .transfer-start{background:#d7f2e9;box-shadow:0 3px #83bfb3}
+.transfer-translation summary{color:var(--teal);font-weight:800;cursor:pointer;padding:10px 0}
+.rule-work .transfer-result{overflow-wrap:anywhere;margin-bottom:12px}
+#other-step:not([hidden]){display:block;width:100%;background:transparent;box-shadow:none;border:0;color:var(--ink);padding:8px 6px;min-height:44px;font-size:15px;margin:0 auto 5px}
+.rule-room .transfer-language{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;font-weight:800;font-size:14px;margin:12px 0}
+.transfer-language select{max-width:100%;font:inherit;border:1px solid #84bbb3;border-radius:12px;background:#e1f6f2;color:#00594f;padding:8px;min-height:42px}
+.rule-room .chat-history{display:flex;flex-direction:column;gap:6px;max-height:clamp(88px,21dvh,174px);overflow:auto;margin:8px 0 14px;scrollbar-width:thin;padding-right:3px}
+.rule-room .chat-bubble{border-radius:5px 18px 18px 18px;background:#d5f1ec;color:#163c39;padding:10px 14px;margin:6px 0;width:fit-content;max-width:94%;line-height:1.26;overflow-wrap:anywhere;font-weight:750;text-align:left}
+.rule-room .chat-bubble.partner{font-size:clamp(21px,6vw,26px)}
+.rule-room .chat-bubble.mine{margin-left:auto;border-radius:18px 5px 18px 18px;background:#553452;color:white}
+.rule-room .reaction-fr{font-size:14px;font-weight:700;margin-top:4px}
+.rule-room .reaction-fr summary{color:#00685f;cursor:pointer}
+.rule-room .chat-history .chat-bubble{font-size:15px;padding:7px 12px;margin-block:0}
+.rule-room .chat-history .reaction-fr{display:none}
+
+.transfer-result + .quiz-next{width:100%}
+.rule-work .rule-boundary .quiz-back{margin-left:6px;font-size:15px}
+.rule-work .quiz-choices[tabindex="-1"]:focus{outline:none}
+.rule-work #transfer-missing{margin:10px 0}

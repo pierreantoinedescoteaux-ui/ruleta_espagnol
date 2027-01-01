@@ -21,7 +21,7 @@ function makeItem({key,es,fr,start,end,choices,why,replies=[]}){
     'pensar','sonar','contar','depender','thanks','future','obligation','duration','agreement',
     'clock','gustar-past','que','who','desire','negation','distance'];
   let a=start,b=end+next.length;
-  if(prior && pairLeft.includes(key)){a-=prior.length;b=end}
+  if(prior && (pairLeft.includes(key) || !next && !es.slice(start,end).includes(' '))){a-=prior.length;b=end}
   if(key==='negation' && before==='No necesito ')a=0;
   if(key==='and'){a=start-prior.length}
   if(key==='range')a=Math.max(0,before.lastIndexOf('de '));

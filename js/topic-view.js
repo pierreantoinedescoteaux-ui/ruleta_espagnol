@@ -343,9 +343,9 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:reques
       const settings={...plan,linear:linear && !plan.manual,reopen:restoreHome,leave:()=>dialog.close()};
       return watch(openFree(pack.id,st,save,mode,authored?null:pack,settings),focus);
     }
-    function scenario(def,back){
+    function scenario(def,back,continueDialogue){
       const restore=st.settings.manualScenes?.[pack.id]?.id===def.id;
-      play('talk',{scenario:def,level:def.level,restore,manual:true,testing:level!==def.level && !restore,back},'.lobby-talk');
+      play('talk',{scenario:def,level:def.level,restore,manual:true,testing:level!==def.level && !restore,back,continueDialogue},'.lobby-talk');
     }
     function learn(n){
       if(n && activeLevel!==n){progress.choose(n);save()}
@@ -478,7 +478,7 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:reques
         const i=route.focus,key=def.focusSlot;
         const pinned=Number.isInteger(i) && def.slots?.[key]?.[i] && (!def.allowed || def.allowed.includes(i));
         const choice=route.preview?{...def,preview:route.preview}:def;
-        scenario(pinned?{...choice,forced:{[key]:i}}:choice,()=>{dialog.close();route.back()});
+        scenario(pinned?{...choice,forced:{[key]:i}}:choice,()=>{dialog.close();route.back()},route.continueDialogue);
       }
       else talks();
     }else if(route==='talk' && talks)talks();

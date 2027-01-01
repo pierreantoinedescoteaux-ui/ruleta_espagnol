@@ -71,6 +71,25 @@ export function finishScenario(st,def,outcome,day=today()){
   return scenarioStatus(st,def);
 }
 
+// The guided home route spans topics. Local practice keeps the learner's
+// chosen scope and its own retry policy. Resume only a genuine paused turn.
+export function nextContextScenario(st,rows){
+  const last=st.settings.lastContextDialogue;
+  const paused=rows.find(r=>r.continuation && r.continuation.id!==last);
+  if(paused)return {topic:paused.id,dialogue:paused.continuation.id,restore:true};
+  const familiar=new Set(['Course à pied','Dans les transports','Au marché']);
+  const options=rows.flatMap(row=>row.defs.filter(d=>d.id!==last).map(def=>({row,def})));
+  if(!options.length)return;
+  options.sort((a,b)=>a.def.level-b.def.level ||
+    Number(familiar.has(b.row.title))-Number(familiar.has(a.row.title)));
+  let chosen=options.find(o=>!scenarioStatus(st,o.def).seen);
+  if(!chosen){
+    const fallback=suggestScenario(st,options.map(o=>o.def));
+    chosen=options.find(o=>o.def===fallback) || options[0];
+  }
+  return {topic:chosen.row.id,dialogue:chosen.def.id,restore:false};
+}
+
 export function suggestScenario(st,defs){
   // One suggestion at a time. A failed goal precedes new material.
   // Leave the authored order intact within equally ready goals.

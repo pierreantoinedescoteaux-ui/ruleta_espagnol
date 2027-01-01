@@ -1,3 +1,5 @@
+import {nextContextScenario} from './scenario-progress.js';
+import {practice as transferPractice} from './transfer-ui.js';
 import { setupWelcome } from './welcome.js';
 import { setupOffline } from './offline.js';
 import { scoreDetails } from './bilan.js';
@@ -178,6 +180,17 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       }
     },{once:true});
   });
+  // Reuse the same eligible scenes, paused turn and recommendation as Parler.
+  // Do not turn an exhausted conversation into a new rules round.
+  function continueDialogue(){
+    const rows=conversationShelves(st);
+    const back=()=>$('next-step').focus({preventScroll:true});
+    const selected=nextContextScenario(st,rows);
+    if(!selected)return $('speaking').click();
+    const {topic,dialogue,restore}=selected;
+    openTopicById(topic,st,persist,{[restore?'resumeDialogue':'dialogue']:dialogue,back,continueDialogue});
+  }
+  document.addEventListener('continue-dialogue',continueDialogue);
   $('speaking').onclick=()=>{conversations(true);shelf.showModal();shelf.scrollTop=0};
   shelf.querySelector('header button').onclick=()=>shelf.close();
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
@@ -529,11 +542,30 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const goal=legacyRun ? st.settings.topicBookmarks?.run || {kind:'topic',id:'run',mode:'words',guided:true} : previous;
     const action=$('next-step');
     const link=$('topic-link');
+    const other=$('other-step');
+    action.before(link);
+    other.hidden=true;
+    other.onclick=null;
+    other.removeAttribute('aria-label');
+    const upcoming=transferPractice.next(st);
+    const enterContext=()=>upcoming?.handoff?document.dispatchEvent(new Event('continue-dialogue')):
+      openRules(st,persist,null,null,'transfer');
+    function secondary(label,launch){
+      other.textContent=label+' ›';
+      other.onclick=launch;
+      other.hidden=false;
+    }
+    let contextFirst=false;
     link.hidden=true;
     function showTopic(plan,label){
       const {topic}=plan;
       const art=topicArt(topic.artId || topic.id);
       showGoal(topic.title,art,()=>openTopicById(topic.id,st,persist,{plan,linear:plan.linear??true}),label);
+      if(contextFirst){
+        other.before(link);
+        other.textContent=label+' ›';
+        other.setAttribute('aria-label',label+' · '+topic.title);
+      }
       showUnitLink(topic,art);
     }
     function showUnitLink(topic,art){
@@ -546,6 +578,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     action.hidden=false;
     let optional=false;
     function showGoal(title,image,launch,verb='Reprendre'){
+      if(contextFirst)return secondary(verb+' · '+title,launch);
       action.toggleAttribute('data-optional',optional);
       action.querySelector('small').textContent=optional?'En bonus':verb;
       action.querySelector('b').textContent=title;
@@ -558,12 +591,19 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       optional=!!(pace.agenda?.info.complete || pace.finished);
       const [task]=pace.queue;
       if(task){
+        if(upcoming)secondary('Continuer en contexte',enterContext);
         action.dataset.trip=task.id;
         const id=companionTopic(task);
         const topic=id && topicEntry(id,st,persist)?.topic;
         if(topic)showUnitLink(topic,topicArt(id));
         return showGoal(task.title,topicArt(id),startScheduled,pace.agenda?.catchup.includes(task)?'Rattraper':'Défi du jour');
       }
+    }
+    // The conversation cursor and a paused unit are independent bookmarks.
+    if(upcoming){
+      showGoal(upcoming.topic || upcoming.name,'assets/topics/meet.webp',enterContext,'Continuer en contexte');
+      if(goal?.kind==='transfer' || !goal && st.settings.transferStep)return;
+      contextFirst=true;
     }
     if(goal?.kind==='path'){
       const {next}=pathOptions(unitPath(st),goal.after);
@@ -610,6 +650,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const i=Math.floor(n/4), j=n%4;
       return showGoal(units[i].rounds[j]?.title || 'Défi · '+units[i].title,landmark(i),()=>startCourse(i,j),done?'Rejouer':'Reprendre');
     }
+    if(contextFirst && goal)return;
     const path=unitPath(st).filter(row=>row.kind==='topic' && !row.id.startsWith('mine:'));
     const priority=row=>!row.medal?0:row.medal<3?1:2;
     for(const next of path.sort((a,b)=>priority(a)-priority(b))){

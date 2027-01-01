@@ -308,7 +308,7 @@ def guided(page,url):
     }''')
     page.reload()
     before=progress(page,'manualScenes','theme-53')
-    page.click('#next-step')
+    page.click('#other-step')
     enter_dialogue(page)
     assert 'theme-53-task-arrival'==progress(page,'sceneBookmarks','theme-53')['id']
     for i in range(2):
@@ -317,7 +317,7 @@ def guided(page,url):
         if i==0:
             expected=page.inner_text('.exchange-current .exchange-prompt')
             page.reload()
-            page.click('#next-step')
+            page.click('#other-step')
             assert expected==page.inner_text('.exchange-current .exchange-prompt')
     double_next(page)
     assert progress(page,'sceneBookmarks','theme-53') is None
@@ -392,7 +392,7 @@ def returns(page,url):
 def server_for(root):
     # Keep offline hashes in the test copy. Never mutate a checked-out build.
     app=Path(root)
-    for folder in ('assets','js','css','vendor'):copytree(folder,app/folder)
+    for folder in ('assets','js','css','vendor','checker'):copytree(folder,app/folder)
     for name in ('index.html','sw.js','manifest.webmanifest'):copy2(name,app/name)
     refresh(app)
     return ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=app))

@@ -935,6 +935,15 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       const btn=button(inside,label,()=>summary.close(index),primary?'quiz-next':'quiz-back');
       btn.dataset.advance=auto?'round':'off';
     }
+    const guidedDialogue=talk && completedScene && resume?.continueDialogue;
+    if(guidedDialogue){
+      option('Continuer',()=>{
+        dialog.close();
+        resume.leave?.();
+        guidedDialogue();
+      });
+      option('Rejouer',()=>selectScene(definitions.find(d=>d.id===completedScene.id)));
+    }
     function review(){
       if(focus?.kind==='forms'){
         dialog.close();
@@ -990,7 +999,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const view=openRepairs(st,save,[...gate.repairs]);
         view?.addEventListener('close',()=>{if(dialog.open)dialog.close()},{once:true});
       });
-      else if(talk)option('Revoir le dialogue',()=>{
+      else if(talk && !guidedDialogue)option('Revoir le dialogue',()=>{
         const scene=definitions.find(d=>d.id===completedScene?.id);
         if(scene)selectScene(scene);else changeMode('talk');
       });
@@ -1034,7 +1043,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       if(nextStep.moreTopics && !next)option('Autre thème',otherTopic);
       if(completedScene){
         const again=definitions.find(d=>d.id===completedScene.id);
-        option('Rejouer',()=>selectScene(again));
+        if(!guidedDialogue)option('Rejouer',()=>selectScene(again));
         option('Autre dialogue',()=>{
           let selected=false;
           const picker=pickDialogue(pack,st,progress,def=>{selected=true;selectScene(def)});
@@ -1401,7 +1410,10 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
           task.unused=scene.unused();
           scene.finish(verdict);
         }
-        if(named)completedScene=named.finish(verdict);
+        if(named){
+          if(resume?.continueDialogue)st.settings.lastContextDialogue=definition.id;
+          completedScene=named.finish(verdict);
+        }
         const gate=record(verdict,outcome==='right');
         return ()=>advance(gate);
       }
