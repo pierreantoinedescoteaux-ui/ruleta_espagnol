@@ -1,6 +1,10 @@
 # Resume Ruleta
 
-**1.95.0 candidate** · [Stage 1A](STAGE-1A.md#release-candidate--1950) connects rules and conversation through Continuer. Keep the existing provider and profile format. Verify update, sync and rollback against 1.94.4.
+**[1.95.0 · R203 and R204](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Stage 1A](STAGE-1A.md#release-checks-and-recovery) · [311 automated checks](test-runs/2027-01-01T034849Z-full.md) · [GitHub run](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53084044346)
+
+Continuer connects rule practice and conversation. With a principle on screen, the corresponding attempt counts as guided. After the six scenes, prefer unseen dialogues across topics and keep replay secondary. The welcome card gives the action the full available width. Additional first-use explanations remain deferred. The active account provider, Worker and profile format are unchanged.
+
+The [initial run](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53082754425) counted the new continuation as another rule group. The final check opens that route and also verifies all three named groups. Both the tagged baseline and the candidate deliberately hide Google sign-in offline. Check reconnect and interrupted sign-in separately. The 1a.3 reader matched all 4,064 listed replies. Its separate 1,127-case legacy comparison still has 51 unread and 14 different readings. These are scripted checks, not evidence about learning outcomes.
 
 **Area handoff · R84.** Use [A–G](areas/README.md) and `python3 -B scripts/areas.py <Goal or ID>`. The [coordinator](areas/X.md) reconciles cross-area work. R260 navigation and R265 daily credit are distinct. The research Goals still use isolated local folders.
 
