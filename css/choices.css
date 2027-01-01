@@ -9,15 +9,22 @@
 .pick-tools>summary::after {content:'＋';font:800 20px/1 Nunito,sans-serif}
 .pick-tools[open]>summary::after {content:'−'}
 .pick-tools>summary:focus-visible,.format-grid button:focus-visible {outline:3px solid #0ca890;outline-offset:1px}
-#v-home #doors,#more-paths .fast-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#v-home #doors {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #v-home #doors {margin:0 0 16px}
 #v-home #doors button {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:98px;padding:8px 3px}
 #v-home #doors img {width:62%;height:clamp(45px,14vw,64px);object-fit:contain}
 #v-home #more-paths {margin:0 0 16px;border-bottom:1px solid var(--line)}
 #v-home #more-paths[open] {padding-bottom:10px}
-#v-home #more-paths .fast-tools button {display:flex;align-items:center;justify-content:center;margin:0;padding:6px 4px;gap:2px;border-radius:12px;font:900 14px/1.15 Nunito,sans-serif;min-height:48px;overflow-wrap:anywhere}
+#more-paths .fast-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#v-home #more-paths .fast-tools button {display:flex;align-items:center;justify-content:center;margin:0;padding:8px 6px;gap:5px;border-radius:14px;font:900 15px/1.15 Nunito,sans-serif;min-height:48px;overflow-wrap:anywhere;box-shadow:none}
+#v-home #more-paths .fast-tools button:has(img) {min-height:62px;font:800 17px/1.08 'Baloo 2',sans-serif}
+#more-paths .fast-tools b {font-weight:inherit}
+#more-paths .fast-tools img {width:29px;height:29px;object-fit:contain;flex:none}
+#v-home #more-paths #objectives-open {margin:0;background:none;box-shadow:none;color:var(--teal-ink);min-height:44px}
+@media(max-width:360px){
+  #v-home #more-paths .fast-tools button:has(img) {flex-direction:column;font-size:16px}
+}
 #more-paths #rules-open {background:#ffdbeb;color:var(--plum)}
-#more-paths #rules-open img {width:26px}
 #more-paths #music-sprint::before {content:'♫';font-size:19px}
 #more-paths .extra-sessions {margin-block:12px}
 #more-paths .boarding {box-shadow:none}
@@ -66,7 +73,6 @@
 @media(max-width:360px){
   #v-home #doors {gap:7px}
   #v-home #doors button {min-height:86px;font-size:16px}
-  #more-paths #rules-open img {display:none}
   .flow-controls .flow-level-row {grid-template-columns:101px minmax(0,1fr)}
 }
 #v-settings .pref-toggle,#quick-settings .pref-toggle {justify-content:flex-start}
@@ -106,3 +112,29 @@
 }
 #talk-matches small { display:block; font:750 14px/1.25 Nunito,sans-serif; margin-top:3px }
 #talk-matches button::after { content:"›"; position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:24px }
+
+/* Keep each Settings group together, including when a panel opens. */
+#v-settings .settings-label {
+  margin:20px 4px 7px; color:var(--teal-ink);
+  font:900 14px/1.3 Nunito,sans-serif;letter-spacing:.045em;text-transform:uppercase;
+}
+#v-settings .settings-label:first-of-type {margin-top:8px}
+#cloud-panel>summary {grid-template-columns:24px minmax(0,1fr) auto;column-gap:10px}
+#cloud-panel>summary .utility-symbol {grid-row:1/3}
+#cloud-panel>summary small {grid-column:2}
+#cloud-panel>summary::after {grid-column:3}
+#backup-files>summary {gap:12px}
+.utility-symbol {color:var(--teal-ink);flex:none}
+#v-settings:not(.join-page) #cloud-panel {border-radius:18px 18px 0 0;margin:0}
+#backup-files {border-radius:0 0 18px 18px;border-top:none;margin:0}
+#v-settings .wrap>h3:has(.pref-toggle) {margin:0}
+#v-settings .wrap>h3 .pref-toggle {min-height:54px;border-radius:0;border-bottom:1px solid var(--line);font-size:18px}
+#v-settings .wrap>h3 .pref-toggle[aria-controls=prefs-practice] {border-radius:18px 18px 0 0}
+#v-settings .wrap>h3 .pref-toggle[aria-controls=prefs-audio][aria-expanded=false] {border-radius:0 0 18px 18px;border:0}
+#v-settings .wrap>.prefs {margin:0;border-radius:0;border:0;border-bottom:1px solid var(--line)}
+#v-settings .wrap>#prefs-audio {border-radius:0 0 18px 18px}
+#voice-diagnostics:not([hidden]) {width:100%;white-space:normal;min-height:44px}
+#v-settings #offline-kit {margin-bottom:0;border-radius:18px 18px 0 0}
+#v-settings .update-row {padding:12px 16px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px}
+#v-settings .update-row .release {margin:0 0 8px;font-weight:800}
+#v-settings.join-page #cloud-practice {border:1px solid currentColor;border-radius:14px;min-height:48px;text-decoration:none}

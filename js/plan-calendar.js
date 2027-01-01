@@ -65,6 +65,13 @@ function lesson(x,day,agenda,start,links,st){
   return row;
 }
 
+// Only explain the distinction where both destinations are offered.
+function explainDay(list){
+  if(list.querySelector('.plan-unit + .plan-challenge')){
+    list.append(node('p','Ouvre l’unité pour t’entraîner. Réussis le défi pour valider l’étape.','plan-guide'));
+  }
+}
+
 export function drawDay(host,st,plan,pace,start,links){
   const now=today(),agenda=pace.agenda,slots=slotsFor(plan,pace);
   const info=dayInfo(st,slots,now);
@@ -86,6 +93,7 @@ export function drawDay(host,st,plan,pace,start,links){
     }
     list.prepend(more);
   }
+  explainDay(list);
   host.append(list);
   if(agenda?.late.length){
     const late=node('details','','plan-late');
@@ -120,6 +128,7 @@ export function openCalendar(st,slots=[],agenda,start,links,initialDay){
     draw(follow?now:selected,grid.contains(document.activeElement));
   }
   const dialog=node('dialog','','plan-calendar');
+  dialog.setAttribute('closedby','any');
   dialog.ariaLabel='Calendrier de pratique';
   dialog.addEventListener('daychange',refreshDate);
   const head=node('div','','calendar-head');
@@ -173,6 +182,7 @@ export function openCalendar(st,slots=[],agenda,start,links,initialDay){
     if(info.items.length){
       detail.append(node('strong','Défis validés · '+info.done+' / '+info.items.length));
       for(const x of info.items)detail.append(lesson(x,now,agenda,addTask,links,st));
+      explainDay(detail);
     }else detail.append(node('p','Aucune séance enregistrée pour cette date.'));
     if(day<=now){
       const {answers=0,tasks={}}=info.history||{};

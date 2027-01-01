@@ -21,6 +21,7 @@ import { observeSentence } from './sentence-memory.js';
 import { setupJourney } from './journey-ui.js';
 import { priority } from './coach.js';
 import { suggest } from './coach-ui.js';
+import { pathState, stops as caliStops } from './path.js';
 import { showPath, openPath } from './path-ui.js';
 import { homeTopicPlan, rulePlan } from './next-step.js';
 import { topicArt } from './topic-art.js';
@@ -599,9 +600,28 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         return showGoal(task.title,topicArt(id),startScheduled,pace.agenda?.catchup.includes(task)?'Rattraper':'Défi du jour');
       }
     }
+    // A trial can leave a real conversation in progress without a unit bookmark.
+    const {pos,turn,helped}=pathState(st);
+    if(!goal && !st.settings.transferStep && (turn || helped)){
+      const scene=caliStops[pos];
+      const resume=()=>{
+        const exercise=openPath(st,persist,pos,{guided:true});
+        // Like the guide, keep Android Back on Home even after a cold start.
+        history.pushState({...history.state,caliResume:true},'');
+        const back=()=>exercise.close();
+        window.addEventListener('popstate',back,{once:true});
+        exercise.addEventListener('close',()=>{
+          window.removeEventListener('popstate',back);
+          if(history.state?.caliResume)history.back();
+        },{once:true});
+      };
+      showGoal(scene.title,topicArt(scene.topic),resume,'Reprendre · '+(turn+1)+'/3');
+      if(upcoming)secondary('Continuer en contexte',enterContext);
+      return;
+    }
     // The conversation cursor and a paused unit are independent bookmarks.
     if(upcoming){
-      showGoal(upcoming.topic || upcoming.name,'assets/topics/meet.webp',enterContext,'Continuer en contexte');
+      showGoal(upcoming.topic || upcoming.name,'assets/topics/meet.webp',enterContext,!$('first-visit').hidden?'Grammaire en contexte':'Continuer en contexte');
       if(goal?.kind==='transfer' || !goal && st.settings.transferStep)return;
       contextFirst=true;
     }

@@ -8,6 +8,13 @@ Pick the highest priority shared problem. Check its surrounding journey and any 
 
 [Interaction inventory by screen](UI-ACTIONS.md) · [1.94 review and limitations](REVIEW-194.md) · R257–260. UX19–22 cover representative behaviors from the earlier census. They do not certify every generated variant. Keep inactive features such as the hidden Apple provider outside the queue.
 
+## Local UX pass · 1.95.1
+
+- **UX01, UX07, UX08** · A blind café walkthrough on 1.95.0 found that the answer survived a reload but Home offered an unrelated first lesson. Check **Reprendre · 2/3** after a correct first turn with no competing saved goal. The trial leads on a fresh profile, followed by Mots, Verbes and Parler. Check that a trip or bookmarked lesson still has priority. Compare both grammar entrances and their actual destinations.
+- **UX02, UX14, UX15, UX22** · Review grouped settings, local practice from the account link, and Voix et micro → Tester la dictée hors ligne. The shortcut shares the existing offline download. Try dismissing lookup and settings by tapping outside, then tap outside an active answer. Only the temporary panel should close on browsers that support light dismiss.
+- **UX10, UX16, UX17** · Keep physical phone verification open. The day and calendar explain unit practice and challenge credit. Contrast the crossed-out answer with its underlined replacement. Check the real keyboard, offline voice and overnight rollover on a Pixel.
+- **UX25** · No change to awarding credit. The calendar links to the unit and its separate challenge. This pass keeps the distinction visible.
+
 ## Original 1.92.1 audit scope
 
 The queue tracks individual symptoms. A Fixed or Keep decision on a symptom does not settle the broader design. Reconcile these proposed mergers separately before calling the audit complete. Preserve old entry points until the new route can recover the same scope, credit and Back destination.

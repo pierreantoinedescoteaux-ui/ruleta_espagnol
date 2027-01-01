@@ -28,6 +28,7 @@ export function setupLookup(st,persist,pauseMic,welcome) {
   const cards = () => st.notebook.cards.concat(uniqueCards,supplemental,sentenceTerms);
   const box = document.createElement('dialog');
   box.id = 'word-lookup';
+  box.setAttribute('closedby','any');
   box.setAttribute('aria-labelledby','lookup-title');
   box.innerHTML = `<div class="lookup-head"><h2 id="lookup-title">Dico</h2>
     <button aria-label="Fermer le dictionnaire">×</button></div>
@@ -208,7 +209,7 @@ export function setupLookup(st,persist,pauseMic,welcome) {
     input.autofocus=!guide;
     box.querySelector('#lookup-title').textContent=guide?'Aide et dico':'Dico';
     hint.textContent=owner.matches('.sprint')?'La course est en pause. Reprends-la quand tu veux.'
-      :owner.matches('#drill,#v-play')?'Conjugue pour la personne indiquée. Le menu permet de régler la longueur de la série.'
+      :owner.matches('#drill,#v-play')?'Conjugue pour la personne indiquée. Les réglages permettent d’ajuster la longueur de la série.'
       :owner.matches('.free-round,.recall')?'Touche un mot espagnol pour l’écouter ou le traduire. En français, touche les mots soulignés pour un indice. Un mot en pointillés gris ouvre le dico.'
       :owner.matches('.subject-home')?'Touche un compteur pour voir les mots, les verbes ou les dialogues du thème.'
       :'Cherche un mot ou ajoute ta propre fiche avec +.';

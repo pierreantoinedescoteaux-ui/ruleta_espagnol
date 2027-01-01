@@ -84,7 +84,7 @@
 /* Use the same activity shortcuts from the speaking shelf and its directory. */
 #v-home #usage-open,#speech-shelf .quiz-back{display:flex;gap:10px;align-items:center;padding:8px 12px;min-height:48px;border-radius:14px;background:#e8dfff;color:#38213d;font:900 16px/1.2 Nunito,sans-serif;width:100%;margin:10px 0}
 #usage-open img{width:32px;height:32px}
-#usage-open span,#speech-shelf .quiz-back span{margin-left:auto;font-size:22px}
+#speech-shelf .quiz-back span{margin-left:auto;font-size:22px}
 #speech-shelf .quiz-back{color:#fff;background:#00665d}
 #speech-shelf .talk-links [data-rule],#v-town .all-talk [data-rule]{background:#ebe2ff;color:#412953}
 #v-town .ticket #talk-search{position:sticky;top:0;z-index:3;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 0 var(--bg);min-height:48px;color:var(--ink)}

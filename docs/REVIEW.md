@@ -4,6 +4,10 @@
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
+## Local UI iteration · 1.95.1
+
+Follow-up to R257, R258, R260 and R261. [UI board](UI-BOARD.md#local-ux-pass--1951) tracks the café reload, distinct grammar and unit actions, device checks, and returning from temporary tools. The synthetic walkthrough is evidence of a path failure. It cannot establish how a learner will feel about the revised interface.
+
 ## First phone review · 21 requests
 
 | Area | Live | Preview | Partial | Phone check |

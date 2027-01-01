@@ -11,6 +11,12 @@
   text-underline-offset:.12em;
 }
 .correction .correction-attempt mark {text-decoration-line:line-through}
+/* Separate the learner's crossed-out word from the replacement in every exercise. */
+.correction[data-status="wrong"] .target mark {
+  background:#baf1df;color:#004a43;text-decoration-color:#007963;
+}
+.correction .correction-attempt + .target {margin-top:4px}
+.correction .recall-tip {border-left:3px solid #007963;padding-left:10px;line-height:1.4}
 .correction[data-status="close"] > b {color:#794303}
 .correction[data-status="close"] mark {
   background:#ffd367; text-decoration-color:#a55600; color:#512b00;

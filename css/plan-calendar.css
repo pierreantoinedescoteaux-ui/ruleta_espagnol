@@ -76,6 +76,8 @@
 .plan-row[data-state=late] .plan-item :is(b,.plan-state){color:light-dark(#933658,#ffa3c5)}
 .plan-row[data-state=waiting] .plan-item :is(b,.plan-state){color:var(--mute)}
 .daily-editor .plan-row .plan-challenge,.plan-calendar .plan-row .plan-challenge{flex:none;min-width:48px;min-height:44px;padding:5px 9px;border:0;border-radius:13px;background:light-dark(#dcf3ec,#15453f);color:var(--teal-ink);font:900 14px/1.15 Nunito,sans-serif}
+.plan-list .plan-guide,.calendar-detail .plan-guide{margin:4px 0;font:700 14px/1.35 Nunito,sans-serif;color:var(--mute)}
+.calendar-detail .plan-row button.plan-unit{background:var(--bg)}
 .plan-row button:active{filter:brightness(.92)}
 .calendar-detail h3{font-size:18px}
 .calendar-detail strong{margin-top:6px}

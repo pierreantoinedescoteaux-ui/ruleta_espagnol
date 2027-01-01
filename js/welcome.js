@@ -36,14 +36,20 @@ export function startingPoint(answers){
 }
 export function setupWelcome(firstVisit,openStop,openMeeting,openVerbs){
   const invite=byId('first-visit');
+  // Keep visual and keyboard order identical. On a first visit let the trial
+  // and the three practice choices come before the two suggested lessons.
+  const doors=byId('doors');
+  const homePosition=doors.previousElementSibling;
   const hide=()=>{
     if(invite.hidden)return;
     invite.hidden=true;
+    homePosition.after(doors);
     try{localStorage.setItem(seenKey,'1')}catch{}
   };
   if(firstVisit && ['', '#accueil', '#compte'].includes(location.hash)){
     try{invite.hidden=!!localStorage.getItem(seenKey)}catch{}
   }
+  if(!invite.hidden)invite.after(doors);
   invite.querySelector('.welcome-skip').onclick=()=>{
     hide();
     byId('next-step').focus({preventScroll:true});
@@ -53,7 +59,7 @@ export function setupWelcome(firstVisit,openStop,openMeeting,openVerbs){
   // A deliberate choice on the home page also ends the invitation.
   byId('v-home').addEventListener('click',e=>{
     if(!invite.hidden && !invite.contains(e.target) &&
-        e.target.closest('#next-step,#topic-link,#doors button,#more-paths button,#goal-open'))hide();
+        e.target.closest('#next-step,#other-step,#topic-link,#doors button,#more-paths button,#goal-open'))hide();
   },true);
   byId('welcome-settings').onclick=()=>open(2);
   function open(index=2,fromInvite=false){

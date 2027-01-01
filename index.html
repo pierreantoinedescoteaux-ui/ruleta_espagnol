@@ -159,10 +159,10 @@
     </div>
     <div class="fast-tools">
       <button id="rules-open" aria-haspopup="dialog"><img alt="" src="assets/topics/bridge.webp"><b>Règles</b></button>
+      <button type="button" id="usage-open" aria-haspopup="dialog"><img alt="" src="assets/topics/questions.webp"><b>Grammaire en phrase</b></button>
       <button id="btn-play">Roulette</button>
       <button id="music-sprint" aria-haspopup="dialog">Sprint</button>
     </div>
-    <button type="button" id="usage-open" aria-haspopup="dialog"><img alt="" src="assets/topics/bridge.webp">Grammaire en phrase <span aria-hidden="true">›</span></button>
     <button id="objectives-open" aria-haspopup="dialog">Compétences · A1 → B1  ›</button>
     <section class="extra-sessions" aria-label="Séances guidées">
     <div class="session-hero">
@@ -208,7 +208,7 @@
     <div id="free-topics" role="group" aria-label="Pratique libre"></div>
   </div>
 </section>
-<dialog class="lex-quiz" id="speech-shelf" aria-label="Parler">
+<dialog class="lex-quiz" id="speech-shelf" closedby="any" aria-label="Parler">
   <header><strong>Parler</strong><button aria-label="Fermer">×</button></header>
   <div class="quiz-body">
     <h3>Dialogues par thème</h3>
@@ -374,12 +374,12 @@
 <section id="v-settings" class="view" hidden>
   <div class="wrap">
     <div class="view-heading"><h2>Réglages</h2></div>
-    <button id="welcome-settings" aria-haspopup="dialog"><img src="assets/topics/coffee.webp" alt="">Découvrir Ruleta <span aria-hidden="true">›</span></button>
     <div id="join-intro" hidden><img src="assets/topics/coffee.webp" alt="">
       <div><h2>Bienvenue sur Ruleta</h2><span>Ton espagnol pour la Colombie</span></div>
     </div>
+    <h3 class="settings-label">Mes progrès</h3>
     <details id="cloud-panel" hidden>
-      <summary>Sauvegarde en ligne<small id="cloud-status" role="status">Connexion…</small></summary>
+      <summary><svg class="utility-symbol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a4.5 4.5 0 0 1-.5-9A6.5 6.5 0 0 1 18 8a5 5 0 0 1 0 10M12 21V11m-4 4 4-4 4 4"/></svg><span>Sauvegarde en ligne</span><small id="cloud-status" role="status">Connexion…</small></summary>
       <p class="sub" id="cloud-note"></p>
       <div id="cloud-login" hidden>
         <p id="cloud-intro" class="sub">Retrouve tes progrès avec le même compte. Après activation, Ruleta conserve des copies privées de ta progression, de ton carnet et de tes réglages dans Google Firebase.</p>
@@ -402,7 +402,7 @@
         <button type="button" id="cloud-out" class="chip">Se déconnecter</button>
       </div>
     </details>
-    <details id="backup-files"><summary>Sauvegarde sur fichier</summary>
+    <details id="backup-files"><summary><svg class="utility-symbol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5Zm0 0v6h5M9 13h6m-6 4h4"/></svg>Sauvegarde sur fichier</summary>
     <p class="sub">Garde ta copie en lieu sûr. Importer remplace les progrès de cet appareil.</p>
     <div class="row">
       <button id="btn-export" class="chip">Exporter</button>
@@ -413,54 +413,7 @@
     </details>
     <div id="join-install" hidden></div>
     <a id="join-settings" href="#reglages" hidden>Tous les réglages ›</a>
-    <details id="offline-kit">
-      <summary>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/>
-        </svg>
-        <span>Hors ligne<small id="offline-status" role="status">Vérification…</small></span>
-      </summary>
-      <div class="offline-body">
-        <p id="offline-info"></p>
-        <p id="offline-plan" role="status"></p>
-        <button class="chip" type="button" id="offline-action" aria-describedby="offline-plan">Télécharger pour le mode hors ligne</button>
-        <details id="device-speech"><summary>Voix et micro</summary>
-          <div class="speech-card">
-            <strong>Écouter l’espagnol</strong>
-            <p id="device-voice" role="status"></p>
-            <button class="chip" type="button" id="device-play" hidden>Écouter un exemple</button>
-            <p id="voice-guide" hidden></p>
-          </div>
-          <div class="speech-card">
-            <label for="pack-language">Dicter mes réponses</label>
-            <select id="pack-language">
-              <option value="es-CO">Espagnol</option>
-              <option value="fr-CA">Français</option>
-              <option value="en-US">Anglais</option>
-            </select>
-            <p id="pack-status" role="status"></p>
-            <button class="chip" type="button" id="pack-test" hidden>Tester le micro</button>
-            <button class="chip" type="button" id="pack-recheck" hidden>Vérifier le téléchargement</button>
-            <p id="pack-result" role="status"></p>
-            <div id="keyboard-test" hidden>
-              <label for="dictation-trial">Essayer le micro du clavier</label>
-              <p id="keyboard-guide"></p>
-              <input type="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="keyboard-guide" id="dictation-trial">
-              <p>Si le texte apparaît, utilise ce même clavier dans les réponses écrites.</p>
-              <p id="keyboard-help"></p>
-              <p id="keyboard-setup"></p>
-            </div>
-          </div>
-          <p class="sub">Teste en mode avion, Wi-Fi coupé. Pas de dictée ? Tu peux toujours écrire.</p>
-        </details>
-        <div id="offline-install">
-          <strong>Installer Ruleta sur ton écran d’accueil</strong>
-          <button type="button" class="chip" id="install-app" hidden>Installer Ruleta</button>
-          <p id="install-guide"></p>
-        </div>
-        <p class="sub">Avant de changer d’appareil, garde une copie dans « Sauvegarde sur fichier ».</p>
-      </div>
-    </details>
+    <h3 class="settings-label">Mes séances</h3>
     <h3>Pratique</h3>
     <div class="prefs">
       <label><span>Questions par série<small id="pass-length"></small></span><select data-k="spins"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
@@ -564,7 +517,7 @@
       </div>
       <p id="learning-status" role="status"></p>
     </div>
-    <h3>Voix</h3>
+    <h3>Voix et micro</h3>
     <div class="prefs">
       <label>Réponse<select data-k="mode"><option value="voice">Voix</option><option value="type">Clavier</option></select></label>
       <label>Micro automatique<input type="checkbox" role="switch" data-k="autoMic" aria-describedby="mic-privacy"></label>
@@ -572,12 +525,13 @@
       <label>Suite automatique<select data-k="advanceSeconds"><option value="0">Manuelle</option><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option><option value="8">8 s</option><option value="12">12 s</option></select></label>
       <label>Lecture automatique<input type="checkbox" role="switch" data-k="autoplay"></label>
       <label>Débit<select data-k="rate"><option value="lent">Lent</option><option value="normal">Normal</option><option value="natif">Natif</option></select></label>
+      <button type="button" id="voice-diagnostics" class="chip" aria-controls="device-speech">Tester la dictée hors ligne ›</button>
       <button id="btn-test-voice" aria-label="Écouter la voix" title="Écouter la voix">
         <svg width="24" height="24" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>
         <span id="voice-info"></span>
       </button>
     </div>
-    <h3>Audio</h3>
+    <h3>Musique et sons</h3>
     <div class="prefs">
       <label>Musique de fond<input type="checkbox" role="switch" data-k="worldMusic"></label>
       <label>Ambiance<select data-k="worldTheme"><option value="calm">Calme</option><option value="upbeat">Rythmée</option><option value="journey">Selon la page</option></select></label>
@@ -593,10 +547,62 @@
       </div>
       <p class="sub"><a href="assets/sounds/cheers/CREDITS.txt" target="_blank" rel="noopener">Crédits des voix</a></p>
     </div>
-    <button type="button" id="course-update" class="chip">Vérifier les mises à jour</button>
-    <p id="course-update-note" class="sub" role="status"></p>
+    <h3 class="settings-label">Application</h3>
+    <details id="offline-kit">
+      <summary>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/>
+        </svg>
+        <span>Hors ligne<small id="offline-status" role="status">Vérification…</small></span>
+      </summary>
+      <div class="offline-body">
+        <p id="offline-info"></p>
+        <p id="offline-plan" role="status"></p>
+        <button class="chip" type="button" id="offline-action" aria-describedby="offline-plan">Télécharger pour le mode hors ligne</button>
+        <details id="device-speech"><summary>Voix et micro</summary>
+          <div class="speech-card">
+            <strong>Écouter l’espagnol</strong>
+            <p id="device-voice" role="status"></p>
+            <button class="chip" type="button" id="device-play" hidden>Écouter un exemple</button>
+            <p id="voice-guide" hidden></p>
+          </div>
+          <div class="speech-card">
+            <label for="pack-language">Dicter mes réponses</label>
+            <select id="pack-language">
+              <option value="es-CO">Espagnol</option>
+              <option value="fr-CA">Français</option>
+              <option value="en-US">Anglais</option>
+            </select>
+            <p id="pack-status" role="status"></p>
+            <button class="chip" type="button" id="pack-test" hidden>Tester le micro</button>
+            <button class="chip" type="button" id="pack-recheck" hidden>Vérifier le téléchargement</button>
+            <p id="pack-result" role="status"></p>
+            <div id="keyboard-test" hidden>
+              <label for="dictation-trial">Essayer le micro du clavier</label>
+              <p id="keyboard-guide"></p>
+              <input type="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="keyboard-guide" id="dictation-trial">
+              <p>Si le texte apparaît, utilise ce même clavier dans les réponses écrites.</p>
+              <p id="keyboard-help"></p>
+              <p id="keyboard-setup"></p>
+            </div>
+          </div>
+          <p class="sub">Teste en mode avion, Wi-Fi coupé. Pas de dictée ? Tu peux toujours écrire.</p>
+        </details>
+        <div id="offline-install">
+          <strong>Installer Ruleta sur ton écran d’accueil</strong>
+          <button type="button" class="chip" id="install-app" hidden>Installer Ruleta</button>
+          <p id="install-guide"></p>
+        </div>
+        <p class="sub">Avant de changer d’appareil, garde une copie dans « Sauvegarde sur fichier ».</p>
+      </div>
+    </details>
+    <div class="update-row">
+      <p class="release">Ruleta · Rumbo · 1.95.1</p>
+      <button type="button" id="course-update" class="chip" aria-describedby="course-update-note">Vérifier les mises à jour</button>
+      <p id="course-update-note" class="sub" role="status"></p>
+    </div>
+    <button id="welcome-settings" aria-haspopup="dialog"><img src="assets/topics/coffee.webp" alt="">Découvrir Ruleta <span aria-hidden="true">›</span></button>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.95.0</p>
   </div>
 </section>
 

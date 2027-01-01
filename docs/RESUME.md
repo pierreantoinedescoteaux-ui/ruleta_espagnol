@@ -1,5 +1,7 @@
 # Resume Ruleta
 
+**Local only · 1.95.1 · ui/learner-1951** · [First visit, resuming and shared controls](UI-BOARD.md#local-ux-pass--1951). Based on 1.95.0. Keep separate from Claude’s learning work. No scoring, account or cloud changes. Check [the QA record](TEST-STATUS.md) and outstanding phone observations before release.
+
 **[1.95.0 · R203 and R204](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Stage 1A](STAGE-1A.md#release-checks-and-recovery) · [311 automated checks](test-runs/2027-01-01T034849Z-full.md) · [GitHub run](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53084044346)
 
 Continuer connects rule practice and conversation. With a principle on screen, the corresponding attempt counts as guided. After the six scenes, prefer unseen dialogues across topics and keep replay secondary. The welcome card gives the action the full available width. Additional first-use explanations remain deferred. The active account provider, Worker and profile format are unchanged.

@@ -35,6 +35,18 @@ function exerciseSettings(owner) {
 export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, renderHome }) {
   const page = document.getElementById('v-settings');
   const link = document.querySelector('#tabs [data-v=settings]');
+  // Reuse the device test and its current permission state. Stay in
+  // the exercise when settings are opened as a temporary sheet.
+  const diagnostics = document.getElementById('voice-diagnostics');
+  diagnostics.onclick = () => {
+    const device = document.getElementById('device-speech');
+    document.getElementById('offline-kit').open = device.open = true;
+    const summary = device.querySelector('summary');
+    summary.focus({preventScroll:true});
+    // The download action is shared with the offline kit, just above the tests.
+    const download=document.getElementById('offline-action');
+    (download.hidden?summary:download).scrollIntoView({block:'start'});
+  };
   const groups = [...page.querySelectorAll('.prefs')].map(panel => {
     const heading = panel.previousElementSibling;
     const key = panel.querySelector('[data-k=spins]') ? 'practice'
@@ -58,6 +70,7 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
   });
   const after = groups.at(-1).panel.nextElementSibling;
   const modal = document.createElement('dialog');
+  modal.setAttribute('closedby','any');
   modal.id = 'quick-settings';
   modal.setAttribute('aria-labelledby','quick-title');
   modal.innerHTML = `<header><h2 id="quick-title">Réglages</h2>
@@ -77,6 +90,7 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     owner.querySelector('.sprint-bar:not([hidden]) button:last-child:not([hidden])')?.click();
     renderSettings();
     local = exerciseSettings(owner);
+    diagnostics.hidden = true;
     for (const group of groups) {
       for(const nested of group.panel.querySelectorAll('details[open]'))nested.open=false;
       group.previous=!group.panel.hidden;
@@ -96,6 +110,7 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     local?.remove();
     body.querySelector('.feedback-tools')?.remove();
     local = null;
+    diagnostics.hidden = false;
     for (const {heading,panel,previous,expand} of groups){
       expand(previous);
       after.before(heading,panel);
@@ -126,7 +141,7 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     button.setAttribute('aria-label','Réglages');
     button.setAttribute('aria-haspopup','dialog');
     button.setAttribute('aria-controls',modal.id);
-    button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>';
     button.onclick = () => open(owner);
     return button;
   }

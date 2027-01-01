@@ -521,6 +521,9 @@ def minimal_settings(page, url):
     assert not page.get_by_role('switch',name='Effets sonores').is_checked()
     assert page.get_by_role('switch',name='Guitare · Sprint').is_checked()
     settings = page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).settings")
+    page.click('#voice-diagnostics')
+    page.wait_for_selector('#offline-kit[open] #device-speech[open] > summary:focus')
+    assert page.locator('.update-row .release + #course-update').is_visible()
     assert settings['spins']==15 and settings['goal']==50 and settings['mode']=='type'
     assert settings['pool']==40 and settings['musicVolume']==25 and settings['rate']=='lent'
     page.click('#tabs [data-v=home]')
@@ -6856,6 +6859,21 @@ def welcome(page,url):
     page.reload()
     page.wait_for_selector('[data-started]',state='attached')
     assert not page.is_visible('#first-visit')
+    assert page.inner_text('#next-step b')=='Commander au café'
+    page.click('#next-step')
+    page.wait_for_selector('.cali[open]')
+    assert page.inner_text('.cali header strong')=='Commander au café · 2/3'
+    page.mouse.click(2,2)
+    assert page.is_visible('.cali[open]')
+    page.click('.cali .quick-gear')
+    page.wait_for_selector('#quick-settings[open]')
+    assert not page.is_visible('#voice-diagnostics')
+    page.mouse.click(2,2)
+    page.wait_for_selector('#quick-settings',state='detached')
+    assert page.is_visible('.cali[open]')
+    page.go_back()
+    page.wait_for_selector('.cali[open]',state='detached')
+    assert progress()==saved
     page.click('#tabs [data-v=settings]')
     page.click('#welcome-settings')
     assert tabs.last.get_attribute('aria-pressed')=='true'
