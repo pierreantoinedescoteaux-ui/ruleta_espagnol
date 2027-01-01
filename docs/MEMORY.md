@@ -61,7 +61,7 @@ Older per-topic records and recorded word exercise attempts count as exposure on
 
 ## Shared behavior audit
 
-**Local 1.95.1 · R154.** A word carries its score, manual estimate and reminder across units in the same profile. Use the bilingual sense key of the source card for individual edits, bulk edits and undo. An empty circle means no manual estimate. A learner can earn 75% by recalling a word and still have an empty circle. First-level totals include familiar words from elsewhere. Later unit milestones, independent answers and Sprint eligibility still require their own evidence. Never group entries by Spanish spelling alone. See [strength checks](../tests/strength.test.mjs) and the `shared_marks` mobile journey.
+**1.95.1 · R154.** A word carries its score, manual estimate and reminder across units in the same profile. Use the bilingual sense key of the source card for individual edits, bulk edits and undo. An empty circle means no manual estimate. A learner can earn 75% by recalling a word and still have an empty circle. First-level totals include familiar words from elsewhere. Later unit milestones, independent answers and Sprint eligibility still require their own evidence. Never group entries by Spanish spelling alone. See [strength checks](../tests/strength.test.mjs) and the `shared_marks` mobile journey.
 
 [Word lessons](WORD-LESSONS.md) share evidence across word routes and verb meanings. Always test a return from an earlier quiz-only profile, including partial introductions, verified single checks, double checks, a wrong answer, a short cap and the current theme. A conjugation table is a different task.
 

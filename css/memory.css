@@ -224,3 +224,13 @@
   .my-words.free-book .memory-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
   .my-words.free-book .memory-groups button{display:flex;padding-inline:6px;justify-content:space-around;min-height:44px;gap:3px}
 }
+
+/* Search stays anchored. Let expanded progress use the entire width. */
+.my-words .words-plan{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.my-words .words-plan .word-bilan{flex:1 1 0;min-width:0}
+.my-words .words-plan .word-bilan[open]{flex-basis:100%}
+.my-words .word-bilan:not([open])>summary{grid-template-columns:1fr auto;padding:3px 0}
+.my-words .word-bilan:not([open])>summary::after{grid-column:2}
+.my-words .word-bilan:not([open])>summary>span:first-of-type{display:none}
+.my-words.free-book .quiz-body .words-plan .words-custom{width:auto;padding:6px 9px;margin:0;font-size:15px}
+.my-words.free-book .quiz-body .word-bilan[open]+.words-custom{width:100%;margin-block:4px}

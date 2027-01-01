@@ -1,12 +1,12 @@
 # Ruleta review log
 
-**R257–260 · Local review follow-up, 2027-01-01.** [Audit, interactions and remaining gaps](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). A prior review conflated fixing individual symptoms with delivering the original ten proposals. Review both the actual destination and the state on return. A passing screenshot check cannot close a proposal.
+**R257–260 · Review follow-up, 2027-01-01.** [Audit, interactions and remaining gaps](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). A prior review conflated fixing individual symptoms with delivering the original ten proposals. Review both the actual destination and the state on return. A passing screenshot check cannot close a proposal.
 
 **[Open Ruleta](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md) · [Areas A–G](areas/README.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
-## Local UI iteration · 1.95.1
+## UI iteration · 1.95.1
 
 Follow-up to R257, R258, R260 and R261. [UI board](UI-BOARD.md#local-ux-pass--1951) tracks the café reload, distinct grammar and unit actions, device checks, and returning from temporary tools. The synthetic walkthrough is evidence of a path failure. It cannot establish how a learner will feel about the revised interface.
 
@@ -503,7 +503,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R257 · Live · First use and recovery** — Try the café, choose a starting level or skip. Reopen the guide without creating credit. Follow a shared account link offline, use the device and reconnect. Keep Google optional, file recovery available and voice diagnostics separate. Test sign-in and installation on a real phone separately.
 - **R258 · Live · Find practice and come back** — Try grammar from activities and through rules. Choose a verb tense and a custom session. From Parler and filtered Situations, close the chooser in one step and preserve the source. Confirm the two exercises for a shared mistake and undo a pace change with an open question.
 - **R259 · Live · Consistent word and unit progress** — Check partial, earned and manually selected medals. Practice another level without replacing the guided bookmark. Keep the word, sense, proficiency, scroll position and selected filters consistent across the library and unit.
-- **R260 · Live · From the day to the unit** — Reopened after 1.94.3. Only the small companion button opened the unit. In 1.94.4 the unit art, title and situation open the actual unit from the agenda or a selected date. Home separates the unit and Défi. Return to the same date without credit for visiting. See R265 for the outstanding scoring decision.
+- **R260 · Live · From the day to the unit** — Reopened after 1.94.3. Only the small companion button opened the unit. In 1.94.4 the unit art, title and situation open the actual unit from the agenda or a selected date. Home separates the unit and Défi. Return to the same date without credit for visiting. See R265 for the replacement in 1.95.1.
 
 
 ## Overnight plans and mobile answers · 1.94.1
@@ -518,7 +518,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Unit destinations and the daily plan · 1.94.4
 
-- **R265 · Requested · Learn through the units** — The existing daily plan still expects a separate demonstration, sometimes self-assessed. Decide what completed unit practice should earn and how to keep the independent level check distinct. Verify partial, early and overdue work through Home, the calendar and the unit before calling this complete.
+- **R265 · 1.95.1 · Learn through the units** — Check partial, early and overdue work. A finished series or guided stage counts once for an eligible unit in the calendar. Opening it, skipping or answering one question earns no slot. Compare the date and separate Bilan par niveau after reload.
 - **R266 · Live · Test the destination of the obvious tap** — Exercise each visible way to open a scheduled unit. Compare its actual title with an independently specified target, check the selected date on Back, and compare saved assignments, attempts and activity. Test the Défi action separately against its exact task.
 
 ## Project workflow

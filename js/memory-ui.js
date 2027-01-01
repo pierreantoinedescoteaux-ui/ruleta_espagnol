@@ -82,7 +82,6 @@ export function setupMemory(st,save,conjugate){
     const groups=add(bilan,'div','','memory-groups');
     const modes=add(bilan,'div','','memory-modes');
     bilan.open=initial?.restore?.bilan ?? !!initial?.bilan;
-    body.append(bilan);
     const tools=add(body,'div','','words-tools');
     const views=add(tools,'div','','words-view');
     views.setAttribute('role','group');
@@ -194,7 +193,10 @@ export function setupMemory(st,save,conjugate){
     practise.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>';
     practise.setAttribute('aria-label','Pratiquer ces mots');
     practise.title='Pratiquer ces mots';
-    const customize=add(body,'button','Séance sur mesure  ›','words-custom');
+    const optionsRow=add(body,'div','','words-plan');
+    optionsRow.append(bilan);
+    const customize=add(optionsRow,'button','Sur mesure  ›','words-custom');
+    customize.setAttribute('aria-label','Sur mesure · Choisir ma séance');
     const moreTools=add(actions,'button','•••','words-options');
     moreTools.setAttribute('aria-label','Autres actions sur les mots');
     const extras=add(body,'div','','words-extras');

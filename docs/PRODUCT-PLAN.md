@@ -1,6 +1,6 @@
 # Ruleta · From the plan to real practice
 
-**Non-Home follow-up · 1.95.1 local.** [Walk the ten original proposals](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). Blocks 2–5 now share more destinations. Keep the illustrated Home unchanged in this round. A common format chooser must preserve the exact card set and return path. An independent level check must leave the plan draft untouched. Full daily credit and app-wide answer help remain open.
+**Non-Home follow-up · 1.95.1.** [Walk the ten original proposals](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). Blocks 2–5 now share more destinations. Home keeps its illustrations with direct practice entries. A common format chooser must preserve the exact card set and return path. An independent level check must leave the plan draft untouched. A finished series or guided stage earns attendance. The shared answer controls retain exercise-specific hints.
 
 Use the [learning north star](LEARNING-DESIGN.md#north-star) to choose and evaluate each learning delivery. Identify the new learning opportunity or deliberate review. Record the smallest useful test of reuse and what remains uncertain.
 
@@ -41,6 +41,6 @@ Each block ends in a usable journey and can ship independently. Change the order
 
 ## Decisions and checks
 
-The calendar feedback reopens UX10. The previous test selected a small companion shortcut. It missed the obvious tap on the assignment. At 1.94.3 the schedule measures independent tasks, including self-rated answers. A unit visit does not prove that skill. The learner asked to retire daily challenges. The local 1.95.1 version links the whole row to the unit and credits a finished series there. Keep the old badges and independent results intact. Before release, confirm the proposed threshold in UX25.
+The calendar feedback reopens UX10. The previous test selected a small companion shortcut. It missed the obvious tap on the assignment. At 1.94.3 the schedule measures independent tasks, including self-rated answers. A unit visit does not prove that skill. The learner asked to retire daily challenges. The 1.95.1 version links the whole row to the unit and credits a finished series there. Keep the old badges and independent results intact. UX25 tracks learner feedback on the default threshold.
 
 For each block, start with a tired learner's likely first tap and the result they expect. Compare a small change and a shared redesign. Take focused mobile screenshots, ask an independent reviewer to predict the destination without instructions, then actually use it. Inspect results and persisted state through a second entry, Back and reload. Record the build, device limits, remaining gaps and release link. Run the full release check once for the integrated delivery. Keep learner approval separate.
