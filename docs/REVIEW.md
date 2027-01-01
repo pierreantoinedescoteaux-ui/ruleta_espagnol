@@ -552,3 +552,11 @@ Each request counts once. Live means available in the installed release. Preview
 - **R283 · In progress · Celebrate a promotion** — Grow the unit artwork’s bronze, silver and gold settings. Award it on completion and reveal the promotion once on the map. Respect reduced motion. Use original Colombian motifs.
 
 **Delivery · 1.96.0.** The four city-route changes above ship together. In progress here includes physical phone confirmation and learner review. See the [screenshots and automated results](UI-BOARD.md#city-routes--1960).
+
+## Vocabulary and lesson navigation
+
+- **R284 · In progress · Silent search** — Typing, editing and clearing never speak or mark suggestions seen. Keep deliberate playback.
+- **R285 · In progress · Browse or practise** — Compact bilingual rows, a clear lesson route and grouped options for the displayed words. Keep the full unit separate from a filtered drill.
+- **R286 · In progress · Word selection and Back** — Give the word list and lesson room to fill the phone. Cancel selection before leaving. Preserve filters and existing scores.
+- **R287 · Partial · Find words and understand combinations** — Find nadar by its Spanish, French and English cues. Show linked parts and inherit their weakest score. Coverage is limited to reviewed combinations.
+- **R288 · Partial · Consolidate equivalent actions** — [Audit destinations and return paths](ACTION-AUDIT.md), including the difference between viewing a card and recording an answer. Preserve the remaining routes for follow-up.

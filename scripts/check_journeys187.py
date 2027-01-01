@@ -52,7 +52,7 @@ def colours(page,url):
     page.click('.word-library')
     assert 'Les couleurs' in page.inner_text('.words-active')
     assert '13 mots'==page.inner_text('.words-total strong')
-    page.click('.words-options')
+    page.click('.words-practice')
     for mode in ['learn','words','recall']:
         page.click('.express-open')
         page.click('.express-'+mode)
@@ -368,7 +368,7 @@ def returns(page,url):
     page.click('.words-more')
     before=page.locator('.words-list details').count()
     assert before>40
-    page.click('.words-options')
+    page.click('.words-practice')
     page.click('.words-sprint')
     page.click('.sprint header [aria-label="Fermer le sprint"]')
     assert page.locator('.words-list details').count()==before

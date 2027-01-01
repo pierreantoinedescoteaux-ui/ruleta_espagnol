@@ -1,6 +1,7 @@
 import { attachWordLinks } from './word-links.js';
 import { tagFeedback } from './feedback.js';
 import { wordCue } from './word-cue.js';
+import { filterIcon, showGrade } from './library-row.js';
 import { libraryItems, verbList } from './library.js';
 import { toolsFor } from './choices.js';
 import { soundLink } from './pronunciation.js';
@@ -162,7 +163,7 @@ function entry(item, expanded, rule, tense) {
         ${item.example ? 'Écouter l’exemple' : 'Écouter'}</button>` : ''}
     </div>`;
   details.querySelector('summary b').textContent = item.es;
-  details.querySelector('summary span span').textContent = wordCue(item).prompt;
+  details.querySelector('summary span span').textContent = item.fr || wordCue(item).prompt;
   if(item.id?.startsWith('mine-'))details.querySelector('summary > span').append(el('small','Mon ajout','personal-tag'));
   const gender=wordHints(item,{compact:true});
   if(gender)details.querySelector('summary b').append(gender);
@@ -221,7 +222,9 @@ function entry(item, expanded, rule, tense) {
       const label=retired(row)?'∞ Sans rappel':band===0?'À revoir':band===3?'Ancré':
         row.known?'Assez bien':row.synonym?'Variante acceptée':row.context?'Rappelé en phrase':
           row.recognized?'Reconnu':band===2?'Rappelé':'Vu';
-      status.textContent=band===''?'':wordStrength(progress,item)+' % · '+label+(sprintReady(progress,item)?' · Sprint':'');
+      const score=wordStrength(progress,item);
+      const full=band==='' ? (score?score+' % estimé':'') : score+' % · '+label+(sprintReady(progress,item)?' · Sprint':'');
+      showGrade(status,full,retired(row)?'Sans rappel':(band===''?'≈':'')+score+'%');
     }
     studyEntry(details,progress,saveProgress,item,draw);
     const mark=eyeButton(progress,saveProgress,item,false,draw);
@@ -303,7 +306,7 @@ export function renderLexicon(st, persist) {
   root.innerHTML = `
     ${back ? `<div class="lex-nav"><button class="lex-back">${arrow} Retour</button></div>` : ''}
     <header>
-      ${selected ? `<h1></h1><p></p>
+      ${selected ? `<h1></h1>
         <div class="lex-practice"></div>` :
         section ? `<h1>${section[0]}</h1>` :
         `<div class="lex-title"><h1>Lexique</h1>
@@ -341,9 +344,6 @@ export function renderLexicon(st, persist) {
   const input = root.querySelector('input');
   if (selected) {
     root.querySelector('header h1').textContent=selected.title;
-    const intro=root.querySelector('header p');
-    if (collection || state.group==='saved') intro.remove();
-    else intro.textContent=selected.intro;
   }
   const addWord = el('button','＋','add-word');
   addWord.setAttribute('aria-label','Ajouter un mot');
@@ -405,25 +405,42 @@ export function renderLexicon(st, persist) {
   pinned.append(bar);
   if(!back)root.prepend(tools);
   const hasVerbs=selected && (selected.items.length<=3 || selected.items.filter(c=>metadata(c).pos==='Verbe').length>=3);
-  const filters=selected && mountVerbFilters(hasVerbs?pinned:null,selected.items,next=>{
+  const facetsPanel=el('div','','library-filters');
+  const filterButton=el('button','','library-filter');
+  if(selected){
+    filterButton.innerHTML=filterIcon;
+    filterButton.setAttribute('aria-label','Filtres et sous-thèmes');
+    filterButton.setAttribute('aria-expanded','false');
+    tools.insertBefore(filterButton,toggle);
+    facetsPanel.hidden=true;
+    pinned.after(facetsPanel);
+    filterButton.onclick=()=>{
+      facetsPanel.hidden=!facetsPanel.hidden;
+      filterButton.setAttribute('aria-expanded',String(!facetsPanel.hidden));
+      if(!facetsPanel.hidden)facetsPanel.scrollIntoView({block:'nearest'});
+    };
+  }
+  const filters=selected && mountVerbFilters(hasVerbs?facetsPanel:null,selected.items,next=>{
     state.verbFilters=next;
     history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
     input.oninput();
   },hasVerbs?state.verbFilters:null);
-  const frequency=selected && mountFrequency(pinned,value=>{
+  const frequency=selected && mountFrequency(facetsPanel,value=>{
     state.frequency=value;
     history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
     input.oninput();
   },state.frequency);
   if(selected){
-    pinned.after(frequency.parentNode.querySelector('small'));
+    facetsPanel.after(frequency.parentNode.querySelector('small'));
     const header=root.querySelector('header');
-    mountRelated(header,base,group=>open(facets.includes(group)?{collection:group.id}:{group:topics.indexOf(group)}));
+    mountRelated(facetsPanel,base,group=>open(facets.includes(group)?{collection:group.id}:{group:topics.indexOf(group)}));
     header.append(root.querySelector('.lex-practice'));
     if(base.pack)guidedLink(header,base.pack,progress);
   }
   function practiceControls(group) {
     const controls = root.querySelector('.lex-practice');
+    facetsPanel.querySelector('.word-placement')?.remove();
+    filterButton.dataset.active=String(!!frequency.value || filters.active());
     if(!group.items.length) return controls.replaceChildren();
     const expanded=!!controls.querySelector('.lex-drills[open]');
     controls.innerHTML = `<button class="lex-launch lex-quiz-start">Quiz</button>`;
@@ -436,7 +453,7 @@ export function renderLexicon(st, persist) {
       launch.after(recall);
     }
     if(hasTopic(base) && !state.pos && !clean(input.value) && !filters.active() && !frequency.value) {
-      const phrases=el('button','Voir la leçon','lex-launch free-launch');
+      const phrases=el('button','Leçon','lex-launch free-launch');
       phrases.onclick=()=>openTopic(base,progress,saveProgress);
       launch.after(phrases);
     }
@@ -471,26 +488,26 @@ export function renderLexicon(st, persist) {
         } else openQuiz(translateQuiz(group, from, to),progress,saveProgress);
       };
     }
-    // Keep the exact filtered list. Only the complete topic can open the
-    // full unit. A smaller selection always retains a direct recall button.
+    // A filtered drill must never silently switch to the full lesson.
     const topic=controls.querySelector('.free-launch');
     const sprint=controls.querySelector('.lex-sprint');
     const direction=controls.querySelector('#lex-direction');
     const quiz=controls.querySelector('.lex-quiz-start');
-    const labels=[topic && quiz?'Quiz':direction?'Sens du quiz':'',sprint?'Sprint':''].filter(Boolean);
-    if(labels.length){
-      const extra=toolsFor(labels.join(' et '),'lex-drills');
+    const recall=controls.querySelector('.recall-launch:not(.lex-sprint)');
+    if(topic || quiz || sprint){
+      const extra=toolsFor('Pratiquer','lex-drills');
       extra.open=expanded;
       const actions=el('div','','drill-actions');
-      if(direction)actions.append(direction);
-      if(topic && quiz)actions.append(quiz);
+      actions.append(recall);
+      if(quiz)actions.append(quiz);
       if(sprint)actions.append(sprint);
+      if(direction)actions.append(direction);
       if(!state.pos && !filters.active() && !frequency.value && !input.value.trim() && (topics.includes(base) || collections.includes(base)) && group.items.some(c=>!c.base)){
         const place=el('button','Mes acquis dans cette unité','word-placement');
         place.onclick=()=>document.dispatchEvent(new CustomEvent('placewords',{detail:{
           title:topicTitle('theme-'+topics.indexOf(base),selected.title),items:group.items,back:changed=>{if(changed)update()}
         }}));
-        actions.append(place);
+        facetsPanel.append(place);
       }
       extra.append(actions);
       controls.append(extra);
@@ -593,6 +610,7 @@ export function renderLexicon(st, persist) {
     });
     if(selected)practiceControls({...selected,items:found});
     heading.textContent = hits ? `${hits} fiche${hits > 1 ? 's' : ''}` : 'Aucun résultat';
+    if(hits && selected && root.querySelector('.free-launch'))heading.textContent+=' · Tous niveaux';
     if (!hits && state.group === 'saved' && !search && !frequency.value) heading.textContent='Aucun favori';
   }
   input.value = state.query || '';

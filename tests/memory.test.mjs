@@ -246,3 +246,37 @@ test('Tri express adds existing senses to memory without scores, repeated copies
   assert.ok(inventory.filter(r=>r.sortable).every(r=>!r.card.base && targetLabel(r.card)!=='Phrase'));
   assert.ok(memoryPack(saved,items).practiceItems.includes(first));
 });
+
+test('a verb found by its French or Spanish name ranks before partial matches, without gaining credit',()=>{
+  const st=load();
+  const {inventory}=memorySnapshot(st);
+  assert.deepEqual(listWords(inventory,'all','nager').map(r=>r.card.es),['nadar']);
+  for(const q of ['nager','nadar','swim','to swim']){
+    const match=listWords(inventory,'all',q,'',{kind:'word'})[0];
+    assert.equal(match.card.es,'nadar',q);
+    assert.equal(match.seen,false);
+    assert.equal(match.score,null);
+  }
+});
+
+test('a transparent phrase inherits the weakest part without granting the reverse or a related verb',async()=>{
+  const {wordParts}=await import('../js/word-parts.js');
+  const {knownCombination,wordStrength}=await import('../js/review.js');
+  const st=load();
+  const {inventory}=memorySnapshot(st);
+  const card=es=>inventory.find(row=>row.card.es===es).card;
+  const sea=card('bañarse en el mar'), photo=card('aparecer en la foto');
+  assert.deepEqual(wordParts(photo).map(c=>c.es),['aparecer','en','la foto']);
+  assert.deepEqual(wordParts(sea).map(c=>c.es),['bañarse','en','el mar']);
+  observe(st,card('nadar'),'known');
+  for(const c of wordParts(sea).slice(1))observe(st,c,'known');
+  assert.equal(knownCombination(st,sea),false);
+  observe(st,card('bañarse'),'known');
+  assert.equal(knownCombination(st,sea),true);
+  assert.equal(wordStrength(st,sea),60);
+  assert.equal(knownCombination(st,photo),false);
+  const second=load();
+  observe(second,sea,'known');
+  for(const c of wordParts(sea))assert.equal(wordStrength(second,c),0);
+  assert.equal(wordStrength(second,card('nadar')),0);
+});

@@ -69,8 +69,8 @@ export function promptHelp(st,save,task,hit){
   return norm(target).includes(norm(hit.es));
 }
 
-// All books use the same definition of exposure. Rendering a list does
-// nothing. Opening a meaning counts once, and always replays the Spanish.
+// Search can render an expanded match with a native toggle still queued.
+// Only a closed-to-open transition after rendering is a study action.
 export function studyEntry(details,st,save,item,draw){
   details.addEventListener('toggle',()=>{
     if(!details.open)return;
@@ -80,8 +80,11 @@ export function studyEntry(details,st,save,item,draw){
   });
   // A second tap on a verb always folds the card, even without a table.
   if(metadata(item).pos==='Verbe')details.dataset.verbEntry='';
+  let wasOpen=details.open;
   details.addEventListener('toggle',()=>{
-    if(!details.open)return;
+    const opened=details.open && !wasOpen;
+    wasOpen=details.open;
+    if(!opened)return;
     playAnswer(item.es);
     if(evidenceFor(st,item).shown)return;
     observe(st,item,'shown');

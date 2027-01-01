@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R287–288 · [Action audit](ACTION-AUDIT.md).** The current inventory has reviewed links for a subset of expressions. Identify missing components at import, keep articles and senses intact, verify ambiguous phrases and avoid writing evidence merely from exposure. No unrestricted decomposition. Compare the remaining duplicate actions by destination, state changes and return path. Start with Parler and Situations. Extend the page pattern to other long activities after checking their pause and exit behavior. Verify keyboard, focus, audio and Back on a device.
+
 **R257–260 · Non-Home follow-up** · [Original merger status](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). Verify the return after a full Ronde and real device navigation, guided venues and speech setup. See the 1.95.1 handoff for shared answer controls and the new Home shortcuts.
 
 [Browse by area A–G](areas/README.md) · `python3 -B scripts/areas.py E --history` lists plan-related outcomes and references. Substitute any area or ID.

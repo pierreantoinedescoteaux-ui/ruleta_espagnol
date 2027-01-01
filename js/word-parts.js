@@ -86,6 +86,9 @@ link('frente al|estadio','frente a','el estadio');
 link('cerca del|puente','cerca de','el puente');
 link('cerca del|centro','cerca de','el centro');
 link('al lado de|la fuente');
+// Same locative sense, distinct actions. Bañarse never implies nadar.
+link('bañarse|en|el mar');
+link('aparecer|en|la foto');
 for(const place of ['la terraza','la cafetería','el baño','el avión'])link('en|'+place);
 for(const [place,noun] of [['la iglesia'],['la sinagoga'],['un bar','el bar'],['una discoteca','la discoteca'],['clase','la clase']])
   link('ir|a|'+place,'ir','a',noun);

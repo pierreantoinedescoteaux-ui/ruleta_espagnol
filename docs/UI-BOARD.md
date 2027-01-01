@@ -1,5 +1,14 @@
 # Ruleta · UI and UX board
 
+## Vocabulary · 1.96.1
+
+[Which buttons do the same thing?](ACTION-AUDIT.md) · R284–288. Across the five tabs, compare selected content, grading, resume position and return destination before merging. The observed paths cover part of the app. Repeat the comparison for remaining controls before calling the audit complete.
+
+- Lexique browses themes. A whole unit has one lesson route. De mémoire, Quiz and Sprint practise the displayed cards. Open the funnel for subtopics, ordering or unit placement. A partial result must never quietly turn into the full lesson.
+- Mes mots is the cross-topic list. Prefer a direct bilingual label, a compact grade and the mark. Expand to see context. Use the pencil for selection or group changes. Keep a single practice entry. In selection, Back and Escape cancel before leaving.
+- The first dark screenshots showed low contrast on the grammar shortcut and the floating help target covering a mark. Merge dictionary and help into one header action on the word and unit pages. Check that a condensed grade still shows a retired word explicitly.
+- Example matches can expand automatically. Typing, deleting and returning must neither speak nor register a view. Test a deliberate reopen and reload too.
+
 ## City routes · 1.96.0
 
 R280–R283 · [Release checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53166918085). Chromium, synthetic profiles. The full gallery captured 116 screens, 41 with review prompts and none missing. This does not confer learner approval. Physical Pixel check and learner judgment remain open.

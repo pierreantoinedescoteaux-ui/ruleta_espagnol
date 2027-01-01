@@ -310,6 +310,7 @@ def recall(page, url):
     page.click('a[data-v=lexicon]')
     page.click('#lex-saved')
     assert page.locator('.lex-results details').count() == 1
+    if not page.is_visible('.recall-launch'):page.click('.lex-drills > summary')
     page.click('.recall-launch')
     assert page.inner_text('.recall h2') == 'la salle de sport'
     page.wait_for_function('!!window.rec')
@@ -637,6 +638,7 @@ def notebook(page, url):
     assert page.inner_text('.lex-target summary b')=='¡De una!'
     assert page.inner_text('.lex-target .personal-note')=='Cali <b>sí</b>'
     page.click('.lex-target .save-word')
+    if not page.is_visible('.recall-launch'):page.click('.lex-drills > summary')
     page.click('.recall-launch')
     assert page.inner_text('.recall h2')=='Carrément !'
     page.click('.recall header button')
@@ -679,6 +681,70 @@ def notebook(page, url):
     assert page.evaluate('document.body.scrollWidth <= innerWidth')
 
 
+def quiet_search(page,url):
+    page.add_init_script("""window.said=[]; speechSynthesis.speak=u=>said.push(u.text);
+      if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+        settings:{autoMic:false,autoplay:true,sound:false}})""")
+    page.goto(url)
+    def evidence():
+        return page.evaluate("JSON.parse(localStorage['ruleta.v1']).evidence || {}")
+    def quiet():
+        assert page.evaluate('said')==[]
+        assert evidence()=={}
+    page.click('.search-home')
+    page.locator('#global-query').press_sequentially('feet')
+    page.wait_for_selector('.find-result')
+    quiet()
+    page.click('#search-back')
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.lex-owned')
+    assert page.locator('.my-words').evaluate('el=>el.clientHeight===innerHeight')
+    page.fill('.words-find input','nager')
+    assert page.locator('.words-view [aria-pressed=true]').inner_text()=='Tous'
+    assert page.locator('.words-list summary b').all_inner_texts()==['nadar']
+    assert not page.is_visible('.words-select')
+    page.click('.words-options')
+    page.click('.words-select')
+    page.locator('.words-choice input').first.check()
+    page.click('.my-words .shell-back')
+    assert not page.is_visible('.words-edit') and page.input_value('.words-find input')=='nager'
+    page.click('.words-options')
+    page.click('.words-select')
+    page.keyboard.press('Escape')
+    page.wait_for_selector('.words-find')
+    page.fill('.words-find input','')
+    assert page.locator('.words-view [aria-pressed=true]').inner_text()=='Vus'
+    page.click('.words-view [data-view=all]')
+    page.locator('.words-find input').press_sequentially('pie')
+    page.wait_for_selector('.words-list details')
+    quiet()
+    page.click('.my-words header [aria-label=Fermer]')
+    page.click('.lex-toggle')
+    # Matches in examples expand to show context. Wait for the queued
+    # toggle to attach the flag before checking speech and exposure.
+    page.fill('#lex-query','foot')
+    preview=page.locator('.lex-results details[open]:has(.word-difficult)').first
+    preview.wait_for()
+    quiet()
+    page.press('#lex-query','Backspace')
+    page.press('#lex-query','t')
+    preview.wait_for()
+    quiet()
+    card=page.locator('.lex-results details').nth(preview.evaluate(
+        'el=>[...document.querySelectorAll(".lex-results details")].indexOf(el)'))
+    word=card.locator('summary b').evaluate('el=>el.firstChild.textContent')
+    key=card.locator('.place-word').get_attribute('data-known-key')
+    for count in (1,2):
+        card.locator('summary b').click()
+        card.locator('.lex-example').wait_for(state='hidden')
+        card.locator('summary b').click()
+        page.wait_for_function('n=>said.length>=n',arg=count)
+        assert page.evaluate('said')==[word]*count
+        assert list(evidence())==[key] and evidence()[key]['shown']
+    page.reload()
+    assert list(evidence())==[key] and evidence()[key]['shown']
+
+
 def category_search(page, url):
     page.goto(url)
     page.click('.search-home')
@@ -699,6 +765,7 @@ def category_search(page, url):
     page.wait_for_selector('.lex-filter')
     assert page.locator('.lex-results details').count()>=3
     count=page.locator('.lex-results details').count()
+    if not page.is_visible('.recall-launch'):page.click('.lex-drills > summary')
     page.click('.recall-launch')
     assert page.get_attribute('.recall progress','max')==str(min(count,5))
     page.click('.recall header button')
@@ -708,6 +775,7 @@ def category_search(page, url):
     page.fill('#lex-query','verbes')
     assert page.locator('.lex-results details').count()>=3
     count=page.locator('.lex-results details').count()
+    if not page.is_visible('.recall-launch'):page.click('.lex-drills > summary')
     page.click('.recall-launch')
     assert page.get_attribute('.recall progress','max')==str(min(count,5))
     page.click('.recall header button')
@@ -1380,6 +1448,7 @@ def mosaico(page,url):
     page.click('.lex-section[data-section="6"]')
     page.click('.lex-topic[data-group="7"]')
     assert page.locator('.lex-results .word-known[aria-pressed=true]').count()==1
+    page.click('.library-filter')
     practice_filter(page,'ending','-ER',root='#v-lexicon')
     practice_filter(page,'pattern','irregular',root='#v-lexicon')
     practice_filter(page,'tense','fut',root='#v-lexicon')
@@ -1515,6 +1584,7 @@ def brujula(page,url):
     exit_subject(page)
     page.wait_for_selector('.topic-hub',state='detached')
     exit_subject(page)
+    page.click('.library-filter')
     page.locator('.topic-children button').get_by_text('Insectes').click()
     page.click('.free-launch')
     subject_mode(page,'advanced')
@@ -1967,7 +2037,7 @@ def palabras(page,url):
     page.click('.words-toggle')
     practice_filter(page,'words-band','0')
     assert 'la máquina' in page.inner_text('.words-list')
-    page.click('.words-options')
+    page.click('.words-practice')
     assert not page.is_visible('.words-sprint')
     page.click('[aria-label="Pratiquer ces mots"]')
     assert page.inner_text('.free-round h2')=='la machine'
@@ -2000,7 +2070,7 @@ def palabras(page,url):
     page.fill('.words-tools input','tournesol')
     assert 'el girasol' in page.inner_text('.words-list')
     page.fill('.words-tools input','')
-    page.click('.words-options')
+    page.click('.words-practice')
     page.click('.words-sprint')
     page.wait_for_selector('.sprint-continuous')
 
@@ -2052,6 +2122,7 @@ def memoria(page,url):
     page.click('.memory-groups [data-band="0"]')
     assert page.locator('.memory-groups [data-band="0"][aria-pressed=true]').is_visible()
     assert 'la máquina' in page.inner_text('.words-list')
+    page.click('.words-practice')
     page.click('[aria-label="Pratiquer ces mots"]')
     # The correct recognition above now earns a recall prompt.
     page.wait_for_selector('.free-round .free-say input')
@@ -2064,6 +2135,7 @@ def memoria(page,url):
     page.goto(url+'#accueil')
     more_activities(page)
     page.click('#memory-open')
+    page.click('.words-practice')
     page.click('.words-custom')
     page.click('.format-card[data-mode=words]')
     page.click('.format-card[data-mode=recall]')
@@ -2159,6 +2231,7 @@ def familias(page, url):
     page.locator('.find-result').filter(has_text='Les verbes de A à Z').first.click()
     words=page.locator('.lex-results summary b').all_text_contents()
     assert 'hervir' in words and 'beber' in words and words.index('beber')<words.index('hervir')
+    page.click('.library-filter')
     practice_filter(page,'ending','-IR',root='#v-lexicon')
     assert 'hervir' in page.inner_text('.lex-results') and 'beber' not in page.inner_text('.lex-results')
 
@@ -2655,7 +2728,7 @@ def rumbo(page,url):
         page.click('.words-toggle')
         page.click('.words-clear')
         page.click('.words-toggle')
-        page.click('.words-options')
+        page.click('.words-practice')
         page.click('.words-sprint')
         assert page.inner_text('.sprint .quiz-next')=='Démarrer · 15 questions'
         assert page.locator('.sprint .quiz-body').evaluate('el=>el.scrollWidth<=el.clientWidth')
@@ -4424,7 +4497,7 @@ def express_words(page,url):
     more_activities(page)
     page.click('#my-words')
     page.click('.words-view [data-view="unseen"]')
-    page.click('.words-options')
+    page.click('.words-practice')
     page.click('.word-express .express-open')
     page.click('.word-express .express-words')
     page.wait_for_selector('.express-round .pass-preview')
@@ -4862,6 +4935,7 @@ def frequency_browse(page,url):
         target.tap(position={'x':8,'y':10})
         assert target.evaluate('n=>n.closest("details").open')==opened
         assert not page.locator('.word-gloss,.verb-sheet').count()
+    page.click('.library-filter')
     practice_filter(page,'frequency','high',root='#v-lexicon')
     ranks=page.locator('.lex-results .frequency-rank').evaluate_all(r"els=>els.map(el=>Number(el.textContent.replace(/\D/g,'')))")
     assert ranks and ranks==sorted(ranks) and 0<min(ranks)<=max(ranks)<=1000
@@ -4886,6 +4960,7 @@ def shared_mastery(page,url):
     page.click('.word-library')
     page.click('.words-view [data-view="unseen"]')
     page.fill('.words-tools input','correr')
+    page.click('.words-options')
     page.click('.words-select')
     target=page.locator('.words-choice').filter(has=page.get_by_text('correr',exact=True)).first
     target.locator('input').check()
@@ -4893,6 +4968,7 @@ def shared_mastery(page,url):
     page.click('.words-apply')
     page.click('.words-undo')
     assert page.get_by_text('correr',exact=True).first.is_visible()
+    page.click('.words-options')
     page.click('.words-select')
     page.click('.words-select-all')
     page.select_option('.words-edit select','mastered')
@@ -5557,9 +5633,10 @@ def simple_routes(page,url):
     page.locator('.lex-results button').first.click()
     page.locator('.lex-results button').first.click()
     page.wait_for_selector('.free-launch')
-    assert page.is_visible('.lex-practice > .recall-launch')
+    assert not page.is_visible('.lex-practice .recall-launch')
     assert not page.is_visible('.lex-quiz-start')
     page.click('.lex-drills > summary')
+    assert page.is_visible('.lex-drills .recall-launch')
     assert page.is_visible('#lex-direction')
     assert page.locator('#lex-direction').evaluate('el=>el.clientWidth>0.9*el.closest("details").clientWidth')
     page.click('.lex-quiz-start')
@@ -7936,6 +8013,7 @@ def integrated_review(page,url):
     page.click('.memory-groups button[data-band="0"]')
     page.fill('.words-find input','maquina')
     assert 'la máquina' in page.inner_text('.words-list')
+    page.click('.words-practice')
     page.click('.words-custom')
     page.click('.format-card[data-mode=recall]')
     page.click('.run-formats')
@@ -8020,7 +8098,7 @@ def visual_gallery(page, url):
     run(page.context.browser)
 
 
-CHECKS = [unit_connections, visual_gallery, appearance, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, shared_marks, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [quiet_search, unit_connections, visual_gallery, appearance, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, shared_marks, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

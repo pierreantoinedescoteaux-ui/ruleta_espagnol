@@ -4,7 +4,8 @@ import { senseFor, conceptCards } from './connections.js';
 import { usageNotes } from './meaning-map.js';
 import { nearbyPairs } from './nearby-data.js';
 import { keyFor, starButton } from './stars.js';
-import { checkWord, evidenceFor, observe, recordWord, reviewPriority } from './review.js';
+import { wordParts } from './word-parts.js';
+import { wordStrength, checkWord, evidenceFor, observe, recordWord, reviewPriority } from './review.js';
 import { speak, hasVoice } from './audio.js';
 
 import { acceptedWords } from './accepted-answers.js';
@@ -163,6 +164,22 @@ function linkRow(parent,card,st,save){
 
 export function attachWordLinks(details,parent,card,st,save){
   if(!st || !save)return;
+  const parts=wordParts(card);
+  if(parts.length){
+    const box=add(parent,'div','library-parts');
+    const draw=()=>{
+      if(!details.open)return;
+      box.replaceChildren();
+      for(const word of parts){
+        const part=add(box,'span','');
+        add(part,'b','',word.es).lang='es';
+        const score=wordStrength(st,word);
+        part.append(' · '+(score==null?'À essayer':score+' %'));
+      }
+    };
+    details.addEventListener('toggle',draw);
+    draw();
+  }
   function mount(){
     if(!details.open)return;
     details.removeEventListener('toggle',mount);

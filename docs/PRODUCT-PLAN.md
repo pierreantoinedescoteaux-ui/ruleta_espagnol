@@ -1,5 +1,7 @@
 # Ruleta · From the plan to real practice
 
+**Vocabulary · 1.96.1.** Browse a topic in Lexique, start its lesson or practise its list. Find an individual word in Mes mots even before seeing it. Keep one edit menu, one practice menu and one filter control. Back cancels selection first. Opening a result deliberately is the only way browsing it can play its audio or add exposure. Check both languages, two phone widths, both themes, navigation and unchanged progress.
+
 **City routes · 1.96.0.** Restore header contrast. Reuse the actual unit sheets and saved lessons. Trade the vertical checklist for six folding illustrated trails, retaining precise progress in accessible names. Use one medal design for the award and map return. Verify new and returning profiles, compact screens, both themes, reduced motion and offline updates before release.
 
 **Non-Home follow-up · 1.95.1.** [Walk the ten original proposals](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). Blocks 2–5 now share more destinations. Home keeps its illustrations with direct practice entries. A common format chooser must preserve the exact card set and return path. An independent level check must leave the plan draft untouched. A finished series or guided stage earns attendance. The shared answer controls retain exercise-specific hints.

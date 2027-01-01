@@ -256,6 +256,12 @@ export function setupLookup(st,persist,pauseMic,welcome) {
     if (!dialog.open || dialog.matches('#quick-settings,.notebook-editor')) return;
     const gear = dialog.querySelector('.quick-gear');
     if (gear && !gear.parentNode.querySelector('.lookup-open')){
+      if(dialog.matches('.my-words,.subject-home,.tier-book,.word-home')){
+        const help=launcher(dialog,true);
+        help.className='lookup-open library-help';
+        gear.before(help);
+        return;
+      }
       gear.before(launcher(dialog));
       // The help shortcut belongs to the active dialog's top layer. Keeping
       // it in the header also prevents duplicate buttons on replaced turns.

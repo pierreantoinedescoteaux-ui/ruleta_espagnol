@@ -1,0 +1,82 @@
+/* Word library and lesson destinations keep native Back and focus handling. */
+dialog.lex-quiz[open]:is(.my-words,.subject-home,.free-round,.tier-book,.word-home,.round-summary) {
+  width:100%;max-width:660px;height:100dvh;max-height:100dvh;inset:0;margin:0 auto;
+  border-radius:0;box-shadow:none;box-sizing:border-box;overscroll-behavior:contain;
+}
+dialog.lex-quiz:is(.my-words,.subject-home,.free-round,.tier-book,.word-home,.round-summary)>header {
+  padding-top:calc(10px + env(safe-area-inset-top));
+}
+dialog.lex-quiz:is(.my-words,.subject-home,.free-round,.tier-book,.word-home,.round-summary)>.quiz-body {
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+.my-words.free-book .words-find .words-toggle,#v-lexicon .library-filter {
+  width:44px;min-width:44px;height:44px;border-radius:50%;margin:0;
+  background:var(--card);color:var(--ink);padding:0;display:grid;place-items:center;
+  border:1px solid var(--rule)
+}
+.my-words.free-book .words-find .words-toggle:is([data-active=true],[aria-expanded=true]),
+#v-lexicon .library-filter:is([data-active=true],[aria-expanded=true]){
+  color:var(--plum);background:var(--sun)
+}
+.my-words.free-book .words-actions .words-options {display:grid;place-items:center;border-radius:50%}
+.my-words.free-book .words-actions .words-practice{padding-inline:14px}
+.my-words :is(.words-extras,.words-formats):not([hidden]) {
+  display:flex;flex-wrap:wrap;gap:8px;padding:10px 0
+}
+.my-words.free-book :is(.words-extras,.words-formats)>button {
+  width:auto;flex:1 1 100px;min-height:44px;margin:0;padding:6px 8px;font-size:15px;
+  background:var(--card);color:var(--teal-ink);border:1px solid var(--rule)
+}
+.my-words :is(.words-extras,.words-formats)>div{flex-basis:100%;margin:0}
+.my-words .quiz-body .words-plan:has([hidden].word-bilan){display:none}
+.my-words .quiz-body .words-edit .words-select-all{width:100%}
+.my-words .words-edit{z-index:1}
+#v-lexicon .library-filters {padding-block:4px 8px}
+#v-lexicon .library-filters .word-placement {width:100%;min-height:44px;background:var(--card);color:var(--teal-ink);border-radius:15px}
+#v-lexicon .lex-practice {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#v-lexicon .lex-practice>:only-child {grid-column:1/-1}
+#v-lexicon .lex-practice .lex-drills {border:none;margin:0;padding:0;min-width:0}
+#v-lexicon .lex-practice .lex-drills>summary {
+  background:var(--card);color:var(--teal-ink);border:1px solid var(--rule);border-radius:16px;
+  display:flex;justify-content:center;align-items:center;padding:0 8px;min-height:46px;gap:6px;font-size:16px
+}
+#v-lexicon .lex-practice .lex-drills[open]:not(:only-child) .drill-actions {
+  width:calc(200% + 10px);margin-left:calc(-100% - 10px)
+}
+#v-lexicon .lex-practice .drill-actions{display:flex;flex-wrap:wrap;margin-top:9px}
+#v-lexicon .lex-practice .drill-actions button{flex:1 1 82px}
+#v-lexicon .lex-practice .drill-actions select{flex-basis:100%;min-width:0}
+#v-lexicon .lex-results details:not([open]) summary [lang=en]{display:none}
+#v-lexicon .lex-results details>summary,.my-words.free-book .words-list details>summary {
+  min-height:54px;align-items:center;padding:6px 0;gap:8px;
+}
+#v-lexicon .lex-results details>summary::after,.my-words .words-list details>summary::after{display:none}
+#v-lexicon .lex-results details>summary>span:first-child,.my-words.free-book .words-list .word-copy {
+  flex:1;min-width:0;overflow-wrap:anywhere;
+}
+#v-lexicon .lex-results details>summary b,.my-words.free-book .words-list .word-copy>b {font:800 18px/1.2 'Baloo 2',sans-serif;color:var(--teal-ink)}
+#v-lexicon .lex-results details>summary>span>span:not(.word-status),.my-words.free-book .words-list .word-copy>span:not(.word-status) {font:700 15px/1.22 Nunito,sans-serif;margin:0;color:var(--quiet)}
+.library-parts{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
+.library-parts>span{background:var(--card);color:var(--ink);border-radius:12px;padding:6px 9px;font-size:14px}
+#v-lexicon header .rule-launch{color:var(--teal-ink)}
+
+.my-words .words-list .words-choice{padding:6px 0}
+dialog.lex-quiz header button.library-help {color:var(--sun);font:900 24px/1 Nunito,sans-serif}
+
+/* Keep the grade beside a bilingual pair. Reveal its explanation on open. */
+:is(#v-lexicon .lex-results details:not([open])>summary>span:first-child,
+.my-words .words-list details:not([open]) .word-copy,.my-words .words-list .words-choice .word-copy) {
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;column-gap:7px
+}
+:is(#v-lexicon .lex-results details:not([open])>summary>span:first-child,
+.my-words .words-list details:not([open]) .word-copy,.my-words .words-choice .word-copy)>:not(.word-status) {grid-column:1}
+:is(#v-lexicon .lex-results details:not([open]),.my-words .words-list details:not([open]),.my-words .words-choice) .word-status {
+  grid-column:2;grid-row:1/3;display:block;margin:0;text-align:right;max-width:76px
+}
+:is(#v-lexicon .lex-results details:not([open]),.my-words .words-list details:not([open]),.my-words .words-choice) .word-status::before,
+:is(#v-lexicon .lex-results details:not([open]),.my-words .words-list details:not([open]),.my-words .words-choice) .grade-long,
+:is(#v-lexicon .lex-results,.my-words .words-list) details[open] .grade-short {display:none}
+:is(#v-lexicon .lex-results,.my-words .words-list) .word-status .grade-short {
+  color:var(--quiet);font:800 13px/1.2 Nunito,sans-serif;margin:0
+}
+#v-lexicon .lex-results .word-status .grade-long{display:inline;font-size:14px}

@@ -146,13 +146,24 @@ export function listWords(inventory,scope='owned',query='',band='',filters={}){
   }
   // A private copy may omit English, the article, or catalog aliases.
   // Search both labels for that same key without creating a duplicate.
-  const contains=card=>lookupLabels(card).some(label=>fold(label).includes(q));
+  // Match at word boundaries so French 'nager' cannot bulk-mark 'teenager'.
+  const contains=card=>lookupLabels(card).some(label=>{
+    const text=fold(label);
+    for(let i=text.indexOf(q);i>=0;i=text.indexOf(q,i+1)){
+      if(!i || !/[\p{L}\p{N}]/u.test(text[i-1]))return true;
+    }
+    return false;
+  });
   const rows=inventory.filter(row=>(view==='all' || row[view]) &&
     (!filters.shelf || filters.shelf.has(keyFor(row.card))) &&
     facets.every(([key,yes,no])=>accepts(value=>matches(row,key,value),yes,no)) &&
     (!q || contains(row.card) || row.card.catalogKey && course.has(row.card.catalogKey) && contains(course.get(row.card.catalogKey))))
     .sort(sorts.es);
   const ordered=byFrequency(rows,frequency);
+  if(q && !frequency && !sort){
+    const exact=row=>lookupLabels(row.card).some(label=>fold(label)===q);
+    ordered.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+  }
   return Object.hasOwn(sorts,sort) ? ordered.sort(sorts[sort]) : ordered;
 }
 

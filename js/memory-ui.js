@@ -1,3 +1,4 @@
+import { filterIcon, showGrade } from './library-row.js';
 import { settleMarks } from './mark-cycle.js';
 import { wordStart } from './word-start-ui.js';
 import { bands, needsMeaning, reviewDate } from './review.js';
@@ -91,6 +92,21 @@ export function setupMemory(st,save,conjugate){
     const request=initial?.view || initial;
     let view=['all','unseen'].includes(request)?request:'seen';
     let inventory,discovery,selection=null;
+    // An unscoped lookup includes new words. An explicit tab always wins.
+    let lookup=restore?.lookup ?? false,explicit=restore?.explicit ?? (typeof request==='string');
+    let previousTop=0;
+    const back=dialog.querySelector('header button');
+    const backLabel=back.getAttribute('aria-label');
+    function cancelEdit(event){
+      if(!selection)return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      finishSelection();
+      body.scrollTop=previousTop;
+      moreTools.focus({preventScroll:true});
+    }
+    back.addEventListener('click',cancelEdit,true);
+    dialog.addEventListener('cancel',cancelEdit,true);
     function reloadInventory(){
       ({inventory,fresh:discovery}=memorySnapshot(st));
     }
@@ -98,23 +114,29 @@ export function setupMemory(st,save,conjugate){
     for(const [id,label] of [['seen','Vus'],['unseen','Non vus'],['all','Tous']]){
       const button=add(views,'button',label);
       button.dataset.view=id;
-      button.onclick=()=>{view=id;render();body.scrollTop=0};
+      button.onclick=()=>{explicit=true;lookup=false;view=id;render();body.scrollTop=0};
     }
     const find=add(tools,'div','','words-find');
     const search=add(find,'input');
     search.type='search';
     search.placeholder='Mot · ES, FR, EN';
     search.setAttribute('aria-label','Chercher un mot');
-    search.oninput=()=>{render();dialog.scrollTop=body.scrollTop=0};
+    function syncLookup(){
+      if(!search.value.trim() && lookup){view='seen';lookup=false}
+      else if(search.value.trim() && view==='seen' && !explicit && !shelf){
+        view='all';lookup=true;
+      }
+    }
+    search.oninput=()=>{syncLookup();render();dialog.scrollTop=body.scrollTop=0};
     const toggle=add(find,'button','','words-toggle');
     toggle.setAttribute('aria-label','Filtres');
     toggle.setAttribute('aria-expanded','false');
-    toggle.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>Filtres';
+    toggle.innerHTML=filterIcon;
     const filters=add(body,'div','','words-filters');
     filters.hidden=true;
     toggle.onclick=()=>{
       filters.hidden=!filters.hidden;
-      if(!filters.hidden)showExtras(false);
+      if(!filters.hidden)showMenu(null);
       dialog.scrollTop=body.scrollTop=0;
       toggle.setAttribute('aria-expanded',String(!filters.hidden));
     };
@@ -163,6 +185,7 @@ export function setupMemory(st,save,conjugate){
       for(const {menu} of menus.values())menu.refresh([]);
       shelf=null;
       search.value=sort.value=frequency.value='';
+      syncLookup();
       frequency.onchange();
     };
     function refreshInventory(){
@@ -187,33 +210,34 @@ export function setupMemory(st,save,conjugate){
     total.setAttribute('aria-live','polite');
     const context=add(count,'small');
     const actions=add(head,'div','','words-actions');
-    const selectRows=add(actions,'button','Modifier','words-select');
+    const moreTools=add(actions,'button','','words-options');
+    moreTools.setAttribute('aria-label','Modifier les niveaux');
+    moreTools.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg>';
+    const play=add(actions,'button','Pratiquer','words-practice');
+    const extras=add(body,'div','','words-extras');
+    const selectRows=add(extras,'button','Sélectionner','words-select');
     selectRows.setAttribute('aria-label','Modifier plusieurs mots');
-    const practise=add(actions,'button');
-    practise.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>';
+    const onboard=add(extras,'button','Par groupe','word-placement');
+    const formats=add(body,'div','','words-formats');
+    const practise=add(formats,'button','Commencer');
     practise.setAttribute('aria-label','Pratiquer ces mots');
-    practise.title='Pratiquer ces mots';
+    const sprint=add(formats,'button','♫ Sprint','words-sprint');
+    const customize=add(formats,'button','Sur mesure','words-custom');
+    customize.setAttribute('aria-label','Sur mesure · Choisir ma séance');
+    const launch=add(formats,'div','','words-discover');
+    const fast=add(launch,'div','','word-express');
+    function showMenu(menu){
+      if(menu && !filters.hidden)toggle.click();
+      for(const [panel,trigger] of [[extras,moreTools],[formats,play]]){
+        panel.hidden=menu!==panel;
+        trigger.setAttribute('aria-expanded',String(!panel.hidden));
+      }
+    }
+    showMenu(null);
+    moreTools.onclick=()=>showMenu(extras.hidden?extras:null);
+    play.onclick=()=>showMenu(formats.hidden?formats:null);
     const optionsRow=add(body,'div','','words-plan');
     optionsRow.append(bilan);
-    const customize=add(optionsRow,'button','Sur mesure  ›','words-custom');
-    customize.setAttribute('aria-label','Sur mesure · Choisir ma séance');
-    const moreTools=add(actions,'button','•••','words-options');
-    moreTools.setAttribute('aria-label','Autres actions sur les mots');
-    const extras=add(body,'div','','words-extras');
-    function showExtras(open){
-      extras.hidden=!open;
-      moreTools.setAttribute('aria-expanded',String(open));
-    }
-    showExtras(false);
-    moreTools.onclick=()=>{
-      if(!filters.hidden)toggle.click();
-      showExtras(extras.hidden);
-    };
-    const onboard=add(extras,'button','Marquer en groupe  ›','word-placement');
-    const launch=add(extras,'div','','words-discover');
-
-    const fast=add(launch,'div','','word-express');
-    const sprint=add(extras,'button','♫ Sprint','words-sprint');
     const edit=add(body,'div','','words-edit');
     edit.setAttribute('role','group');
     edit.setAttribute('aria-label','Modifier le niveau des mots');
@@ -283,7 +307,10 @@ export function setupMemory(st,save,conjugate){
       for(const button of views.children)button.setAttribute('aria-pressed',String(view===button.dataset.view));
       const editing=!!selection;
       if(editing && !filters.hidden)toggle.click();
-      if(editing)showExtras(false);
+      if(editing)showMenu(null);
+      if(editing)back.textContent='×';
+      else if(back.classList.contains('shell-back'))back.textContent='‹';
+      back.setAttribute('aria-label',editing?'Annuler la sélection':backLabel);
       tools.hidden=head.hidden=bilan.hidden=editing;
       edit.hidden=!editing;
       feedback.hidden=editing;
@@ -331,6 +358,7 @@ export function setupMemory(st,save,conjugate){
       note.hidden=editing || !eligible.length;
       selectRows.hidden=!eligible.length;
       selectRows.onclick=()=>{
+        previousTop=body.scrollTop;
         selection=new Set();
         render();
         dialog.scrollTop=body.scrollTop=0;
@@ -343,7 +371,7 @@ export function setupMemory(st,save,conjugate){
       // and controls, then recompute scores and membership on return.
       function returnToList(){
         const restore={bilan:bilan.open,query:search.value,sort:sort.value,frequency:frequency.value,
-          include:{scope,band,...facets},exclude,top:body.scrollTop,limit:cursor,extras:!extras.hidden,filters:!filters.hidden};
+          include:{scope,band,...facets},exclude,top:body.scrollTop,limit:cursor,lookup,explicit,formats:!formats.hidden,extras:!extras.hidden,filters:!filters.hidden};
         const parent=initial?.back;
         return ()=>openWords({back:parent,bilan:initial?.bilan,shelf,view,restore});
       }
@@ -370,7 +398,7 @@ export function setupMemory(st,save,conjugate){
         add(btn,'strong',String(n));
         add(btn,'small',title);
         btn.onclick=()=>{
-          view='seen';
+          lookup=false;explicit=true;view='seen';
           menus.get('band').menu.refresh(chosen?[]:[key],[]);
           render();
           body.scrollTop=0;
@@ -417,6 +445,8 @@ export function setupMemory(st,save,conjugate){
         }else start({...memoryPack(st,targets,'Mes mots'),studyPool,back,...(verbs?{infinitives:true,rows:[],social:[]}:{})});
       };
       sprint.hidden=editing || !sprintAvailability(items,st).available;
+      play.hidden=practise.hidden && sprint.hidden && customize.hidden && launch.hidden;
+      if(play.hidden && !formats.hidden)showMenu(null);
       sprint.onclick=()=>{
         const back=returnToList();
         dialog.close();
@@ -442,8 +472,11 @@ export function setupMemory(st,save,conjugate){
       const choices=editing && editWords(edit,st,eligible,selection,finishSelection,rows.length-eligible.length);
       function paintStatus(status,row){
         status.dataset.band=row.band;
+        const short=row.due===Infinity?'Sans rappel':row.expected?'À essayer':
+          row.score==null?'':(row.seen?'':'≈')+row.score+'%';
         const score=row.score==null ? '' : row.score+(row.seen?' % · ':' % estimé · ');
-        status.textContent=row.expected?'Probablement facile · à essayer':score+(row.due===Infinity?'∞ Sans rappel':wordStates[row.band])+(row.sprint?' · Sprint':'');
+        const full=row.expected?'Probablement facile · à essayer':score+(row.due===Infinity?'∞ Sans rappel':wordStates[row.band])+(row.sprint?' · Sprint':'');
+        showGrade(status,full,short);
         status.title=row.expected?'Tu connais déjà un indice. Essaie sans aide pour vérifier.':row.sprint?'Rappel réussi sans aide. Admis au Sprint.':wordStates[row.band];
       }
 
@@ -485,6 +518,7 @@ export function setupMemory(st,save,conjugate){
             describe();
           }
           const {entry,summary,copy}=bookEntry(list,card,st,save,{title:'Mes mots',draw:update});
+          if(card.fr)copy.querySelector(':scope > span').textContent=card.fr;
           if(row.personal)add(copy,'small','Mon ajout','personal-tag');
           const meta=entry.querySelector(':scope > small') || document.createElement('small');
           summary.after(meta);
@@ -521,15 +555,12 @@ export function setupMemory(st,save,conjugate){
       menus.get('scope').menu.refresh(['difficult']);
       render();
     }
-    // Offer group placement on a learner's first visit only. A zero-result
-    // filter should never open or close an unrelated menu under the finger.
-    if(!initial?.bilan && !restore && view==='seen' && !inventory.some(row=>row.seen))showExtras(true);
     if(restore){
       for(const [key,{menu}] of menus)menu.refresh(restore.include[key],restore.exclude[key]);
       search.value=restore.query;
       sort.value=restore.sort;
       render(restore.limit);
-      if(restore.filters)toggle.click();else showExtras(restore.extras);
+      if(restore.filters)toggle.click();else showMenu(restore.extras?extras:restore.formats?formats:null);
     }
     dialog.addEventListener('learningchange',()=>{
       const top=body.scrollTop,loaded=list.childElementCount;
@@ -588,8 +619,7 @@ export function setupMemory(st,save,conjugate){
 function editWords(host,st,rows,selection,finish,rules){
   const top=add(host,'div');
   const all=add(top,'button','','words-select-all');
-  const cancel=add(top,'button','Annuler');
-  cancel.onclick=()=>finish();
+
   const actions=add(host,'div');
   const level=add(actions,'select');
   level.setAttribute('aria-label','Niveau à appliquer');
@@ -629,7 +659,7 @@ function editWords(host,st,rows,selection,finish,rules){
     };
     const copy=add(label,'span','','word-copy');
     add(copy,'b',card.es).lang='es';
-    add(copy,'span',wordCue(card).prompt);
+    add(copy,'span',card.fr || wordCue(card).prompt);
     if(mark)add(label,'strong',mark==='known'?'✓':mark==='retired'?'∞':'✓✓');
     return copy;
   };
