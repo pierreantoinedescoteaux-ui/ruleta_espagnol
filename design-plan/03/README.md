@@ -1,6 +1,6 @@
-# 03 · Choix visuels en attente
+# 03 · Choix visuels et orientation
 
-Essais jetables, 1 janvier 2027. Rien n’est décidé. Seul le brief était joint, sans captures personnelles. Aucune image d’une autre application n’est reproduite.
+Essais jetables, 1 janvier 2027. [Le village, direction retenue après les essais](direction.md). Les recommandations ci-dessous datent d’avant le retour sur les croquis. Seul le brief était joint, sans captures personnelles. Aucune image d’une autre application n’est reproduite.
 
 ## Références consultées avant le dessin
 
@@ -23,7 +23,7 @@ L’exercice est le tour 2/3 de Se présenter (path-ui.js, [premier passage](../
 
 [Source HTML locale](essais.html) à ouvrir depuis le dépôt avec ses polices et images. Aperçus statiques de 412 × 915, relus après correction des retours à la ligne et du micro. Ces deux écrans n’établissent ni le périmètre ni les gabarits. Pas de prototype, de système définitif ou d’étape 4. Favori de départ : A pour les tâches répétées, C pour situer le départ et retrouver une ville, B à dose limitée pour la mise en valeur.
 
-## Cinq règles provisoires à éprouver après les réponses
+## Règles initiales, remplacées par celles du plan d’orientation
 
 1. Une seule invitation domine. Refuser l’écran si deux boutons rivalisent avec la réponse ou la reprise du jour.
 2. La Colombie se reconnaît par un élément précis de Ruleta. Refuser un décor interchangeable ou une image qui repousse la saisie hors de la zone utile.
@@ -42,6 +42,6 @@ L’exercice est le tour 2/3 de Se présenter (path-ui.js, [premier passage](../
 7. Qu’est-ce qui manquerait ? A Tri express, B anciennes Histoires, C seconde grille des modes avancés, D avertissement micro permanent au clavier, E rien. Recommandation E. Réserver A et B avec leurs données, retirer C et la répétition D en gardant les choix et l’avis avant activation.
 8. Si une séance interrompue coexiste avec un retard, quelle priorité ? A reprendre, B rattraper, C commencer la séance du jour. Recommandation A, programme accessible juste après.
 
-## Décisions du propriétaire
+## Décisions après les essais
 
-En attente de fin des réponses. Ne consigner ici que les décisions reformulées après le signal de fin. Les recommandations ne sont pas des validations.
+[Plan d’orientation et cinq règles révisées](direction.md). La référence de pratique fournie après les essais a servi à préciser le comportement des commandes. Aucun fichier personnel inclus.
