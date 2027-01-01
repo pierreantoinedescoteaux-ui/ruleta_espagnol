@@ -27,7 +27,7 @@
 @media(max-width:355px){.tier-filters select{padding-inline:3px;font-size:14px}}
 
 .tier-filters select:last-child {grid-column:1/-1}
-.tier .word-score {display:block;font:800 14px/1.3 Nunito,sans-serif;color:var(--teal-ink)}
+.tier .word-score,.topic-word summary .word-score:not([hidden]):not(.needs-review) {display:block;font:800 14px/1.3 Nunito,sans-serif;color:var(--teal-ink)}
 .word-home .quiz-body,.word-theme {display:grid;gap:12px;text-align:left}
 .word-theme {padding:16px;border:1px solid var(--line);border-radius:20px;background:light-dark(#fffdf7,var(--night-card))}
 .word-theme label {color:var(--teal-ink);font-size:16px;font-weight:900}

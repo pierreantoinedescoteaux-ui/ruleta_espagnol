@@ -1,12 +1,12 @@
 import { pref, placementDelay } from './learning-policy.js';
 import { nextMark, paintMark } from './mark-cycle.js';
 import { playAnswer } from './playback.js';
-import { setDifficult, retired, evidenceFor, observe, recordWord } from './review.js';
+import { setDifficult, retired, placementMark, evidenceFor, observe, recordWord } from './review.js';
 import { keyFor } from './stars.js';
 import { metadata } from './taxonomy.js';
 
 // Placement is provisional. Only an actual answer counts as recall.
-export function eyeButton(st,save,item,rule=false) {
+export function eyeButton(st,save,item,rule=false,refresh) {
   const key=rule ? 'rule:'+item.es : keyFor(item.source || item);
   const button=document.createElement('button');
   button.type='button';
@@ -15,16 +15,14 @@ export function eyeButton(st,save,item,rule=false) {
   button.title=rule?'Règle acquise':'Je connais';
   button.setAttribute('aria-label',button.title+' · '+item.es);
   button.innerHTML='<svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-check" d="m9 12 2 2 4-4"/></svg>';
-  const current=()=>{
-    const row=evidenceFor(st,item);
-    return !row.known?'':retired(row)?'retired':row.mastered?'mastered':'known';
-  };
+  const current=()=>placementMark(evidenceFor(st,item));
   if(!rule)button.classList.add('place-word');
   button.onlearningchange=()=>{
     if(rule)return button.setAttribute('aria-pressed',String(!!st.settings[key]));
     const value=current();
     const delay=value && value!=='retired'?placementDelay(st.settings,value==='mastered'):'';
     paintMark(button,value,item.es+' · '+item.fr,{delay});
+    refresh?.();
   };
   button.onlearningchange();
   let release;

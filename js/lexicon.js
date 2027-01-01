@@ -208,9 +208,9 @@ function entry(item, expanded, rule, tense) {
   attachWordLinks(details,box,item,progress,saveProgress);
   const linked=wordRule(item.es.replace(/^la /,''));
   if(linked)box.append(ruleButton(progress,saveProgress,linked,'Voir la règle'));
-  const mark=eyeButton(progress,saveProgress,item,rule);
-  details.querySelector('summary').append(mark);
-  if (!rule) {
+  const summary=details.querySelector('summary');
+  if(rule)summary.append(eyeButton(progress,saveProgress,item,true));
+  else {
     const status=el('small','','word-status');
     details.querySelector('summary > span').append(status);
     function draw(){
@@ -224,10 +224,9 @@ function entry(item, expanded, rule, tense) {
       status.textContent=band===''?'':wordStrength(progress,item)+' % · '+label+(sprintReady(progress,item)?' · Sprint':'');
     }
     studyEntry(details,progress,saveProgress,item,draw);
-    details.updateWord=draw;
-    const paint=mark.onlearningchange;
-    mark.onlearningchange=()=>{paint();draw()};
-    draw();
+    const mark=eyeButton(progress,saveProgress,item,false,draw);
+    summary.append(mark);
+    details.updateWord=mark.onlearningchange;
   }
   return details;
 }

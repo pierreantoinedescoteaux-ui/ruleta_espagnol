@@ -26,6 +26,9 @@ export const productions=e=>(e.wordRun||0)+(e.sentenceRun||0);
 // timestamp valid for earlier clients and translate at the scheduler boundary.
 const indefinite=Number.MAX_SAFE_INTEGER;
 export const retired=e=>!!(e?.mastered && e.knownDue===indefinite);
+// A manual estimate belongs to the meaning, regardless of which book shows it.
+// Never infer a placement (and its reminder policy) from a practice score.
+export const placementMark=row=>!row?.known?'':retired(row)?'retired':row.mastered?'mastered':'known';
 export function checksLeft(st,row){
   if(!row.known || !row.verify || retired(row))return 0;
   const {recallKnown,recallMastered}=lessonRecalls(st.settings);

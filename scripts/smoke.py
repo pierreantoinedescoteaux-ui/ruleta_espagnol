@@ -6029,6 +6029,64 @@ def grammar_practice(page,url):
     assert room.locator('.rule-work').is_visible()
 
 
+def shared_marks(page,url):
+    page.set_viewport_size({'width':360,'height':780})
+    page.goto(url)
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.lex-section[data-section="19"]')
+    page.click('.lex-topic[data-group="19"]')
+
+    def row(root,word):
+        return page.locator(root+' summary').filter(has=page.get_by_text(word,exact=True)).first
+
+    hand=row('#v-lexicon .lex-results','la mano').locator('.place-word')
+    hand.tap()
+    key=hand.get_attribute('data-known-key')
+    assert hand.get_attribute('data-level')=='known'
+    page.click('#tabs [data-v=home]')
+    page.click('#free-topics [data-free="theme-32"]')
+    page.click('.lobby-modes')
+    page.click('.subject-advanced')
+    total=page.locator('.topic-progress summary')
+    assert total.inner_text()=='1 / 20 fiches acquises'
+    assert row('.topic-hub','la mano').locator('.place-word').get_attribute('data-known-key')==key
+    knee=row('.topic-hub','la rodilla').locator('.place-word')
+    knee.tap()
+    assert total.inner_text()=='2 / 20 fiches acquises'
+    assert '0 / 4 sans aide' in page.inner_text('.topic-panel')
+    for word in ['la mano','la rodilla']:
+        item=row('.topic-hub',word)
+        assert item.locator('.place-word').get_attribute('data-level')=='known'
+        assert item.locator('.word-score').inner_text()=='60 %'
+    knee.tap()
+    assert row('.topic-hub','la rodilla').locator('.word-score').inner_text()=='100 %'
+    assert total.inner_text()=='2 / 20 fiches acquises'
+    page.reload()
+    page.click('#free-topics [data-free="theme-19"]')
+    page.click('.lobby-book')
+    for word,mark,score in [('la mano','known','60 %'),('la rodilla','mastered','100 %')]:
+        item=row('.tier-book',word)
+        assert item.locator('.place-word').get_attribute('data-level')==mark
+        assert item.locator('.word-score').inner_text()==score
+    # An independently recalled word carries its score without inventing a manual mark.
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {recordWord}=await import('./js/review.js');
+      const {topicEntry}=await import('./js/topics.js');
+      const st=load();
+      recordWord(st,topicEntry('theme-19',st).topic.items.find(c=>c.es==='el tobillo'),'recalled');
+      save(st);
+    }""")
+    page.reload()
+    page.click('#free-topics [data-free="theme-32"]')
+    page.click('.lobby-modes')
+    page.click('.subject-advanced')
+    ankle=row('.topic-hub','el tobillo')
+    assert ankle.locator('.word-score').inner_text()=='75 %'
+    assert ankle.locator('.place-word').get_attribute('data-level')=='none'
+    assert total.inner_text()=='3 / 20 fiches acquises'
+
+
 def mark_cycle(page,url):
     page.set_viewport_size({'width':335,'height':699})
     page.goto(url)
@@ -7824,7 +7882,7 @@ def visual_gallery(page, url):
     run(page.context.browser)
 
 
-CHECKS = [unit_connections, visual_gallery, appearance, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [unit_connections, visual_gallery, appearance, integrated_review, integrated_routes, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, shared_marks, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

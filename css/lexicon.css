@@ -330,7 +330,7 @@
 .topic-hub h3 {margin-top:14px}
 .topic-word {border-top:1px solid var(--line); font-size:15px}
 .topic-word b,.topic-word p[lang=es] {color:var(--teal-ink); font-size:17px; font-weight:850}
-.topic-word summary span {display:block; font-weight:650}
+.topic-word summary .word-copy > span {font-weight:650}
 .topic-word summary small {color:light-dark(#a01144,#ffafc1)}
 .topic-word > div {display:flex; gap:6px; flex-wrap:wrap; margin:10px 0}
 .topic-word button {color:var(--ink); background:var(--card)}

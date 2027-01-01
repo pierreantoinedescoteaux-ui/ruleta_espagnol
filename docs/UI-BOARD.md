@@ -10,6 +10,8 @@ Pick the highest priority shared problem. Check its surrounding journey and any 
 
 ## Local UX pass · 1.95.1
 
+- **R154 · Word progress · Local verification.** Lexique → Parties du corps → la mano → À la pharmacie → Options avancées → la rodilla → reload → Parties du corps. The marks already crossed units. The advanced list omitted the score, froze the count and labelled manual estimates as unaided answers. The list now shows the score and updates the Bronze total on tap. `shared_marks` checks both directions and a successful recall without a manual mark. The original phone profile was unavailable, so the specific missing check remains unconfirmed.
+
 - **UX01, UX07, UX08** · A blind café walkthrough on 1.95.0 found that the answer survived a reload but Home offered an unrelated first lesson. Check **Reprendre · 2/3** after a correct first turn with no competing saved goal. The trial leads on a fresh profile, followed by Mots, Verbes and Parler. Check that a trip or bookmarked lesson still has priority. Compare both grammar entrances and their actual destinations.
 - **UX02, UX14, UX15, UX22** · Review grouped settings, local practice from the account link, and Son, voix et micro → Tester l’écoute et la dictée. The shortcut shares the existing offline download. Try dismissing lookup and settings by tapping outside, then tap outside an active answer. Only the temporary panel should close on browsers that support light dismiss.
 - **UX10, UX16, UX17** · Keep physical phone verification open. Check the same named unit from Home, the day and the calendar. Contrast the crossed-out answer with its underlined replacement. Check the real keyboard, offline voice and overnight rollover on a Pixel.

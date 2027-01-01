@@ -4,12 +4,13 @@ import { load,exportData,importData } from '../js/store.js';
 import { uniqueCards } from '../js/catalog.js';
 import { keyFor } from '../js/stars.js';
 import { observeSentence,wordStrength } from '../js/sentence-memory.js';
-import { recordWord,resting,reviewDate,memoryBand,evidenceFor,sprintReady } from '../js/review.js';
+import { recordWord,placementMark,resting,reviewDate,memoryBand,evidenceFor,sprintReady } from '../js/review.js';
 import { reviewFormat } from '../js/adaptive-review.js';
 import { wordParts } from '../js/word-parts.js';
 import { progression } from '../js/levels.js';
 import { wordShelves } from '../js/word-home.js';
 import { placeWords } from '../js/memory.js';
+import { mapTopics,topicEntry } from '../js/topics.js';
 import { makePass,newTargets,selectBatch,skipKnown } from '../js/guided-pass.js';
 import { assessTurn,applyTurn,unknownAnswer } from '../js/flow-feedback.js';
 import { knownCombination } from '../js/measures.js';
@@ -157,4 +158,51 @@ test('bulk placement elsewhere can finish Bronze on entry with no XP, fake days 
   assert.equal(st.xp,0);
   assert.deepEqual(st.topicProgress.shared.records,{});
   assert.ok(st.topicProgress.shared.stages.every(s=>s.days.length===0));
+});
+
+test('the same bilingual card shares placement and earned recall across every mapped unit',()=>{
+  const st=load(),pairs=new Map();
+  for(const {id} of mapTopics(st)){
+    const {topic}=topicEntry(id,st);
+    for(const item of topic.items.concat(topic.extraWords || [])){
+      const pair=JSON.stringify([item.es,item.fr]);
+      if(!pairs.has(pair))pairs.set(pair,new Map());
+      pairs.get(pair).set(id,item);
+    }
+  }
+  const shared=[...pairs.values()].filter(group=>group.size>1).map(group=>[...group.values()]);
+  assert.ok(shared.length>300);
+  for(const [first,...others] of shared){
+    for(const item of others)assert.equal(keyFor(item.source || item),keyFor(first.source || first),first.es);
+  }
+  const words=shared.filter(([item])=>!item.base && !item.contextOnly);
+  placeWords(st,words.map(([item])=>item),'known');
+  const restored=importData(exportData(st));
+  for(const [first,...others] of words){
+    for(const item of others){
+      assert.equal(placementMark(evidenceFor(restored,item)),'known',item.es);
+      assert.equal(wordStrength(restored,item),wordStrength(restored,first),item.es);
+      assert.equal(sprintReady(restored,item),false,item.es);
+    }
+  }
+  const body=topicEntry('theme-19',restored).topic.items.find(c=>c.es==='la mano');
+  const pharmacy=topicEntry('theme-32',restored).topic.items.find(c=>c.es==='la mano');
+  recordWord(restored,pharmacy,'recalled');
+  placeWords(restored,[body],'clear');
+  assert.equal(placementMark(evidenceFor(restored,pharmacy)),'');
+  assert.ok(wordStrength(restored,body)>=70);
+  assert.equal(wordStrength(restored,body),wordStrength(restored,pharmacy));
+  assert.equal(Object.keys(restored.wordReview).length,1);
+});
+
+test('a practice wrapper and its source share bulk changes and undo, while homographs stay separate',()=>{
+  const st=load(),wrist=card('la muñeca'),doll={es:'la muñeca',fr:'la poupée'};
+  const cue={es:'Me duele la muñeca.',fr:'J’ai mal au poignet.',source:wrist};
+  const change=placeWords(st,[cue,wrist],'mastered');
+  assert.equal(change.count,1);
+  assert.equal(placementMark(evidenceFor(st,wrist)),'mastered');
+  assert.equal(wordStrength(st,wrist),100);
+  assert.equal(wordStrength(st,doll),0);
+  change.undo();
+  assert.deepEqual(st.evidence,{});
 });

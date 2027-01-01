@@ -25,7 +25,7 @@ import { openQuiz } from './quiz.js';
 import { openRecall } from './recall.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability, sprintMinimum } from './sprint-plan.js';
-import { practiceWords } from './review.js';
+import { practiceWords, wordStrength } from './review.js';
 import { today } from './store.js';
 import { starButton } from './stars.js';
 import { verbButton } from './verb-sheet.js';
@@ -268,14 +268,33 @@ export function openTopic(group,st,save,view='overview') {
     const stage=info.stages[(level || info.recommended || 3)-1];
     const summary=add(panel,'details','','topic-progress');
     summary.hidden=filtered;
-    add(summary,'summary',stage.mastered+' / '+stage.total+' sans aide');
-    if (!level) add(summary,'p','En libre, les mots du prochain niveau comptent pour le valider.');
-    const goal=Math.ceil(stage.total*(stage.level===1 ? .8 : .85));
-    add(summary,'p',stage.earned?'Niveau validé !':'Essaie les '+stage.total+' fiches et retrouve au moins '+goal+' réponses sans indice.');
-    if(!stage.earned) {
-      add(summary,'p',stage.covered+' / '+stage.total+' fiches essayées.');
-      if (stage.level>1) add(summary,'p',stage.days+' / 3 jours de réussite sans aide en mode De mémoire.');
-      if (stage.level>info.recommended) add(summary,'p','Valide d’abord le niveau '+info.recommended+'.');
+    const heading=add(summary,'summary');
+    heading.setAttribute('aria-live','polite');
+    const explanation=add(summary,'div');
+    // Keep this book, its scroll position and the open explanation intact.
+    // Bronze includes prior knowledge. Later levels require local production.
+    function showProgress(current){
+      const s=current.stages[stage.level-1];
+      const bronze=s.level===1;
+      heading.textContent=s.mastered+' / '+s.total+(bronze?' fiches acquises':' sans aide');
+      explanation.replaceChildren();
+      if(!level)add(explanation,'p','En libre, les mots du prochain niveau comptent pour le valider.');
+      add(explanation,'p','La coche indique ton estimation. Le score tient aussi compte de tes réponses dans les autres unités.');
+      if(bronze)add(explanation,'p','Dès 60 %, un mot sans erreur en attente compte pour le bronze.');
+      const goal=Math.ceil(s.total*(bronze ? .8 : .85));
+      if(s.earned){add(explanation,'p','Niveau validé !');return}
+      add(explanation,'p',bronze?'Objectif : '+goal+' fiches acquises. Essaie aussi les autres fiches.':'Essaie les '+s.total+' fiches et retrouve au moins '+goal+' réponses sans indice.');
+      add(explanation,'p',s.covered+' / '+s.total+(bronze?' fiches couvertes.':' fiches essayées.'));
+      if(!bronze)add(explanation,'p',s.days+' / 3 jours de réussite sans aide en mode De mémoire.');
+      if(s.level>current.recommended)add(explanation,'p','Valide d’abord le niveau '+current.recommended+'.');
+    }
+    showProgress(info);
+    function placed(){
+      progress.placement();
+      const current=progress.info();
+      if(current.level!==level)progress.explore(level);
+      showProgress(current);
+      save();
     }
     const tenses=filters.values('tense');
     const pack=filtered ? {...topic,practiceItems:cards,tableTense:tenses[0],
@@ -342,7 +361,6 @@ export function openTopic(group,st,save,view='overview') {
     add(panel,'h3',cards.length+' fiches');
     for (const item of cards) {
       const row=add(panel,'details','','topic-word');
-      studyEntry(row,st,save,item);
       const title=add(row,'summary');
       const copy=add(title,'span','','word-copy');
       const label=add(copy,'b',item.es);
@@ -351,9 +369,18 @@ export function openTopic(group,st,save,view='overview') {
       if(gender)label.append(gender);
       add(copy,'span',wordCue(item).prompt);
       if(frequency.value)showRank(copy,item);
-      if(progress.weak(item))add(copy,'small','À revoir');
       const rule=wordGroups.includes(group);
-      title.append(eyeButton(st,save,item,rule));
+      const score=rule?null:add(copy,'small','','word-score');
+      function refresh(){
+        if(!score)return;
+        const value=wordStrength(st,item);
+        const weak=progress.weak(item);
+        score.hidden=!value && !weak;
+        score.textContent=value+' %'+(weak?' · À revoir':'');
+        score.classList.toggle('needs-review',weak);
+      }
+      studyEntry(row,st,save,item,refresh);
+      title.append(eyeButton(st,rule?save:placed,item,rule,refresh));
       if(item.example) add(row,'p',item.example).lang='es';
       if(item.translation) add(row,'p',item.translation);
       const tools=add(row,'div');

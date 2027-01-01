@@ -1,5 +1,5 @@
 import { lessonStage } from './word-lesson.js';
-import { retired } from './review.js';
+import { placementMark } from './review.js';
 // A cross-topic view of existing progress. It never owns a second set of grades.
 import { topics, uniqueCards } from './catalog.js';
 import { studyCards } from './study-cards.js';
@@ -102,7 +102,7 @@ export function memorySnapshot(st,now=Date.now()){
       score:seen || score ? score : null,
       ...(!seen && estimateFor(st,card)?{expected:true}:{}),
       due:seen ? reviewDate(st,card) : undefined,last:st.wordReview[key]?.last,
-      sprint:seen && sprintReady(st,card),mark:!known || card.base ? '' : retired(e) ? 'retired' : e.mastered ? 'mastered' : 'known',
+      sprint:seen && sprintReady(st,card),mark:card.base ? '' : placementMark(e),
       sortable:!seen && kind!=='sentence' && !card.base});
     if(kind==='sentence')continue;
     if(!seen){
@@ -183,9 +183,10 @@ export function placeLevels(st,pairs,now=Date.now()){
   const fields=['known','mastered','knownDue','verify'];
   const read=row=>fields.map(k=>row[k]);
   for(const [card,level] of pairs){
-    if(card.base || card.contextOnly)continue;
-    const key=keyFor(card), row=st.evidence[key];
-    const old=!row?.known ? 'clear' : retired(row) ? 'retired' : row.mastered ? 'mastered' : 'known';
+    const source=card.source || card;
+    if(card.base || card.contextOnly || source.base || source.contextOnly)continue;
+    const key=keyFor(source), row=st.evidence[key];
+    const old=placementMark(row) || 'clear';
     if(old===level)continue;
     const before=row && read(row);
     if(old==='retired')observe(st,card,'mastered',now);
