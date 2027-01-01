@@ -66,6 +66,8 @@ The 412 px test profile showed *70 % estimé* on the open apartment card and *�
 
 Early integration checks caught a missing clock-frame credit and premature lesson completion. Repeating *a las* must credit the time frame while a hinted hour stays unchanged. Practising *contar hasta diez* must continue through the requested recalls and context even after its parts earn credit. Private measurements keep their own schedule. A repeated error on *corredores* now schedules the runner meaning alone. The nine focused files passed 63 tests after these corrections.
 
+The [first parallel run](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53185859934) exposed two timing or navigation assumptions about grouped rows and a timeout in café scoring. The revised checks expand tomar before opening its conjugation, wait for the three distinct entrada keys and keep café feedback visible. The local offline check also passed in isolation after a timeout. All [321 checks](test-runs/2027-01-01T192054Z-full.md) passed together in [the final parallel run](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53186573294) at 1a9b28b, including the editor introduced in f782171. A fresh code or content combination needs its own verification.
+
 ## Release decision
 
 The designated deployment chat owns integration and release. The branch is based on b4c6b81. Before release, recheck the tip of main and reconcile concurrent UI changes, the service worker version and inventory. Repeat integration checks on the combined tree. No production or physical phone verification is implied by a local mobile run.
