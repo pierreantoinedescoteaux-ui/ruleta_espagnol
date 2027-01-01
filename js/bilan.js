@@ -43,6 +43,7 @@ export function scoreDetails(heading,misses,{cards=[],mark,after=heading}={}){
   return box;
 }
 
+import { medallion, notePromotion } from './medallion.js';
 import { topicArt } from './topic-art.js';
 export const tierLabels=['Libre','Bronze','Argent','Or'];
 export function medalMoment(host,pack,level){
@@ -50,15 +51,13 @@ export function medalMoment(host,pack,level){
   won.className='medal-moment level-won';
   won.dataset.medal=level;
   won.setAttribute('role','status');
-  const token=document.createElement('span');
-  const art=topicArt(pack.artId || pack.id);
-  if(art){
-    const image=document.createElement('img');
-    image.src=art;
-    image.alt='';
-    token.append(image);
-  }else token.textContent=['','I','II','III'][level];
-  won.append(token,tierLabels[level]+' · '+pack.title);
+  const token=medallion(level,topicArt(pack.artId || pack.id),'★');
+  const title=document.createElement('strong');
+  title.textContent=['','Médaille de bronze','Médaille d’argent','Médaille d’or'][level];
+  const caption=document.createElement('span');
+  caption.textContent=pack.title;
+  won.append(token,title,caption);
+  notePromotion(pack.id,level);
   host.prepend(won);
   return won;
 }

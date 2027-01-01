@@ -543,3 +543,10 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R278 · Requested · Practise without speaking** — Let a tired learner choose one speech-free preference across compatible practice, including verbs, grammar, dialogue and scheduled tasks. Check that the microphone never starts automatically, an equivalent typed or silent route remains available and resuming respects the choice. Preserve separate listening preferences and never mark skipped oral work as demonstrated.
 - **R279 · Requested · Optional help after difficult recall** — Offer temporary choices or progressive hints when recall repeatedly fails or help is repeatedly used. Preserve voluntary unaided practice. Share the decision across exercises and return to a fresh unaided probe later. Help and recognition must not earn independent recall credit. Compare options before choosing triggers.
+
+## City routes and awards
+
+- **R280 · In progress · Home controls** — Verify the actual music states and search artwork against the cream controls in both themes.
+- **R281 · In progress · Explore cities** — Replace the text list with winding, locally themed paths, concise names and a circular progress indicator. Keep exact counts accessible. Collapse each city independently.
+- **R282 · In progress · Reopen a map unit** — Always show the chosen lesson sheet, even mid-session. Back from the verb sheet must return to the same map stop. Resume only by choice.
+- **R283 · In progress · Celebrate a promotion** — Grow the unit artwork’s bronze, silver and gold settings. Award it on completion and reveal the promotion once on the map. Respect reduced motion. Use original Colombian motifs.

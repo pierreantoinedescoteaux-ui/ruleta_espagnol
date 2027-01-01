@@ -14,6 +14,8 @@
 
 - Aim for the clarity and finish expected of a paid mobile product. A feature can be functional and still unnecessary. Challenge its existence, default visibility and maintenance burden. Keep useful customization accessible while minimizing choices on the main path. <!-- areas F -->
 
+- Treat Carte as an illustrated trip through Colombia. Keep the route light on text, show progress around unit art and celebrate new metals. A stop opens the unit sheet. Back returns to the stop.
+
 - Treat [integration](INTEGRATION.md) as part of every feature. Look for an existing home, component, artwork and policy first. General improvements to filters, exercises and corrections should reach every relevant mode. Require a learner-facing reason for exceptions. The calendar should lead from a date to a recognizable task and the correct unit where a real mapping exists, with accessible progress and return to the same day. <!-- areas XF -->
 
 - Require [visual and journey checks](VISUAL-QA.md) on UI work. Prefer an autonomous, scripted contact sheet and review only relevant changes in depth. Test for polish, navigation and discoverability. The current first-use, account and settings experience feels overly technical. Compare a short real interaction, guided highlights and slides as alternatives. Keep the scope proportional to the risk. <!-- areas FX -->

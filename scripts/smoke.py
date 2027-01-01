@@ -3959,8 +3959,25 @@ def verb_resume(page,url):
 
 def unit_routes(page,url):
     page.set_viewport_size({'width':320,'height':740})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,mode:'type',autoplay:false,sound:false,advanceSeconds:0}})""")
     page.goto(url+'#carte')
     page.wait_for_selector('.unit-head')
+    assert page.locator('.city-fold[aria-expanded=true]').count()==6
+    assert page.evaluate("""()=> {
+      const stops=[...document.querySelectorAll('#stops-0 > .unit-road > .path-unit')];
+      const xs=stops.map(b=>b.getBoundingClientRect().x);
+      return Math.max(...xs)-Math.min(...xs)>innerWidth*.35 && stops.every(b=>{
+        const r=b.querySelector('.path-label').getBoundingClientRect();
+        return r.left>=0 && r.right<=innerWidth && r.bottom<=b.getBoundingClientRect().bottom+4
+      })
+    }""")
+    page.click('[aria-controls=stops-0] img')
+    page.click('[aria-controls=stops-1] strong')
+    assert not page.is_visible('#stops-0') and not page.is_visible('#stops-1')
+    page.click('[data-city="0"]')
+    assert page.is_visible('#stops-0') and not page.is_visible('#stops-1')
+    page.click('[aria-controls=stops-1]')
     # Exercise every stop against the actual shared lobby or selected skill.
     # The main and supplementary stops both need the correct destination.
     checked=page.evaluate("""async()=>{
@@ -3996,12 +4013,49 @@ def unit_routes(page,url):
     page.wait_for_selector('dialog.free-round[open]')
     assert 'Course à pied' in page.inner_text('dialog.free-round[open] header')
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
+    page.click('.free-round .shell-back')
+    # Guided starts write a bookmark. An unattempted manual mix need not.
+    page.click('.subject-home .lobby-start')
+    page.wait_for_selector('dialog.free-round[open]')
+    page.click('.free-round .shell-back')
+    page.click('.subject-home .shell-back')
+    page.wait_for_selector('[data-path=run]:focus')
+    page.click('[data-path=run]')
+    assert 'Reprendre' in page.inner_text('.subject-home[open] .lobby-start')
+    assert not page.is_visible('dialog.free-round[open]')
     page.reload()
     page.click('[data-path="-er|pret"]')
     page.click('#drill .wall .go')
     page.wait_for_selector('#r-tense.t-pret')
+    page.wait_for_selector('#r-subj.land')
+    page.fill('#answer','oops')
+    page.click('#type-ask [type=submit]')
+    page.click('#continue')
+    page.wait_for_selector('#r-subj.land')
+    turn=lambda:tuple(page.inner_text(f'#r-{x} b') for x in ('verb','tense','subj'))
+    before=turn()
     page.click('#btn-quit')
-    page.wait_for_selector('[data-path="-er|pret"]:focus')
+    stop='[data-path="-er|pret"]'
+    page.wait_for_selector(stop+':focus')
+    state=lambda:page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    saved=state()
+    page.reload()
+    page.click('[data-path="-ar|pres"]')
+    assert 'Reprendre' not in page.inner_text('#drill .wall .go')
+    page.click('#drill form button')
+    page.wait_for_selector('[data-path="-ar|pres"]:focus')
+    page.click(stop)
+    assert 'Reprendre' in page.inner_text('#drill[open] .wall .go')
+    page.click('#drill form button')
+    page.wait_for_selector(stop+':focus')
+    assert state()['settings']['lastGoal']==saved['settings']['lastGoal']
+    page.click(stop)
+    page.click('#drill .wall .go')
+    page.wait_for_selector('#r-subj.land')
+    assert turn()==before and page.locator('#dots i.bad').count()==1
+    assert state()['xp']==saved['xp'] and state()['total']==saved['total']
+    page.click('#btn-quit')
+    page.wait_for_selector(stop+':focus')
     page.evaluate("""()=>{
       const s=JSON.parse(localStorage.getItem('ruleta.v1'));
       for(const inf of ['hablar','trabajar'])for(let i=0;i<5;i++)
@@ -4155,6 +4209,10 @@ def map_music(page,url):
     page.reload()
     button = page.locator('#plaza-music')
     button.wait_for()
+    for theme in ('dark','light'):
+        page.emulate_media(color_scheme=theme)
+        for icon in ('#plaza-music svg','#app-search svg'):
+            assert page.locator(icon).evaluate("e=>getComputedStyle(e).color")=='rgb(57, 32, 57)'
     assert button.get_attribute('aria-pressed')=='false'
     page.click('#tabs [data-v=map]')
     page.wait_for_selector('.unit-head')
@@ -6232,6 +6290,14 @@ def grammar_path(page,url):
     before=page.inner_text('.rule-question')
     page.click('.rule-room header [aria-label=Fermer]')
     page.wait_for_selector(stop+':focus .path-progress')
+    page.click(stop)
+    assert 'Reprendre' in page.inner_text('.rule-start')
+    assert not page.is_visible('.rule-question')
+    page.click('.rule-start')
+    assert before==page.inner_text('.rule-question')
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.wait_for_selector(stop+':focus .path-progress')
+
     page.click('#tabs [data-v=home]')
     page.click('#tabs [data-v=map]')
     page.wait_for_selector(stop+'[aria-current=step]:focus')
@@ -6445,6 +6511,8 @@ def unit_finish(page,url):
     page.click('#tabs [data-v=map]')
     unit=page.locator('[data-path=theme-27]')
     assert '19 / 20' in unit.inner_text()
+    assert '19 / 20' in unit.get_attribute('aria-label')
+    assert unit.locator('.metered').evaluate("e=>e.style.getPropertyValue('--filled')")=='95%'
     unit.click()
     assert '19 / 20' in page.inner_text('.tier-tally')
     assert page.is_visible('.lobby-level[data-level="1"][aria-pressed=true]')
@@ -6467,6 +6535,13 @@ def unit_finish(page,url):
     page.wait_for_selector('.subject-home[aria-label="Heure et durée"]')
     page.click('.subject-home .shell-back')
     page.wait_for_selector('[data-path=theme-27][data-medal="1"] .path-medal')
+    unit.scroll_into_view_if_needed()
+    page.wait_for_selector('[data-path=theme-27].just-earned')
+    assert not unit.evaluate('b=>b.getAnimations({subtree:true}).length')
+    unit.locator('.path-token img').click()
+    page.click('.subject-home .shell-back')
+    page.wait_for_selector('[data-path=theme-27]:focus')
+    assert not page.locator('.just-earned').count()
     unit.click()
     page.click('.lobby-start')
     page.wait_for_selector('.pass-preview')

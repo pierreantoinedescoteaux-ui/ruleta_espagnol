@@ -1,5 +1,7 @@
 # Ruleta · From the plan to real practice
 
+**City routes · 1.96.0.** Restore header contrast. Reuse the actual unit sheets and saved lessons. Trade the vertical checklist for six folding illustrated trails, retaining precise progress in accessible names. Use one medal design for the award and map return. Verify new and returning profiles, compact screens, both themes, reduced motion and offline updates before release.
+
 **Non-Home follow-up · 1.95.1.** [Walk the ten original proposals](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01). Blocks 2–5 now share more destinations. Home keeps its illustrations with direct practice entries. A common format chooser must preserve the exact card set and return path. An independent level check must leave the plan draft untouched. A finished series or guided stage earns attendance. The shared answer controls retain exercise-specific hints.
 
 Use the [learning north star](LEARNING-DESIGN.md#north-star) to choose and evaluate each learning delivery. Identify the new learning opportunity or deliberate review. Record the smallest useful test of reuse and what remains uncertain.

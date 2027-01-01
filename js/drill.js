@@ -710,7 +710,9 @@ export function openDrill(st,start,preset,suggested=[],saved) {
     title(name,back);
     tagFeedback(dialog,{section:'lesson',skill:cells.map(c=>c.id).join('|')});
     prepare(host,cells);
-    const go=element('button',!plan && cells.length>1?'Réviser · '+cells.length+' temps':'Pratiquer','big go');
+    const label=plan?.fromMap && saved?.drill ? 'Reprendre · '+saved.n+'/'+saved.len :
+      !plan && cells.length>1?'Réviser · '+cells.length+' temps':'Pratiquer';
+    const go=element('button',label,'big go');
     go.onclick=()=>plan ? begin(plan) : launch(cells);
     host.append(go);
   }
@@ -816,7 +818,7 @@ export function openDrill(st,start,preset,suggested=[],saved) {
     start({tense,irregular,ending,target,skills:cells.map(c=>c.id),title});
   }
   get('.composer .go').onclick=()=>launch(selection());
-  if (preset?.lesson && restored?.length)preparePlan(preset,wall);
+  if (preset?.lesson && restored?.length)preparePlan(preset,preset.fromMap ? null : wall);
   else if (preset?.placement) wall().editStart();
   else if (preset) compose();
   else wall();

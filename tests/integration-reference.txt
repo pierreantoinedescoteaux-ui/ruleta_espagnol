@@ -10,7 +10,7 @@
 - topic-art ← app, bilan, flow-controls, lexicon, map, path-ui, plan-calendar, search-index, topic-view, topics, word-home, word-start
 - topic-view ← free, topics, voyage
 - unit-path ← app, free, map, topic-view, word-home
-- Also inspect · choices, coach-ui, index.html, journey-ui, rules, search, welcome
+- Also inspect · choices, coach-ui, index.html, journey-ui, medallion, rules, search, welcome
 - Suggested checks · R161
 ## filters
 - filter-menu ← frequency, lookup, lookup-index, map, memory, topic-view, unit-path, verb-filters, word-home

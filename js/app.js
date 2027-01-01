@@ -354,10 +354,16 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   let mapReturn;
   const unitView={filter:'all',anchor:null};
   function launchStop(unit){
-      if(unit.kind==='grammar')return openRules(st,persist,unit.lesson);
-      if(unit.kind==='topic')return openTopicById(unit.id,st,persist,{linear:true});
-      const plan=unit.irregular?verbPlan(st,unit.inf,unit.tense):regularPlan(unit.tense,false,unit.ending);
-      openDrill(st, chosen=>startGame(false,null,null,{...chosen,fromMap:true}),{...plan,lesson:true});
+    // Every stop opens its own sheet. Resume only from the sheet's action.
+    if(unit.kind==='grammar')return openRules(st,persist,unit.lesson);
+    if(unit.kind==='topic')return openTopicById(unit.id,st,persist,{linear:true});
+    const plan=unit.irregular?verbPlan(st,unit.inf,unit.tense):regularPlan(unit.tense,false,unit.ending);
+    const goal=st.settings.lastGoal;
+    const saved=goal?.kind==='drill' && !goal.assessment && !goal.reviewAll &&
+      goal.skills?.length===1 && goal.skills[0]===unit.id && goal.tense===plan.tense &&
+      (!goal.focusInf || goal.focusInf===plan.focusInf) && readRound(st,goal);
+    openDrill(st,chosen=>startGame(false,null,null,chosen,null,saved && {...saved,drill:chosen}),
+      {...plan,lesson:true,fromMap:true},[],saved);
   }
   function showUnits(){
     renderUnitMap(st,launchStop,chooseTense,unitView);

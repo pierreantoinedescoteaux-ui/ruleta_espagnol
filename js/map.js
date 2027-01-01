@@ -50,7 +50,7 @@ function overview({current:step, scores}, labelsByCity=units) {
     </g>`;
   }).join('');
   const labels = cities.map(([name, , , x, y], i) => `
-    <button class="city-label" data-city="${i}"
+    <button class="city-label" data-city="${i}" data-number="${i+1}"
       aria-label="Étape ${i + 1} · ${name} · ${labelsByCity[i].title}" ${i === current ? 'aria-current="location"' : ''}
       style="left:${100 * x / 400}%;top:${100 * y / 426}%">${stamp(i, "city-stamp")}
       <span>${name}<small>${labelsByCity[i].title}</small></span></button>`).join('');
@@ -220,8 +220,10 @@ export function openGate(st, start, i, j) {
 import { unitPath, routeView, returnStop } from './unit-path.js';
 import { topicArt } from './topic-art.js';
 
+import { medallion, pendingMedal, notePromotion, revealMedal } from './medallion.js';
+
 const medals=['','Bronze','Argent','Or'];
-function unitButton(unit,next,grammarOnly){
+function unitButton(unit,next){
   const button=document.createElement('button');
   button.type='button';
   button.className='path-unit';
@@ -231,58 +233,78 @@ function unitButton(unit,next,grammarOnly){
   button.setAttribute('aria-haspopup','dialog');
   const grammar=unit.kind==='grammar';
   const art=grammar ? 'assets/topics/'+unit.art+'.webp' : unit.kind==='topic' && topicArt(unit.id);
-  button.innerHTML='<span class="path-token" aria-hidden="true"></span><span class="path-label"></span><span class="path-arrow" aria-hidden="true">›</span>';
-  const token=button.firstChild;
-  if(art){
-    const img=document.createElement('img');
-    img.alt='';
-    img.src=art;
-    token.append(img);
-  }else if(unit.kind==='skill'){
-    token.textContent=unit.irregular?unit.inf.slice(0,2).toUpperCase():'-'+unit.ending.toUpperCase();
-  }else token.innerHTML=icon('book');
-  const label=button.querySelector('.path-label');
+  const letters=unit.kind!=='skill'?'✦':unit.irregular?unit.inf.slice(0,2).toUpperCase():'-'+unit.ending.toUpperCase();
+  const p=unit.progress;
+  const ratio=p?.total ? (p.seen ?? p.done)/p.total : null;
+  const token=medallion(unit.medal,art,letters,ratio);
+  const label=document.createElement('span');
+  label.className='path-label';
   label.textContent=unit.title;
-  if(grammar && !grammarOnly){
-    const kind=document.createElement('small');
-    kind.className='path-kind';
-    kind.textContent='Grammaire';
-    label.prepend(kind);
-  }
-  if(unit.medal){
-    const badge=document.createElement('small');
-    badge.className='path-medal';
-    badge.textContent=['','I','II','III'][unit.medal];
-    badge.title=medals[unit.medal];
-    badge.setAttribute('aria-hidden','true');
-    token.append(badge);
-  }
+  button.append(token,label);
   let status=medals[unit.medal] || 'Sans médaille';
-  if(unit.progress?.exchange){
-    const note=document.createElement('small');
+  if(p){
+    const note=document.createElement('span');
     note.className='path-progress';
-    note.textContent='En situation · '+(unit.progress.weak?'à revoir':unit.progress.solo?'sans aide':'avec aide');
-    label.append(note);
+    if(p.exchange)note.textContent='En situation · '+(p.weak?'à revoir':p.solo?'sans aide':'avec aide');
+    else if(grammar)note.textContent=p.done+' / '+p.total+' sans aide'+(p.weak?' · '+p.weak+' à revoir':'');
+    else note.textContent='En cours · '+(p.level ? p.seen+' / '+p.total+' vus · '+medals[p.level] : p.done+' %');
     status+=' · '+note.textContent;
-  }else if(unit.progress){
-    const {done,seen,total,level}=unit.progress;
-    const part=grammar ? done+' / '+total+' sans aide' :
-      level ? seen+' / '+total+' vus · '+medals[level] : done+' %';
-    const note=document.createElement('small');
-    note.className='path-progress';
-    note.textContent=grammar?part:'En cours · '+part;
-    if(grammar && unit.progress.weak)note.textContent+=' · '+unit.progress.weak+'\u00a0à\u00a0revoir';
-    const meter=document.createElement('progress');
-    meter.max=total;meter.value=seen ?? done;
-    meter.setAttribute('aria-label',part);
-    note.append(meter);
-    label.append(note);
-    status+=' · '+note.textContent;
+    button.append(note);
   }
   button.setAttribute('aria-label',(grammar?'Grammaire · ':'')+unit.title+' · '+status);
   if(next===unit)button.setAttribute('aria-current','step');
   return button;
 }
+
+// Join the actual stops after every filter. The tangent is shared between
+// adjacent curves so a short city and a long list of verbs both flow.
+const bends=[45,74,55,26,42,73,67,34,27,58,74,45,26,32];
+// Keep the silhouette of each climate visible even between landmarks.
+const palm='<path d="M34 71Q49 45 34 22" fill="none" stroke="#9e593b" stroke-width="7"/><path d="M35 26Q9 26 6 47Q22 31 34 30Q17 46 27 56L38 32Q52 36 62 49Q62 30 41 26Q58 17 73 26Q63 6 40 22Q36 1 19 5L33 22Q10 7 2 28Q18 22 35 26" fill="#1e9665"/><path d="M4 26Q19 14 34 25Q22 24 4 26M42 24Q60 9 72 25Q56 18 42 24M35 24Q33 11 20 6L35 24M42 30Q57 30 61 46Z" fill="#92d953"/><circle cx="35" cy="29" r="4" fill="#ffd045"/>';
+const peaks='<path d="M2 63L26 21Q32 11 37 23L45 40L50 29Q54 20 60 32L77 63Z" fill="#539d91"/><path d="M2 63L26 21Q30 14 32 18L31 63M35 63L50 29Q54 22 55 27V63" fill="#92cb9b"/><path fill="#fffaed" d="M19 33L26 20Q31 11 37 23L42 34L31 29L26 34L25 29Z"/>';
+const souvenirs=[
+  ['mango','maracas'],['flowers','pitaya'],['coffee','flowers'],
+  ['guitar','drum'],['laguna','coffee'],['macaw','pitaya']
+];
+function cityTrail(units,city,add){
+  const road=document.createElement('div');
+  road.className='unit-road';
+  if(!units.length)return road;
+  const points=units.map((_,j)=>bends[(j+city*3)%bends.length]);
+  const slope=j=>((points[j+1]??points[j])-(points[j-1]??points[j]))/5;
+  let d='M'+points[0]+' 0 V40';
+  points.forEach((x,j)=>{
+    const y=j*100+40;
+    if(j)d+=' C'+(points[j-1]+slope(j-1))+' '+(y-59)+' '+(x-slope(j))+' '+(y-41)+' '+x+' '+y;
+  });
+  road.innerHTML=`<svg class="route-line" viewBox="0 0 100 ${units.length*100}" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${d}"/><path d="${d}"/><path d="${d}"/>
+  </svg>`;
+  units.forEach((unit,j)=>{
+    const x=points[j];
+    const stop=add(road,unit);
+    stop.style.setProperty('--x',x+'%');
+    if(j%3!==0){
+      const scenery=document.createElement('span');
+      scenery.className='route-island';
+      scenery.setAttribute('aria-hidden','true');
+      scenery.style.left=x>50?'15%':'85%';
+      scenery.style.top=((j+.31)*100/units.length)+'%';
+      if(j%3===1){
+        const img=document.createElement('img');
+        img.alt='';
+        img.loading='lazy';
+        img.src='assets/tour/'+souvenirs[city][Math.floor(j/3)%2]+'.webp';
+        scenery.append(img);
+      }else if(city===0 || city===4 || city===1 || city===3){
+        scenery.innerHTML='<svg viewBox="0 0 80 80"><ellipse cx="41" cy="66" rx="35" ry="8" fill="#2f1a3a33"/>'+(city===1 || city===4 ? peaks : palm)+'</svg>';
+      }else scenery.innerHTML='<i></i><i></i><i></i>';
+      road.append(scenery);
+    }
+  });
+  return road;
+}
+
 export function renderUnitMap(st,select,chooseTense,view){
   const map=document.getElementById('v-map');
   // Search moves between page headers. A filter or a closed lesson can
@@ -299,7 +321,7 @@ export function renderUnitMap(st,select,chooseTense,view){
     `<div class="map-head unit-head">
       <button id="map-top" aria-label="Revenir à la carte">↑ Carte</button>
       <select name="map-filter" aria-label="Filtrer les unités"><option value="">Toutes</option><option value="topic">Thèmes</option><option value="skill">Conjugaison</option><option value="grammar">Grammaire</option><option value="started">En cours</option><option value="new">Sans médaille</option><option value="unfinished">À finir</option><option value="gold">Or</option></select>
-      <button id="map-resume">Suite ↓</button>
+      <button id="map-resume">Ma suite</button>
     </div>
     <details class="map-key"><summary>Mes médailles · ${rows.filter(r=>r.medal).length} / ${rows.length}</summary>
       <p>Une unité reprend tes résultats. Tu peux ouvrir chaque étape dans l’ordre de ton choix.</p>
@@ -323,23 +345,42 @@ export function renderUnitMap(st,select,chooseTense,view){
   },document,{direct:true,tri:true,excluded:view.omit});
   function jump(el,block='center'){
     if(!el)return;
+    el.closest('.path-city')?.querySelector('.city-fold[aria-expanded=false]')?.click();
     if(el.closest('details'))el.closest('details').open=true;
     el.focus({preventScroll:true});
     el.scrollIntoView({block,behavior:'instant'});
   }
-  const grammarOnly=picker.values().length===1 && picker.matches('grammar');
+  view.collapsed ??= new Set();
+  view.awards?.disconnect();
+  view.awards=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.target.isConnected || entry.intersectionRatio<.6 || document.querySelector('dialog[open]'))continue;
+      view.awards.unobserve(entry.target);
+      revealMedal(entry.target);
+    }
+  },{threshold:.6,rootMargin:'-64px 0px -80px'});
+  // Verb and grammar practice also award medals, without a topic results sheet.
+  const previous=view.selected;
+  if(previous){
+    const changed=rows.find(row=>row.id===previous.id);
+    if(changed?.medal>previous.medal)notePromotion(changed.id,changed.medal);
+    view.selected=null;
+  }
   const targets=new Map();
   function add(parent,unit){
-    const button=unitButton(unit,next,grammarOnly);
+    const button=unitButton(unit,next);
     targets.set(unit.id,button);
     button.onclick=()=>{
       view.anchor=unit.id;
+      view.selected={id:unit.id,medal:unit.medal};
       select(unit);
     };
     parent.append(button);
+    if(pendingMedal(unit))view.awards.observe(button);
+    return button;
   }
   groups.forEach((group,i)=>{
-    const city=map.querySelector(`[data-city="${i}"]`);
+    const city=map.querySelector(`[data-city="${i}" data-number="${i+1}"]`);
     const pin=map.querySelector(`[data-pin="${i}"]`);
     city.disabled=!group.units.length;
     if(city.disabled){pin.style.pointerEvents='none';return}
@@ -348,21 +389,33 @@ export function renderUnitMap(st,select,chooseTense,view){
     section.dataset.unit=i;
     const earned=group.main.filter(r=>r.medal).length;
     const count=group.main.length ? earned+' / '+group.main.length+(group.main.length===1?' médaille':' médailles') : 'Autres verbes';
-    section.innerHTML=`<header tabindex="-1"><div><small>${i+1} / ${groups.length} · ${count}</small>
-        <h2 lang="es">${cities[i][0]}</h2><b>${group.title}</b></div>${stamp(i,'unit-stamp')}</header>
-        <div class="unit-road"></div>`;
-    const road=section.lastChild;
-    for(const unit of group.main)add(road,unit);
+    section.innerHTML=`<h2><button class="city-fold" type="button" aria-controls="stops-${i}">
+      <span><strong lang="es">${cities[i][0]}</strong><small>${count}</small></span>
+      ${stamp(i,'unit-stamp')}<i aria-hidden="true"></i></button></h2><div id="stops-${i}"></div>`;
+    const fold=section.querySelector('.city-fold');
+    const body=section.lastChild;
+    function expand(open){
+      if(open)view.collapsed.delete(i);
+      else view.collapsed.add(i);
+      fold.setAttribute('aria-expanded',String(open));
+      body.hidden=!open;
+    }
+    expand(!view.collapsed.has(i));
+    fold.onclick=()=>{
+      if(!body.hidden && body.contains(targets.get(view.anchor) || null))view.anchor=null;
+      expand(body.hidden);
+    };
+    body.append(cityTrail(group.main,i,add));
     if(group.extra.length){
       const more=document.createElement('details');
       more.className='path-extra';
       more.innerHTML=`<summary>Autres verbes · ${group.extra.filter(r=>r.medal).length} / ${group.extra.length}</summary>`;
-      for(const unit of group.extra)add(more,unit);
-      section.append(more);
+      more.append(cityTrail(group.extra,i,add));
+      body.append(more);
     }
     map.append(section);
     pin.onclick=()=>city.click();
-    city.onclick=()=>jump(section.firstChild,'start');
+    city.onclick=()=>{expand(true);jump(fold,'start')};
   });
   if(!shown.length){
     const empty=document.createElement('p');
@@ -380,7 +433,10 @@ export function renderUnitMap(st,select,chooseTense,view){
     map.scrollIntoView({block:'start'});
   };
   const resume=controls.querySelector('#map-resume');
-  if(next && next!==recommended)resume.textContent='Reprendre';
+  if(next){
+    resume.textContent=next.progress || next!==recommended ? 'Reprendre' : 'Ma suite';
+    resume.setAttribute('aria-label',resume.textContent+' · '+next.title);
+  }
   resume.disabled=!next;
   resume.onclick=()=>jump(targets.get(next.id));
   if(view.anchor){
