@@ -208,7 +208,10 @@ def practice(page, url):
     page.click('a[data-v=lexicon]')
     page.click('.lex-toggle')
     page.fill('#lex-query','tomar')
-    page.locator('.lex-results .verb-button[aria-label="Conjugaison de tomar"]').first.click()
+    group=page.locator('.lex-results details[data-lemma="tomar"]')
+    group.locator(':scope > summary').click()
+    group.locator('.verb-button[aria-label="Conjugaison de tomar"]').first.click()
+    assert page.inner_text('dialog.verb-sheet h2')=='tomar'
     page.click('.verb-close')
     page.click('a[data-v=map]')
     page.click('.route-swap[href="#rondes"]')
@@ -2031,6 +2034,10 @@ def shared_talk(page,url):
 
 
 def venue_forms(page,url):
+    # Keep feedback visible while comparing assisted and independent
+    # attempts. Automatic advancement is exercised in the timing flows.
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+        settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
     page.goto(url+'#situations/cafe')
     page.click('[data-mode=phrases]')
     def current():
@@ -2047,6 +2054,7 @@ def venue_forms(page,url):
     row=current()
     page.click('.verb-line .verb-button')
     page.click('.verb-close')
+    page.wait_for_selector('dialog.verb-sheet[open]',state='detached')
     submit(row['form'])
     assert state()['total']==0
     page.click('.context-result .ctx-go')
@@ -5098,8 +5106,9 @@ def shared_mastery(page,url):
     assert mark.get_attribute('data-level')=='none'
     page.fill('#lex-query','la entrada')
     page.click('.lex-results details[data-lemma="entrada"] > summary')
-    meanings=page.locator('.lex-results summary').filter(has=page.get_by_text('la entrada',exact=True)).locator('.place-word')
-    assert len(set(meanings.evaluate_all('els=>els.map(e=>e.dataset.knownKey)')))>=2
+    meanings=page.locator('.lex-results details[data-lemma="entrada"] > details > summary .place-word')
+    meanings.first.wait_for()
+    assert len(set(meanings.evaluate_all('els=>els.map(e=>e.dataset.knownKey)')))>=3
     meanings.first.click()
     assert meanings.first.get_attribute('data-level')=='known'
     assert meanings.last.get_attribute('data-level')=='none'
