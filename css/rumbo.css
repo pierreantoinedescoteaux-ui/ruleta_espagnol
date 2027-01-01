@@ -95,34 +95,42 @@
   #v-town .all-talk button,#speech-shelf .talk-links button{flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:3px;font-size:14px}
   #v-town .all-talk button img,#speech-shelf .talk-links button img{width:34px;height:32px}
 }
-#guided-routes{border-top:1px solid var(--line);margin-top:16px}
-#guided-routes>summary{color:var(--teal-ink);font-weight:900;cursor:pointer}
-#more-paths[open] #guided-routes:not([open])>summary:after{content:'＋'}
+/* Direct practice, then an optional games and route panel. */
+#guided-routes {margin:14px 0;display:grid;gap:12px}
+#v-home #guided-routes .boarding {margin:0}
 #more-paths .boarding> :is(#place-open,#route-open){min-height:48px}
-
-/* Home keeps one destination per row. The same stage list opens from the
-   matching unit, the vocabulary book, and the speaking shelf. */
-#v-home #more-paths #memory {margin:0;border-radius:18px 18px 0 0;background:var(--card);border:0;border-bottom:1px solid var(--line)}
-#more-paths .practice-list {background:var(--card);border-radius:0 0 18px 18px;overflow:hidden}
-#v-home #more-paths .practice-list>button,
-#v-home #more-paths .practice-games button,#speech-shelf #talk-sessions {
-  display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:8px 14px;min-height:53px;
-  background:var(--card);color:var(--ink);box-shadow:none;border:none;border-radius:0;
-  font:850 16px/1.25 Nunito,system-ui;text-align:left
+#v-home .practice-list,#more-paths .practice-games {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px
 }
-#v-home #more-paths .practice-list>button+button {border-top:1px solid var(--line)}
-.practice-list>button img {width:32px;height:32px;object-fit:contain}
-.practice-list>button i,#speech-shelf #talk-sessions span {font:800 21px Nunito,sans-serif;color:var(--teal-ink);margin-left:auto}
-#more-paths .practice-games {display:flex;gap:10px;margin-top:12px}
-#v-home #more-paths .practice-games button {border-radius:15px;min-height:46px;justify-content:center;text-align:center}
-#more-paths .session-hero {margin:0;padding:0 14px 12px;box-shadow:none;min-height:0;background:none}
-#more-paths #session-start {background:var(--bg);border-radius:12px;padding:7px 8px;min-height:50px;color:var(--ink)}
-#more-paths #session-start img {width:34px;height:34px}
-#more-paths #session-start b {font:800 16px/1.2 Nunito,sans-serif}
-#more-paths #session-start small,#v-home #more-paths .practice-list #session-review {color:var(--teal-ink);font-size:14px}
-#more-paths #session-start progress {accent-color:var(--teal-ink)}
-#more-paths #session-start i {border-left-color:var(--teal-ink)}
-#speech-shelf #talk-sessions {border-radius:14px;margin:10px 0}
+#v-home .practice-list>button,#v-home #more-paths .practice-games button,#speech-shelf #talk-sessions {
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;
+  padding:7px 5px;min-height:48px;height:auto;overflow-wrap:anywhere;
+  background:var(--card);color:var(--ink);box-shadow:none;border:1px solid var(--line);border-radius:15px;
+  font:850 16px/1.2 Nunito,system-ui;text-align:center
+}
+#v-home .practice-list>button img {width:30px;height:30px;object-fit:contain}
+#speech-shelf #talk-sessions span {font:800 21px Nunito,sans-serif;color:var(--teal-ink);margin-left:auto}
+#speech-shelf #talk-sessions {padding-inline:14px;margin:10px 0}
+#v-home .practice-list .session-hero,#v-home .practice-list #session-review {grid-column:1/-1}
+.practice-list .session-hero {margin:0;padding:0;box-shadow:none;min-height:0;background:none}
+.practice-list #session-start {background:var(--card);border-radius:14px;padding:7px 12px;min-height:50px;color:var(--ink)}
+.practice-list #session-start img {width:38px;height:38px}
+.practice-list #session-start b {font:800 16px/1.2 Nunito,sans-serif}
+.practice-list #session-start small,#v-home .practice-list #session-review {color:var(--teal-ink);font-size:14px}
+.practice-list #session-start progress {accent-color:var(--teal-ink)}
+.practice-list #session-start i {border-left-color:var(--teal-ink)}
+:is(#v-town .streets,#speech-shelf #talk-venues) {margin:12px 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;scroll-margin-top:58px}
+:is(#v-town .streets,#speech-shelf #talk-venues) a {display:grid;align-content:start;justify-items:center;padding:4px 2px 10px;min-height:48px;text-decoration:none;line-height:1.15}
+:is(#v-town .streets,#speech-shelf #talk-venues) a[hidden],:is(#v-town .streets,#speech-shelf #talk-venues)[hidden] {display:none}
+:is(#v-town .streets,#speech-shelf #talk-venues) img {width:44px;height:44px;object-fit:contain}
+:is(#v-town .streets,#speech-shelf #talk-venues) b {font:850 15px/1.15 Nunito,sans-serif;overflow-wrap:anywhere}
+@media(max-width:359px){
+  #v-home .practice-list>button {font-size:15px;gap:4px}
+  #v-home .practice-list>button img {width:23px;height:23px}
+  :is(#v-town .streets,#speech-shelf #talk-venues) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#v-town .streets,#speech-shelf #talk-venues) a {display:flex;align-items:center;justify-content:center;gap:5px}
+  :is(#v-town .streets,#speech-shelf #talk-venues) img {width:34px;height:34px}
+}
 #v-lexicon .lex-topic .topic-ring {width:44px}
 #v-lexicon .lex-topic .topic-ring img {width:76%;height:76%;object-fit:contain;margin:0}
 #v-lexicon .lex-topic .topic-ring svg {width:100%;height:100%}
@@ -144,3 +152,8 @@
 .session-scene span.done {min-height:26px;height:26px;width:26px;font-size:0;padding:0}
 .session-scene span.done::before {content:"";width:10px;height:6px;border-left:2px solid white;border-bottom:2px solid white;transform:translateY(-1px) rotate(-45deg)}
 .plan-earned {color:var(--teal-ink);font-weight:900}
+
+#speech-shelf #talk-venues a {border-radius:14px;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+#v-home #next-step b {text-wrap:balance}
+#v-home #next-step b .suffix {display:inline;white-space:nowrap}
+#v-home .practice-list #session-pick {width:100%;height:auto}

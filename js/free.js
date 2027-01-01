@@ -59,7 +59,7 @@ import { resolveVerb } from './verb-roster.js';
 import { TENSES, SUBJECTS } from './verbs.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
-import { pauseVoice, choiceIndex, voiceInput, voiceChoices, quickWord } from './voice-input.js';
+import { pauseVoice, choiceIndex, answerControls, voiceInput, voiceChoices, quickWord } from './voice-input.js';
 import { knownCombination } from './measures.js';
 import { retired, evidenceFor, resting, needsMeaning, needsArticle, recordWord, sprintReady, observe } from './review.js';
 import { afterIntro, introduce } from './introduce.js';
@@ -1514,6 +1514,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const hint=add(form,'div','','recall-hint');
         hint.setAttribute('role','status');
         field.before(hint);
+        answerControls(field,submit,actions);
         const more=button(actions,'Indice',null,'quiz-back');
         progressiveHint(more,hint,row?.es || card.es,()=>{assisted=true;journey?.markHelp()});
         button(actions,'Je ne sais pas',()=>finish(assessTurn(task,'')),'quiz-back');

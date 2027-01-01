@@ -12,7 +12,7 @@ import { afterIntro, introduce } from './introduce.js';
 import { activities } from './catalog.js';
 import { libraryItems } from './library.js';
 import { goals, nextGoal } from './route-plan.js';
-import { voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
+import { answerControls, voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
 import { applyTurn } from './flow-feedback.js';
 import { shuffle } from './flow.js';
 import { multiSelect } from './verb-filters.js';
@@ -147,9 +147,10 @@ export function renderContexts(root, requested, st, persist) {
   </div>`;
   const get=q=>root.querySelector(q);
   const work=get('.work');
-  if(history.state?.fromSearch) {
+  if(history.state?.fromSearch || history.state?.fromTown || history.state?.fromSpeech) {
     const back=get('header a');
-    back.setAttribute('aria-label','Retour aux résultats');
+    if(history.state.fromSpeech)back.setAttribute('aria-label','Retour à Parler');
+    if(history.state.fromSearch)back.setAttribute('aria-label','Retour aux résultats');
     back.onclick=e=>{e.preventDefault();history.back()};
   }
   function attempted(){
@@ -377,13 +378,14 @@ export function renderContexts(root, requested, st, persist) {
         <input aria-label="Réponse en espagnol" id="variant" lang="es" autocomplete="off" autocorrect="off" autocapitalize="none" required spellcheck="false">
         <button type="submit" class="ctx-go">Vérifier</button>
         <div class="context-voice"></div>
-        <button type="button" class="ctx-link context-skip">Réponse</button>
+        <button type="button" class="ctx-link context-skip">Voir la réponse</button>
       </form><div class="context-result" role="status"></div>`;
     get('.context-fr').textContent=row.fr;
     get('.ctx-cue').textContent=row.cue;
     const field=get('#variant');
     field.placeholder=full?'Ta phrase en espagnol':'Le verbe conjugué';
     const form=get('.context-form');
+    answerControls(field,get('.context-form .ctx-go'));
     const result=get('.context-result');
     let assisted=false;
     line.append(verbButton(row.inf,{tense:time,person:row.person,onOpen:()=>{assisted=true}}));

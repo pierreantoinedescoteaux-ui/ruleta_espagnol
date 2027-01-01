@@ -20,7 +20,7 @@ import { grammarPath, ruleMatches } from './grammar-order.js';
 import { bookmark, pendingRules } from './rule-session.js';
 import { otherReading } from './grammar-use.js';
 import { conversationTask, adaptiveRule, finalExchange, grammarTurn, nextRule, ruleGroups, groupRound, otherBase, assessRule, mixedRound, registerRule, ruleRound, ruleStats, ruleExercise, ruleVocabulary, shuffled } from './rule-engine.js';
-import { voiceInput, pauseVoice } from './voice-input.js';
+import { answerControls, voiceInput, pauseVoice } from './voice-input.js';
 import { playAnswer } from './playback.js';
 import { sfx, speak } from './audio.js';
 import { countPractice, today } from './store.js';
@@ -590,7 +590,7 @@ export function openRules(st,save,id,resume,requested,embedded){
     input.spellcheck=false;
     input.placeholder=exchange || sentence?'Ta réponse en espagnol':'Mot ou phrase';
     input.setAttribute('aria-label',exchange || sentence?input.placeholder:'Complète en espagnol avec le mot ou la phrase');
-    const submit=button(form,'→','rule-check',null);
+    const submit=button(form,'Vérifier','rule-check',null);
     submit.type='submit';
     submit.setAttribute('aria-label','Vérifier');
     form.onsubmit=e=>{e.preventDefault();if(input.value.trim())reveal(input.value.trim())};
@@ -604,6 +604,7 @@ export function openRules(st,save,id,resume,requested,embedded){
       return true;
     },'es',true,{targets:[item.answer,...(item.accept||[]),item.es]});
     const tools=add(work,'div','','rule-tools');
+    answerControls(input,submit,tools);
     const assist=button(tools,pattern?'Indice':'Voir les choix','quiz-back');
     function offerChoices(){
       aided=true;

@@ -12,3 +12,23 @@
 }
 .voice-input [role=status]:empty {display:none}
 .voice-input small,.voice-input.unavailable {font-size:13px;font-weight:600}
+
+/* Same focus, hit area and help hierarchy across production exercises. */
+body .answer-form input[lang=es] {
+  width:100%;min-width:0;min-height:48px;padding:10px 12px;font:700 17px/1.25 Nunito,system-ui;
+  color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px
+}
+body .answer-form input[lang=es]:focus {border-color:var(--teal-ink);outline-offset:2px}
+body .lex-quiz form.answer-form:not(.exchange-form) {display:block}
+body :is(.lex-quiz,.contexts) form.answer-form button.answer-check {
+  width:100%;min-height:46px;margin:9px 0 0;padding:9px 10px;border-radius:14px;border:none;
+  color:var(--plum);background:var(--sun);font:900 17px/1.25 Nunito,system-ui;box-shadow:0 3px #c9891d
+}
+body .lex-quiz .answer-help:not(.exchange-tools) {display:flex;gap:8px;margin:12px 0 0}
+body .lex-quiz .answer-help:not(.exchange-tools)>button {
+  flex:1;min-width:0;min-height:44px;padding:7px 4px;margin:0;box-shadow:none;
+  border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font:850 15px/1.2 Nunito,system-ui;overflow-wrap:anywhere
+}
+body .lex-quiz .answer-help>button:disabled {opacity:.65}
+body .lex-quiz.keyboard-open form.answer-form button.answer-check {margin-top:6px;min-height:44px}

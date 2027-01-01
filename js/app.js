@@ -162,6 +162,18 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
           b.hidden=!parts.every(t=>fold(b.dataset.terms).includes(t));
           if(!b.hidden)found++;
         }
+        const venues=document.querySelector('#v-town .streets');
+        // The illustrated plaza already marks the four locations. Only
+        // move their list above the results for an active search.
+        const before=parts[0]?$('talk-matches'):$('btn-cafe');
+        if(venues.nextElementSibling!==before)before.before(venues);
+        let matches=0;
+        for(const link of venues.children){
+          link.hidden=!parts.every(t=>fold(link.dataset.terms).includes(t));
+          if(!link.hidden)matches++;
+        }
+        venues.hidden=!matches;
+        count+=matches;
         path.hidden=!found;
         path.querySelector('.cali-start').hidden=!!parts[0];
         return count+found;
@@ -185,15 +197,25 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       host.previousElementSibling.before(button);
     }
   }
-  shelf.querySelector('a[href="#plaza"]').addEventListener('click',()=>{
-    window.addEventListener('hashchange',()=>{
-      if(location.hash==='#plaza'){
-        const input=$('talk-search');
-        input.scrollIntoView({block:'center'});
-        input.focus({preventScroll:true});
-      }
-    },{once:true});
-  });
+  // Keep the initiating shelf and search on the browser's own history stack.
+  // The back arrow and phone Back should both unwind one step.
+  const townLink=shelf.querySelector('a[href="#plaza"]');
+  const plainTap=e=>!e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+  function leaveSpeech(link){
+    history.replaceState({...history.state,speechScroll:shelf.querySelector('.quiz-body').scrollTop,
+      speechLink:link.hash},'');
+    history.pushState({fromSpeech:true},'',link.href);
+    route();
+  }
+  townLink.onclick=e=>{
+    if(!plainTap(e))return;
+    e.preventDefault();
+    $('talk-search').value='';
+    leaveSpeech(townLink);
+    const input=$('talk-search');
+    input.scrollIntoView({block:'center'});
+    input.focus({preventScroll:true});
+  };
   // Reuse the same eligible scenes, paused turn and recommendation as Parler.
   // Do not turn an exhausted conversation into a new rules round.
   function continueDialogue(){
@@ -475,6 +497,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     updateSearch(v);
   }
   function route() {
+    const prior=sceneView;
     stopVoice();
     document.querySelectorAll('dialog[open]').forEach(d=>d.close());
     window.speechSynthesis?.cancel();
@@ -509,6 +532,24 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const v = VIEWS[location.hash.slice(1)] || 'home';
     if ((v === 'play' && !game) || (v === 'done' && !finished)) { location.replace('#accueil'); return show('home'); }
     show(v);
+    if(v==='town'){
+      const back=document.querySelector('#v-town .home-link');
+      const fromShelf=history.state?.fromSpeech;
+      back.textContent=fromShelf?'‹ Parler':'‹ Accueil';
+      back.onclick=fromShelf?e=>{e.preventDefault();history.back()}:null;
+      const slug=history.state?.returnVenue;
+      if(prior==='contexts' && slug){
+        const origin=[...document.querySelectorAll(history.state.viaMap?'#places a':'.streets a')].find(a=>a.hash==='#situations/'+slug);
+        origin?.focus({preventScroll:true});
+        origin?.scrollIntoView({block:'center'});
+      }
+    }
+    if(v==='home' && ['town','contexts'].includes(prior) && history.state?.speechScroll!=null){
+      $('speaking').click();
+      shelf.querySelector('.quiz-body').scrollTop=history.state.speechScroll;
+      const source=[...shelf.querySelectorAll('a')].find(a=>a.hash===history.state.speechLink);
+      (source || townLink).focus({preventScroll:true});
+    }
     if(returnToVerbs && location.hash!=='#rondes' && v!=='play' && v!=='done'){
       const restore=returnToVerbs===location.href;
       returnToVerbs=null;
@@ -537,8 +578,25 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     image.src = venueArt(slug);
     image.alt = '';
     const label = document.createElement('b');
-    label.textContent = place.label;
+    label.textContent = slug==='bus'?'Bus':place.label;
+    link.dataset.terms=['Lieux de Cali',place.label,slug,...place.rounds.map(r=>r.title)].join(' ');
     link.append(image, label);
+    const spoken=link.cloneNode(true);
+    spoken.onclick=e=>{
+      if(!plainTap(e))return;
+      e.preventDefault();
+      leaveSpeech(spoken);
+    };
+    $('talk-venues').append(spoken);
+    const enterVenue=e=>{
+      if(!plainTap(e) || sceneView!=='town')return;
+      e.preventDefault();
+      history.replaceState({...history.state,returnVenue:slug,viaMap:e.currentTarget!==link},'');
+      history.pushState({fromTown:true},'',link.href);
+      route();
+    };
+    link.onclick=enterVenue;
+    document.querySelector('#places a[href="'+link.hash+'"]').onclick=enterVenue;
     document.querySelector('.streets').append(link);
   }
   function renderJourney() {
@@ -623,7 +681,16 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if(contextFirst)return secondary(verb+' · '+title,launch);
       action.toggleAttribute('data-optional',optional);
       action.querySelector('small').textContent=optional?'En bonus':verb;
-      action.querySelector('b').textContent=title;
+      const heading=action.querySelector('b');
+      heading.textContent=title;
+      const ending=title.match(/ -[a-záéíóúñ]+$/i);
+      if(ending){
+        heading.textContent=title.slice(0,ending.index+1);
+        const suffix=document.createElement('span');
+        suffix.className='suffix';
+        suffix.textContent=ending[0].slice(1);
+        heading.append(suffix);
+      }
       action.querySelector('img').src=image || 'assets/topics/bridge.webp';
       action.onclick=launch;
     }

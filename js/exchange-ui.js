@@ -12,7 +12,7 @@ import { acceptedAccent, compareAnswer, renderCorrection, sentenceVariant } from
 import { hasVoice, speak, sfx } from './audio.js';
 import { playAnswer } from './playback.js';
 import { replyForms } from './phrase-variants.js';
-import { choiceIndex, pauseVoice, voiceInput } from './voice-input.js';
+import { choiceIndex, pauseVoice, answerControls, voiceInput } from './voice-input.js';
 import { verbButton } from './verb-sheet.js';
 import { TENSES, SUBJECTS } from './verbs.js';
 import { observe as observeWord, resting } from './review.js';
@@ -481,6 +481,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     notice.setAttribute('role','status');
     const mic=add(form,'div','exchange-mic');
     const tools=add(form,'div','exchange-tools');
+    answerControls(field,send,tools,{dialogue:true});
     const toggle=button(tools,'exchange-choices-toggle','Choix',()=>{
       pauseVoice();
       openChoices(list.hidden);

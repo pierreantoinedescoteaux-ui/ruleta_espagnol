@@ -29,7 +29,7 @@
 ## corrections
 - accepted-answers ← correction, flow-feedback, phrase-variants, verb-attribution, word-links
 - answer-parts ← exchange-ui, flow-feedback, free, recall
-- correction ← answer-parts, app, coach, coach-ui, contexts, exchange-ui, flow-feedback, free, independent, path-ui, placement, placement-plan, recall, rules, spoken
+- correction ← answer-parts, app, coach, coach-ui, contexts, exchange-ui, flow-feedback, free, independent, path-ui, placement, placement-plan, recall, rules, spoken, transfer-ui
 - Also inspect · choices, dictionary, feedback, filter-menu, free-engine, goal-ui, grammar-memory, grammar-menu, grammar-order, grammar-use, lexicon, library, lookup-index, memory, notebook, notebook-ui, part-practice, path, review, rule-engine, search-index, similar, taxonomy, transfer-path, verb-round, verb-start, word-start-ui
 - Suggested checks · R244 R245 R249
 ## preferences

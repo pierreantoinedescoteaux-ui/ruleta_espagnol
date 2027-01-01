@@ -1,5 +1,6 @@
+import {showReplacement} from './correction.js';
 import {shuffled} from './rule-engine.js';
-import {voiceInput,pauseVoice} from './voice-input.js';
+import {answerControls, voiceInput,pauseVoice} from './voice-input.js';
 import {transferPath} from './transfer-path.js';
 
 // This is the single entry point for the reviewed offline bundle.
@@ -129,10 +130,11 @@ export function practiceTurn(st,save,{clear,body,add,button,listen,help,hub},pat
   input.setAttribute('aria-label',input.placeholder);
   input.autocomplete='off';
   input.spellcheck=false;
-  const send=button(form,'→','rule-check',null);
+  const send=button(form,'Vérifier','rule-check',null);
   send.type='submit';
   send.setAttribute('aria-label','Vérifier');
   const tools=add(work,'div','','rule-tools');
+  answerControls(input,send,tools);
   const showHelp=()=>tests.forEach(k=>aided.add(k));
   help(()=>{explicitHelp=true;showHelp()});
   let explicitHelp=false;
@@ -243,7 +245,8 @@ export function practiceTurn(st,save,{clear,body,add,button,listen,help,hub},pat
     }else if(!reveal && !r.errors.some(e=>e.said===text))add(summary,'span',text).lang=lang;
     if(understand)add(summary,'span',turn.askFr);
     for(const fact of [...(r.message==='unknown'?[]:r.facts),...r.errors,...r.notes.filter(x=>x && typeof x==='object')]){
-      if(fact.right)add(summary,'b',(fact.said?fact.said+' → ':'')+fact.right).lang=lang;
+      if(fact.right && fact.said && fact.right!==fact.said && r.errors.includes(fact))showReplacement(summary,fact.said,fact.right);
+      else if(fact.right)add(summary,'b',(fact.said?fact.said+' → ':'')+fact.right).lang=lang;
       else if(fact.said && r.facts.includes(fact))add(summary,'b','Sens à vérifier · '+fact.said);
       if(fact.why)add(summary,'span',fact.why);
     }

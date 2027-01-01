@@ -40,3 +40,6 @@
 .answer-parts [data-review="error"] span {background:light-dark(#ffc4cf,var(--night-rose));color:light-dark(#7c1233,#ffafc1)}
 .answer-parts [data-review="slip"] span {background:#ffd367;color:light-dark(#512b00,#ffdc88)}
 .answer-parts select {min-height:44px;flex:1 0 8.8em;max-width:100%;border-radius:10px;padding:4px;color:var(--ink);font:inherit;background:var(--card)}
+
+.correction.replacement {display:block;font-weight:800;line-height:1.5}
+.correction.replacement .target {display:inline;font:inherit}

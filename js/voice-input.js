@@ -13,6 +13,26 @@ let pauseCurrent = noop;
 let denied = false, noticeId = 0;
 if (typeof window !== 'undefined') window.addEventListener('mic-denied', () => { denied = true; });
 
+// Keep one order for typed practice: answer, check, optional microphone,
+// then task-specific help. Dialogue sends a reply and keeps its own verbs.
+export function answerControls(field,submit,help,{dialogue=false}={}){
+  field.enterKeyHint=dialogue?'send':'done';
+  field.autocapitalize='off';
+  field.setAttribute('autocorrect','off');
+  field.form.classList.add('answer-form');
+  if(!dialogue){
+    submit.type='submit';
+    submit.textContent='Vérifier';
+    submit.classList.add('answer-check');
+    field.after(submit);
+  }
+  if(help){
+    help.classList.add('answer-help');
+    help.setAttribute('role','group');
+    help.setAttribute('aria-label','Aide pour cette réponse');
+  }
+}
+
 // On Android the keyboard can cover a fixed dialog without changing dvh.
 // Fit only an active answer sheet, leaving zoom and manual scroll alone.
 export function fitAnswerSheets(){

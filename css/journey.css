@@ -115,7 +115,7 @@ button.study-ready{background:#ffcc48;color:#301c32;border:0;border-radius:16px;
 #topic-link img {width:clamp(38px,11vw,56px); aspect-ratio:1; object-fit:contain}
 #topic-link i {font:800 22px Nunito,sans-serif; color:light-dark(#00685f,#80ead5)}
 .resume-card #next-step {width:auto; margin:0; border:0; background:var(--sun); min-height:55px; padding:9px 12px; flex:1; box-shadow:none; border-radius:16px;color:var(--plum)}
-.resume-card #next-step i {width:0;height:0;font-size:0;border:7px solid transparent;border-left:10px solid currentColor;border-right:0}
+.resume-card #next-step i {display:flex;flex:none;align-items:center;font-size:0}
 #topic-link:not([hidden])+#next-step {flex:none; align-self:center; gap:7px}
 #topic-link:not([hidden])+#next-step b,#topic-link:not([hidden])+#next-step img {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #topic-link:not([hidden])+#next-step small {font:900 16px/1.2 Nunito,sans-serif;letter-spacing:0;text-transform:none}

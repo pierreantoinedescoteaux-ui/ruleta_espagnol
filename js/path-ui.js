@@ -7,7 +7,7 @@ import { sentenceIssue, retryGap } from './coach.js';
 import { showIssue } from './coach-ui.js';
 import { topicArt } from './topic-art.js';
 import { renderCorrection } from './correction.js';
-import { voiceInput, pauseVoice } from './voice-input.js';
+import { answerControls, voiceInput, pauseVoice } from './voice-input.js';
 import { observeSentence } from './sentence-memory.js';
 import { playAnswer } from './playback.js';
 import { speak, sfx } from './audio.js';
@@ -212,8 +212,8 @@ export function openPath(st,save,index,{guided=false}={}){
       input.spellcheck=false;
       if(!gap)input.value=draft;
       input.addEventListener('input',()=>remember(),{once:true});
-      const check=add(form,'button','→');
-      check.ariaLabel='Vérifier';
+      const check=add(form,'button','Vérifier');
+      answerControls(input,check);
       form.onsubmit=e=>{
         e.preventDefault();
         const text=input.value.trim();

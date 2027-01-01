@@ -19,7 +19,7 @@ import { creditVariant, acceptedAccent, contextNotice, renderCorrection } from '
 import { playAnswer } from './playback.js';
 import { checkWord, needsArticle, reviewDate, recordWord } from './review.js';
 import { keyFor, starButton } from './stars.js';
-import { voiceInput, quickWord } from './voice-input.js';
+import { answerControls, voiceInput, quickWord } from './voice-input.js';
 import { hasVoice, speak, sfx } from './audio.js';
 
 // A completed model is exposure, not proof that the learner produced
@@ -315,7 +315,8 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       return true;
     },'es',true,{quick:repair || cue.gap ? undefined : quickWord(card.es),targets:repair?[card.es,card.example]:cue.targets});
     const actions = add(form,'div','','recall-actions');
-    const hint = add(actions,'button','Un indice');
+    answerControls(field,submit,actions);
+    const hint = add(actions,'button','Indice');
     progressiveHint(hint,clue,card.es,()=>{helped=true});
     add(actions,'button','Voir la réponse').onclick = () => reveal('',{right:false});
   }

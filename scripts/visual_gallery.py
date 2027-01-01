@@ -227,7 +227,7 @@ class Tour:
             shot('conversation','.cali')
             self.start()
             tap('#more-paths > summary')
-            p.locator('#more-paths > summary').evaluate('el=>el.scrollIntoView()')
+            p.locator('.practice-list').evaluate('el=>el.scrollIntoView()')
             shot('activities','#rules-open')
             tap('#rules-open')
             shot('rules','.rule-room')

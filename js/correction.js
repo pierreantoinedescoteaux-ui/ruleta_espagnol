@@ -279,6 +279,24 @@ export function correctionRanges(input,expected,plan,comparison=compareAnswer(in
   return {inputRange:[a[i].start,a[end-1].end],expectedRange:[b[i].start,b[end-1].end]};
 }
 
+// A checker can supply an exact replacement without scoring the whole reply.
+// Use identical visual cues, and keep the original decision and explanation.
+export function showReplacement(parent,said,right){
+  const line=document.createElement('span');
+  line.lang='es';
+  line.className='correction replacement';
+  line.dataset.status='wrong';
+  const before=document.createElement('span');
+  before.className='correction-attempt';
+  const after=document.createElement('span');
+  after.className='target';
+  const diff=compareAnswer(said,right);
+  highlight(before,said,diff.inputRange);
+  highlight(after,right,diff.expectedRange);
+  line.append(before,' → ',after);
+  parent.append(line);
+}
+
 export function renderCorrection(parent,input,expected,accepted=false,plan,context=expected) {
   const result=compareAnswer(input,expected);
   const ranges=correctionRanges(input,expected,plan,result);

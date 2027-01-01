@@ -184,29 +184,19 @@
       <button id="choose" aria-haspopup="dialog"><img alt="" src="assets/topics/verbs.webp"><b>Verbes</b></button>
       <button id="speaking" aria-haspopup="dialog"><img alt="" src="assets/topics/meet.webp"><b>Parler</b></button>
     </nav>
-    <details id="more-paths" class="pick-tools">
-      <summary>Autres entraînements</summary>
-    <div id="memory" role="group" aria-label="Mémoire">
-      <button id="my-words" aria-haspopup="dialog">
-        <svg aria-hidden="true" width="22" height="22"><use href="assets/symbols.svg#book-open"/></svg>Mes mots
-      </button>
-      <button id="memory-open" aria-label="Bilan et modes de mémoire" aria-haspopup="dialog">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 19v-5m7 5V5m7 14V9"/></svg>
-      </button>
-      <span class="memory-copy"><small id="memory-size"></small><span id="memory-bar"></span></span>
-    </div>
     <div class="practice-list">
-      <button id="rules-open" aria-haspopup="dialog"><img alt="" src="assets/topics/bridge.webp">Règles et grammaire <i>›</i></button>
-      <button id="session-pick" aria-haspopup="dialog"><img alt="" src="assets/topics/run.webp">Séances guidées <i>›</i></button>
+      <button id="rules-open" aria-label="Grammaire et règles" aria-haspopup="dialog"><img alt="" src="assets/topics/bridge.webp">Grammaire</button>
+      <button id="session-pick" aria-label="Séances guidées" aria-haspopup="dialog"><img alt="" src="assets/topics/run.webp">Séances</button>
       <div class="session-hero"><button id="session-start" aria-haspopup="dialog"></button></div>
       <button id="session-review" aria-haspopup="dialog" hidden></button>
     </div>
+    <details id="more-paths" class="pick-tools">
+      <summary>Jeux et parcours</summary>
     <div class="practice-games">
       <button id="btn-play">Roulette</button>
       <button id="music-sprint" aria-haspopup="dialog">Sprint</button>
     </div>
-    <details id="guided-routes">
-    <summary>Rondes et scènes guidées</summary>
+    <div id="guided-routes">
     <div class="boarding">
       <button id="route-open">
         <img alt="" src="assets/cities/cartagena.webp">
@@ -222,13 +212,22 @@
     </div>
     <div class="boarding situations">
       <a href="#plaza" id="place-open"><img alt="" src="assets/cities/cafe.webp">
-        <span><small>Scènes guidées</small><strong id="place-title"></strong></span><span>Situations ›</span>
+        <span><small>Lieux de Cali</small><strong id="place-title"></strong></span><span>Situations ›</span>
       </a>
       <div class="track" id="place-track" aria-hidden="true"></div>
       <div id="place-distance"></div>
       <a id="quick-place" href="#situations/cafe"></a>
     </div>
-    </details>
+    </div>
+    <div id="memory" role="group" aria-label="Mémoire">
+      <button id="my-words" aria-haspopup="dialog">
+        <svg aria-hidden="true" width="22" height="22"><use href="assets/symbols.svg#book-open"/></svg>Mes mots
+      </button>
+      <button id="memory-open" aria-label="Bilan et modes de mémoire" aria-haspopup="dialog">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 19v-5m7 5V5m7 14V9"/></svg>
+      </button>
+      <span class="memory-copy"><small id="memory-size"></small><span id="memory-bar"></span></span>
+    </div>
     <div class="today"><span id="score"><i>★</i> <b id="st-xp"></b> XP</span><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
       <p class="due" id="due-line"></p>
     </details>
@@ -240,8 +239,9 @@
   <div class="quiz-body">
     <h3>Dialogues par thème</h3>
     <div class="talk-links"></div>
-    <a href="#plaza" class="quiz-back"><svg aria-hidden="true" width="21" height="21"><use href="assets/symbols.svg#magnifying-glass"/></svg>Chercher un dialogue <span aria-hidden="true">›</span></a>
+    <a href="#plaza" class="quiz-back"><svg aria-hidden="true" width="21" height="21"><use href="assets/symbols.svg#magnifying-glass"/></svg>Dialogues et lieux <span aria-hidden="true">›</span></a>
     <button id="talk-sessions" class="quiz-back" aria-haspopup="dialog">Séances guidées <span>›</span></button>
+    <nav id="talk-venues" aria-label="Lieux de Cali"></nav>
     <h3 id="cali-heading">Parcours en phrases</h3>
     <div id="cali-route" role="group" aria-label="Parcours en phrases"></div>
     <button id="meeting-start"><img alt="" src="assets/topics/meet.webp"><span>Se revoir</span><i aria-hidden="true">›</i></button>
@@ -254,12 +254,11 @@
     <a class="home-link" href="#accueil">‹ Accueil</a>
     <h2>Situations</h2>
     <input id="talk-search" class="tile-search" type="search" autocomplete="off" placeholder="Thème, situation, mot…" aria-label="Chercher un thème, une situation ou un mot en français ou espagnol">
+    <nav class="streets" aria-label="Lieux de Cali"></nav>
     <div id="talk-matches"></div>
     <section id="town-path" aria-label="Parcours en phrases"></section>
     <div class="all-talk"></div>
     <p id="talk-empty" hidden role="status">Aucun dialogue trouvé.</p>
-    <h3>Scènes guidées</h3>
-    <div class="streets"></div>
     <button id="btn-cafe" aria-haspopup="dialog"><span><small>CARTAGENA · 5 PHRASES</small><strong>Commande guidée</strong></span><span id="cafe-status"></span></button>
     <button id="stories" class="big alt" aria-haspopup="dialog">Histoires</button>
   </div>

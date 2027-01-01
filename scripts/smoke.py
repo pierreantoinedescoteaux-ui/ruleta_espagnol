@@ -25,8 +25,8 @@ def more_activities(page):
 
 def guided_routes(page):
     more_activities(page)
-    if not page.locator('#guided-routes').evaluate('el=>el.open'):
-        page.click('#guided-routes > summary')
+    assert page.is_visible('#guided-routes #route-open')
+    assert page.is_visible('#guided-routes #place-open')
 
 def practice_filter(page,key,*values,root=''):
     if key in ('words-kind','words-band','words-scope','words-mark','words-gender','words-family') and page.is_visible('.more-filters:not([open])'):
@@ -535,6 +535,30 @@ def minimal_settings(page, url):
 
 
 def compact_navigation(page, url):
+    page.goto(url)
+    page.click('#speaking')
+    page.click('#talk-venues a[href="#situations/cafe"] img')
+    page.wait_for_selector('[data-place="cafe"] .ctx-prompt')
+    page.click('.contexts header [aria-label="Retour à Parler"]')
+    page.wait_for_selector('#speech-shelf[open]')
+    assert page.evaluate("document.activeElement.hash")== '#situations/cafe'
+    page.click('#speech-shelf a[href="#plaza"]')
+    page.fill('#talk-search','gym')
+    assert page.locator('.streets a:visible').count()==1
+    page.click('.streets a[href="#situations/gym"] img')
+    page.wait_for_selector('[data-place="gym"] .ctx-prompt')
+    page.click('.contexts header a')
+    page.wait_for_selector('#talk-search')
+    assert page.input_value('#talk-search')=='gym'
+    assert page.locator('#v-town .home-link').inner_text()=='‹ Parler'
+    page.go_back()
+    page.wait_for_selector('#speech-shelf[open]')
+    assert not page.is_visible('#v-contexts')
+    page.click('#speech-shelf a[href="#plaza"]')
+    assert page.locator('.streets a:visible').count()==4
+    page.click('#v-town .home-link')
+    page.wait_for_selector('#speech-shelf[open]')
+    page.keyboard.press('Escape')
     page.set_viewport_size({'width':320, 'height':640})
     page.goto(url)
     page.wait_for_selector('#next-step')
@@ -5380,7 +5404,8 @@ def simple_routes(page,url):
     page.goto(url)
     page.wait_for_selector('#next-step')
     assert page.locator('#doors button:visible').all_text_contents()==['Mots','Verbes','Parler']
-    assert not page.is_visible('#rules-open')
+    assert page.is_visible('#rules-open') and page.is_visible('#session-pick')
+    assert not page.is_visible('#music-sprint')
     more_activities(page)
     assert all(page.is_visible('#'+x) for x in ('rules-open','my-words','memory-open','music-sprint','btn-play'))
     page.click('#more-paths>summary')
