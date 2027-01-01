@@ -1,10 +1,10 @@
 # Resume Ruleta
 
-**2027-01-01 · Local UX24–25 follow-up.** First verify the daily credit threshold with the learner before any release. Open Mon programme, finish a series in the named unit and return to the calendar. Replaying a completed stage in Course à pied should leave unfinished work intact. Check the same route through Lexique and Parler. Keep 1.95.0 live until authorized. [Local verification](UI-BOARD.md#local-ux-pass--1951).
+**1.95.1 · UI and practice** · [App](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) · [Full parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53110855409) · [Audit reconciliation](UI-BOARD.md) · [Test record](TEST-STATUS.md)
 
-**2027-01-01 · Local, unshipped non-Home follow-up.** Start with the [ten audit proposals](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01) and [targeted checks](TESTING.md). The local branch joins the practice, recovery and navigation paths. No release authorization for this iteration. A full release run and actual phone review are still required. Keep 1.95.0 as the live reference.
+The ten audit proposals now share practice and recovery routes. Finish a series or a guided stage in a scheduled unit for attendance. This default keeps mastery and independent assessments separate. Replaying a completed stage must preserve another unfinished stage. Verify actual phone appearance, keyboard and dictation, account sign-in, overnight credit and learner preference before closing device reviews.
 
-**Local only · 1.95.1 · ui/integrated-practice-1951** · [First visit, resuming and shared controls](UI-BOARD.md#local-ux-pass--1951). Based on 1.95.0. Keep separate from Claude’s learning work. The local follow-up records attended units in the existing practiceDays log. No change to mastery or the sync protocol. Check [the QA record](TEST-STATUS.md) and outstanding phone observations before release.
+Rollback reference **ruleta-v1.95.0-pre-ux** (63f8a7c). Restore the tagged app tree as a new commit, preserving newer work. Keep profile data and the same Pages origin. Never uninstall or clear storage as an update step. The previous release does not display the new attendance rule. Check the synthetic update, rollback and sync evidence on the board. No cloud migration or research branch changes.
 
 **[1.95.0 · R203 and R204](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Stage 1A](STAGE-1A.md#release-checks-and-recovery) · [311 automated checks](test-runs/2027-01-01T034849Z-full.md) · [GitHub run](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53084044346)
 
@@ -28,7 +28,7 @@ The unit picture, name and situation on the plan open the matching map unit. Dé
 
 On 2026-12-31 the [first candidate](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52901792217) passed [309 checks](test-runs/2026-12-31T043413Z-full.md). Visual review found a 42 px Home target at 320 px. A new regression reproduced it. The final run passed all 309 checks with a 44 px minimum. All 48 views at 320 and 412 px matched the first candidate, and the short-target warning cleared. The [optional calendar sweep](VISUAL-QA.md#calendar-links) opened and returned from 102 scheduled situations across 35 units.
 
-Next, reconcile feedback before deciding how practice earns a day (R265). Eight situations share **Se présenter**, including Faire connaissance and À la réception. Completing one unit session cannot demonstrate all eight skills. Preserve independent assessment records. Keep learner verification, real keyboard behavior and overnight wake on a Pixel open.
+The attendance rule for R265 is documented above. Eight situations share **Se présenter**, including Faire connaissance and À la réception. Completing one unit session cannot demonstrate all eight skills. Preserve independent assessment records. Keep learner verification, real keyboard behavior and overnight wake on a Pixel open.
 
 **[1.94.3 · R263–264](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52897038349) · [Full report](test-runs/2026-12-31T035728Z-full.md) · [UX16–17](UI-BOARD.md)
 
