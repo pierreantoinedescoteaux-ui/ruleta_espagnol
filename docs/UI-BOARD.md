@@ -1,5 +1,22 @@
 # Ruleta · UI and UX board
 
+## City routes · 1.96.0
+
+R280–R283 · [Release checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53166918085). Chromium, synthetic profiles. The full gallery captured 116 screens, 41 with review prompts and none missing. This does not confer learner approval. Physical Pixel check and learner judgment remain open.
+
+| Dark | Light | Bronze | Home controls |
+| --- | --- | --- | --- |
+| ![Cartagena after Bronze](images/city-196.png) | ![Cartagena by day](images/light-196.png) | ![New Bronze in Numbers](images/win-196.png) | ![Dark Home with music off and search](images/home-196.png) |
+
+- Keep a short name for similar artwork and verb tenses. Move repeated counts into the accessible name and show progress as a rim. Early captures exposed unwanted button borders and cramped two-line captions at 320 px. Corrected and rechecked.
+- The old gallery stopped at the country overview. A new city capture checks the actual route at 320 and 412. Lazy loading of offscreen route art blocked browser image decoding. Eager loading the nine shared images let every artwork decode before the capture. The local returning profile produced 38 views and 13 advisory flags, including dense choices in the lesson sheet and two yellow actions on the 320 px overview. Check the lesson title, active tier and primary action before merging any of those independent controls.
+- The isolated review found ambiguous city pins and a downward arrow which sometimes jumped up. Repeat the number on each large city target. Identify the recommended stop without promising a direction.
+- Test the header Back button and the saved question after an interruption. Normal topic and rule sheets already presented the choice. The verb preset returned to the global wall and could start over. All three now return to the selected map stop.
+- An interrupted route check timed out waiting for the offline controller under concurrent local load. Its original 11-second assertion passed on the dedicated run. A numbered-label change broke a selector and was corrected before release. The animation test also caught a replay on unfolding. A fresh award now plays once in results and once on the map, even after folding or revisiting.
+- One return test could scroll a detached stop behind a closing dialog. Now it waits for the old map to detach and confirms focus on Heure et durée before checking the new medal. An offline lookup run also met the startup recovery dialog once. The original eight topics passed on retest, plus 12 additional offline reloads and searches at alternating phone widths. Cause unconfirmed. Record any recurrence with the failing request and cache state.
+- R224 · The speech pack can finish before the offline course check. Reproduced the hidden control on 1.95.1 by delaying that check. The button stays visible and disabled until verification returns. The mobile regression holds the response and checks both states.
+- Update exercise on one local origin, 1.95.1 → 1.96.0 → 1.95.1. The test profile kept the first four words, added four more, then opened all eight offline after rollback. Compared vocabulary evidence, topic progress, verb items, XP and total. No change to the save format.
+
 [Roadmap](ROADMAP.md) · [How to run a review](VISUAL-QA.md) · [Earlier review](BLIND-REVIEW.md) · [Second review](REVIEW-ROUND-2.md)
 
 Pick the highest priority shared problem. Check its surrounding journey and any other page using the same control. Keep the good parts. The goal is a clearer learner decision with no loss of access or credit.

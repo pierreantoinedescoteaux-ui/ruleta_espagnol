@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.96.0 · City paths and promotions.** [R280–R283, screenshots and journeys](UI-BOARD.md#city-routes--1960). Keep the geographic overview, winding unit paths and focused lesson sheets connected. Real Pixel judgment remains open.
+
 **1.95.1 · Shared practice and progress.** [Audit outcomes and remaining device checks](UI-BOARD.md) · [Release record](TEST-STATUS.md). Check the real phone before closing the remaining device rows. Keep course progress, estimated word knowledge and scheduled attendance distinct.
 
 [Browse by area A–G](areas/README.md) · `python3 -B scripts/areas.py E --history` lists plan-related outcomes and references. Substitute any area or ID.

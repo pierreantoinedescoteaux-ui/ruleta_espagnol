@@ -1,5 +1,7 @@
 # Resume Ruleta
 
+**1.96.0 · [City paths and awards](UI-BOARD.md#city-routes--1960)** · [Full checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53166918085). Verify on a physical Pixel. Check both Home controls, tap a verb, return to its spot, fold and reopen a city. No changes to account or progress storage. Rollback reference **ruleta-v1.95.1-pre-map** (6e36cca). Restore the previous app as a new commit on the same origin. Keep device storage intact.
+
 **1.95.1 · UI and practice** · [App](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) · [Full parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53110855409) · [Audit reconciliation](UI-BOARD.md) · [Test record](TEST-STATUS.md)
 
 The ten audit proposals now share practice and recovery routes. Finish a series or a guided stage in a scheduled unit for attendance. This default keeps mastery and independent assessments separate. Replaying a completed stage must preserve another unfinished stage. Verify actual phone appearance, keyboard and dictation, account sign-in, overnight credit and learner preference before closing device reviews.

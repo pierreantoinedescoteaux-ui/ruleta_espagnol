@@ -550,3 +550,5 @@ Each request counts once. Live means available in the installed release. Preview
 - **R281 · In progress · Explore cities** — Replace the text list with winding, locally themed paths, concise names and a circular progress indicator. Keep exact counts accessible. Collapse each city independently.
 - **R282 · In progress · Reopen a map unit** — Always show the chosen lesson sheet, even mid-session. Back from the verb sheet must return to the same map stop. Resume only by choice.
 - **R283 · In progress · Celebrate a promotion** — Grow the unit artwork’s bronze, silver and gold settings. Award it on completion and reveal the promotion once on the map. Respect reduced motion. Use original Colombian motifs.
+
+**Delivery · 1.96.0.** The four city-route changes above ship together. In progress here includes physical phone confirmation and learner review. See the [screenshots and automated results](UI-BOARD.md#city-routes--1960).
