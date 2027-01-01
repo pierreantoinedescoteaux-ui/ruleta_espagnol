@@ -216,6 +216,11 @@
 .word-start .place-line:has(.place-exclude:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
 .selection-caption{font-weight:800;color:var(--teal);margin:0 0 12px}
 @media(max-width:365px){
+  .my-words.free-book .quiz-body{padding-top:5px}
+  .my-words .word-bilan>summary{min-height:44px;padding-block:3px}
+  .my-words .words-tools{padding-block:3px}
+  .my-words .words-total{margin-top:1px}
+  .my-words.free-book .quiz-body .words-custom{margin-block:3px 0}
   .my-words.free-book .memory-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
   .my-words.free-book .memory-groups button{display:flex;padding-inline:6px;justify-content:space-around;min-height:44px;gap:3px}
 }

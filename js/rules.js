@@ -226,7 +226,7 @@ export function openRules(st,save,id,resume,requested,embedded){
     if(!landing)button(body,'‹ Règles','rule-return',hub);
     const filter=add(body,'input','','rule-filter');
     filter.type='search';
-    filter.placeholder='Règles et exercices · por, accords…';
+    filter.placeholder='Règles et exercices';
     filter.setAttribute('aria-label','Chercher une règle');
     filter.value=query;
     if(landing)recommendations();

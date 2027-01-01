@@ -7673,6 +7673,11 @@ def integrated_review(page,url):
 def integrated_routes(page,url):
     page.goto(url)
     page.click('#choose')
+    assert page.locator('.regular-options, .verb-custom').count()==1
+    page.click('.verb-custom > summary')
+    for action in ['.all-regular','.placement-options summary','.verb-start','.compose','.open-uses']:
+        assert page.is_visible('#drill '+action),action
+    page.click('.verb-custom > summary')
     page.click('.verb-rounds')
     assert page.inner_text('#v-map .route-swap')=='‹ Verbes'
     page.wait_for_selector('#map-resume')

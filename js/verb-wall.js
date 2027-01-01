@@ -81,7 +81,7 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
     study([c],label(c),back);
   }
   let selected=[next?.regular || preferred];
-  function regularTools(back,card) {
+  function regularTools(back,card,sharedTools) {
     const area=node('div','regular-tools');
     const pick=node('select','regular-tense');
     pick.setAttribute('aria-label','Choisir un ou plusieurs temps');
@@ -112,14 +112,15 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
         actions.append(test);
       }
     }
-    const extra=toolsFor(card?'Comparer et tester':'Tableau et test de niveau','regular-options');
+    const extra=sharedTools || toolsFor('Comparer et tester','regular-options');
     area.append(launch,pick);
     if(card){
       together.className='compare-regular';
       extra.append(together);
     }
     extra.append(button('all-regular','Voir le tableau',()=>startRegular(selected,back)),tests);
-    host.append(area,extra);
+    host.append(area);
+    if(!sharedTools)host.append(extra);
     const picker=multiSelect(pick,selected,next=>{selected=next;render()},document,{direct:true,required:true});
     render();
   }
@@ -177,7 +178,8 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
   }
   function home() {
     header('Verbes');
-    if(next?.regular)regularTools(home);
+    const custom=toolsFor('Tableau, niveau et options','verb-custom regular-options');
+    if(next?.regular)regularTools(home,null,custom);
     else if(next){
       const resume=button('verb-continue',next.label,next.run);
       resume.append(node('span',null,next.detail));
@@ -199,7 +201,7 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
       choices.append(b);
     }
     host.append(options,node('h3',null,'Verbes réguliers'),tileGrid(regular));
-    if(!next?.regular)regularTools(home);
+    if(!next?.regular)regularTools(home,null,custom);
     host.append(node('h3',null,'Verbes irréguliers'));
     if(active.length)host.append(tileGrid(active.slice(0,6)));
     if(active.length>6){
@@ -212,7 +214,6 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
       more.append(node('summary',null,'À découvrir · '+unseen.length),tileGrid(unseen,true));
       host.append(more);
     }
-    const custom=toolsFor('Mes acquis et options','verb-custom');
     const marks=[...board.values()].filter(c=>c.familiar).length;
     custom.append(button('verb-start','Indiquer mes acquis'+(marks?' · '+marks:'')+'  ›',editStart),
       button('compose','Choisir mes verbes et mes temps  ›',()=>compose(home)),
