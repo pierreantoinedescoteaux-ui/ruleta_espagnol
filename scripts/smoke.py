@@ -6538,6 +6538,8 @@ def unit_finish(page,url):
     unit.scroll_into_view_if_needed()
     page.wait_for_selector('[data-path=theme-27].just-earned')
     assert not unit.evaluate('b=>b.getAnimations({subtree:true}).length')
+    for _ in range(2):page.click('[aria-controls=stops-0]')
+    assert not page.locator('.just-earned').count()
     unit.locator('.path-token img').click()
     page.click('.subject-home .shell-back')
     page.wait_for_selector('[data-path=theme-27]:focus')

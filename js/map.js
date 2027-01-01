@@ -394,7 +394,13 @@ export function renderUnitMap(st,select,chooseTense,view){
       ${stamp(i,'unit-stamp')}<i aria-hidden="true"></i></button></h2><div id="stops-${i}"></div>`;
     const fold=section.querySelector('.city-fold');
     const body=section.lastChild;
+    // Re-showing a hidden subtree restarts its CSS animations. Consume the
+    // reveal on collapse, without touching medals still waiting offscreen.
+    function endReveal(container){
+      for(const el of container.querySelectorAll('.just-earned'))el.classList.remove('just-earned');
+    }
     function expand(open){
+      if(!open)endReveal(body);
       if(open)view.collapsed.delete(i);
       else view.collapsed.add(i);
       fold.setAttribute('aria-expanded',String(open));
@@ -411,6 +417,7 @@ export function renderUnitMap(st,select,chooseTense,view){
       more.className='path-extra';
       more.innerHTML=`<summary>Autres verbes · ${group.extra.filter(r=>r.medal).length} / ${group.extra.length}</summary>`;
       more.append(cityTrail(group.extra,i,add));
+      more.ontoggle=()=>{if(!more.open)endReveal(more)};
       body.append(more);
     }
     map.append(section);
