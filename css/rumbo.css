@@ -151,7 +151,8 @@
 .session-picker .session-option small {color:var(--teal-ink)}
 .session-scene span.done {min-height:26px;height:26px;width:26px;font-size:0;padding:0}
 .session-scene span.done::before {content:"";width:10px;height:6px;border-left:2px solid white;border-bottom:2px solid white;transform:translateY(-1px) rotate(-45deg)}
-.plan-earned {color:var(--teal-ink);font-weight:900}
+/* Both appearance modes use a dark result card. */
+.round-result .plan-earned {color:inherit;font-weight:900}
 
 #speech-shelf #talk-venues a {border-radius:14px;color:var(--ink);background:var(--card);border:1px solid var(--line)}
 #v-home #next-step b {text-wrap:balance}

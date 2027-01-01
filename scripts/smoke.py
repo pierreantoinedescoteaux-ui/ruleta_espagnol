@@ -7222,6 +7222,9 @@ def complete_unit_round(page):
         action=panel.locator('.study-ready:visible,.quiz-choices button:visible,.free-say input:visible:enabled,.quiz-next:visible').first
         action.or_(result).first.wait_for()
         if result.is_visible():
+            # The result card stays plum in light mode. The page's dark teal
+            # text was illegible there even though the success message existed.
+            assert result.evaluate("el=>getComputedStyle(el).color===getComputedStyle(el.closest('.round-result')).color")
             return result
         if action.evaluate("e=>e.tagName==='INPUT'"):
             action.fill('hola')
