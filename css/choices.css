@@ -44,8 +44,6 @@
 #drill .wall h3 {margin:16px 0 8px}
 .prefs .pick-tools>summary {font-size:15px;min-height:48px;padding:6px 0}
 #v-settings .wrap>.sub:empty {display:none}
-#v-settings .wrap>h3:has(.pref-toggle) {margin:0;padding:0;border-bottom:1px solid var(--line)}
-#v-settings .wrap>h3 .pref-toggle {min-height:60px}
 .pref-toggle::before {content:'';background:var(--tool-img) center/contain no-repeat;width:34px;height:34px;flex:none;margin-right:10px}
 .pref-toggle[aria-controls=prefs-practice] {--tool-img:url('../assets/topics/writing.webp')}
 .pref-toggle[aria-controls=prefs-learning] {--tool-img:url('../assets/topics/clock.webp')}
@@ -89,8 +87,6 @@
 #v-lexicon header .lex-extras .rule-launch {color:var(--ink)}
 #v-settings .pref-toggle {background:var(--card);color:var(--ink)}
 #v-settings .pref-toggle::after {color:var(--teal-ink)}
-#v-settings .wrap>h3:has(.pref-toggle) {margin-bottom:6px;border:0}
-#v-settings .prefs {margin-bottom:10px}
 #speech-shelf .talk-links button,#v-town .all-talk button {hyphens:auto}
 @media(max-width:355px){
   #speech-shelf .talk-links img,#v-town .all-talk img {width:29px;height:34px}
@@ -119,6 +115,7 @@
   font:900 14px/1.3 Nunito,sans-serif;letter-spacing:.045em;text-transform:uppercase;
 }
 #v-settings .settings-label:first-of-type {margin-top:8px}
+#v-settings #welcome-settings {margin-top:14px}
 #cloud-panel>summary {grid-template-columns:24px minmax(0,1fr) auto;column-gap:10px}
 #cloud-panel>summary .utility-symbol {grid-row:1/3}
 #cloud-panel>summary small {grid-column:2}
@@ -127,7 +124,7 @@
 .utility-symbol {color:var(--teal-ink);flex:none}
 #v-settings:not(.join-page) #cloud-panel {border-radius:18px 18px 0 0;margin:0}
 #backup-files {border-radius:0 0 18px 18px;border-top:none;margin:0}
-#v-settings .wrap>h3:has(.pref-toggle) {margin:0}
+#v-settings .wrap>h3:has(.pref-toggle) {margin:0;padding:0;border:0}
 #v-settings .wrap>h3 .pref-toggle {min-height:54px;border-radius:0;border-bottom:1px solid var(--line);font-size:18px}
 #v-settings .wrap>h3 .pref-toggle[aria-controls=prefs-practice] {border-radius:18px 18px 0 0}
 #v-settings .wrap>h3 .pref-toggle[aria-controls=prefs-audio][aria-expanded=false] {border-radius:0 0 18px 18px;border:0}

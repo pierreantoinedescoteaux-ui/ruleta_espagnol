@@ -523,6 +523,7 @@ def minimal_settings(page, url):
     settings = page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).settings")
     page.click('#voice-diagnostics')
     page.wait_for_selector('#offline-kit[open] #device-speech[open] > summary:focus')
+    assert page.inner_text('#device-speech > summary')!=page.inner_text('[aria-controls=prefs-voice]')
     assert page.locator('.update-row .release + #course-update').is_visible()
     assert settings['spins']==15 and settings['goal']==50 and settings['mode']=='type'
     assert settings['pool']==40 and settings['musicVolume']==25 and settings['rate']=='lent'
@@ -6864,6 +6865,11 @@ def welcome(page,url):
     page.wait_for_selector('.cali[open]')
     assert page.inner_text('.cali header strong')=='Commander au café · 2/3'
     page.mouse.click(2,2)
+    assert page.is_visible('.cali[open]')
+    page.click('.cali .lookup-open')
+    page.wait_for_selector('#word-lookup[open]')
+    page.mouse.click(2,2)
+    page.wait_for_selector('#word-lookup[open]',state='detached')
     assert page.is_visible('.cali[open]')
     page.click('.cali .quick-gear')
     page.wait_for_selector('#quick-settings[open]')
