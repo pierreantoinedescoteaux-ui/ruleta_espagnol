@@ -1,5 +1,25 @@
 # Ruleta · UI and UX board
 
+[Delivery check](DELIVERY-CHECK.md) · [Next design pass](REDESIGN.md)
+
+## City relief · 1.96.2
+
+**Unit actions · 75cc967**. The learner approved the city artwork and asked to remove the extra eligibility and next-unit buttons. Practice or resume in one tap. Use its gear for custom formats. Review and available dialogues come next. Open Carnet in the table header or touch an individual counter. Help keeps the selected tier's exact eligibility. The lesson finish still offers the next step. This handles the duplicate dialogue picker in [action group 6](ACTION-AUDIT.md). The pictures below predate the action changes.
+
+**Local evidence**. The [first focused run](test-runs/2027-01-01T184803Z-focused.md) passed. With a second browser journey running the [updated binding run](test-runs/2027-01-01T185027Z-focused.md) timed out at 11 s waiting for a service worker controller. The [unchanged isolated rerun](test-runs/2027-01-01T185211Z-focused.md) passed all four checks including the offline city images. Load contention is plausible but unconfirmed. No timeout change. Also passed 43 selected Node tests, simple_routes including cancelling and reopening custom practice, and navigation_audit --extras including the calendar return. Visually inspected synthetic phone renders at 320 and 412 px and both themes. The combined release suite and real device checks remain open.
+
+[Focused record](test-runs/2027-01-01T173227Z-focused.md) · On 2027-01-01 the component and integration checks and 189 Node test files passed on fff2685. Six Chromium flows passed across separate runs (unit_finish, unit_routes, grammar_path, unit_connections, relief_map and map_music). With the Node suite running, map_music timed out after 11 seconds waiting for the worker to take control. It passed in isolation with the same timeout. The initial draft also lacked fresh integrity hashes. The final manifest covers all 424 runtime files. A full release run remains outstanding.
+
+**Local candidate · R281–283.** Keep the geographic overview. Each city uses [its own tiled Blender render](IMAGES.md). The first pass repeated rounded banks behind the curved route. Staggered buildings and an irregular river edge with a jetty leave a single path of tappable stops. Check both a short filter and the long unfiltered route. The scene repeats vertically.
+
+| Cartagena at night | Salento by day | Les couleurs |
+| --- | --- | --- |
+| ![Cartagena](images/cartagena-1962.png) | ![Salento](images/salento-1962.png) | ![Bronze and selected Argent](images/bronze-1962.png) |
+
+Mobile Chromium with synthetic progress. The earned rank drives the crest, rim, title and progress colour. The progress fraction and table contents retain their original meanings. Previewing Argent with Bronze earned can show zero solid items in Argent. A separate visual reviewer found that distinction unclear. Explain it in the existing help control. No new instructions on the sheet. Test the distinction with a learner on device.
+
+`unit_finish` checks earning Bronze, reopening without replaying the award, switching tiers, dismissal and stored rank. `unit_routes` compares the frame with every mapped stop, checks a gold verb return and decodes all six landscapes offline. `grammar_path` checks the outside tap closes a sheet and preserves active practice. The existing exercises, saved credit and full-screen vocabulary entry stay separate. Check the rim, icon spacing, long names and tap dismissal on a phone before publishing.
+
 ## Vocabulary · 1.96.1
 
 [Full verification](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53170676897) · Chromium with synthetic profiles, including 320 px in light mode and 412 px in dark mode. Real device review remains open.

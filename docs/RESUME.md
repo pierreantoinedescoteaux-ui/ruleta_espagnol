@@ -1,6 +1,10 @@
 # Resume Ruleta
 
-**1.97.0 candidate · [Permanent word links](WORD-SENSES.md).** R105, R113, R287. The first approval covered implementation. Keep this branch separate pending the second decision. The deployment chat owns the merge and release. All [321 checks](test-runs/2027-01-01T192054Z-full.md) passed on [1a9b28b](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/53186573294). Reconcile UI changes on main and the offline inventory before release. Check the combined tree separately. The previous app at b4c6b81 uses the same storage.
+**1.97.0 · Combined candidate**. Word review and scoring from 03217e0 with the city and unit changes from 315ba89. Both started from b4c6b81. [321 checks for the word branch](test-runs/2027-01-01T192054Z-full.md) apply to that branch alone. Check the combined app independently. Keep main and production separate until the learner approves deployment.
+
+[Delivery check](DELIVERY-CHECK.md) · [Next design pass](REDESIGN.md)
+
+**1.96.2 · [City relief and medal frames](UI-BOARD.md#city-relief--1962)** · Local candidate on ui/city-relief. Device review and release suite remain open. The map opens a dismissible unit sheet. Lexique keeps its full page. Both use the earned tier regardless of the practice filter. No change to scoring or stored data. <!-- areas F -->
 
 **1.96.1 · [Vocabulary](UI-BOARD.md#vocabulary--1961)** · Check the learner’s own restaurant and swimming searches on a phone. Next use the [duplicate-action audit](ACTION-AUDIT.md) to compare Parler and Situations with the same café session and two return paths. Keep the older map and award device checks open.
 

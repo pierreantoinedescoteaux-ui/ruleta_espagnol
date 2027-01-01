@@ -9,7 +9,7 @@
 ## units
 - topic-art ← app, bilan, flow-controls, lexicon, map, path-ui, plan-calendar, search-index, topic-view, topics, word-home, word-start
 - topic-view ← free, topics, voyage
-- unit-path ← app, free, map, topic-view, word-home
+- unit-path ← app, free, map, word-home
 - Also inspect · choices, coach-ui, index.html, journey-ui, medallion, rules, search, welcome
 - Suggested checks · R161
 ## filters

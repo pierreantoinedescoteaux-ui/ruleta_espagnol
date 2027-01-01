@@ -42,7 +42,7 @@
 #drill td .verb-variant {color:light-dark(#9c2142,#ffafc1);text-decoration:underline dashed 2px;text-underline-offset:3px}
 #drill td.highlight {background:light-dark(#fff3b8,var(--night-amber))}
 #drill .go {position:sticky;bottom:0;width:100%;margin:16px 0 0;min-height:48px;z-index:2;
-  border-bottom:4px solid #db921d;box-shadow:0 0 0 7px var(--cream);transform:translateY(-7px)}
+  border-bottom:4px solid #db921d;box-shadow:0 0 0 7px var(--bg);transform:translateY(-7px)}
 #drill button.unseen::before {
   content:'';display:inline-block;width:12px;height:12px;border-radius:50%;
   border:2px solid var(--line);vertical-align:middle;

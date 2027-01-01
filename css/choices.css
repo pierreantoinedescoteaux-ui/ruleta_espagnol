@@ -48,9 +48,6 @@
 .pref-toggle[aria-controls=prefs-practice] {--tool-img:url('../assets/topics/writing.webp')}
 .pref-toggle[aria-controls=prefs-learning] {--tool-img:url('../assets/topics/clock.webp')}
 .pref-toggle[aria-controls=prefs-voice] {--tool-img:url('../assets/topics/meet.webp')}
-.topic-lobby .lobby-modes {border-top:1px solid var(--line);border-radius:0;justify-content:start;gap:8px;font-size:16px;padding-inline:2px}
-.topic-lobby .lobby-modes::after {margin-left:auto}
-.topic-lobby .lobby-modes svg {width:22px;height:22px}
 .subject-modes .quiz-body {display:flex;flex-direction:column;gap:7px}
 .format-grid {border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .format-grid legend {font:800 15px/1.2 Nunito,sans-serif;margin-bottom:12px}

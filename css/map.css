@@ -357,15 +357,15 @@
 .path-extra[open] summary::after,.map-key[open] summary::after { content:'⌃' }
 .city-label:disabled, .unit-head button:disabled { opacity:.5 }
 .path-city {
-  --land:light-dark(#ffe3af,#583844); --bay:light-dark(#8ededf,#1b515e);
-  --trail:light-dark(#fff8df,#e2ac78); --bank:light-dark(#d89552,#965940);
+  --trail:light-dark(#fff9e8,#dab58d); --bank:light-dark(#bb824d,#80513c);
   margin:16px 3% 0; border-radius:26px; background:var(--land);
 }
-.path-city[data-unit="1"] {--land:light-dark(#cdf0cb,#264845);--bay:light-dark(#95d7bf,#21555a)}
-.path-city[data-unit="2"] {--land:light-dark(#f7d3a3,#533338);--bay:light-dark(#b4d694,#37473d)}
-.path-city[data-unit="3"] {--land:light-dark(#ffded7,#553346);--bay:light-dark(#efadbd,#743e58)}
-.path-city[data-unit="4"] {--land:light-dark(#e4d9fb,#3e3659);--bay:light-dark(#bbbfea,#32385b)}
-.path-city[data-unit="5"] {--land:light-dark(#d5ea9b,#324b38);--bay:light-dark(#84d8c8,#165054)}
+.path-city[data-unit="0"] {--land:light-dark(#ffe2ad,#543945);--scene:url("../assets/cities/trail-cartagena.webp")}
+.path-city[data-unit="1"] {--land:light-dark(#c8e8ce,#254546);--scene:url("../assets/cities/trail-medellin.webp")}
+.path-city[data-unit="2"] {--land:light-dark(#e0e9ad,#454537);--scene:url("../assets/cities/trail-salento.webp")}
+.path-city[data-unit="3"] {--land:light-dark(#ffdbbf,#55303e);--scene:url("../assets/cities/trail-cali.webp")}
+.path-city[data-unit="4"] {--land:light-dark(#d4dbf1,#353552);--scene:url("../assets/cities/trail-bogota.webp")}
+.path-city[data-unit="5"] {--land:light-dark(#b6e3cf,#1d4044);--scene:url("../assets/cities/trail-leticia.webp")}
 .path-city h2 {margin:0}
 .city-fold {
   border:0; display:flex; align-items:center; width:100%; text-align:left; background:var(--banner);
@@ -382,24 +382,18 @@
 .path-extra:not([open]) {padding-bottom:14px}
 .unit-road {
   position:relative; isolation:isolate; overflow:clip; border-radius:0 0 26px 26px;
-  background:
-    radial-gradient(ellipse 33% 43% at -10% 33%,var(--bay) 80%,#fffc 81%,#fff4 84%,transparent 85%) 0 0 /100% 476px,
-    radial-gradient(ellipse 29% 39% at 109% 63%,var(--bay) 80%,#fffb 81%,#fff4 85%,transparent 86%) 0 0 /100% 583px,
-    radial-gradient(ellipse 4px 2px,#fff7 74%,transparent) 3% 35px / 93px 97px,
-    radial-gradient(ellipse 4px 3px,#5f2d4520 80%,transparent) 29px 12px / 89px 79px;
+}
+.unit-road::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  --wash:light-dark(#fff4e94a,#180e25a3);
+  background:linear-gradient(var(--wash),var(--wash)),var(--scene) center top / 100% auto repeat-y;
+  mask-image:linear-gradient(to right,#000 5%,#0007 29%,#0004 50%,#0007 71%,#000 95%);
 }
 .unit-road:empty {display:none}
 .route-line {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round}
-.route-line path {vector-effect:non-scaling-stroke;stroke:var(--bank);stroke-width:29px}
-.route-line path+path {stroke:var(--trail);stroke-width:24px}
-.route-line path:last-child {stroke:var(--bank);stroke-width:4px;stroke-dasharray:6px 10px}
-.route-island {position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:22%; aspect-ratio:1}
-.route-island:has(img)::before {content:'';position:absolute;inset:55% 0 1%;border-radius:50%;background:#fff1ae;box-shadow:0 4px #ecb36b,0 8px #531e3426}
-.route-island svg {display:block;width:100%;height:auto}
-.route-island img {position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #5d283956)}
-.route-island i {position:absolute;bottom:30%;left:34%;width:26%;height:47%;border-radius:90% 10%;background:linear-gradient(120deg,#7ac954 48%,#2d9967 50%);transform:rotate(-30deg);box-shadow:0 3px #1a6354;transform-origin:bottom left}
-.route-island i+i {transform:rotate(11deg) scale(.78)}
-.route-island i:last-child {transform:rotate(-76deg) scale(.63)}
+.route-line path {vector-effect:non-scaling-stroke;stroke:var(--bank);stroke-width:24px}
+.route-line path+path {stroke:var(--trail);stroke-width:20px}
+.route-line path:last-child {stroke:var(--bank);stroke-width:3px;stroke-dasharray:5px 10px;opacity:.72}
 .path-unit {
   position:relative; display:flex; flex-direction:column; justify-content:start; align-items:center;
   background:none; border:0; width:49%; padding:0; margin-left:calc(var(--x) - 24.5%); color:var(--ink);

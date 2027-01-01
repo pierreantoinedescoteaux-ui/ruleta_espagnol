@@ -43,6 +43,19 @@ export function progressRows(groups,tier=0) {
 
 export function mountLobby(body,{level,tier=0,groups,resume,start,openBook,openModes,openScenarios,chooseLevel}) {
   const lobby=add(body,'div','topic-lobby');
+  const main=add(lobby,'div','lobby-main');
+  const practice=button(main,'start',resume,start);
+  add(practice,'small','lobby-active',tier ? names[tier] : 'Libre');
+  main.setAttribute('role','group');
+  main.setAttribute('aria-label','Pratique');
+  const modes=button(main,'modes','',openModes,'gear-six');
+  modes.title='Séance sur mesure';
+  modes.setAttribute('aria-label',modes.title);
+  modes.setAttribute('aria-haspopup','dialog');
+  const options=add(lobby,'div','lobby-options');
+  button(options,'review','Réviser',()=>start('review'),'arrow-counter-clockwise');
+  if(openScenarios)button(options,'talk','Dialogues',openScenarios,'chats');
+
   const levels=add(lobby,'div','lobby-levels');
   levels.setAttribute('role','group');
   levels.setAttribute('aria-label','Niveau de pratique et progression');
@@ -72,7 +85,11 @@ export function mountLobby(body,{level,tier=0,groups,resume,start,openBook,openM
   const table=add(lobby,'table','lobby-progress');
   table.setAttribute('aria-label','Progression · '+names[tier]);
   const headings=table.createTHead().insertRow();
-  for(const text of ['Carnet','Vus','Solides'])add(headings,'th','',text).scope='col';
+  for(const text of ['','Vus','Solides'])add(headings,'th','',text).scope='col';
+  const book=button(headings.cells[0],'book','Carnet',()=>openBook('',tier),'book-open');
+  book.title=tier?'Carnet · '+names[tier]:'Tout le vocabulaire';
+  book.setAttribute('aria-label',tier ? book.title : 'Carnet · '+book.title);
+  book.setAttribute('aria-haspopup','dialog');
   const stats=table.createTBody();
   for(const {type,label,total,seen,mastered} of progressRows(groups,tier)) {
     if(!total)continue;
@@ -89,17 +106,8 @@ export function mountLobby(body,{level,tier=0,groups,resume,start,openBook,openM
   }
 
   if(!stats.rows.length){
+    lobby.append(book);
     table.remove();
     add(lobby,'small','lobby-none','Aucune nouvelle fiche à ce niveau. Tu peux réviser les niveaux précédents.');
   }
-  const main=add(lobby,'div','lobby-main');
-  const practice=button(main,'start',resume,start);
-  add(practice,'small','lobby-active',tier ? names[tier] : 'Libre');
-  const book=button(main,'book','',()=>openBook('',tier),'book-open');
-  book.title=tier?'Carnet · '+names[tier]:'Tout le vocabulaire';
-  book.setAttribute('aria-label',book.title);
-  const options=add(lobby,'div','lobby-options');
-  button(options,'review','Réviser',()=>start('review'),'arrow-counter-clockwise');
-  if(openScenarios)button(options,'talk','Dialogues',openScenarios,'chats');
-  button(lobby,'modes','Séance sur mesure',openModes,'gear-six').setAttribute('aria-haspopup','dialog');
 }

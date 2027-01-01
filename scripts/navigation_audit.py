@@ -138,9 +138,9 @@ def linked_unit(p):
     p.locator('.plan-day .plan-unit').first.click()
     p.wait_for_selector('.subject-home[open]')
     assert p.get_attribute('.subject-home','aria-label')=='Se présenter'
-    p.click('.tier-help > summary')
-    assert 'Bronze' in p.inner_text('.tier-help[open] p:last-child')
-    p.click('.tier-help > summary')
+    p.click('.subject-home .library-help')
+    assert 'Bronze' in p.inner_text('#word-lookup .lookup-hint')
+    p.click('#word-lookup .lookup-head button')
     p.click('.subject-home .shell-back')
     p.wait_for_selector('.daily-editor[open]')
     assert item.inner_text()==initial

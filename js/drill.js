@@ -1,3 +1,4 @@
+import { unitFrame, removeFrame } from './medallion.js';
 import { tagFeedback } from './feedback.js';
 import { verbButton, verbPage, tableExample, familyTable, regularRules, regularModels as models } from './verb-sheet.js';
 export { regularColumns } from './verb-sheet.js';
@@ -618,8 +619,9 @@ function prepare(panel,cells) {
   }
 }
 
-export function openDrill(st,start,preset,suggested=[],saved) {
+export function openDrill(st,start,preset,suggested=[],saved,mapUnit) {
   const dialog=document.getElementById('drill'), read=verbProgress(st);
+  removeFrame(dialog);
   let board=skillBoard(st,read);
   const weak=weakItems(st).find(item=>Object.hasOwn(focus,item.tense));
   const request=preset?.inf ? read(preset.inf,preset.tense,preset.person) :
@@ -822,6 +824,7 @@ export function openDrill(st,start,preset,suggested=[],saved) {
   else if (preset?.placement) wall().editStart();
   else if (preset) compose();
   else wall();
+  if(mapUnit)unitFrame(dialog,mapUnit.medal,null,mapUnit.irregular?mapUnit.inf.slice(0,2).toUpperCase():'-'+mapUnit.ending.toUpperCase());
   dialog.showModal();
 }
 

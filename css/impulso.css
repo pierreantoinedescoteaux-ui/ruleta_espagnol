@@ -50,20 +50,19 @@ dialog.round-summary {width:min(88vw,360px);max-height:90dvh}
 }
 .other-actions {margin-top:8px}
 .other-actions summary {font-weight:800;cursor:pointer;min-height:44px;padding:12px 0}
-.topic-lobby .tier-tally {display:block;font-weight:800;margin:6px 0;text-align:center;color:light-dark(#07645c,#80ead5)}
 
 /* Three cast settings around the unit's own illustration. */
-:is(.path-unit,.medal-moment) {
-  --size:68px; --edge:#87614b; --metal:#edcf9a; --glint:#fff6da; --deep:#b79064;
+:is(.path-unit,.medal-moment,.unit-frame,.subject-home) {
+  --rank-fill:#46f2ce; --rank-title:#fff6da; --size:68px; --edge:#87614b; --metal:#edcf9a; --glint:#fff6da; --deep:#b79064;
 }
-:is(.path-unit,.medal-moment)[data-medal="1"] {
-  --size:74px; --edge:#7c341c; --metal:#ef935d; --glint:#ffe0a5; --deep:#ad4b28;
+:is(.path-unit,.medal-moment,.unit-frame,.subject-home)[data-medal="1"] {
+  --rank-fill:#ffad70; --rank-title:#ffc394; --size:74px; --edge:#7c341c; --metal:#ef935d; --glint:#ffe0a5; --deep:#ad4b28;
 }
-:is(.path-unit,.medal-moment)[data-medal="2"] {
-  --size:80px; --edge:#415778; --metal:#adc8ea; --glint:#f8ffff; --deep:#6686b4;
+:is(.path-unit,.medal-moment,.unit-frame,.subject-home)[data-medal="2"] {
+  --rank-fill:#c7e2ff; --rank-title:#d1e6ff; --size:80px; --edge:#415778; --metal:#adc8ea; --glint:#f8ffff; --deep:#6686b4;
 }
-:is(.path-unit,.medal-moment)[data-medal="3"] {
-  --size:86px; --edge:#9b4a02; --metal:#ffbf15; --glint:#fff6a9; --deep:#de7900;
+:is(.path-unit,.medal-moment,.unit-frame,.subject-home)[data-medal="3"] {
+  --rank-fill:#ffcf42; --rank-title:#ffda61; --size:86px; --edge:#9b4a02; --metal:#ffbf15; --glint:#fff6a9; --deep:#de7900;
 }
 .path-token {
   position:relative; display:grid; place-items:center; isolation:isolate;
@@ -92,10 +91,10 @@ dialog.round-summary {width:min(88vw,360px);max-height:90dvh}
 }
 .metered::after {
   content:''; position:absolute; inset:-7px; border-radius:50%; box-sizing:border-box;
-  background:conic-gradient(#46f2ce var(--filled),#392039a6 0);
+  background:conic-gradient(var(--rank-fill) var(--filled),#392039a6 0);
   mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
 }
-.metered {outline:6px solid #215857;outline-offset:1px}
+.metered {outline:6px solid #352336;outline-offset:1px}
 .metered .path-medal {z-index:1}
 .medal-moment {
   position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center;
@@ -138,3 +137,59 @@ dialog.round-summary {width:min(88vw,360px);max-height:90dvh}
 @keyframes pin-rank {0% {transform:translateY(8px) scale(0)} 70% {transform:scale(1.2)} 100% {transform:none}}
 @keyframes polish {0% {transform:translateX(-70%)} 20%,80% {opacity:1} 100% {transform:translateX(70%)}}
 @keyframes shine-rays {0% {opacity:0;transform:rotate(-32deg) scale(.4)} 55% {opacity:1} 100% {opacity:.72;transform:none}}
+
+/* The selected practice level is independent of the earned metal. */
+.path-unit[data-medal]:not([data-medal="0"]) .path-label {
+  color:var(--rank-title);background:#302035;
+  box-shadow:0 0 0 1.5px var(--metal),0 3px 0 var(--edge);
+}
+.path-unit[aria-current]:not([data-medal="0"]) .path-label {
+  color:var(--plum); background:linear-gradient(170deg,var(--glint),var(--metal));
+}
+.subject-home[data-medal] .practice-header > strong {color:var(--rank-title)}
+.unit-frame .rule-heading h2 {color:light-dark(var(--edge),var(--rank-title))}
+.subject-home[data-medal] .lobby-track::before {
+  background:linear-gradient(180deg,var(--glint),var(--metal) 45%,var(--deep));
+}
+.subject-home[data-medal="0"] .lobby-track::before {background:var(--teal-ink)}
+dialog.map-sheet[open], #drill.map-sheet[open] {
+  --bevel:linear-gradient(125deg,var(--edge),var(--glint) 8%,var(--metal) 17%,var(--deep) 32%,var(--glint) 51%,var(--metal) 59%,var(--edge) 77%,var(--glint) 92%,var(--deep));
+  box-sizing:border-box; border:4px solid transparent; border-radius:26px;
+  background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--bevel) border-box;
+  box-shadow:0 0 0 1px var(--edge),0 6px 0 var(--edge),0 20px 46px #190e2166;
+  max-height:min(88dvh,calc(100dvh - 84px));
+}
+dialog.unit-frame[data-medal="0"],#drill.unit-frame[data-medal="0"] {--bevel:linear-gradient(#88617b,#55354c);--edge:#5b3f55}
+dialog.map-sheet::backdrop {background:#211027aa}
+dialog.unit-frame[open] .practice-header, #drill.unit-frame[open] form.practice-header {
+  display:grid;grid-template-columns:44px 44px 1fr 44px 44px;
+  gap:4px; padding:10px 10px 12px; align-items:start;
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--deep) 42%,#43233f),var(--plum) 78%);
+  box-shadow:0 2px 0 var(--deep);
+}
+dialog.unit-frame .practice-header > .shell-back {grid-area:1/1}
+dialog.unit-frame[open] .practice-header > button.lookup-open:not(.corner-help) {grid-area:1/4;align-self:start}
+dialog.unit-frame .practice-header > .quick-gear {grid-area:1/5}
+dialog.unit-frame .practice-header > .rule-book {grid-area:1/2}
+dialog.unit-frame[open] .practice-header > :is(strong,h2),#drill.unit-frame form.practice-header h2 {
+  grid-area:2/1/3/-1; text-align:center; justify-content:center; color:var(--rank-title);
+  margin:0; font:800 clamp(20px,5.6vw,25px)/1.1 'Baloo 2',sans-serif;
+}
+.unit-frame .practice-header > :is(.path-token,.medal-moment) {
+  grid-area:1/2/2/5; justify-self:center; pointer-events:none;
+}
+.unit-frame .practice-header > .path-token {margin:0 auto 11px}
+.unit-frame .practice-header > .medal-moment {
+  background:none; box-shadow:none; padding:3px 0 0; margin:0; width:100%;
+}
+.unit-frame .practice-header .medal-moment > span:last-child {display:none}
+.unit-frame .practice-header .medal-moment strong {font:800 15px/1.2 Nunito,sans-serif}
+.unit-frame .practice-header .medal-moment .path-token {width:var(--size);height:var(--size);margin-bottom:14px}
+.unit-frame .practice-header .medal-moment .path-medal {font-size:14px}
+.unit-frame .practice-header .path-token {--size:clamp(52px,15vw,70px)}
+.unit-frame .practice-header .path-medal {font-size:12px}
+@media(max-width:374px),(max-height:650px){
+  .unit-frame .practice-header .path-token {--size:46px}
+  dialog.subject-home.unit-frame .quiz-body {padding:12px}
+}
+.unit-frame .practice-header > button {z-index:1}

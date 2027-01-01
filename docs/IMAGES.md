@@ -1,5 +1,11 @@
 # Reusable 3D art
 
+## City routes · 1.96.2 candidate
+
+The geographic overview stays unchanged. The [route studio](../scripts/render-trails.py) shares Rumbo’s materials, palms, buildings and modelling tools. It exports six 560 × 1120 WebPs (483,650 bytes total). The camera and repeated geometry join the upper and lower edges. Keep the middle open for stops and turn down contrast behind them in both themes. The paths remain live HTML and SVG. Scenery carries no targets or progress.
+
+Run `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/render-trails.py -- cartagena` from the root. Repeat with medellin, salento, cali, bogota and leticia. After the final export run `python3 scripts/offline_integrity.py`. Check a full repeat, a short filter and the extra verbs with the map open offline.
+
 ## La chiva · 1.75.0
 
 [Original 3D artwork](../assets/tour) for the [bus trip](TOUR.md). [The Blender script](../scripts/render-chiva.py) reuses the village studio from render-rumbo.py. Run `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/render-chiva.py -- mango` from the repository root. Replace mango with laguna or pitaya for a different paint, or drum, flowers, coffee, maracas, guitar or macaw for the roof pieces. The nine transparent WebP renders total 169,010 bytes. The existing city miniatures and landscape images provide the rest of the scene.

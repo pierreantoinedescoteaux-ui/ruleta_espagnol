@@ -1,5 +1,7 @@
 # Paso · autonomous delivery plan
 
+[Current delivery check](DELIVERY-CHECK.md) · [Next design pass](REDESIGN.md)
+
 The first trials were private builds against [the feature checks](FEATURES.md). The learner subsequently requested publication of the combined Ritmo build with offline feedback. The latest priority is a complete practice loop with enough real data to exercise it. Broad vocabulary import and additional advanced dialogues follow it.
 
 | Step | Acceptance | Evidence to save |

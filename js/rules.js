@@ -1,3 +1,4 @@
+import { unitFrame, removeFrame } from './medallion.js';
 import {practice,practiceTurn} from './transfer-ui.js';
 import { grammarMenu } from './grammar-menu.js';
 import { drillRound,drillTurn,variants,eligible } from './grammar-drills.js';
@@ -91,7 +92,7 @@ export function ruleButton(st,save,id,label='Règles'){
   b.onclick=()=>openRules(st,save,id);
   return b;
 }
-export function openRules(st,save,id,resume,requested,embedded){
+export function openRules(st,save,id,resume,requested,embedded,fromMap=false){
   pauseVoice();
   window.speechSynthesis?.cancel();
   const modal=add(document.body,'dialog','','lex-quiz rule-room');
@@ -109,6 +110,7 @@ export function openRules(st,save,id,resume,requested,embedded){
   header.insertBefore(book,close);
   modal.addEventListener('studyhelp',()=>markHelp?.());
   function clear(title){
+    removeFrame(modal);
     tagFeedback(modal,{});
     stop?.();
     window.speechSynthesis?.cancel();
@@ -361,7 +363,7 @@ export function openRules(st,save,id,resume,requested,embedded){
     tagFeedback(modal,{section:'lesson',rule:l.id});
     button(body,family?'‹ Grammaire en phrase':'‹ Toutes les règles','rule-return',()=>library(family,query));
     const top=add(body,'div','','rule-heading');
-    visual(top,l);
+    if(!fromMap)visual(top,l);
     add(top,'div',adaptiveRule(l)?'Grammaire':l.group,'quiz-label');
     add(top,'h2',l.title);
     formula(body,l);
@@ -369,6 +371,7 @@ export function openRules(st,save,id,resume,requested,embedded){
     if(l.id==='mente' && showAdverb(st,l.model.es))save();
     explain(add(body,'p','','rule-boundary'),l.boundary,l);
     const stats=ruleStats(st,l);
+    if(fromMap)unitFrame(modal,stats.active?stats.level:0,'assets/topics/'+(l.art || 'writing')+'.webp','✦');
     if(stats.practiced)add(body,'small',stats.active+' / '+l.items.length+' sans aide · '+stages[stats.level],'rule-caption');
     const pending=pendingRules(st.settings);
     const same=pending?.single===l;

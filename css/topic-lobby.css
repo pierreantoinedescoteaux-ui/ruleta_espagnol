@@ -60,27 +60,36 @@
 .topic-lobby .lobby-start {
   background:var(--sun);box-shadow:0 3px #d79918;min-height:54px;
   padding-inline:10px;font:800 20px/1.1 "Baloo 2",Nunito,sans-serif;color:var(--plum)}
+.topic-lobby .lobby-main {gap:0}
+.topic-lobby .lobby-start {min-width:0;border-radius:16px 0 0 16px;overflow-wrap:anywhere}
+.topic-lobby .lobby-modes {
+  flex:0 0 50px;border-radius:0 16px 16px 0;border-left:2px solid #44253c33;
+  background:var(--sun);color:var(--plum);box-shadow:0 3px #d79918
+}
+.topic-lobby .lobby-book {
+  background:transparent;color:var(--teal-ink);justify-content:start;gap:4px;min-height:44px;
+  padding:0;font:inherit;--symbol-fill:#47c4ac
+}
+.topic-lobby .lobby-book svg {width:18px;height:18px}
+.lobby-progress thead th {padding-block:0}
 .lobby-start::after {
   content:'';flex:none;width:0;height:0;border-block:6px solid transparent;
   border-left:9px solid currentColor;margin-left:4px
 }
-.topic-lobby .lobby-book {flex:0 0 54px;background:light-dark(#bdeee2,var(--night-mint));--symbol-fill:#47c4ac}
-.topic-lobby .lobby-book svg {width:28px;height:28px}
 .lobby-options button {
-  flex-direction:column;gap:4px;padding:9px 2px;font-size:clamp(13px,3.5vw,15px);
+  min-height:48px;gap:4px;padding:9px 2px;font-size:clamp(13px,3.5vw,15px);
   background:light-dark(#f4e7d6,var(--night-soft));--symbol-fill:#ddac6e
 }
 .lobby-options .lobby-learn {background:light-dark(#ffecb2,var(--night-amber));--symbol-fill:var(--sun)}
 .lobby-options .lobby-review {background:light-dark(#ccefe6,var(--night-mint));--symbol-fill:#47c4ac}
 .lobby-options .lobby-talk {background:light-dark(#fbdbe1,var(--night-rose));--symbol-fill:#f2809a}
-.topic-lobby .lobby-modes {background:transparent;color:light-dark(#006257,#80ead5);min-height:44px;font-size:14px;margin-block:-6px}
-.topic-lobby .lobby-modes::after {content:'›';font-size:20px;line-height:1}
 @media(max-width:360px) {
   .topic-lobby .lobby-level {gap:3px}
   .lobby-level b {width:22px;font-size:14px}
   .lobby-progress thead th {font-size:12px}
   .lobby-progress :is(td,th) {padding-inline:4px}
-  .topic-lobby .lobby-start {font-size:18px}
+  .topic-lobby .lobby-start {font-size:17px;padding-inline:4px;gap:3px}
+  .topic-lobby .lobby-book svg {display:none}
 }
 
 .pass-preview {display:grid;gap:.65rem}
@@ -100,7 +109,6 @@
 :is(.express-round,.free-round) .quiz-body .lesson-skip {display:block;margin:4px auto;padding:9px 14px;background:none;box-shadow:none;color:var(--teal-ink);font-size:15px;min-height:44px}
 :is(.express-round,.free-round) .lesson-verb {font-weight:800;color:var(--teal-ink)}
 .express-picker .express-learn {grid-column:1/-1;background:var(--sun);color:var(--plum)}
-.topic-lobby .tier-next {background:light-dark(#d8f2ea,var(--night-mint));color:light-dark(#075d56,#80ead5);min-height:44px;padding:8px 12px;line-height:1.25}
 /* Keep a four-word introduction and its action together on short phones. */
 @media(max-height:720px){
   .free-round .pass-preview{gap:6px}
@@ -110,9 +118,5 @@
 
 .topic-lobby .lobby-level span {font:800 13px/1.15 Nunito,sans-serif}
 .topic-lobby .lobby-levels button {min-height:58px}
-.topic-lobby .tier-help summary.tier-tally {display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:0;cursor:pointer;list-style:none;border-radius:12px;background:light-dark(#e8f5ed,var(--night-mint));font:900 15px/1.25 Nunito,sans-serif}
-.tier-help .tier-tally::after {content:'⌄'}
-.tier-help[open] .tier-tally::after {content:'⌃'}
-.tier-help .tier-tally::-webkit-details-marker {display:none}
-.topic-lobby .tier-help p,.topic-lobby .lobby-none {font:700 14px/1.35 Nunito,sans-serif;text-align:left;color:light-dark(#604559,#ecd9e6);margin:8px 4px}
+.topic-lobby .lobby-none {font:700 14px/1.35 Nunito,sans-serif;text-align:left;color:light-dark(#604559,#ecd9e6);margin:8px 4px}
 .topic-lobby .lobby-start {min-width:0;overflow-wrap:anywhere}

@@ -547,9 +547,9 @@ Each request counts once. Live means available in the installed release. Preview
 ## City routes and awards
 
 - **R280 · In progress · Home controls** — Verify the actual music states and search artwork against the cream controls in both themes.
-- **R281 · In progress · Explore cities** — Replace the text list with winding, locally themed paths, concise names and a circular progress indicator. Keep exact counts accessible. Collapse each city independently.
-- **R282 · In progress · Reopen a map unit** — Always show the chosen lesson sheet, even mid-session. Back from the verb sheet must return to the same map stop. Resume only by choice.
-- **R283 · In progress · Celebrate a promotion** — Grow the unit artwork’s bronze, silver and gold settings. Award it on completion and reveal the promotion once on the map. Respect reduced motion. Use original Colombian motifs.
+- **R281 · In progress · Explore cities** — Replace the text list with winding, locally themed paths, concise names and a circular progress indicator. Keep exact counts accessible. Collapse each city independently. Six distinct Blender scenes frame the route. Keep the centre quiet and reserve badges for stops.
+- **R282 · In progress · Reopen a map unit** — Always show the chosen lesson sheet, even mid-session. Back from the verb sheet must return to the same map stop. Resume only by choice. Outside taps dismiss map sheets and preserve active exercises. Put practice, review and available dialogues first. Use a split practice control for custom options. Show medal rules in help, let counters open the book and choose the next destination on the map.
+- **R283 · In progress · Celebrate a promotion** — Grow the unit artwork’s bronze, silver and gold settings. Award it on completion and reveal the promotion once on the map. Respect reduced motion. Use original Colombian motifs. Keep the earned medal visible after the celebration. Match the title, progress and rim to earned rank even when another tier is selected.
 
 **Delivery · 1.96.0.** The four city-route changes above ship together. In progress here includes physical phone confirmation and learner review. See the [screenshots and automated results](UI-BOARD.md#city-routes--1960).
 

@@ -351,7 +351,7 @@ R278 !later
 R279 !later
 R280 @map_music @search_navigation !review
 R281 unit-path @unit_routes @grammar_path !review
-R282 @unit_routes @grammar_path
+R282 @unit_routes @grammar_path @unit_finish
 R283 @unit_finish @unit_routes !review
 R284 @quiet_search @category_search @seleccion !review
 R285 @word_scroll @integrated_review @simple_routes @frequency_browse !review

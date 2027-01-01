@@ -211,8 +211,10 @@ export function setupLookup(st,persist,pauseMic,welcome) {
     hint.textContent=owner.matches('.sprint')?'La course est en pause. Reprends-la quand tu veux.'
       :owner.matches('#drill,#v-play')?'Conjugue pour la personne indiquée. Les réglages permettent d’ajuster la longueur de la série.'
       :owner.matches('.free-round,.recall')?'Touche un mot espagnol pour l’écouter ou le traduire. En français, touche les mots soulignés pour un indice. Un mot en pointillés gris ouvre le dico.'
+      :owner.matches('.subject-home.unit-frame')?'La médaille reste acquise. Les compteurs suivent le niveau sélectionné. Touche un compteur pour voir les fiches.'
       :owner.matches('.subject-home')?'Touche un compteur pour voir les mots, les verbes ou les dialogues du thème.'
       :'Cherche un mot ou ajoute ta propre fiche avec +.';
+    if(guide && owner.dataset.tierHint)hint.textContent+=' '+owner.dataset.tierHint;
     document.body.append(box);
     input.value = query;
     pos.refresh([]);

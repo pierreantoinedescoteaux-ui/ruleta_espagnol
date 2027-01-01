@@ -259,13 +259,6 @@ function unitButton(unit,next){
 // Join the actual stops after every filter. The tangent is shared between
 // adjacent curves so a short city and a long list of verbs both flow.
 const bends=[45,74,55,26,42,73,67,34,27,58,74,45,26,32];
-// Keep the silhouette of each climate visible even between landmarks.
-const palm='<path d="M34 71Q49 45 34 22" fill="none" stroke="#9e593b" stroke-width="7"/><path d="M35 26Q9 26 6 47Q22 31 34 30Q17 46 27 56L38 32Q52 36 62 49Q62 30 41 26Q58 17 73 26Q63 6 40 22Q36 1 19 5L33 22Q10 7 2 28Q18 22 35 26" fill="#1e9665"/><path d="M4 26Q19 14 34 25Q22 24 4 26M42 24Q60 9 72 25Q56 18 42 24M35 24Q33 11 20 6L35 24M42 30Q57 30 61 46Z" fill="#92d953"/><circle cx="35" cy="29" r="4" fill="#ffd045"/>';
-const peaks='<path d="M2 63L26 21Q32 11 37 23L45 40L50 29Q54 20 60 32L77 63Z" fill="#539d91"/><path d="M2 63L26 21Q30 14 32 18L31 63M35 63L50 29Q54 22 55 27V63" fill="#92cb9b"/><path fill="#fffaed" d="M19 33L26 20Q31 11 37 23L42 34L31 29L26 34L25 29Z"/>';
-const souvenirs=[
-  ['mango','maracas'],['flowers','pitaya'],['coffee','flowers'],
-  ['guitar','drum'],['laguna','coffee'],['macaw','pitaya']
-];
 function cityTrail(units,city,add){
   const road=document.createElement('div');
   road.className='unit-road';
@@ -284,22 +277,6 @@ function cityTrail(units,city,add){
     const x=points[j];
     const stop=add(road,unit);
     stop.style.setProperty('--x',x+'%');
-    if(j%3!==0){
-      const scenery=document.createElement('span');
-      scenery.className='route-island';
-      scenery.setAttribute('aria-hidden','true');
-      scenery.style.left=x>50?'15%':'85%';
-      scenery.style.top=((j+.31)*100/units.length)+'%';
-      if(j%3===1){
-        const img=document.createElement('img');
-        img.alt='';
-        img.src='assets/tour/'+souvenirs[city][Math.floor(j/3)%2]+'.webp';
-        scenery.append(img);
-      }else if(city===0 || city===4 || city===1 || city===3){
-        scenery.innerHTML='<svg viewBox="0 0 80 80"><ellipse cx="41" cy="66" rx="35" ry="8" fill="#2f1a3a33"/>'+(city===1 || city===4 ? peaks : palm)+'</svg>';
-      }else scenery.innerHTML='<i></i><i></i><i></i>';
-      road.append(scenery);
-    }
   });
   return road;
 }
@@ -323,7 +300,7 @@ export function renderUnitMap(st,select,chooseTense,view){
       <button id="map-resume">Ma suite</button>
     </div>
     <details class="map-key"><summary>Mes médailles · ${rows.filter(r=>r.medal).length} / ${rows.length}</summary>
-      <p>Une unité reprend tes résultats. Tu peux ouvrir chaque étape dans l’ordre de ton choix.</p>
+      <p>La médaille reste acquise. L’anneau indique ta progression dans l’unité.</p>
       <p><b>Thèmes</b> · Bronze quand toutes les fiches ont été travaillées et que 80 % sont acquises à 60 % ou produites sans aide. Argent et Or demandent aussi de la pratique espacée.</p>
       <p><b>Verbes</b> · Bronze quand tu peux avancer, Argent après rappel de chaque personne, Or après mémorisation durable.</p>
       <p><b>Grammaire</b> · Bronze après un exemple réussi sans aide, Argent pour la règle en autonomie, Or quand elle est ancrée.</p>

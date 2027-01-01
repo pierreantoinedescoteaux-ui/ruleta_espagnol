@@ -4145,6 +4145,8 @@ def unit_routes(page,url):
         stop.click();
         const dialog=document.querySelector('dialog[open]');
         if(!dialog)throw Error('No destination '+item.id);
+        if(dialog.dataset.medal!==String(item.medal) || !dialog.querySelector('.path-token') ||
+            dialog.getAttribute('closedby')!=='any')throw Error('Missing map frame '+item.id);
         if(item.kind==='skill'){
           if(dialog.id!=='drill'||dialog.querySelector('h2').textContent!==item.title||!dialog.querySelector('.wall .go'))
             throw Error('Incorrect lesson '+item.id);
@@ -4162,7 +4164,9 @@ def unit_routes(page,url):
     page.wait_for_function("!document.querySelector('dialog[open]')")
     page.click('[data-city="3"]')
     page.click('[data-path=run]')
-    page.click('.lobby-modes')
+    assert page.is_visible('.lobby-options .lobby-talk')
+    page.click('.lobby-main .lobby-modes')
+    assert 'Choisir un dialogue' not in page.inner_text('.subject-modes[open]')
     assert not page.locator('.subject-modes[open] .subject-advanced').count()
     page.click('.subject-modes [data-mode=mix]')
     page.wait_for_selector('dialog.free-round[open]')
@@ -4219,6 +4223,10 @@ def unit_routes(page,url):
     }""")
     page.reload()
     page.wait_for_selector('[data-path="-ar|pres"][data-medal="3"]')
+    page.click('[data-path="-ar|pres"]')
+    assert page.inner_text('#drill.unit-frame .path-medal')=='III'
+    page.touchscreen.tap(3,12)
+    page.wait_for_selector('[data-path="-ar|pres"]:focus')
     practice_filter(page,'map-filter','unfinished')
     assert not page.locator('[data-path="-ar|pres"]').count()
     practice_filter(page,'map-filter')
@@ -4234,6 +4242,14 @@ def unit_routes(page,url):
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     page.context.set_offline(True)
     page.reload()
+    page.wait_for_selector('.path-city')
+    assert page.evaluate(r'''async()=>{
+      const cities=[...document.querySelectorAll('.path-city .unit-road:first-child')];
+      const scenes=cities.map(el=>getComputedStyle(el,'::before').backgroundImage.match(/url\("([^"]+)"\)/)?.[1]);
+      if(new Set(scenes).size!==6 || scenes.some(s=>!s))return false;
+      await Promise.all(scenes.map(src=>{const img=new Image();img.src=src;return img.decode()}));
+      return true;
+    }''')
     practice_filter(page,'map-filter','unfinished')
     page.wait_for_selector('.atlas #app-search')
     page.click('[data-path=run]')
@@ -6459,7 +6475,13 @@ def grammar_path(page,url):
     assert page.locator('.path-unit').count()==23
     stop='[data-path=rule-questions]'
     page.click(stop)
+    page.touchscreen.tap(3,12)
+    page.wait_for_selector(stop+':focus')
+    page.click(stop)
     page.click('.rule-start')
+    assert not page.locator('.rule-room').get_attribute('closedby')
+    page.touchscreen.tap(3,12)
+    assert page.is_visible('.rule-question')
     page.click('.rule-pass')
     page.click('.rule-room .quiz-next')
     before=page.inner_text('.rule-question')
@@ -6689,7 +6711,16 @@ def unit_finish(page,url):
     assert '19 / 20' in unit.get_attribute('aria-label')
     assert unit.locator('.metered').evaluate("e=>e.style.getPropertyValue('--filled')")=='95%'
     unit.click()
-    assert '19 / 20' in page.inner_text('.tier-tally')
+    lobby=page.locator('.subject-home .topic-lobby')
+    assert not lobby.locator('.tier-tally,.tier-help,.tier-next').count()
+    assert lobby.evaluate("e=>[...e.children].slice(0,3).map(c=>c.className)")==['lobby-main','lobby-options','lobby-levels']
+    assert lobby.locator('.lobby-main .lobby-modes[aria-label="Séance sur mesure"]').count()==1
+    page.click('.subject-home .library-help')
+    assert '19 / 20' in page.inner_text('#word-lookup .lookup-hint')
+    page.click('#word-lookup .lookup-head button')
+    page.click('.lobby-progress tbody tr:first-child td:last-child')
+    page.wait_for_selector('.tier-book[open]')
+    page.click('.tier-book .shell-back')
     assert page.is_visible('.lobby-level[data-level="1"][aria-pressed=true]')
     page.click('.lobby-level[data-level="3"]')
     assert 'Or'==page.inner_text('.lobby-start small')
@@ -6706,21 +6737,36 @@ def unit_finish(page,url):
     assert 'Argent'==page.inner_text('.lobby-start small')
     assert page.locator('.subject-home').evaluate('e=>e.scrollWidth<=e.clientWidth')
     page.click('.lobby-all')
-    page.click('.tier-next')
-    page.wait_for_selector('.subject-home[aria-label="Heure et durée"]')
-    # Followstop already drew a map beneath the new modal. Closing replaces
-    # it on the next frame. Inspect the actual return, never its predecessor.
-    previous=unit.element_handle()
     page.click('.subject-home .shell-back')
-    page.wait_for_function('b=>!b.isConnected',arg=previous)
-    page.wait_for_selector('[data-path=theme-26]:focus')
+    page.wait_for_selector('[data-path=theme-27]:focus')
     page.wait_for_selector('[data-path=theme-27][data-medal="1"] .path-medal')
     unit.scroll_into_view_if_needed()
     page.wait_for_selector('[data-path=theme-27].just-earned')
     assert not unit.evaluate('b=>b.getAnimations({subtree:true}).length')
+    # The map owns the next destination. Opening it must not replay Bronze.
+    page.click('[data-path=theme-26]')
+    page.wait_for_selector('.subject-home[aria-label="Heure et durée"]')
+    previous=unit.element_handle()
+    page.click('.subject-home .shell-back')
+    page.wait_for_function('b=>!b.isConnected',arg=previous)
+    page.wait_for_selector('[data-path=theme-26]:focus')
+    unit.scroll_into_view_if_needed()
     for _ in range(2):page.click('[aria-controls=stops-0]')
     assert not page.locator('.just-earned').count()
     unit.locator('.path-token img').click()
+    # Earned Bronze remains visible when previewing Gold. A tap outside
+    # restores the original stop and must not spend or replay the promotion.
+    sheet=page.locator('.subject-home[open]')
+    assert sheet.get_attribute('data-medal')=='1'
+    assert sheet.locator('.path-medal').inner_text()=='I'
+    assert not sheet.locator('.medal-moment').count()
+    page.click('.lobby-level[data-level="3"]')
+    assert sheet.locator('.path-medal').inner_text()=='I'
+    assert sheet.evaluate('d=>d.clientWidth<innerWidth && d.getBoundingClientRect().top>0')
+    page.touchscreen.tap(4,12)
+    page.wait_for_selector('[data-path=theme-27]:focus')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress['theme-27'].earned")==1
+    unit.click()
     page.click('.subject-home .shell-back')
     page.wait_for_selector('[data-path=theme-27]:focus')
     assert not page.locator('.just-earned').count()

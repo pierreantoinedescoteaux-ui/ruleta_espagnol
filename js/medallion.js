@@ -43,3 +43,54 @@ export function medallion(rank,art,fallback,progress){
   }
   return token;
 }
+
+// Keep rank separate from the practice filter. Reuse the original token and
+// promotion animation. Only the sheet can be dismissed, never its exercise.
+const frames=new WeakMap();
+export function unitFrame(dialog,rank,art,letters,celebration,{sheet=true}={}){
+  removeFrame(dialog);
+  const header=dialog.querySelector('header,form[method=dialog]');
+  dialog.dataset.medal=rank;
+  dialog.classList.add('unit-frame');
+  const crest=celebration || medallion(rank,art,letters);
+  if(!celebration){
+    crest.removeAttribute('aria-hidden');
+    crest.setAttribute('role','img');
+    crest.setAttribute('aria-label',['Sans médaille','Médaille de bronze','Médaille d’argent','Médaille d’or'][rank]);
+  }
+  header.append(crest);
+  const controller=new AbortController();
+  const {signal}=controller;
+  frames.set(dialog,{crest,controller});
+  dialog.addEventListener('close',()=>removeFrame(dialog),{once:true,signal});
+  if(!sheet)return;
+  dialog.classList.add('map-sheet');
+  dialog.setAttribute('closedby','any');
+  if('closedBy' in dialog)return;
+  // Older WebKit lacks native light dismissal. Ignore scrolls and drags.
+  function outside(e){
+    const r=dialog.getBoundingClientRect();
+    return e.target===dialog && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom);
+  }
+  let down;
+  dialog.addEventListener('pointerdown',e=>{down=outside(e) && e.button===0 ? e : null},{signal});
+  dialog.addEventListener('pointercancel',()=>{down=null},{signal});
+  dialog.addEventListener('click',e=>{
+    if(down && outside(e) && Math.hypot(e.clientX-down.clientX,e.clientY-down.clientY)<10){
+      if(dialog.requestClose)dialog.requestClose();
+      else dialog.close();
+    }
+    down=null;
+  },{signal});
+}
+
+export function removeFrame(dialog){
+  const frame=frames.get(dialog);
+  if(!frame)return;
+  frame.controller.abort();
+  frame.crest.remove();
+  frames.delete(dialog);
+  dialog.removeAttribute('closedby');
+  dialog.classList.remove('unit-frame','map-sheet');
+  delete dialog.dataset.medal;
+}

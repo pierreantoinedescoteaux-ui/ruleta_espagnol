@@ -1,5 +1,5 @@
+import { unitFrame } from './medallion.js';
 import { formatPicker } from './choices.js';
-import { pathOptions, unitPath } from './unit-path.js';
 import { medalMoment } from './bilan.js';
 import { settleMarks } from './mark-cycle.js';
 import { grammarPatterns } from './grammar-patterns.js';
@@ -283,12 +283,12 @@ function connections(body,pack,st,follow){
   if(nav.childElementCount)body.append(nav);
 }
 
-export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:requested,linear=view?.linear===true}={}){
+export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:requested,fromMap=view?.fromMap===true,linear=view?.linear===true}={}){
   const {topic:pack,authored}=entry;
   const {body,dialog}=shell(pack.title,'subject-home');
-  dialog.querySelector('header strong').prepend(miniature(pack.artId || pack.id));
+  const heading=dialog.querySelector('header strong');
   function restoreHome(plan){
-    const home=openSubject(entry,st,save,{advanced,tools,visit,tier:requested,linear,view:plan?{plan}:undefined});
+    const home=openSubject(entry,st,save,{advanced,tools,visit,tier:requested,linear,fromMap,view:plan?{plan}:undefined});
     attachTrail(home,trails.get(dialog) || []);
     return home;
   }
@@ -390,7 +390,6 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:reques
           {manual:true,level,selected:selected.length>1?selected:[]},'.lobby-modes');
       }));
       button(list,'Recommencer la leçon',()=>launch(()=>start('words')),'quiz-back lobby-learn');
-      if(talks)button(list,'Choisir un dialogue',()=>launch(talks));
       // Authored and venue packs already have Mix. Their former extra button
       // silently launched that same exercise instead of opening any options.
       if(!authored && !pack.scene)button(list,'Options avancées',()=>launch(()=>watch(advanced(),'.lobby-modes')),'quiz-back subject-advanced');
@@ -402,40 +401,28 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:reques
         requested=n===activeLevel?undefined:n;
         draw();
       }});
+    // The table tracks exposure and strength. Medal eligibility has a
+    // different denominator, so keep it available with the explanation.
+    delete dialog.dataset.tierHint;
     if(tier){
       const {done,total}=progress.tally(tier);
       if(total){
-        const info=progress.info();
-        const stage=info.stages[tier-1];
-        const help=node(body,'details','','tier-help');
-        const name=metals[tier];
-        const line=stage.earned?name+' obtenu':name+' · '+done+' / '+total+' acquis';
-        node(help,'summary',line,'tier-tally');
-        node(help,'p','Vu = rencontré. Solide = 85 % ou plus pour un mot ou un verbe.');
-        node(help,'p',tier===1
-          ? 'Bronze : travaille toutes les fiches. Pour en valider 80 %, retrouve les mots sans aide ou atteins 60 % sans erreur en attente.'
+        const earned=progress.info().stages[tier-1].earned;
+        const title=metals[tier]+(earned?' obtenu':' · '+done+' / '+total+' acquis');
+        dialog.dataset.tierHint=title+'. Vu = rencontré. Solide = 85 % ou plus pour un mot ou un verbe. '+(tier===1
+          ? 'Pour le bronze, travaille toutes les fiches. Pour en valider 80 %, retrouve les mots sans aide ou atteins 60 % sans erreur en attente.'
           : 'Le compteur suit les nouvelles fiches. Pour la médaille, revois aussi les niveaux précédents et retrouve 85 % des mots sans aide sur plusieurs jours.');
-        body.querySelector('.lobby-main').before(help);
       }
     }
     guidedLink(body,pack.id,st);
     const rank=st.topicProgress?.[pack.id]?.earned || 0;
-    if(rank>displayed){
-      medalMoment(body,pack,rank);
-      displayed=rank;
-    }
-    const base=progress.tally(1);
-    if((!tier || !visiting) && (rank || base.total && base.done/base.total>=.7)){
-      const {next}=pathOptions(unitPath(st),pack.id);
-      if(next){
-        const go=button(body,'Suite · '+next.title,()=>{
-          dialog.close();
-          document.dispatchEvent(new CustomEvent('followstop',{detail:next.id}));
-        },'tier-next');
-        const main=body.querySelector('.lobby-main');
-        if(linear && rank && !resume)main.before(go);
-        else main.after(go);
-      }
+    const promotion=rank>displayed ? medalMoment(body,pack,rank) : null;
+    displayed=rank;
+    if(fromMap || rank){
+      heading.querySelector('.topic-model')?.remove();
+      unitFrame(dialog,rank,topicArt(pack.artId || pack.id),'★',promotion,{sheet:fromMap});
+    }else if(!heading.querySelector('.topic-model')){
+      heading.prepend(miniature(pack.artId || pack.id));
     }
     const grammar=grammarPatterns.filter(l=>l.topics.includes(pack.title));
     const shelf=grammar.length>1?node(body,'details','','topic-grammar'):body;

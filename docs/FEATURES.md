@@ -2,6 +2,8 @@
 
 **R105, R113, R287 · [Word meanings](WORD-SENSES.md).** Open banco in Lexique and Mes mots. Practise the bench and reload. The bank keeps its own score. Check the ≈ estimate on comprar un piso and independent scoring for por favor.
 
+**R281–283 · City relief candidate.** Open a map stop. Match the title, progress, rim and crest to the earned medal. Preview another tier and reopen the sheet. Tap outside to return. Start an exercise and confirm that tapping outside preserves it. Compare all six cities with the same filter offline. In a word unit start or resume directly, customise with the gear, play a dialogue or open its counter for the book. Check exact eligibility under help. Return to the map to choose another unit. The finish screen keeps its next step.
+
 **R257–260 · 1.95.1.** In Lexique → Mes mots, open Progression and select a band. Start a custom round and return to the same words. Compare the due, difficult and missed sets in Erreurs. Exclude one colour from group marking before saving. Try a rule and a drill from the same search. Open Rondes from Verbes, and open the independent level assessment without saving a draft goal. Check [the ten original proposals](UI-BOARD.md#non-home-walkthrough--1951-local--2027-01-01).
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md) · [Learning design and transfer checks · R267–271](LEARNING-DESIGN.md#what-must-pass) · [Engine research · R272–275](ENGINE-RESEARCH.md) · [North star · R276](LEARNING-DESIGN.md#north-star) · [New learning · R277](LEARNING-DESIGN.md#learning-something-new)
