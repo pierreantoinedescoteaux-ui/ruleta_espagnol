@@ -25,7 +25,7 @@ import { guidedLink } from './journey-ui.js';
 import { addTopicRing, openTopic, hasTopic, mountRelated } from './topics.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
-import { evidenceFor, memoryBand, sprintReady, practiceWords, retired, wordStrength } from './review.js';
+import { estimatedFromParts, evidenceFor, memoryBand, sprintReady, practiceWords, retired, wordStrength } from './review.js';
 import { openRecall } from './recall.js';
 import { openQuiz } from './quiz.js';
 import { hasVoice, speak } from './audio.js';
@@ -223,8 +223,9 @@ function entry(item, expanded, rule, tense) {
         row.known?'Assez bien':row.synonym?'Variante acceptée':row.context?'Rappelé en phrase':
           row.recognized?'Reconnu':band===2?'Rappelé':'Vu';
       const score=wordStrength(progress,item);
-      const full=band==='' ? (score?score+' % estimé':'') : score+' % · '+label+(sprintReady(progress,item)?' · Sprint':'');
-      showGrade(status,full,retired(row)?'Sans rappel':(band===''?'≈':'')+score+'%');
+      const estimate=band==='' || estimatedFromParts(progress,item,score);
+      const full=estimate ? (score?score+' % estimé':'') : score+' % · '+label+(sprintReady(progress,item)?' · Sprint':'');
+      showGrade(status,full,retired(row)?'Sans rappel':(estimate?'≈':'')+score+'%');
     }
     studyEntry(details,progress,saveProgress,item,draw);
     const mark=eyeButton(progress,saveProgress,item,false,draw);

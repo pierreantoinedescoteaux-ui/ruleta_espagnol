@@ -1,5 +1,5 @@
 import { lessonStage } from './word-lesson.js';
-import { placementMark } from './review.js';
+import { estimatedFromParts, placementMark } from './review.js';
 // A cross-topic view of existing progress. It never owns a second set of grades.
 import { topics, uniqueCards } from './catalog.js';
 import { studyCards } from './study-cards.js';
@@ -99,7 +99,7 @@ export function memorySnapshot(st,now=Date.now()){
     inventory.push({card,personal,favorite,known,pos,themes,units,kind,band,seen,unseen:!seen,
       course:!!original,conjugable,owned:seen || personal || favorite,difficult:e.difficultSince!=null,
       gender:pos==='Nom' ? genderFor(card) : '', family,category,
-      score:seen || score ? score : null,
+      score:seen || score ? score : null,estimated:estimatedFromParts(st,card,score),
       ...(!seen && estimateFor(st,card)?{expected:true}:{}),
       due:seen ? reviewDate(st,card) : undefined,last:st.wordReview[key]?.last,
       sprint:seen && sprintReady(st,card),mark:card.base ? '' : placementMark(e),

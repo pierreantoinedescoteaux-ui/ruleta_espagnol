@@ -472,6 +472,10 @@ export function setupMemory(st,save,conjugate){
       const choices=editing && editWords(edit,st,eligible,selection,finishSelection,rows.length-eligible.length);
       function paintStatus(status,row){
         status.dataset.band=row.band;
+        if(row.estimated){
+          showGrade(status,row.score+' % estimé','≈'+row.score+'%');
+          return;
+        }
         const short=row.due===Infinity?'Sans rappel':row.expected?'À essayer':
           row.score==null?'':(row.seen?'':'≈')+row.score+'%';
         const score=row.score==null ? '' : row.score+(row.seen?' % · ':' % estimé · ');

@@ -482,6 +482,10 @@ function directStrength(st,item){
   const form=formStrength(st,item);
   return solvedByVariant(item,evidenceFor(st,item))?Math.max(form,85):form;
 }
+// An exposure alone must never turn borrowed strength into a claimed recall.
+export function estimatedFromParts(st,item,score){
+  return score>0 && wordParts(item).length>0 && score>directStrength(st,item);
+}
 export function wordStrength(st,item){
   const own=directStrength(st,item);
   if(own===100)return own;
