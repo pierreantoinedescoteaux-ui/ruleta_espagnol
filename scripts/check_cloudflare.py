@@ -174,11 +174,24 @@ def check(browser):
     p=learner(profiles,URL,260)
     p.set_viewport_size({'width':320,'height':660})
     assert not requests
+    # The installed app hides login offline. Test that state as well as
+    # an interrupted sign-in when the network drops after the tap.
     p.context.set_offline(True)
+    p.wait_for_selector('.cloud-offline')
+    assert p.is_disabled('#cloud-google') and p.is_hidden('#cloud-google')
+    assert not requests
+    p.context.set_offline(False)
+    p.wait_for_selector('#cloud-google:enabled')
+    assert not p.is_visible('.cloud-offline') and not requests
+    interrupted=[]
+    def fail_gis(route):
+        interrupted.append(route.request.url)
+        route.abort('internetdisconnected')
+    p.route(GIS,fail_gis,times=1)
     p.click('#cloud-google')
     status(p,'interrompue')
-    assert not requests and p.is_visible('#cloud-google')
-    p.context.set_offline(False)
+    assert interrupted==[GIS] and not requests and p.is_visible('#cloud-google')
+    print('Offline availability, no automatic request, interrupted login and retry passed')
     sign_in(p)
     status(p,'Activer')
     assert 'put' not in requests and 'commit' not in requests

@@ -2795,7 +2795,19 @@ def claves(page,url):
     more_activities(page)
     page.click('#rules-open')
     modal=page.locator('.rule-room')
-    assert modal.locator('.rule-family').count()==3
+    # The continuation shares styling with the three grammar families.
+    # Check their actual identities and open the extra route separately.
+    rows=modal.locator('.rule-family')
+    assert rows.count()==4
+    assert sorted(rows.evaluate_all("els=>els.filter(e=>e.hasAttribute('data-group')).map(e=>e.dataset.group)"))==['context','tricks','usage']
+    resume=modal.locator('.rule-family.transfer-start:not([data-group])')
+    assert resume.count()==1 and resume.locator('b').inner_text()=='Continuer en contexte'
+    resume.click()
+    modal.locator('.rule-form input').wait_for()
+    assert 'rápida' in modal.inner_text()
+    modal.locator('[aria-label="Fermer"]').click()
+    page.click('#rules-open')
+    modal.locator('.rule-book').wait_for()
     for rule in ['mente','cion','estar']:
         modal.locator('.rule-book').click()
         assert modal.locator('[data-lesson]').count()>=5
