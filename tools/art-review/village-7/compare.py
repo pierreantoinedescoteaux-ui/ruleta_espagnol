@@ -33,7 +33,7 @@ CSS = """
 .zoom #glass .uReel h2{letter-spacing:-.035em;text-wrap:wrap}
 .zoom #glass .uReel:nth-child(2){flex:1.08}
 .zoom #glass .uReel{padding-inline:1px}
-#glass .stress{display:grid;gap:18px;padding:20px var(--pad)}
+#glass .stress{background:var(--paper);min-height:100dvh;align-content:start;display:grid;gap:18px;padding:20px var(--pad)}
 #glass .stress p{font-size:1rem;line-height:1.25}
 #glass .stress input{width:100%;border:2px solid var(--green);background:var(--card);
   border-radius:14px;padding:8px}
@@ -111,6 +111,14 @@ MEASURE = """()=>{
     const r=rect(stage), figures=all(':is(.uDancers,.uPeople i)').map(rect)
     clearance=Math.min(...figures.map(f=>Math.min(f.top-r.top,r.bottom-f.bottom,
       f.left-r.left,r.right-f.right)))
+    const dancers=stage.querySelector('.uDancers')
+    const pose=getComputedStyle(dancers)
+    const expected=stage.matches('.finale')?[100,100]:[50,stage.closest('.slip')?73.3333:40]
+    check(Math.abs(parseFloat(pose.backgroundPositionX)-expected[0])<.001 &&
+      Math.abs(parseFloat(pose.backgroundPositionY)-expected[1])<.001,'wrong duo cell')
+    const band=all('.uPeople i')
+    check(band.length===(stage.matches('.finale')?4:3) && band.every((e,i)=>
+      Math.abs(parseFloat(getComputedStyle(e).backgroundPositionX)-i*100/3)<.001),'band columns')
     check(clearance>=0,'stage clips sheet cell '+clearance)
     for(const el of all(':is(.res6,.actions,.uProgress,.uSentence,.skip6,.uScore)')){
       const e=rect(el)
@@ -226,6 +234,8 @@ def pilot(page,width,height,theme):
         if capture:
             after=save(page,key+'-pack')
             assert after!=before
+            assert page.locator('.actions,input,.uMachine').last.evaluate(
+                'el=>el.getBoundingClientRect().bottom<=innerHeight+1'), 'controls below fold'
             pair.append(key+'-pack')
             if key in ('46','72e','72f','72d'):
                 selector='.uMachine' if key=='46' else '.uStage'
@@ -247,26 +257,29 @@ def pilot(page,width,height,theme):
             swap('candidate',True)
             assert page.locator('.uDancers').evaluate(
                 "e=>getComputedStyle(e).transform==='none'")
-            save(page,key+'-still','.uStage')
+            save(page,key+'-still','.content')
             reduced.append(key+'-still')
             if key!='72d':
                 page.locator('.uPeople').evaluate("el=>el.style.visibility='hidden'")
                 assert page.locator('.res6').is_visible()
+                if key=='72f':
+                    save(page,'no-cast','.content')
+                    reduced.append('no-cast')
             page.emulate_media(reduced_motion='no-preference')
     montage(pair,f'{width}-{theme}',6)
     print('Minimum contrast',min(ratios),'cell clearance',min(margins))
     return details,reduced
 
 
-def stress(page):
-    for key in ['C4','stress']:
-        page.evaluate(SETUP,[key,'dark',200])
+def stress(page,theme):
+    for key,scale in [('C4',200),('stress',100)]:
+        page.evaluate(SETUP,[key,theme,scale])
         if key=='C4':
             page.evaluate("""()=>document.querySelectorAll('.uReel h2').forEach(
               (e,i)=>e.textContent=['Barranquilla','rápidamente','Adverbe','Medellín',
               'Mercredi','Après-midi','Natation'][i])""")
         baseline=page.evaluate(MEASURE)
-        page.evaluate("swap('candidate','dark')")
+        assert all(page.evaluate("theme=>swap('candidate',theme)",theme))
         assert baseline==page.evaluate(MEASURE)
         for el in page.locator('.uMachine').all():
             el.scroll_into_view_if_needed()
@@ -278,6 +291,44 @@ def stress(page):
             page.locator('input').press('Backspace')
             assert page.evaluate('count')==2
             page.evaluate('count=0')
+
+
+def contact(page, columns):
+    """Editorial labels live only on this sheet. No asset contains type."""
+    import base64
+    rows = ['Roulette · Trois rouleaux', 'Sprint · Réussite', 'Sprint · Faux pas',
+            'Sprint · Pose finale']
+    html = """<div id="sheet"><style>
+    #sheet{width:1656px;background:#fff9ed;color:#09364c;padding:38px 48px 44px}
+    #sheet header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px}
+    #sheet h1{font:800 46px/1 Baloo}
+    #sheet small{font:900 18px Nunito;color:#00675d;letter-spacing:.09em}
+    #sheet article{display:grid;grid-template-columns:repeat(4,372px);gap:0 24px}
+    #sheet b{font:900 20px Nunito}
+    #sheet b:nth-child(even){color:#00675d}
+    #sheet h2{grid-column:1/-1;border-top:1px solid #b6d2cc;margin:16px 0 12px;
+      padding-top:12px;font:800 23px Baloo}
+    #sheet img{border-radius:20px}
+    #sheet img:nth-last-child(-n+4){border-radius:0}
+    </style><header><h1>Ruleta · Village 7</h1>
+    <small>ÉTUDE BLENDER &nbsp; / &nbsp; 412 PX &nbsp; / &nbsp; À EXAMINER</small></header>
+    <article><b>Référence · Clair</b><b>Proposition · Clair</b>
+    <b>Référence · Sombre</b><b>Proposition · Sombre</b>"""
+    for i,title in enumerate(rows):
+        html+=f'<h2>{title}</h2>'
+        for col in columns:
+            for name in col[2*i:2*i+2]:
+                data=base64.b64encode((WORK/(name+'.png')).read_bytes()).decode()
+                html+=f'<img alt="" src="data:image/png;base64,{data}">'
+    page.set_viewport_size(dict(width=1656,height=1300))
+    page.evaluate("""html=>{
+      document.documentElement.className=''
+      document.documentElement.style.fontSize='100%'
+      document.querySelector('#story').innerHTML=html
+      return Promise.all([...document.images].map(i=>i.decode()))
+    }""",html+'</article></div>')
+    page.locator('#sheet').screenshot(path=WORK/'contact.png')
+    montage(['contact'],'contact',1,0)
 
 
 def edges(page):
@@ -309,10 +360,9 @@ def main():
                 details,reduced=pilot(page,width,height,theme)
                 if width==412:
                     overview.append(details)
-            stress(page)
-        montage([name for row in range(4) for col in overview for name in col[2*row:2*row+2]],
-                'contact',4,8)
-        montage(reduced,'static',3)
+                stress(page,theme)
+        contact(page,overview)
+        montage(reduced,'static',4)
         montage([mode+theme for theme in ('light','dark') for mode in ('baseline','candidate','roof')],
                 'trim',3)
         edges(page)
