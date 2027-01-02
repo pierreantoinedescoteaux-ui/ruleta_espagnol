@@ -8,7 +8,7 @@ Each prompt stands alone. [GitHub review folder](https://github.com/pierreantoin
 
 ### Blender artist and choreographer
 
-> On GitHub branch art/village-7-pack, start at tools/art-review/village-7/AGENTS.md. Follow the local ruleta-art skill and run atelier/start.py with the brief. Reuse local builders and named props first. Search licensed model or motion libraries for gaps before custom work. Coordinate the beat map with Music. Reuse the five-person band in SPRINT-AUDIO.md, with shared rhythm entrance, independent rests and modeled transitions. Own the physical steps, expressions, grips, solos and instrument gestures. Deliver editable sources, beat and loop markers, stills, independent parts and mobile proofs. Keep work in review.
+> On GitHub branch art/village-7-pack, start at tools/art-review/village-7/AGENTS.md. Follow the local ruleta-art skill and run atelier/start.py with the brief. Reuse local builders and named props first. Search licensed model or motion libraries for gaps before custom work. Coordinate the attack and rest map with Music using the sync protocol in SPRINT-AUDIO.md. Reuse the five-person band in SPRINT-AUDIO.md, with shared rhythm entrance, independent rests and modeled transitions. Run check_staging.py and inspect relative scale, contact and clearances in the encoded proof. Own the physical steps, expressions, grips, solos and instrument gestures. Deliver editable sources, beat and loop markers, stills, independent parts and mobile proofs. Keep work in review.
 
 ### Frontend designer
 
@@ -16,7 +16,7 @@ Each prompt stands alone. [GitHub review folder](https://github.com/pierreantoin
 
 ### Frontend builder
 
-> On GitHub branch art/village-7-pack, inspect tools/art-review/village-7/atelier/MOTION.md and motion/presets.json. Run the isolated galleries. Keep lever time, drum speed and duration independent. Read SPRINT-AUDIO.md. Use one continuous clock and queue each earned player at the next reliable musical beat. Test long stays on two players in free and timed sessions. Conga and maracas enter together, then bass, piano and brass. Keep tempo, draft, score and timer independent. On a win stop the music, let the crowd respond once and hold with light motion. On a miss cut to silence. Preserve results, pause, replay, missing art and reduced motion. Propose any contract change separately. Do not wire the study into the app.
+> On GitHub branch art/village-7-pack, inspect tools/art-review/village-7/atelier/MOTION.md and motion/presets.json. Run the isolated galleries. Keep lever time, drum speed and duration independent. Read SPRINT-AUDIO.md. Use one continuous clock and queue each earned player at the next reliable musical beat. Test long stays on two players in free and timed sessions. Keep an empty stage silent. Conga and maracas enter together, then bass, piano and brass. Give the full band a configurable lead before the dancers. Use motion/band.js and motion/ending.js to test editable endings on a single clock. Check phone composites with check_staging.py and sound/check_sync.py. Keep MP4 for review only. Keep tempo, draft, score and timer independent. On a win stop the music, let the crowd respond once and hold with light motion. On a miss cut to silence. Preserve results, pause, replay, missing art and reduced motion. Propose any contract change separately. Do not wire the study into the app.
 
 ### Backend or local practice engine
 
@@ -24,7 +24,7 @@ Each prompt stands alone. [GitHub review folder](https://github.com/pierreantoin
 
 ### Music and sound designer
 
-> On GitHub branch art/village-7-pack, open tools/art-review/village-7/atelier/.agents/skills/ruleta-sound/SKILL.md and SOUND-STUDY.md. Check docs/SOUND.md and the local kit first. Use licensed sources for missing sounds and record rights. Share a short listening test, then an in-context video. Ask for confirmation before treating a new direction as approved. Read SPRINT-AUDIO.md. Use the fuller Orquesta sound as the starting reference. Five people enter in four stages. Keep the piano and brass separately controllable. Deliver aligned stems, a loop and individual part auditions as well as a full mix. Give Art and F the beat map, accents, stops and mix. Keep the new arrangement in review.
+> On GitHub branch art/village-7-pack, open tools/art-review/village-7/atelier/.agents/skills/ruleta-sound/SKILL.md and SOUND-STUDY.md. Check docs/SOUND.md and the local kit first. Use licensed sources for missing sounds and record rights. Share a short listening test, then an in-context video. Ask for confirmation before treating a new direction as approved. Read SPRINT-AUDIO.md. Use the fuller Orquesta sound as the starting reference. Five people enter in four stages. Keep the piano and brass separately controllable. Follow sound/KEYBOARD.md to avoid dropouts and confirm silence before the first entrance. Use the sync protocol there to check the same backing before and after each unlock on a small speaker. Deliver aligned stems, a loop and individual part auditions as well as a full mix. Give Art and F the beat map, accents, stops and mix. Keep the new arrangement in review.
 
 ### Platform and audio delivery
 

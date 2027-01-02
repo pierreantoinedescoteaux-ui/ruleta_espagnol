@@ -132,9 +132,9 @@ def band(v,step,joy=False,silent=False):
     for index,(x,tilt,skin,lead,kind) in enumerate([
         (-4.52,.19,'f8c498',False,'conga'),
         (-2.97,.073,'603527',True,'bass'),
-        (3.03,-.075,'dc8852',False,'maracas'),
-        (4.57,-.19,'754032',True,'bongo')]):
-        with v.place(x,.072,.325,tilt,.765):
+        (3.10,-.075,'dc8852',False,'maracas'),
+        (4.47,-.19,'754032',True,'bongo')]):
+        with v.place(x,.072,.325,tilt,.611):
             if index<2:
                 play(v,skin,lead,kind,step,index,0,joy,0)
             else:

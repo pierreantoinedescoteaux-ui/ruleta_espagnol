@@ -20,7 +20,7 @@ p{font-size:14px;font-weight:550;margin:5px 0}summary{cursor:pointer;min-height:
 <label>Tempo <input type=range id=bpm min=76 max=140 step=1><output id=tempo></output></label></section>
 <section><label>Musique<select id=mix><option value=short>Salsa · Essai 2</option><option value=salsa>Salsa · Cuivres tenus</option><option value=classic>Sprint classique</option></select></label>
 <label>Groupe<select id=layers>
-<option value=0>Accompagnement</option><option value=1>5 · Conga</option><option value=2>11 · + Basse</option><option value=3>18 · + Maracas</option><option value=4 selected>26 · + Bongó</option>
+<option value=0>Silence</option><option value=1>5 · Conga</option><option value=2>11 · + Basse</option><option value=3>18 · + Maracas</option><option value=4 selected>26 · + Bongó</option>
 </select></label>
 <label><input id=horns type=checkbox checked>Cuivres</label></section>
 <section id=finishers>
@@ -36,6 +36,8 @@ p{font-size:14px;font-weight:550;margin:5px 0}summary{cursor:pointer;min-height:
 <p>Le tour complet finit devant le public. Le groupe continue si la figure est raccourcie. Les pas libres et les solos se répètent sur quatre temps.</p>
 <p>Décalages en millisecondes · Les changements s’appliquent à la prochaine lecture.</p><section id=timing></section></details>
 <script>
+/*BAND*/
+const staging=/*STAGING*/
 const cfg=/*CFG*/,src=/*SRC*/,meta=/*META*/,wav=/*WAV*/
 const by=id=>document.getElementById(id), canvas=document.querySelector('canvas'), g=canvas.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -175,7 +177,15 @@ function paint(ms){
     g.clearRect(x,b.y,width,b.h)
     g.drawImage(images.band,(n%b.cols)*b.w+sx,Math.floor(n/b.cols)*b.h,width,b.h,x,b.y,width,b.h)
   }
-  if(typeof window.paintWings==='function')window.paintWings()
+  const full=typeof window.paintWings==='function'
+  if(full)window.paintWings()
+  g.save()
+  g.imageSmoothingQuality='high'
+  const z=full?staging.frontZoom:staging.classicZoom
+  g.translate(...(full?staging.frontFeet:[300,318]))
+  g.scale(z,z)
+  g.translate(...staging.sourceFeet.map(v=>-v))
+  if(full)g.globalAlpha=easeIn(ms/720)
   if(cue==='join'){
     const n=indices[4]
     g.drawImage(images.join,(n%d.cols)*d.w,Math.floor(n/d.cols)*d.h,d.w,d.h,d.x,d.y,d.w,d.h)
@@ -192,10 +202,12 @@ function paint(ms){
       g.drawImage(images.solos,(n%d.cols)*d.w+side*w,Math.floor(n/d.cols)*d.h,w,d.h,dx,d.y,w,d.h)
     }
   }
+  g.restore()
   document.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',ms>0&&beatAt(ms)%8>=i))
   return indices
 }
 function score(context,master,when,unit,cutMs=Math.min(victory(),landing()),win=Number.isFinite(victory()),measures=bars){
+  if(+by('layers').value===0)return
   const destination=context.createGain()
   destination.gain.value=.6
   destination.connect(master)

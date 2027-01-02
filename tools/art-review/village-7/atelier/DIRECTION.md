@@ -59,6 +59,19 @@ Choose by purpose. Continuous decoration uses ambient motion, an interaction use
 - The selected camera, six views and costumes are references for review. Exact color values, new city compositions, asset promotion, replacements and production use still need the appropriate review. A passed test or preferred view grants no default switch.
 - For an ambiguous brief, record the intended action and the competing interpretation before modeling. Date versus calendar, physical training versus rail travel, and a pharmacy counter versus a medical consultation need distinct visual cues. Seek a meaning decision only when the course context cannot resolve it.
 
+## Human review before handoff
+
+Start at normal speed, at the size the learner will see, with the controls and feedback in place. Ask a fresh viewer what happened, where they looked and what they could do next. If the intended action needs an explanation or a zoom, revise the composition. Use slow playback to find the cause.
+
+|Pass|What to look or listen for|
+|---|---|
+|Picture alone|Compare familiar measures such as heads at similar depth, hands on handles and seats beside people. Moving forward should make sense from the floor and shadows. A dancer twice the size of a nearby musician breaks the scene. Follow each subject through its widest gesture. Brief overlap is natural until it hides the action, such as a bassist’s picking hand.|
+|Sound alone|On a phone speaker, identify what joins, what rests and where the phrase resolves. Repeat on headphones. Follow one part across two loops and under the loudest layer. A piano that vanishes in fragments under brass deserves another listen in isolation and a repair if the sustain breaks.|
+|Picture and sound|Watch the first entrance, a late entrance, a repeated phrase and the last beat. Match the audible attack to contact, allowing time for the windup. A raised mallet can anticipate a strike. A strike heard before the player appears or a visible cut that skips the impact fails.|
+|Exit and return|Watch through the final breath and silence. Reject a hand preparing the next loop then snapping to a salute, a clipped note, a repeated cheer or a visible reset. Interrupt mid-phrase, leave and retry. The result and next action remain available immediately. No stray sound or pose should follow the learner into a new attempt.|
+
+Review the editable playback and the exported proof separately. The MP4 is for review only. Record the device, viewing size, listening conditions, time of any failure, correction and repeat check. Mark untested listening or real-phone behavior explicitly. A timing report cannot establish how a cut feels.
+
 ## How to validate a new direction
 
 For UI, motion, art and sound, start with the smallest meaningful proof. One phone screen, one complete cycle or one short phrase with its ending is usually enough. A full in-context test can serve the same purpose. Give the user the file and ask what to keep or change. An already confirmed direction or proven library reference for the same use can be reused with its evidence. Log the reference, revision, intended use, actual decision and limits. A new context, character move or sound needs its own check when those limits change. Pending feedback leaves a candidate in review. Approval for style never grants release permission.
@@ -66,5 +79,7 @@ For UI, motion, art and sound, start with the smallest meaningful proof. One pho
 For a full Sprint win the entire ensemble faces the audience and smiles. Music ends on the pose. Let the room clap and cheer, then keep only small changes in posture and raised hands. Never restart the cheer from a loop. For the miss, let the man land, drop the music and playing gestures, and let her smile change to a shy or startled glance at the audience. Keep the comedy gentle. Review the whole beat in portrait as well as the isolated faces. The [sound study](SOUND-STUDY.md) and choreography are first proposals.
 
 ### Latest Sprint listening and movement decisions
+
+Require a silent empty stage, a visible and audible change at each entrance and a clear view of every instrument after the dancers enter. Establish foreground depth with floor position, scale and shadow together. Compare the whole cast at phone size. Inspect all moving props for scale consistency, overlap and contact at both extremes and during transitions. See [motion checks](MOTION.md). Let a complete band play before introducing the dancers in this review. Session length stays flexible.
 
 Use [Orquesta](SPRINT-AUDIO.md) as the current sound-quality reference. Keep a real change of texture for every musician entrance. Preserve the main melodic payoff until its player appears. Let a physical instrument rest when its part is silent. The conga and maracas can enter as two people sharing a threshold. The other three entrances should each add a distinct part. Test this in portrait before changing the count of people. Synchronize entry to the next reliable beat independent of the answer click, timer and the number of loops already played. Preserve paired hand contact when changing figures. The 32 approach poses cover two beats between the last individual steps and the partner turn.

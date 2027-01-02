@@ -32,12 +32,21 @@ def export():
         assert sr==rate and raw.shape==(length*3,2)
         y=seam(raw[length:2*length],raw[length-1920:length])
         assert np.allclose(y[-1],raw[length-1],atol=1e-6)
+        if key in ('hands','pulse'):
+            # Keep the same two-bar groove before and after the bassist enters.
+            j=length+length//2
+            groove=seam(raw[j:2*length],raw[j-1920:j])
+            y=np.tile(groove,(2,1))
         # Use a seekable output so the MP3 carries gapless trim information.
         path=dest/(key+'.mp3')
         subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(rate),'-ac','2','-i','-',
                         '-b:a','112k',str(path)],input=y.astype('<f4').tobytes(),check=True)
         spec['parts'][key]=dict(file=path.name,bytes=path.stat().st_size,
-           kind='estimate')
+           kind='two-bar repeated estimate' if key in ('pulse','hands') else 'estimate')
+    from keyboard import rebuild
+    rebuild(work,dest,spec)
+    from bass import rebuild_bass
+    rebuild_bass(work,dest,spec)
     (dest/'loop.json').write_text(json.dumps(spec,indent=2)+'\n')
 
 
@@ -48,18 +57,26 @@ def b64(data):
 def demo():
     """Exercise each threshold, replacing only the active layer gains."""
     work.mkdir(parents=True,exist_ok=True)
-    x=np.zeros((1382400,2),'f')
+    stage=json.loads((here.parent/'motion/staging.json').read_text())
+    beats=stage['arrivalBeats']
+    beat=stage['beatMs']/1000
+    assert beat==.6 and stage['finishBeat']%16==0
+    loops=stage['finishBeat']//16
+    x=np.zeros((loops*460800,2),'f')
     for i,key in enumerate(order):
         path=dest/(key+'.mp3')
         raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-f','f32le','-'])
         buf=np.frombuffer(raw,dtype='<f4').reshape(-1,2)
         assert len(buf)==460800
-        start=round(i*4.8*rate)
-        gain=np.clip((np.arange(len(x))-start)/(.035*rate),0,1)
-        if not i:
-            gain*=.32+.68*np.clip((np.arange(len(x))-4.8*rate)/(.035*rate),0,1)
-        x+=np.tile(buf,(3,1))*gain[:,None]
-    x[-9600:]*=np.linspace(1,0,9600)[:,None]
+        start=round(beats[max(i-1,0)]*beat*rate)
+        age=(np.arange(len(x))-start)/rate
+        gain=np.clip(age/.012,0,1)*(.56+.44*np.clip(age/.46,0,1))
+        part=np.tile(buf,(loops,1))*gain[:,None]
+        assert not part[:start].any() and part[start:start+rate].std()>.005,key
+        x+=part
+    assert not x[:round(beats[0]*beat*rate)].any()
+    tail=round(.84*rate)
+    x[-tail:]*=np.cos(np.linspace(0,np.pi/2,tail))[:,None]**2
     assert np.max(np.abs(x))<1
     wavfile.write(work/'Orquesta-layers.wav',rate,x)
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i',str(work/'Orquesta-layers.wav'),
@@ -67,10 +84,10 @@ def demo():
     return x
 
 
-def package():
+def package(compact=False):
     spec=json.loads((dest/'loop.json').read_text())
     assert list(spec['parts'])==order
-    bank={bpm:[] for bpm in bpms}
+    bank={bpm:[] for bpm in ([100] if compact else bpms)}
     render=work/'tempos'
     render.mkdir(parents=True,exist_ok=True)
     for key in order:
@@ -79,7 +96,7 @@ def package():
         raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-f','f32le','-'])
         x=np.frombuffer(raw,dtype='<f4').reshape(-1,2)
         assert len(x)==spec['frames']
-        for bpm in bpms:
+        for bpm in bank:
             target=path
             if bpm!=100:
                 target=render/(str(bpm)+'-'+path.name)
@@ -97,10 +114,35 @@ def package():
                         '-b:a','112k',str(target)],input=y.astype('<f4').tobytes(),check=True)
             bank[bpm].append(b64(target.read_bytes()))
         print(key,flush=True)
-    assets={'keys':here.parent/'motion/keys.webp','city':here.parent/'art/cartagena.webp','band':here.parent/'motion/ritmo.webp','deck':here.parent/'motion/deck.webp'}
+    motion=here.parent/'motion'
+    assets={k:motion/(k+'.webp') for k in ['deck','solos','join','turn','stumble','keys','rest','raise']}
+    assets.update(city=here.parent/'art/cartagena.webp',band=motion/'ritmo.webp')
+    images={k:v.read_bytes() for k,v in assets.items()}
+    if compact:
+        # Resize each cell separately to avoid contamination from neighboring poses.
+        from PIL import Image
+        from io import BytesIO
+        for name in ['solos','join','turn','stumble']:
+            src=Image.open(assets[name]).convert('RGBA')
+            cols,rows=src.width//312,src.height//218
+            small=Image.new('RGBA',(cols*188,rows*132))
+            for y in range(rows):
+                for x in range(cols):
+                    cell=src.crop((312*x,218*y,312*(x+1),218*(y+1)))
+                    small.paste(cell.resize((188,132),Image.Resampling.LANCZOS),(188*x,132*y))
+            out=BytesIO()
+            small.save(out,'WEBP',quality=89,method=5)
+            images[name]=out.getvalue()
+    cheers={k:b64((here/(k+'.mp3')).read_bytes()) for k in ['bravo','ole','crowd']}
     page=(here/'mixer.html.in').read_text().replace('/*BANK*/',json.dumps(bank)).replace('/*PICTURES*/',
-        json.dumps({k:'data:image/webp;base64,'+b64(v.read_bytes()) for k,v in assets.items()}))
-    (work/'Orquesta.html').write_text(page)
+        json.dumps({k:'data:image/webp;base64,'+b64(v) for k,v in images.items()}))
+    page=page.replace('/*STAGING*/',(motion/'staging.json').read_text())
+    page=page.replace('/*BAND*/',(motion/'band.js').read_text())
+    page=page.replace('/*ENDING*/',(motion/'ending.js').read_text()).replace('/*CHEERS*/',json.dumps(cheers))
+    if compact:
+        page=page.replace('<option>90</option>','').replace('<option>110</option>','')
+        print('compact WebP bytes',sum(map(len,images.values())))
+    (work/('Orquesta-Mobile.html' if compact else 'Orquesta.html')).write_text(page)
     return page
 
 
@@ -109,4 +151,4 @@ if __name__=='__main__':
         export()
     demo()
     if '--only-export' not in sys.argv:
-        package()
+        package('--mobile' in sys.argv)

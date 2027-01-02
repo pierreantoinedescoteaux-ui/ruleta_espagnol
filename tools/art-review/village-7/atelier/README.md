@@ -57,7 +57,7 @@ For an optional silent walkthrough after checking the gallery use `python3 -B to
 
 ### Motion package
 
-See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.md). Orquesta.html and Orquesta-Sprint-5.mp4 are the current five-person band study. The earlier Salsa.html and Salsa-V5.mp4 compare the four-person cast, alternate endings and separate [sampled score](SOUND-STUDY.md). Select Classic for the old player. All review files are local. The timing, sheet mapping and crop are private review fixtures. The v1 contract and production fallbacks are unchanged.
+See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.md). Orquesta.html and Orquesta-Sprint-7.mp4 are the current five-person band study. The earlier Salsa.html and Salsa-V5.mp4 compare the four-person cast, alternate endings and separate [sampled score](SOUND-STUDY.md). Select Classic for the old player. All review files are local. The timing, sheet mapping and crop are private review fixtures. The v1 contract and production fallbacks are unchanged.
 
 |Motion WebP|Bytes|
 |---|---:|
@@ -67,13 +67,15 @@ See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.m
 |[flag.webp](motion/flag.webp)|39,900|
 |[gull.webp](motion/gull.webp)|23,628|
 |[join.webp](motion/join.webp)|452,138|
-|[keys.webp](motion/keys.webp)|352,116|
-|[ritmo.webp](motion/ritmo.webp)|322,672|
+|[keys.webp](motion/keys.webp)|267,618|
+|[raise.webp](motion/raise.webp)|117,826|
+|[rest.webp](motion/rest.webp)|117,352|
+|[ritmo.webp](motion/ritmo.webp)|327,042|
 |[sail.webp](motion/sail.webp)|9,548|
 |[solos.webp](motion/solos.webp)|453,030|
 |[stumble.webp](motion/stumble.webp)|1,091,206|
 |[turn.webp](motion/turn.webp)|1,252,530|
 
-The twelve movement files total 4,818,760 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 6,960,686 bytes of WebP. The [note bank](sound/instruments.json), [percussion and audience additions](sound/accents.json) and the first 38,924-byte audience excerpt together add 653,170 bytes. The [Orquesta loop bank](sound/loop/loop.json) adds 675,580 bytes. Combined art and sound in this accounting total 8,289,436 bytes. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
+The fourteen movement files total 4,973,810 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 7,115,736 bytes of WebP. The [note bank](sound/instruments.json), [percussion and audience additions](sound/accents.json) and the first 38,924-byte audience excerpt together add 653,170 bytes. The [Orquesta loop bank](sound/loop/loop.json) adds 849,244 bytes. Combined art and sound in this accounting total 8,618,150 bytes. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
 
 The optional [object studies](SOURCES.md) are independent of these seventeen images. Their fetch is explicit and the app has no new runtime dependencies.

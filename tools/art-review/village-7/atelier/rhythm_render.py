@@ -5,6 +5,8 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 WORK=HERE.parent/'.work/atelier/ritmo2'
 sys.dont_write_bytecode=True
+LEFT=[('conga',-5.17,-.29,.17),('maracas',-3.84,.60,.01),('bass',-2.47,-.23,.05)]
+SHAKER=('overshirt','wave','763dc0','ffbc10','143e69','fff6de')
 
 
 def render(indices):
@@ -12,9 +14,9 @@ def render(indices):
     sys.path.insert(0,str(HERE))
     sys.argv=['ritmo','--']
     import studio,plaza,cast
-    from ensemble import play,LOOKS
+    from ensemble_bass import LOOKS,bassist,percussion
     # A different silhouette and shirt keep the shaker player distinct from keys.
-    LOOKS['maracas']=('overshirt','wave','763dc0','ffbc10','143e69','fff6de')
+    LOOKS['maracas']=SHAKER
     WORK.mkdir(exist_ok=True)
     assert WORK.resolve().parent==studio.WORK
     v=studio.village
@@ -29,12 +31,14 @@ def render(indices):
             plaza.camera(v,studio.topics)
             cast.fill_light()
             cast.deck(v)
-            for x,y,angle,skin,lead,part,k in [
-                (-5.05,-.29,.17,'f8c498',False,'conga',0),
-                (-3.95,.60,.01,'a7522d',False,'maracas',2),
-                (-2.47,-.23,.05,'603527',True,'bass',1)]:
+            frame=index if index<32 else 0
+            joy,pulse=int(index>=32),max(0,(index-32)/7)
+            for part,x,y,angle in LEFT:
                 with v.place(x,y,.325,angle,.611):
-                    play(v,skin,lead,part,0 if index>=32 else index/4,k,0,int(index>=32),max(0,(index-32)/7))
+                    if part=='bass':
+                        bassist(v,'603527',frame,joy,pulse)
+                    else:
+                        percussion(v,part,frame,joy,pulse)
             v.finish()
             sc.render.resolution_x,sc.render.resolution_y=600,360
             sc.render.threads_mode='FIXED'
@@ -62,7 +66,9 @@ def pack():
         assert im.size==(600,360)
         cell=im.crop((0,132,216,280))
         assert not cell.crop((0,0,216,4)).getbbox()
-        assert not cell.crop((144,0,146,96)).getbbox(),('split',i)
+        for x in (74,145):
+            assert not cell.crop((x-1,0,x+1,96)).getbbox(),('split',x,i)
+        assert not im.crop((215,132,219,228)).getbbox(),('bass neck',i)
         sheet.paste(cell,((i%8)*216,(i//8)*148))
     dest=HERE/'motion/ritmo.webp'
     sheet.save(dest,quality=90,method=5)

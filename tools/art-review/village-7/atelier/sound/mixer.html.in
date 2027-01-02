@@ -17,10 +17,17 @@ input{min-width:0;width:100%;accent-color:#007567}summary{cursor:pointer;min-hei
 <p id=state role=status>Préparation…</p>
 <p>Réussites au premier essai</p>
 <nav aria-label="Seuils de réussite"></nav>
-<p>Chaque musicien entre en rythme. Le groupe continue tant que le niveau reste le même.</p>
+<label>Entrée du duo après les cuivres<select id=duet><option value=4>4 temps</option><option value=8>8 temps</option><option value=16 selected>16 temps</option><option value=off>Sans duo</option></select></label>
+<p>La scène reste silencieuse jusqu’à 5 réussites. Chaque musicien entre en rythme. Le groupe continue tant que le niveau reste le même.</p>
 <section><label>Durée<select id=mode><option value=0>Libre</option><option value=45>45 secondes</option></select></label><output id=clock></output></section>
-<details open><summary>Écouter les pistes</summary><div id=tracks></div><p>La conga et les maracas entrent ensemble. Les pistes extraites peuvent se chevaucher. La piste de piano inclut les accords pincés. La trompette représente les cuivres. Un solo permet d’écouter une piste même avant son entrée.</p></details>
+<section><button id=win disabled>Réussite</button><button id=miss disabled>Faux pas</button></section>
+<p>Pour tester les fins, choisissez 26, puis Jouer. La figure démarre sur le prochain pas compatible. Arrêter annule la lecture.</p>
+<details open><summary>Écouter les pistes</summary><div id=tracks></div><p>La conga et les maracas entrent ensemble. Les pistes extraites peuvent se chevaucher. Un piano acoustique renforce les accords pincés. La trompette représente les cuivres. Un solo permet d’écouter une piste même avant son entrée.</p></details>
 <script>
+const staging=/*STAGING*/
+/*ENDING*/
+const calls=/*CHEERS*/, crowd={}
+let fullAt=Infinity, ending=null, audience=[], resultBus
 const bank=/*BANK*/, images=/*PICTURES*/
 const $=s=>document.querySelector(s), canvas=$('canvas'), g=canvas.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), names=['Pulsation','Conga et maracas','Basse','Piano','Cuivres']
@@ -28,48 +35,72 @@ const thresholds=[0,5,11,18,26], knobs=[], decoded={}, art={}
 let ctx, main, active, next, running=false, token=0, raf, deadline=0, selected=0, solo=-1, scheduled, level=0
 const tempo=()=>+$('#tempo').value, seconds=bpm=>60/bpm
 const position=(group,t)=>group.phase+Math.max(0,t-group.when)/seconds(group.bpm)
-// The horn's releases were measured on the chosen 16-count phrase.
-function hornFrame(beat,frame){
-  const u=beat%16
-  for(const [a,b] of [[1.6,4.19],[7.62,12.2],[13.74,16]]){
-    const depth=Math.min(7,Math.round(15*Math.min(u-a,b-u)))
-    if(depth>0)return depth===7?33:33+depth
-  }
-  return frame
+/*BAND*/
+const stage=document.createElement('canvas')
+stage.width=600
+stage.height=360
+const layer=stage.getContext('2d')
+function duoAge(beat){
+  const delay=Number($('#duet').value)
+  return running&&level===4&&solo<0&&Number.isFinite(delay)?beat-fullAt-delay:-1
 }
 function paint(beat){
-  const shown=solo>=0?solo:level
-  const phase=reduced.matches?0:beat
+  const shown=solo>=0?Math.max(1,solo):level
+  const arrivals=[1,2,3,4].map(n=>{
+    if(solo>=0)return n===shown?-Infinity:Infinity
+    if(n<=level)return running?0:-Infinity
+    if(scheduled&&n<=selected)return position(active,scheduled.at)
+    return Infinity
+  })
   g.drawImage(art.city,0,0,600,360)
-  g.drawImage(art.deck,0,0)
-  const frame=Math.round(phase*16)%32
-  for(const [i,[x,s,w]] of [[0,0,145],[145,145,71],[384,216,112],[496,328,104]].entries()){
-    if(solo>=0?i+1!==shown:i>=shown)continue
-    g.clearRect(x,132,w,148)
-    g.drawImage(art.city,x*1.8,132*1.8,w*1.8,148*1.8,x,132,w,148)
-    const n=i===3?hornFrame(phase,frame):frame
-    if(i<2)g.drawImage(art.band,(n%8)*216+s,Math.floor(n/8)*148,w,148,x,132,w,148)
-    else g.drawImage(art.keys,(n%8)*216+s-216,Math.floor(n/8)*148,w,148,x,132,w,148)
+  layer.clearRect(0,0,600,360)
+  layer.drawImage(art.deck,0,0)
+  drawBand(layer,art,beat,ending,arrivals,reduced.matches)
+  g.drawImage(stage,0,0)
+  const age=duoAge(beat)
+  const cell=pairCell(age,beat,ending,reduced.matches)
+  if(cell){
+    const [clip,n]=cell,cols=['turn','stumble'].includes(clip)?9:8
+    const w=art[clip].width/cols,h=art[clip].height/({turn:11,stumble:9,join:4,solos:4})[clip]
+    g.save()
+    g.imageSmoothingQuality='high'
+    g.globalAlpha=reduced.matches?1:easeIn(age/1.2)
+    g.translate(...staging.frontFeet)
+    g.scale(staging.frontZoom,staging.frontZoom)
+    g.translate(...staging.sourceFeet.map(v=>-v))
+    g.drawImage(art[clip],n%cols*w,Math.floor(n/cols)*h,w,h,144,120,312,218)
+    g.restore()
+  }
+  if(ending?.still){
+    g.save()
+    g.globalAlpha=1-easeIn((beat-ending.request)/Math.max(.01,ending.hit-ending.request))
+    g.drawImage(ending.still,0,0)
+    g.restore()
   }
   $('progress').value=reduced.matches?0:beat%16
-  $('#bar').textContent='Boucle '+(1+Math.floor(beat/16))+' · '+(active?.bpm||tempo())+' BPM'
+  $('#bar').textContent='Boucle '+(1+Math.floor(Math.max(0,beat)/16))+' · '+(active?.bpm||tempo())+' BPM'
 }
 function status(){
-  const text=solo>=0?'Solo · '+names[solo]:level===0?'Pulsation seule':level+' · '+names.slice(1,level+1).join(' + ')
+  const text=solo>=0?'Solo · '+names[solo]:level===0?'Scène vide · Silence':level+' · '+names.slice(1,level+1).join(' + ')
   $('#state').textContent=text+(scheduled?' · Au prochain temps':next?' · Tempo en attente':'')
   document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',i===selected))
   if(!running&&art.keys?.naturalWidth)paint(0)
 }
 function gainFor(k,n){
-  const open=solo>=0?k===solo:k<=n
-  return open?Number(knobs[k].value)/100*(k===0&&n===0&&solo<0?.32:1):0
+  const open=solo>=0?k===solo:n>0&&k<=n
+  return open?Number(knobs[k].value)/100:0
 }
 function mix(group,when,n){
   if(!group)return
   group.gains.forEach((gain,k)=>{
     const a=gain.gain
     a.cancelScheduledValues(when)
-    a.setTargetAtTime(gainFor(k,n),when,.011)
+    const target=gainFor(k,n)
+    if(when>ctx.currentTime&&gainFor(k,level)===0&&target>0){
+      a.setValueAtTime(0,when)
+      a.linearRampToValueAtTime(target*.56,when+.012)
+      a.linearRampToValueAtTime(target,when+.46)
+    }else a.setTargetAtTime(target,when,.017)
   })
 }
 function update(){
@@ -85,7 +116,8 @@ function update(){
 function requestLevel(n){
   selected=n
   if(!running){level=n;return status()}
-  const earliest=ctx.currentTime+Math.max(.055,(ctx.baseLatency||0)+.03)
+  const lead=n>level&&!reduced.matches?staging.leadBeats*seconds(active.bpm):0
+  const earliest=ctx.currentTime+Math.max(.055,(ctx.baseLatency||0)+.03,lead)
   const clock=next&&earliest>=next.when?next:active
   const beat=Math.ceil(position(clock,earliest))
   scheduled={at:clock.when+(beat-clock.phase)*seconds(clock.bpm)}
@@ -126,6 +158,55 @@ function changeTempo(){
   $('#tempo').disabled=true
   status()
 }
+function lockEnding(lock){
+  document.querySelectorAll('nav button,.track button,.track input,#duet,#tempo').forEach(el=>el.disabled=lock)
+}
+function finish(win){
+  if(!running||ending||next||scheduled||level!==4||solo>=0||ctx.currentTime<active.when)return
+  const now=ctx.currentTime,unit=seconds(active.bpm),beat=position(active,now)
+  let start=fullAt+Number($('#duet').value)
+  if(Number.isFinite(start)&&beat+4<start){
+    start=4*Math.ceil((beat+.18)/4)
+    fullAt=start-Number($('#duet').value)
+  }
+  ending=planEnding(win,beat,start,unit,deadline?Math.max(0,deadline-now):Infinity,reduced.matches)
+  const at=active.when+(ending.hit-active.phase)*unit
+  if(ending.compact&&!reduced.matches){
+    const still=document.createElement('canvas')
+    still.width=600
+    still.height=360
+    still.getContext('2d').drawImage(canvas,0,0)
+    ending.still=still
+    ending.request=beat
+  }
+  const gain=active.sum.gain
+  gain.cancelScheduledValues(now)
+  const tail=Math.min(Math.max(.001,at-now),win ? .84 : .18)
+  gain.setValueAtTime(1,at-tail)
+  for(let i=1;i<=20;i++)gain.linearRampToValueAtTime(Math.cos(i*Math.PI/40)**2,at-tail+i*tail/20)
+  active.players.forEach(p=>p.stop(at))
+  if(win){
+    resultBus.gain.setValueAtTime(0,at)
+    resultBus.gain.linearRampToValueAtTime(.37,at+.58)
+    for(const [name,offset,volume] of [['crowd',0,.63],['bravo',.18,2.35],['ole',1.4,1.93]]){
+      const src=ctx.createBufferSource(),v=ctx.createGain()
+      src.buffer=crowd[name]
+      v.gain.value=volume
+      src.connect(v).connect(resultBus)
+      src.start(at+.04+offset)
+      audience.push(src)
+    }
+  }
+  // A result supersedes the demonstration clock immediately.
+  deadline=0
+  main.gain.cancelScheduledValues(now)
+  $('#clock').textContent=''
+  $('#state').textContent=win?'Réussite · Bravo !':'Faux pas · On réessaie'
+  lockEnding(true)
+  $('#win').disabled=$('#miss').disabled=true
+}
+$('#win').onclick=()=>finish(true)
+$('#miss').onclick=()=>finish(false)
 function tick(){
   const now=ctx.currentTime
   if(deadline){
@@ -133,6 +214,7 @@ function tick(){
     $('#clock').textContent=Math.ceil(deadline-now)+' s'
   }
   if(scheduled&&now>=scheduled.at){
+    if(level!==selected)fullAt=selected===4?Math.ceil((position(active,scheduled.at)-1e-5)/4)*4:Infinity
     level=selected
     scheduled=null
     status()
@@ -144,13 +226,22 @@ function tick(){
     $('#tempo').disabled=false
     status()
   }
-  paint(position(active,now))
+  const beat=active.phase===0&&now<active.when?(now-active.when)/seconds(active.bpm):position(active,now)
+  $('#win').disabled=$('#miss').disabled=!!(next||scheduled||ending)||level!==4||solo>=0||beat<0
+  paint(beat)
+  if(ending&&beat>=ending.hit&&(reduced.matches||ending.compact||(!ending.win&&beat>=ending.turn+8)))return
   raf=requestAnimationFrame(tick)
 }
 function stop(){
   token++
   cancelAnimationFrame(raf)
   dispose(active);dispose(next)
+  for(const item of audience)item.stop()
+  audience=[]
+  if(resultBus)resultBus.disconnect()
+  resultBus=ending=null
+  lockEnding(false)
+  $('#win').disabled=$('#miss').disabled=true
   if(main)main.disconnect()
   main=active=next=scheduled=null
   running=false
@@ -177,15 +268,26 @@ async function start(){
       }))
       if(id!==token)return
     }
+    await Promise.all(Object.entries(calls).map(async ([name,data])=>{
+      if(!crowd[name])crowd[name]=await ctx.decodeAudioData(Uint8Array.from(atob(data),v=>v.charCodeAt(0)).buffer)
+    }))
+    if(id!==token)return
+    resultBus=ctx.createGain()
+    resultBus.gain.value=.6
+    resultBus.connect(ctx.destination)
     main=ctx.createGain()
     main.gain.value=.78
     main.connect(ctx.destination)
-    active=group(tempo(),ctx.currentTime+.075,0)
+    const intro=level&&!reduced.matches?staging.leadBeats*seconds(tempo()):0
+    active=group(tempo(),ctx.currentTime+.075+intro,0)
+    active.sum.gain.setValueAtTime(.56,active.when)
+    active.sum.gain.linearRampToValueAtTime(1,active.when+.46)
     deadline=+$('#mode').value?active.when+Number($('#mode').value):0
     if(deadline){
       main.gain.setValueAtTime(.78,deadline-.06)
       main.gain.linearRampToValueAtTime(0,deadline)
     }
+    fullAt=level===4?0:Infinity
     running=true
     status()
     tick()

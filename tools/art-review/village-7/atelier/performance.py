@@ -27,6 +27,8 @@ def template():
     for k in ('cartagena','hold'):
         src[k]=embed(HERE/'art'/(k+'.webp'),'image/webp')
     return ((M/'stage.html.in').read_text().replace('/*SRC*/',json.dumps(src))
+            .replace('/*BAND*/',(M/'ending.js').read_text()+(M/'band.js').read_text())
+            .replace('/*STAGING*/',(M/'staging.json').read_text())
             .replace('/*META*/',(M/'dance.json').read_text()).replace('/*APP*/',code)
             .replace('/*WAV*/',json.dumps(wav)))
 

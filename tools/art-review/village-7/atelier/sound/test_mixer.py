@@ -13,6 +13,11 @@ def run():
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.set_content(html)
         p.wait_for_function('!$("#play").disabled')
+        p.click('#play')
+        p.wait_for_function('running')
+        assert p.evaluate('level===0 && active.gains.every(x=>x.gain.value===0)')
+        assert p.evaluate('knobs.every((k,j)=>[0,1,2,3,4].every(n=>gainFor(j,n)===(n&&j<=n?1:0)))')
+        p.click('#stop')
         p.click('nav button:nth-child(3)')
         p.click('#play')
         p.wait_for_function('running || $("#state").textContent.includes("indisponible")')
@@ -42,6 +47,17 @@ def run():
         p.wait_for_function('active.bpm===110')
         p.click('nav button:last-child')
         p.wait_for_function('level===4')
+        assert p.evaluate('''()=>{
+          if(duoAge(fullAt+15)>=0||duoAge(fullAt+16)!==0)return false
+          paint(fullAt+12)
+          const a=canvas.toDataURL()
+          paint(fullAt+28)
+          const b=canvas.toDataURL()
+          $('#duet').value='off'
+          paint(fullAt+28)
+          $('#duet').value='16'
+          return a!==b&&a===canvas.toDataURL()
+        }''')
         p.click('#stop')
         for w,h in [(320,660),(412,915)]:
             p.set_viewport_size(dict(width=w,height=h))

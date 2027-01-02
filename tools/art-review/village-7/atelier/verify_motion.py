@@ -41,7 +41,8 @@ def verify():
               seen.length=0
               salsa(null,0,600,Infinity,2,false)
               const has=s=>seen.some(([name])=>name.startsWith(s))
-              if(!has('wood')||has('clave')||has('lead')!==(n===4))return false
+              if(n===0&&seen.length)return false
+              if(has('wood')!==(n>0)||has('clave')||has('lead')!==(n===4))return false
               if(n===4&&!seen.some(([k,t])=>k.startsWith('lead')&&t<.01))return false
               for(const [i,k] of ['conga','bass','maracas','bongo'].entries())
                 if(has(k)!==(i<n))return false

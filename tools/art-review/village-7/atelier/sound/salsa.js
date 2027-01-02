@@ -3,6 +3,7 @@
 const roots={lead:[70,74,77],low:[60],piano:[53,61,69,77],bass:[31,36,40],trumpet:[67,70,74,77],trombone:[53,58,62]}
 function salsa(bus,when,unit,cutMs,measures,finale){
   const layers=+by('layers').value
+  if(!layers)return
   const wide=by('mix').value==='salsa'
   const dt=unit/4000, steps=measures*16
   const harmony=[

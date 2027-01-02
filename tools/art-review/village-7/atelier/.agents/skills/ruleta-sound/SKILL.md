@@ -15,9 +15,11 @@ python3 -B "$A/start.py" "salsa sound and victory applause"
 
 Read the root and Village `AGENTS.md`, `docs/SOUND.md`, then [roles](../../../ROLES.md), [the study and decisions](../../../SOUND-STUDY.md) and [motion guide](../../../MOTION.md). Define the learner action, vocal overlap, duration, loop or ending and fallback. Music owns original material and provenance. Art owns physical contacts. F owns playback, synchronization and cancellation. G checks interruption, decoding and offline cost. The practice engine chooses the outcome.
 
+For any scored character or prop, use the [sync protocol](../../../SPRINT-AUDIO.md#sync-protocol-for-a-new-phrase). Compare the same backing phrase before and after each entry on a small speaker. Review windup, contact, follow-through, rest and the last beat independently for every part. Run `python3 -B "$A/sound/check_sync.py" --film --inspect` for the current Orquesta proof. Test both editable exits with `python3 -B "$A/sound/test_endings.py"`. MP4 is for review only.
+
 ## Listen before expanding
 
-Run `python3 -B "$A/sound/test_mixer.py"` for the current five-person mixer. The 16-beat loop in sound/loop is the first listening reference. Compare the quiet start and all four thresholds. Test two loops at bass, then request piano between beats. Test the horn rests, free and timed use, 90/100/110 BPM, muted tracks, a stop mid-transition and the visual response. The score controls eligibility. One audio clock controls all instrument gains and the matching character entries. Preserve this clock through mistakes and waiting.
+Run `python3 -B "$A/sound/test_mixer.py"` for the current five-person mixer. The 16-beat loop in sound/loop is the first listening reference. Require silence on an empty stage. Compare all four thresholds. Check each new sound against the visible hand contact in the encoded video. Listen for separation dropouts during horn calls. Run `python3 -B "$A/sound/keyboard.py"` and follow sound/KEYBOARD.md before any rebuild. Test two loops at bass, then request piano between beats. Test the horn rests, free and timed use, 90/100/110 BPM, muted tracks, a stop mid-transition and the visual response. The score controls eligibility. One audio clock controls all instrument gains and the matching character entries. Preserve this clock through mistakes and waiting.
 
 For a new arrangement, require distinct entrances and synchronized stems as part of the brief. A stereo render alone requires a separation test. A reference with strong production can still fail as an interactive soundtrack. Include a lead-in and the full chorus in listening tests. The early Plaza, Patio and Teatro variations failed the sound-quality review. See SOUND-STUDY.md for the decisions.
 
@@ -35,6 +37,12 @@ Seek explicit human approval before expanding or adopting a new direction. Skip 
 
 ## Check and hand off
 
+Apply the [human review](../../../DIRECTION.md#human-review-before-handoff) to Orquesta. Play the editable version with a late entrance, an early exit and a full ending, then compare the review film at normal speed. Follow the piano from its first note through the horn calls on speaker and headphones. Listen for clipped decay, pumping, a missing pickup or an extra attack after the final gesture. Keep individual layers, cue times and the release editable by F. Record any outcome the player cannot yet demonstrate.
+
+### Earlier four-player comparison
+
 Run `python3 -B "$A/test_routes.py"` and `python3 -B "$A/verify_motion.py"` with Chromium available. Check offline start, stop, replay, mute and two loop seams. At 76, 100 and 140 BPM check palm strikes, plucks and shaker reversals against sound. At 100 BPM with zero offsets and a full two-measure window, check one optional cheer at 4.8 s for the completed turn and silence at 3.45 s for the stumble with the cut enabled. Check a shortened ending too.
+
+### Evidence for either version
 
 Report what was heard on phone and headphones, measured bytes, missing checks and exact fallback. For future app integration, separately verify speech priority, microphone, background silence and recovery on device.

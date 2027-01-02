@@ -23,6 +23,8 @@ Run `python3 -B tools/art-review/village-7/atelier/motion_lab.py` to build and t
 
 ### Five people, four score cues
 
+**Scale and visibility check for every animation.** Record the camera, dimensions, natural size relative to a familiar subject, depth plane, pivot, contact point and extremes of motion for each moving object. Compare adjacent subjects at the same depth. Check the smallest portrait crop through the entire loop, transitions and ending. Reject growing or shrinking on a cut, slipping feet, blocked gestures, invisible prop changes or a new sound with no visible source. For different depths, show the reason in the floor, overlap and shadows. Art owns source proportions. F checks transformed bounds and occlusion in the final composition. Design reviews the phone proof. For this specific cast run `python3 -B "$A/check_staging.py" --film` after capture.
+
 Read [the Orquesta handoff](SPRINT-AUDIO.md) first for the five-person lineup, beat scheduling, timed and untimed sessions, loop and pitch-preserving tempo controls. The original four-player roles below describe the alternate earlier player. Retain both sets for reuse. Keep the conga and maracas together at the first threshold when using the new group. The pianist and trumpeter stay behind the couple. Use separate hand and instrument poses and include rests.
 
 ### Handoff for choreography
