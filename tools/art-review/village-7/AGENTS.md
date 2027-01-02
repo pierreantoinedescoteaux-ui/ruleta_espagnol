@@ -1,3 +1,5 @@
 # Ruleta artwork · entry point for agents
 
+For teammates, cross-area handoffs and GitHub hygiene, see [the role directory](atelier/ROLES.md#finding-a-teammate). Route repository cleanup findings from the GitHub auditor to coordinator X.
+
 Work in this review directory only within the user's authorization. Keep production exporters, branch selection, UI behavior and release decisions separate. Read atelier/ROLES.md, ART-PROGRESS.md and atelier/.agents/skills/ruleta-art/SKILL.md. Then read atelier/DIRECTION.md for settled choices and atelier/GUIDE.md for workflow. From the repo root run `python3 -B tools/art-review/village-7/atelier/start.py "the requested brief"`. Open the recommended images before modeling. Start with a compatible local file or builder. Follow the sourcing procedure for missing pieces. Run the appropriate regression suites, inspect the proof and record the result. No network is required for orientation. A clean checkout requires the explicit optional fetch for the external furniture studies only.

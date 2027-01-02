@@ -14,7 +14,12 @@ def package():
     for group in ('ambient','activation','performance'):
         for settings in PRESETS[group].values():
             for key,value in settings.items():
-                if key=='easing':
+                if key=='phone' and group=='ambient':
+                    assert set(value)=={'travelPx','bobPx','rollDeg'}
+                    assert settings['travelPx']<value['travelPx']<=70
+                    assert settings['bobPx']<value['bobPx']<=6
+                    assert settings['rollDeg']<value['rollDeg']<=4
+                elif key=='easing':
                     assert value in ('linear','smooth')
                 else:
                     assert type(value) in (float,int) and -90<=value<=60000
@@ -33,6 +38,8 @@ def package():
     cast={'band':embed(ROOT/'assets/band.png','image/png'),
           'pair':embed(ROOT/'assets/pair.webp','image/webp'),
           'stage':embed(HERE.parent/'pack/stage.webp','image/webp')}
+    cast.update({key:embed(HERE/'art'/f'{key}.webp','image/webp')
+                 for key in ('hold','jump','slip','cartagena')})
     stage=(M/'stage.html.in').read_text().replace('/*SRC*/',json.dumps(cast))
     # Generate the cabinet from the same source, without touching a user's gallery.
     check.WORK=WORK/'lab'
@@ -59,10 +66,17 @@ def verify(lab):
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.set_content(lab)
         page.set_default_timeout(8000)
-        for key,selector in [('ambient','#boat'),('performance','#stage'),('activation','#machine')]:
+        for key,selector in [('ambient','#boat'),('performance','#ensemble'),('activation','#machine')]:
+            page.evaluate('window.scrollTo(0,0)')
             page.click('#'+key)
+            assert page.locator('#'+key).get_attribute('aria-pressed')=='true', key
             for i,(name,spec) in enumerate(PRESETS[key].items()):
-                page.select_option('#choice',name)
+                print('Checking',key,name,flush=True)
+                if i:
+                    page.evaluate('window.scrollTo(0,0)')
+                    page.select_option('#choice',name)
+                else:
+                    assert page.locator('#choice').input_value()==name
                 f=page.frame_locator('iframe')
                 f.locator(selector).wait_for(state='visible')
                 if key=='ambient':
@@ -73,10 +87,18 @@ def verify(lab):
                     assert f.locator('body').evaluate('(el,p)=>seekReelDraw(1)>=p.reelMs && Number(document.getElementById("speed").value)===p.rate',spec)
                     f.locator('body').evaluate('()=>seekReelDraw(8000)')
                 else:
+                    assert f.locator('#ensemble').evaluate('''async (el,shot)=>{
+                        await Promise.all([el.decode(),by('city').decode()])
+                        return el.naturalWidth===1080 && el.src===src[shot] &&
+                            by('city').src===src.cartagena && !by('legacy').open
+                    }''',name if name in ('jump','slip') else 'hold')
+                    if not i:
+                        page.screenshot(path=WORK/'performance.png')
+                    f.locator('summary').click()
                     f.locator('#start').click()
                     f.locator('#stop').click()
                     assert f.locator('body').evaluate('(el,p)=>!running && paint(total)[1]===p.hold && paint(60)[0]<8',spec)
-                if not i:
+                if not i and key!='performance':
                     page.screenshot(path=WORK/f'{key}.png')
             page.set_viewport_size({'width':320,'height':660})
             assert page.evaluate('document.documentElement.scrollWidth<=320')
@@ -84,6 +106,9 @@ def verify(lab):
             page.emulate_media(reduced_motion='reduce')
             if key=='performance':
                 f.locator('#start:disabled').wait_for()
+                f.locator('summary').click()
+                f.locator('#stage').wait_for(state='hidden')
+                assert f.locator('#ensemble').is_visible()
             if key=='ambient':
                 f.locator('#still').wait_for(state='visible')
             if key=='activation':

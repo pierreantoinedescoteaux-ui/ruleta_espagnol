@@ -45,6 +45,9 @@ def run():
     assert 'amber' in brief('pharmacy') and 'official sources' in brief('unknown item')
     for cue in ['ambient loop', 'activation', 'performance', 'reel speed', 'handle']:
         assert any('motion/presets.json' in r['files'] for r in route(cue)),cue
+    assert 'ROLES.md' in route('GitHub auditor')[0]['files']
+    assert 'restaurant.py' in route('isolate the soup bowl')[0]['files']
+    assert any('menu is absent' in r['brief'] for r in route('restaurant menu'))
     assert route('going to a restaurant')[0]['job']=='terrace'
     assert 'dinner'==route('a table for a date')[0]['job']
     print('Passed all curated reference paths, six cities, example briefs, missing subjects and near misses.')

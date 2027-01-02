@@ -19,5 +19,10 @@
   "bobPx": 2,
   "rollDeg": 1.3,
   "bobMs": 3000,
-  "rollMs": 3900
+  "rollMs": 3900,
+  "phone": {
+    "travelPx": 42,
+    "bobPx": 5,
+    "rollDeg": 2.4
+  }
 }

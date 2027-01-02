@@ -18,6 +18,8 @@
 |Wardrobe|Loose dark waves close to the shoulders, yellow off-shoulder ruffles and a full layered yellow, blue and red skirt. For the partner, a relaxed ivory shirt with rolled sleeves, a visibly open collar and high-waisted brown trousers. Give the musicians colorful contemporary Colombian styling.|An oversized hair mass hides a face, the shirt closes to the neck, or the whole band wears the same traditional costume.|
 |Roulette|A dimensional Colombian lottery cabinet with a gently turned working view, organic painted trim, curved drums and a fixed casing for live category labels. Keep one, two or three in a row and four in a two-by-two layout. Verb practice always has three.|It reads as a flat border, strongly angled display, casino or collection of extra buttons. A category moves, or the words simply slide on a flat plane.|
 
+The restaurant terrace is a preferred reference for small venues. Preserve a recognizable facade, one human-scale activity and a few reusable props. A future village assembled from locations is an idea, outside this review.
+
 ## Working choices and checks
 
 - **Phone size first.** Compare with the [object board](library.webp) at 56 px on cream and dark surfaces. For a lamp the shade and base should read separately. For dinner the chairs should face the table and the bouquet should leave both place settings visible. If an accent disappears, simplify before adding geometry. A small imperfection is acceptable when the subject is clear.
@@ -45,6 +47,8 @@ Hide the city names on the [six-scene sheet](cities.webp). Check these anchors a
 
 Choose motion by its purpose. Identify moving parts before export, leave clean scenery behind them and provide a resting view for reduced motion. Keep speed and timing adjustable by the frontend. See [MOTION.md](MOTION.md) for presets and ownership.
 
+- **Phone visibility.** Judge a landscape inside a portrait screen. Slightly exaggerate one motion if it disappears at this size. Check the two extremes, pause, reduced motion and any text or control overlap.
+- **Future Sprint.** Use the new cast and city stage. Show weight shifts, footwork, secondary fabric motion, hand contact and instrument-specific gestures. The previous sprites serve only as a timing reference. See the [Sprint quality check](MOTION.md).
 - **Quiet ambient loop.** A boat can drift while the bay stays still. Watch two full cycles for a jump at the seam or motion that competes with reading.
 - **One-shot activation.** A new draw pulls the right-hand lever once and turns the reels. Keep the pivot attached and the knob round through interruption and return to rest.
 - **Configurable ensemble performance.** Coordinate dancers and musicians using adjustable entrances, reaction timing and a finale hold. Check feet and grips at each transition. Keep results and input available independently of the performance.

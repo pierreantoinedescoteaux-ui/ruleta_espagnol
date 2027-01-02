@@ -15,7 +15,8 @@ for k,expected in [('fallback','../art/cartagena.webp'),('base','bay.webp'),('la
     if k=='layer':
         l,t,r,b=a.getbbox()
         assert l<spec['pivotPx'][0]<r and t<spec['pivotPx'][1]<b
-        assert min(l,1080-r)>spec['travelPx']+12 and min(t,648-b)>spec['bobPx']+12
+        for span in (spec,spec['phone']):
+            assert min(l,1080-r)>span['travelPx']+12 and min(t,648-b)>span['bobPx']+12
     else:
         assert a.getextrema()==(255,255)
     assets[k]=embed(p,'image/webp')
@@ -49,6 +50,19 @@ with sync_playwright() as pw:
             assert page.evaluate('!document.getAnimations().length && document.documentElement.scrollWidth<=innerWidth')
             page.emulate_media(reduced_motion='no-preference')
             page.wait_for_selector('#boat',state='visible')
+            page.evaluate('tracks.forEach(a=>a.pause())')
+            def offsets(fraction):
+                return page.evaluate('''f=>{
+                  tracks.forEach(a=>a.currentTime=a.effect.getTiming().duration*f)
+                  return ['float','swell'].map((id,i)=>{
+                    const m=new DOMMatrixReadOnly(getComputedStyle(document.getElementById(id)).transform)
+                    return i?m.f:m.e
+                  })
+                }''',fraction)
+            dx,dy=[hi-lo for hi,lo in zip(offsets(.25),offsets(.75))]
+            assert dx>21 and dy>2.5,(width,dx,dy)
+            print(width,mode,'travel/bob peak to peak in CSS px',round(dx,2),round(dy,2))
+            page.locator('figure').screenshot(path=WORK/f'bay-phone-{width}.png')
     page.evaluate("images.layer='data:image/webp;base64,AAAA';setup()")
     assert page.locator('#still').is_visible() and page.locator('#toggle').is_disabled()
     browser.close()

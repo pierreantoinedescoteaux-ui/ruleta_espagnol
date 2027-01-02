@@ -69,6 +69,11 @@ def locate(item):
 def main(brief):
     hits=route(brief)
     print('Review only. Check current branch, authority and ART-PROGRESS.md before edits.')
+    if len(hits)==1 and '@docs/areas/X.md' in hits[0]['files']:
+        print(hits[0]['brief'])
+        for item in hits[0]['files']:
+            print(' ',locate(item))
+        return
     print('Read',BASE+'/.agents/skills/ruleta-art/SKILL.md','and',BASE+'/GUIDE.md')
     print('Inspect the listed images at native and phone scale. Confirm subject, crop, live layers and fallback.')
     if not hits or any(hit['brief'].startswith('GAP') for hit in hits):

@@ -22,6 +22,8 @@ const spec=/*DATA*/, images=/*FILES*/
 const $=id=>document.getElementById(id)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let motion, tracks=[], revision=0, playing=true
+const phone=matchMedia('(max-width: 480px)')
+phone.onchange=setup
 $('still').src=images.fallback
 function update(){
   if(!motion)return
@@ -47,7 +49,7 @@ async function setup(){
     $('boat').src=images.layer
     await Promise.all([$('base').decode(),$('boat').decode()])
     if(id!==revision)return
-    const [w,h]=spec.size
+    const [w,h]=spec.size, range=phone.matches?spec.phone:spec
     $('boat').style.transformOrigin=spec.pivotPx.map((x,i)=>100*x/spec.size[i]+'%').join(' ')
     function loop(node,period,transform){
       const frames=Array.from({length:121},(_,i)=>({transform:transform(2*Math.PI*i/120)}))
@@ -55,9 +57,9 @@ async function setup(){
       tracks.push(a)
       return a
     }
-    motion=loop($('float'),spec.durationMs,t=>'translateX('+100*spec.travelPx*Math.sin(t)/w+'%)')
-    loop($('swell'),spec.bobMs,t=>'translateY('+100*spec.bobPx*Math.sin(t)/h+'%)')
-    loop($('boat'),spec.rollMs,t=>'rotate('+spec.rollDeg*Math.sin(t+.48)+'deg)')
+    motion=loop($('float'),spec.durationMs,t=>'translateX('+100*range.travelPx*Math.sin(t)/w+'%)')
+    loop($('swell'),spec.bobMs,t=>'translateY('+100*range.bobPx*Math.sin(t)/h+'%)')
+    loop($('boat'),spec.rollMs,t=>'rotate('+range.rollDeg*Math.sin(t+.48)+'deg)')
     $('base').hidden=$('boat').hidden=false
     $('still').hidden=true
     $('speed').disabled=$('toggle').disabled=false

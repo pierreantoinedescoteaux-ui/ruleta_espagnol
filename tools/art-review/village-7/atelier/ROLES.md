@@ -6,11 +6,21 @@ This is a proposed handoff on [art/village-7-pack](https://github.com/pierreanto
 |---|---|---|
 |Strategic designer|What the learner should notice, world identity, illustration density and the purpose of movement|Intent, target size, closest approved example, neighboring concept, motion class, desirable rest state and rejection criteria|
 |Art and Blender|Editable components, reuse research, source rights, camera, clean plates, movable layers, poses and proof|Source revision, recipe, still, transparent parts, crop, pivot, range, licensing, sizes, mobile proof and any missing view|
-|Frontend designer and builder · F|Layout and interactive geometry, overlays, semantic text, actual playback and cancellation|Prototype with independent channel timing, interruption, missing image and reduced motion. If the roles are separate, the designer specifies states and the builder implements them.|
+|Frontend designer · F|Layout, states, motion cues, fit and fallbacks|Give the builder target sizes, focus, reading order and acceptance examples. Ask Art for specific reusable parts.|
+|Frontend builder · F|Interactive geometry, overlays, semantic text, playback and cancellation|Provide a working proof with independent timing, interruption, missing images and reduced motion.|
 |Backend or local practice engine|Authoritative result, validation and event identity where applicable|One outcome per action with no dependency on render speed or animation completion. No server work needed for purely visual timing.|
+|GitHub auditor|Keep the repository clean and navigable. Inspect tracked files, duplicates, stale instructions, generated artifacts, broken links, branch overlap and discoverability from a fresh checkout.|Report paths and revisions, impact, owner, recommended location or cleanup, dependencies and verification to X. Flag uncertain ownership. Audit is read-only unless a specific change is separately authorized.|
 |Coordinator · X|Cross-team acceptance, dependencies and release readiness|Confirm who owns outstanding issues, ensure G has checked offline and performance impact, obtain explicit product sign-off before any promotion|
 
 Course B and language A help decide ambiguous meanings. Practice C checks that motion cannot affect scoring, retry, input or timing. Platform G covers packaging and delivery. Design review and passing tests alone never ship art.
+
+### Finding a teammate
+
+Use the [area index](../../../../docs/areas/README.md) to find the accountable lead. Language A checks meaning, Course B checks placement, Practice C checks answers, Tutor D checks adaptive behavior, Plan E checks credit, Experience F checks screen behavior and Platform G checks delivery and saved data. [Coordinator X](../../../../docs/areas/X.md) resolves shared decisions. The specialists above work across those areas. A role identifies whom to involve. Check the current assignment before assuming someone is active.
+
+Hand off the learner need, exact branch and path, decision needed, evidence and what remains blocked. If the right thread is unavailable, leave that handoff with X and continue independent work. Never assume another chat saw this one.
+
+**Repository hygiene.** Ask the GitHub auditor to compare current main and the candidate branch, check existing guidance first and give X a short list of files to keep, link, relocate or retire. Include an owner and a check for each. Flag possible duplicates without deleting any. X checks for active work and assigns one writer per shared file. X should confirm whether the auditor is already listed in the shared team guide, then register or update the role under the existing coordination workflow when authorized. Keep one authoritative entry and link to it. Verify a fresh session can find the roles and the art workflow from the repository root. A local entry in this folder is only visible to agents who reach this branch.
 
 ### Pick a class before asking for files
 
@@ -29,6 +39,10 @@ Start with one quiet cue for an always-visible scene. A flag edge can flutter wh
 ### Copy into the designer and coordinator chats
 
 > Review the latest GitHub branch art/village-7-pack at tools/art-review/village-7/atelier. Use ROLES.md, DIRECTION.md and MOTION.md. Design defines intent and motion class. Art supplies editable layers and stills. Frontend owns independent timing and accessibility. Backend owns outcomes. Coordination checks fit, interruption, fallback and approval. Run start.py with the brief, record any coverage gap and keep production unchanged.
+
+### Copy into the coordinator chat
+
+> On GitHub, inspect art/village-7-pack under tools/art-review/village-7/atelier, starting with ROLES.md. Ask the GitHub auditor responsible for repository hygiene to check where the team directory, art skill and guides belong. Confirm the auditor role is registered in the shared team guide or add it when authorized. Recommend what to link, add, push, merge or keep in review, with owners and a fresh-checkout test. Act only within existing approvals. Keep art adoption and release separate.
 
 ### Proposed next handoff
 

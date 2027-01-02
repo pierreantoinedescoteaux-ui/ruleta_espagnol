@@ -169,6 +169,16 @@
       "brief": "Choose ambient, activation or performance. Give each moving part independent timing. Check the clean plate, pivot and fallback still. Try the browser presets before changing geometry."
     },
     {
+      "keywords": "isolate|subunit|soup bowl|restaurant props|restaurant menu|tiny building",
+      "files": ["GUIDE.md", "restaurant.py", "library.webp"],
+      "brief": "Check the requested part. The terrace offers awning, chair, table, bowl, drink and planter. A menu is absent. Search other sources or record a gap before modeling."
+    },
+    {
+      "keywords": "github auditor|repository hygiene|team directory|coordinator|who owns",
+      "files": ["ROLES.md", "@docs/areas/README.md", "@docs/areas/X.md"],
+      "brief": "Route repository hygiene to the GitHub auditor and shared decisions to coordinator X. Confirm active assignments and permissions."
+    },
+    {
       "keywords": "restaurant|terrace|going out for lunch|dining out|ordering lunch",
       "files": [
         "restaurant.py",

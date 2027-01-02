@@ -8,13 +8,25 @@ nav{display:flex;flex-wrap:wrap;gap:12px;margin:13px 0;align-items:center}
 button{font:inherit;background:#ffcb42;color:inherit;min-height:44px;padding:8px 18px;border:0;border-radius:12px;cursor:pointer}
 p{margin:8px 0;font-size:14px}
 </style>
+<section id="target">
+<div style="position:relative;overflow:hidden;border-radius:18px">
+<img id="city" alt="" style="display:block;width:100%">
+<img id="ensemble" alt="Duo et musiciens sur la scène de Cartagena" style="position:absolute;inset:0;width:100%">
+</div>
+<p>Nouvelle troupe · Pose fixe de référence. La chorégraphie reste à créer.</p>
+</section>
+<details id="legacy"><summary style="cursor:pointer;padding:12px 0">Test technique du rythme · Ancienne troupe</summary>
+<p>Ces images servent uniquement à tester les durées. Elles sont exclues de la proposition artistique.</p>
 <div id="stage" aria-hidden="true"><i style="left:1%"></i><i style="left:20%"></i><i style="right:20%"></i><i style="right:1%"></i><i id="pair"></i></div>
 <nav><button id="start">Jouer</button><button id="stop">Arrêter</button><span id="result" role="status"></span></nav>
-<p>Étude du rythme avec les personnages actuels de l’application. Les nouvelles tenues sont présentées en poses fixes dans l’atelier.</p>
+</details>
 <script>
 const cfg=/*CFG*/,src=/*SRC*/
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const by=id=>document.getElementById(id)
+by('city').src=src.cartagena
+by('ensemble').src=src[cfg.shot]
+by('legacy').ontoggle=()=>{if(!by('legacy').open)stop()}
 const pair=by('pair'),band=[...document.querySelectorAll('i:not(#pair)')]
 by('stage').style.backgroundImage='url('+src.stage+')'
 band.forEach((node,i)=>{node.style.backgroundImage='url('+src.band+')';node.style.backgroundPositionX=i*100/3+'%'})

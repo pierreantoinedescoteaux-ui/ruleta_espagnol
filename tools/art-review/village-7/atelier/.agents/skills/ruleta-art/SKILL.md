@@ -15,6 +15,8 @@ For the next city, use the original full landscape or trail and remove foregroun
 
 When the current collection is insufficient, search creator catalogs, compare one intact licensed input and one adaptation at 56 px. Save the exact rights, revision, cost and acceptance or rejection. Add the working recipe and a retrieval test. Run test_routes.py before handoff. No silent remote fetch or approval is implied by a search result.
 
+Use the restaurant terrace as a venue reference. Keep useful props callable independently and document their origins. See GUIDE.md for isolating a prop. For motion, follow MOTION.md, check portrait-size visibility and use the new cast and city stage as the Sprint target. Treat old sheets as timing fixtures only. For ownership, repository hygiene and escalation read ROLES.md.
+
 ## Establish authority
 
 1. Find the repository root, read AGENTS.md, the north star in docs/LEARNING-DESIGN.md, docs/areas/F.md, docs/IMAGES.md, docs/TOPIC-WORKFLOW.md and the relevant learner decisions. Inspect the current branch, changes and review checkpoint before editing. Protect concurrent work.
