@@ -147,13 +147,17 @@ def foreground_boat(v):
     sailboat(v)(2.84,8.48,0,-.32,.49,v.coral)
 
 
-def concert(v,t,name):
+def camera(v,t):
     t.frame(0,0,2.0,0,ANGLE,12)
     key=next(o for o in bpy.context.scene.objects if o.type=='LIGHT')
     key.location=(-5,-7,12)
     key.data.energy=2340
     key.data.size=5.6
     key.rotation_euler=(Vector((0,1,1))-key.location).to_track_quat('-Z','Y').to_euler()
+
+
+def concert(v,t,name):
+    camera(v,t)
     if name=='sail':
         foreground_boat(v)
     elif name=='bay':

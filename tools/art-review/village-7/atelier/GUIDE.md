@@ -82,7 +82,7 @@ python3 -B "$A/compare_trail.py"
 
 ## Ownership and scale
 
-Start with [ROLES.md](ROLES.md) for the ownership table and the two copyable briefs. Use [MOTION.md](MOTION.md) before composing any scene, character, interactive prop or background that might move. Decide on clean plates, stills and attachment points while geometry is still open. The shell and bay demonstrations support code-only timing edits.
+Start with [ROLES.md](ROLES.md) for the ownership table and the [role-specific prompts](PROMPTS.md). Use [MOTION.md](MOTION.md) before composing any scene, character, interactive prop or background that might move. Decide on clean plates, stills and attachment points while geometry is still open. The shell, cast and bay demonstrations support code-only timing edits.
 
 |Trigger|Owner and output|
 |---|---|
@@ -93,4 +93,4 @@ Start with [ROLES.md](ROLES.md) for the ownership table and the two copyable bri
 
 The shared design library should eventually contain approved previews, role, variant, crop, pivot, fallback, theme, status and a link to the exact source revision. Keep meshes, textures, rights and builders in the art source library. Keep use-specific mappings outside geometry. A replacement must preserve old identifiers and fallback until all consumers migrate.
 
-Batch by repeated concept and common construction. Start with one sample and a counterexample per family. Audit identity coverage, rejected imports, manual minutes, render seconds, bytes per new download and fixes after review. Budget distinct silhouettes and scenes. The 6 × 4 Sprint grid uses ten exports. One extra city costs one additional background and four visual checks. Outfit changes currently affect all four ensemble renders. Only split the rig further when recurring work justifies the added complexity.
+Batch by repeated concept and common construction. Start with one sample and a counterexample per family. Audit identity coverage, rejected imports, manual minutes, render seconds, bytes per new download and fixes after review. Budget distinct silhouettes and scenes. The 6 × 4 Sprint grid uses ten exports. One extra city costs one additional background and four visual checks. Outfit changes affect the four static ensemble renders and the motion sheets featuring the changed performer. Reuse approved sheets for timing edits. Only split the rig further when recurring work justifies the added complexity.

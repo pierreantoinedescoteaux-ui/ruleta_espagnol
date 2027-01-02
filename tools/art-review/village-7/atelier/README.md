@@ -1,6 +1,6 @@
 # Village 7 · Blender atelier
 
-[Owners and copyable prompts](ROLES.md) · [Motion handoff](MOTION.md) · [Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)
+[Team prompts](PROMPTS.md) · [Owners](ROLES.md) · [Motion handoff](MOTION.md) · [Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)
 
 [Overview](overview.webp) · [Six cities](cities.webp) · [Local study](review.html) · [Art skill](.agents/skills/ruleta-art/SKILL.md) · [Blender entry point](studio.py) · [Checks and offline packaging](check.py)
 
@@ -16,7 +16,7 @@ For coordination, the design references checked were origin/design/plan at 0051c
 
 ## Inspect the work
 
-For a longer draw in the offline gallery, increase reel speed and time to first stop while leaving the lever at 680 ms. From the repo root run `python3 -B tools/art-review/village-7/atelier/motion_lab.py` to build and verify Motion.html with ten editable presets for the bay, cabinet and original performers. See [the motion settings](MOTION.md) for independent timing, limits and ownership.
+For a longer draw in the offline gallery, increase reel speed and time to first stop while leaving the lever at 680 ms. From the repo root run `python3 -B tools/art-review/village-7/atelier/motion_lab.py` to build and verify Motion.html with twelve presets for the bay, cabinet and new cast. See [the motion settings](MOTION.md) for independent timing, limits and ownership.
 
 Open review.html locally within this checkout. In managed Chromium sessions that block file navigation, check.py embeds the bytes and uses Playwright page.set_content offline. Choose a reel count and draw again. The working view uses an 8° turn and 9° elevation. The stronger oblique view always shows the three-position model. The arched hand-painted roof, staggered floral details and brass sleeves surround physical curved drums. The city selector and reaction buttons independently switch the two Sprint layers. The page has no account, storage, audio, scoring or production dependencies. From the repo root run `python3 -B tools/art-review/village-7/atelier/check.py` for a single-file offline HTML gallery under the ignored `../.work/atelier/` relative to this directory. It includes both font licenses. See the skill for draft and final render commands.
 
@@ -46,7 +46,7 @@ The 17 wordless images total 2,066,698 bytes including the angle proof. The prod
 
 - **Roller windows.** A transparent nine-slice border cannot locate the new rigid drums. This study uses an opaque body with transparency around the silhouette. It leaves the v1 manifest alone. If approved, consider a distinct optional cabinet adapter using contain plus one normalized rectangle per reel. The local `settings.layouts` fixture stores center x, center y, width and height as percentages. Divide by 100 for fractions. Keep all words, language, focus, timing and hit targets outside the image. The two lever layers are decorative. Their motion and speed are client-controlled. See MOTION.md for pivot units, browser-only control and the separate city example. Preserve all three verb reels. Use CSS when fit or text scale requires it.
 - **Readability.** The demo keeps a separate text summary that scales with font preferences. The in-window words scale with the image. At 320 px they are small. An actual practice renderer must keep the larger, reflowable reading surface. Test whether the cabinet leaves enough room for a keyboard and feedback. The fixed cabinet requires more vertical room than the first trim.
-- **Contact and timing.** Six city scenes and four transparent foregrounds yield 24 combinations. The floor, cast and shadows are rendered together from the same 17° camera. The duo raises both feet at the success apex, shifts weight for a missed step and holds hands at rest or during a disappointed retry. These are pose studies with the full group. They do not replace timed individual performer entrances or the existing sheets. Keep those sheets and the CSS stage as the fallback until any future rig decision. The v1 stage role can vary by city. A combined ensemble layer would need separate opt-in handling. Review face contrast, instrument spacing and scenery density on small phones.
+- **Contact and timing.** Six city scenes and four transparent foregrounds yield 24 combinations. The floor, cast and shadows are rendered together from the same 17° camera. The duo raises both feet at the success apex, shifts weight for a missed step and holds hands at rest or during a disappointed retry. These four images are static studies with the full group. See [the separate animated performance](MOTION.md) for solos, the turn, the seated stumble and four independent musicians. They do not replace timed individual performer entrances or the existing sheets. Keep the existing app fallback available during review. The v1 stage role can vary by city. A combined ensemble layer would need separate opt-in handling. Review face contrast, instrument spacing and scenery density on small phones.
 - **Local verification.** Checks sample the stationary caption plates and the drum backgrounds under live text for at least 4.5∶1 nominal contrast with the ink. Chromium exercises four layouts at four draws in two themes and two viewports, interrupted motion, reduced motion, a 200% summary, missing foreground and missing cabinet. For every city and pose, compare pixels in the performer area before and after drawing the cast. A color filter initially brought the background to the front while the cast still passed a DOM visibility check. Explicit stacking and this pixel test guard against recurrence. The labels sit on fixed brass and enamel plates. Words rotate in 60° sectors about a shared axis in CSS 3D, with staggered stops and a small rebound. Checks compare header coordinates and opposing tilts mid-spin. The cabinet is a pre-rendered WebP. Actual device use and live routes remain untested.
 
 ## Reuse and render cost
@@ -55,6 +55,22 @@ Building the cabinet once per geometry lets new words use it without another ren
 
 For an optional silent walkthrough after checking the gallery use `python3 -B tools/art-review/village-7/atelier/clip.py` with FFmpeg installed.
 
-The independent city motion study adds 145,880 bytes for the clean bay and 9,548 for the transparent boat, or 155,428 bytes. Its static fallback already appears in the table. The separate trail candidate is 75,228 bytes. Together with the 17 exports these proposed WebPs total 2,297,354 bytes. The earlier pack, library experiments, source and evidence are separate.
+### Motion package
+
+See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.md). The standalone performance uses the new dancers and four musicians. The short movie pairs them with the moving Cartagena background and classic Sprint audio. All review files are local. The timing, sheet mapping and crop are private review fixtures. The v1 contract and production fallbacks are unchanged.
+
+|Motion WebP|Bytes|
+|---|---:|
+|[band.webp](motion/band.webp)|398,064|
+|[bay.webp](motion/bay.webp)|143,878|
+|[deck.webp](motion/deck.webp)|32,572|
+|[flag.webp](motion/flag.webp)|39,900|
+|[gull.webp](motion/gull.webp)|23,628|
+|[sail.webp](motion/sail.webp)|9,548|
+|[solos.webp](motion/solos.webp)|447,800|
+|[stumble.webp](motion/stumble.webp)|891,110|
+|[turn.webp](motion/turn.webp)|881,268|
+
+The nine movement files total 2,867,768 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 5,009,694 bytes of WebP. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
 
 The optional [object studies](SOURCES.md) are independent of these seventeen images. Their fetch is explicit and the app has no new runtime dependencies.

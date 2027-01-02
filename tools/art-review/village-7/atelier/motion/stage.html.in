@@ -1,76 +1,208 @@
-<!doctype html><html lang="fr"><meta charset=utf-8>
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Cartagena · Huit temps</title>
 <style>
-*{box-sizing:border-box}body{font:700 16px/1.4 system-ui;margin:0 auto;color:#392039}
-#stage{aspect-ratio:3/2;background-size:cover;border-radius:18px;position:relative;overflow:hidden}
-i{display:block;position:absolute;bottom:22%;width:21%;aspect-ratio:1;background-size:400% 800%;background-repeat:no-repeat}
-#pair{left:25%;bottom:6%;width:50%;aspect-ratio:3/2;background-size:300% 1600%;transform-origin:50% 94%}
-nav{display:flex;flex-wrap:wrap;gap:12px;margin:13px 0;align-items:center}
-button{font:inherit;background:#ffcb42;color:inherit;min-height:44px;padding:8px 18px;border:0;border-radius:12px;cursor:pointer}
-p{margin:8px 0;font-size:14px}
+*{box-sizing:border-box}body{font:700 16px/1.4 system-ui;color:#392039;background:#fff8e9;margin:0 auto;max-width:780px;padding:10px}
+figure{position:relative;overflow:hidden;margin:0 0 15px;border-radius:22px;aspect-ratio:5/3;background:#97e5ee}
+img,canvas{width:100%;height:100%;position:absolute;inset:0}
+nav,section{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+label,button,select{font:inherit;color:inherit;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+button,select{padding:8px 14px;border:0;background:white;border-radius:14px;cursor:pointer;box-shadow:0 3px #39203912}
+button:disabled{opacity:.55;cursor:default}#start{background:#ffcb42}input{accent-color:#00695c;max-width:32vw}
+#beats{display:flex;gap:4px}i{height:6px;flex:1;background:#eadfcd;border-radius:6px}i.on{background:#007968}
+p{font-size:14px;font-weight:550;margin:5px 0}summary{cursor:pointer;min-height:44px;padding-top:10px}
+@media(prefers-color-scheme:dark){body{background:#241b33;color:#fff8e9}button,select{color:#392039}i{background:#534560}i.on{background:#6bebcf}}
 </style>
-<section id="target">
-<div style="position:relative;overflow:hidden;border-radius:18px">
-<img id="city" alt="" style="display:block;width:100%">
-<img id="ensemble" alt="Duo et musiciens sur la scène de Cartagena" style="position:absolute;inset:0;width:100%">
-</div>
-<p>Nouvelle troupe · Pose fixe de référence. La chorégraphie reste à créer.</p>
-</section>
-<details id="legacy"><summary style="cursor:pointer;padding:12px 0">Test technique du rythme · Ancienne troupe</summary>
-<p>Ces images servent uniquement à tester les durées. Elles sont exclues de la proposition artistique.</p>
-<div id="stage" aria-hidden="true"><i style="left:1%"></i><i style="left:20%"></i><i style="right:20%"></i><i style="right:1%"></i><i id="pair"></i></div>
-<nav><button id="start">Jouer</button><button id="stop">Arrêter</button><span id="result" role="status"></span></nav>
-</details>
+<figure id=stage aria-hidden="true"><img alt="" id=city><img alt="" id=still><canvas width=600 height=360 hidden></canvas></figure>
+<div id=beats aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<nav><button id=start disabled>Jouer</button><button id=stop disabled>Arrêter</button><label><input type=checkbox id=sound checked>Son du Sprint</label></nav>
+<section><label>Figure<select id=cue><option value=turn>Tour de salsa</option><option value=stumble>Faux pas</option><option value=solos>Pas libres à deux</option><option value=her>Solo · Jupe tricolore</option><option value=him>Solo · Chemise ivoire</option><option value=band>Groupe seul</option></select></label>
+<label>Tempo <input type=range id=bpm min=76 max=140 step=1><output id=tempo></output></label></section>
+<p id=result role=status>Préparation de la scène…</p>
+<details><summary>Découpage et décalages</summary>
+<section><label>Début <input id=first type=range min=0 max=7 value=0><output id=inpoint></output></label>
+<label>Fin <input id=last type=range min=1 max=8 value=8><output id=outpoint></output></label>
+<label>Mesures <select id=bars><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label></section>
+<p>Le groupe continue après la figure. Les pas libres et les solos se répètent sur quatre temps.</p>
+<p>Décalages en millisecondes · Les changements s’appliquent à la prochaine lecture.</p><section id=timing></section></details>
 <script>
-const cfg=/*CFG*/,src=/*SRC*/
+const cfg=/*CFG*/,src=/*SRC*/,meta=/*META*/,wav=/*WAV*/
+const by=id=>document.getElementById(id), canvas=document.querySelector('canvas'), g=canvas.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const by=id=>document.getElementById(id)
+const players=['conga','bass','maracas','bongo','pair','partner']
+const edits=['first','last','bars'].map(by)
+by('bars').value=String(cfg.bars)
+by('first').value=cfg.first
+by('last').value=cfg.last
+function crop(which){
+  const a=by('first'),b=by('last')
+  if(+a.value>=+b.value){
+    if(which===b)a.value=+b.value-1
+    else b.value=+a.value+1
+  }
+  by('inpoint').textContent=a.value
+  by('outpoint').textContent=b.value
+}
+edits.forEach(el=>el.oninput=()=>crop(el))
+crop()
+let first,last,bars,marks=null
+function setBeatMap(ms){
+  if(running||by('stop').disabled===false)throw Error('Arrêter la lecture')
+  if(ms!==null&&(!Array.isArray(ms)||ms.length!==+by('bars').value*4+1||ms[0]!==0||
+       ms.some((t,i)=>!Number.isFinite(t)||(i&&(t-ms[i-1]<120||t-ms[i-1]>3000)))))throw RangeError('Temps invalides')
+  marks=ms&&ms.slice()
+  if(marks)by('sound').checked=false
+  settings()
+}
+by('bpm').addEventListener('input',()=>{marks=null})
+by('bars').onchange=()=>{marks=null}
+function beatAt(ms){
+  if(!marks)return ms/beatMs
+  const i=marks.findIndex(t=>t>ms)
+  if(i<0)return marks.length-1
+  if(!i)return 0
+  return i-1+(ms-marks[i-1])/(marks[i]-marks[i-1])
+}
+const images={}, samples=new Map()
+let ctx,output,raf,token=0,running=false,ready=false,startAt=0,total=0,beatMs=0,offsets=[],audioClock=false
+// These are the application's own local playback functions, inserted at build time.
+/*APP*/
 by('city').src=src.cartagena
-by('ensemble').src=src[cfg.shot]
-by('legacy').ontoggle=()=>{if(!by('legacy').open)stop()}
-const pair=by('pair'),band=[...document.querySelectorAll('i:not(#pair)')]
-by('stage').style.backgroundImage='url('+src.stage+')'
-band.forEach((node,i)=>{node.style.backgroundImage='url('+src.band+')';node.style.backgroundPositionX=i*100/3+'%'})
-pair.style.backgroundImage='url('+src.pair+')'
-pair.style.backgroundPositionX=cfg.column*50+'%'
-let raf, running=false
-const total=Math.max(cfg.bandMs*cfg.bandLoops,cfg.delayMs+Math.max(cfg.pairMs*cfg.pairLoops,cfg.accentMs))
-function row(ms,period,n,count,hold){
-  if(ms<0)return 0
-  return ms>=period*count?hold:Math.min(n-1,Math.floor((ms%period)*n/period))
+by('still').src=src.hold
+by('bpm').value=cfg.bpm
+by('cue').value=cfg.cue
+function tempo(){by('tempo').textContent=by('bpm').value+' BPM'}
+tempo()
+by('bpm').oninput=tempo
+const controls=['Conga','Basse','Maracas','Bongó','Duo ou danseuse','Danseur solo'].map((name,i)=>{
+  const label=document.createElement('label'), adjust=document.createElement('input'), read=document.createElement('output')
+  adjust.type='range'
+  adjust.min=-150
+  adjust.max=150
+  adjust.step=10
+  adjust.value=cfg.offsets[i]
+  adjust.id=players[i]
+  adjust.oninput=()=>read.textContent=adjust.value
+  adjust.oninput()
+  label.append(name,adjust,read)
+  by('timing').append(label)
+  return adjust
+})
+function settings(){
+  beatMs=60000/Number(by('bpm').value)
+  offsets=controls.map(el=>Number(el.value))
+  first=+by('first').value
+  last=+by('last').value
+  bars=+by('bars').value
+  total=(marks?marks.at(-1):4*bars*beatMs)+Math.max(0,...offsets)
+}
+function frames(ms){
+  const count=lag=>Math.max(0,beatAt(ms-lag))
+  const band=offsets.slice(0,4).map(lag=>Math.round(count(lag)*8)%32)
+  const single=['turn','stumble'].includes(by('cue').value)
+  const pick=lag=>single?Math.round(8*Math.min(last,first+count(lag))):
+    Math.round(8*(first+count(lag)%(last-first)))%32
+  return [...band,pick(offsets[4]),pick(offsets[5])]
 }
 function paint(ms){
-  const t=ms-cfg.delayMs
-  const b=row(ms,cfg.bandMs,8,cfg.bandLoops,0)
-  const p=row(t,cfg.pairMs,16,cfg.pairLoops,cfg.hold)
-  band.forEach(n=>n.style.backgroundPositionY=b*100/7+'%')
-  pair.style.backgroundPositionY=p*100/15+'%'
-  const f=cfg.accentMs?Math.max(0,Math.min(1,t/cfg.accentMs)):0
-  pair.style.transform='translateY('+(-4*f*(1-f)*cfg.lift)+'%) rotate('+(Math.sin(f*Math.PI*1.5)*(1-f)*cfg.tilt*1.42)+'deg)'
-  return [b,p]
+  const indices=frames(ms)
+  const cue=by('cue').value
+  const b=meta.band,d=meta[cue]||meta.solos
+  g.clearRect(0,0,600,360)
+  g.drawImage(images.deck,0,0)
+  // Each half of the atlas contains one wing. Split between silhouettes.
+  for(const [i,[x,sx,width]] of [[0,0,111],[111,111,105],[384,216,112],[496,328,104]].entries()){
+    const n=indices[i]
+    g.clearRect(x,b.y,width,b.h)
+    g.drawImage(images.band,(n%b.cols)*b.w+sx,Math.floor(n/b.cols)*b.h,width,b.h,x,b.y,width,b.h)
+  }
+  if(cue==='turn'||cue==='stumble'){
+    const n=indices[4]
+    g.drawImage(images[cue],(n%d.cols)*d.w,Math.floor(n/d.cols)*d.h,d.w,d.h,d.x,d.y,d.w,d.h)
+  }else if(cue!=='band'){
+    for(const side of [0,1]){
+      if((cue==='her'&&side)||(cue==='him'&&!side))continue
+      const n=indices[4+side],w=d.w/2
+      const dx=cue==='solos'?d.x+side*w:Math.round(300-w/2)+(side?-7:7)
+      g.drawImage(images.solos,(n%d.cols)*d.w+side*w,Math.floor(n/d.cols)*d.h,w,d.h,dx,d.y,w,d.h)
+    }
+  }
+  document.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',ms>0&&beatAt(ms)%8>=i))
+  return indices
 }
-function stop(){
+function score(context,destination,when,unit){
+  for(let index=0;index<8*bars;index++){
+    arrange({output:destination,mode:'sprint',points:4,index:index%64},when+index*unit/2000)
+  }
+}
+async function loadSounds(){
+  if(!ctx)ctx=new AudioContext()
+  await ctx.resume()
+  await Promise.all(Object.entries(wav).map(async ([k,bytes])=>{
+    if(!samples.has(k)){
+      const raw=Uint8Array.from(atob(bytes),c=>c.charCodeAt(0))
+      samples.set(k,await ctx.decodeAudioData(raw.buffer))
+    }
+  }))
+}
+function stop(final=true){
+  ++token
   cancelAnimationFrame(raf)
+  if(output){output.disconnect();output=null}
   running=false
-  paint(total)
-  by('result').textContent=reduced.matches?'Pose fixe':'Pose finale'
-  by('start').disabled=by('stop').disabled=reduced.matches
+  for(const el of [by('cue'),by('bpm'),by('sound'),...edits,...controls])el.disabled=false
+  by('stop').disabled=true
+  by('start').disabled=!ready||reduced.matches
+  if(!ready)return
+  settings()
+  paint(final||reduced.matches?total:0)
+  by('result').textContent=reduced.matches?'Mouvement réduit · Pose fixe':final?'Pose finale':'Huit temps · Groupe classique'
 }
-function play(){
-  stop()
-  if(reduced.matches)return
+async function perform(){
+  if(!ready||reduced.matches)return
+  stop(false)
+  const id=token
+  by('stop').disabled=false
+  for(const el of [by('cue'),by('bpm'),by('sound'),...edits,...controls])el.disabled=true
+  audioClock=false
+  if(by('sound').checked&&!marks){
+    try{
+      await loadSounds()
+      if(id!==token)return
+      output=ctx.createGain()
+      output.gain.value=.6
+      output.connect(ctx.destination)
+      startAt=ctx.currentTime+.08
+      score(ctx,output,startAt,beatMs)
+      audioClock=true
+    }catch(e){if(id!==token)return}
+  }
+  if(!audioClock)startAt=performance.now()/1000
   running=true
-  by('result').textContent='En mouvement'
-  const begin=performance.now()
-  function tick(now){
-    if(now-begin>=total||document.hidden)return stop()
-    paint(now-begin)
+  by('result').textContent=audioClock?'Sur le rythme du Sprint':'Sans son'
+  function tick(){
+    if(id!==token)return
+    const elapsed=((audioClock?ctx.currentTime:performance.now()/1000)-startAt)*1000
+    if(elapsed>=total||document.hidden)return stop()
+    paint(Math.max(0,elapsed))
     raf=requestAnimationFrame(tick)
   }
-  tick(begin)
+  tick()
 }
-by('start').onclick=play
-by('stop').onclick=stop
+by('cue').onchange=()=>stop(false)
+by('start').onclick=perform
+by('stop').onclick=()=>stop()
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
-reduced.onchange=stop
-stop()
+window.addEventListener('pagehide',()=>stop())
+reduced.onchange=()=>stop()
+settings()
+Promise.all(['band','turn','stumble','deck','solos'].map(async k=>{
+  const im=images[k]=new Image()
+  im.src=src[k]
+  await im.decode()
+})).then(()=>{
+  ready=true
+  by('still').hidden=true
+  canvas.hidden=false
+  stop(false)
+}).catch(()=>{by('result').textContent='Vue fixe · Animation indisponible'})
 </script></html>

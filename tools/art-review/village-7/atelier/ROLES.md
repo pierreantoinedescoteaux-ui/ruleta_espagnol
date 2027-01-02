@@ -5,9 +5,9 @@ This is a proposed handoff on [art/village-7-pack](https://github.com/pierreanto
 |Role|Owns|Hand off before implementation|
 |---|---|---|
 |Strategic designer|What the learner should notice, world identity, illustration density and the purpose of movement|Intent, target size, closest approved example, neighboring concept, motion class, desirable rest state and rejection criteria|
-|Art and Blender|Editable components, reuse research, source rights, camera, clean plates, movable layers, poses and proof|Source revision, recipe, still, transparent parts, crop, pivot, range, licensing, sizes, mobile proof and any missing view|
+|Art and Blender · choreography lead|Dance and instrument choreography, body mechanics, expressions, editable components, reuse research, source rights, camera, clean plates, movable layers, poses and proof|Source revision, recipe, still, named moves, beat markers, contact and release frames, transparent parts, crop, pivot, range, licensing, sizes, mobile proof and any missing view|
 |Frontend designer · F|Layout, states, motion cues, fit and fallbacks|Give the builder target sizes, focus, reading order and acceptance examples. Ask Art for specific reusable parts.|
-|Frontend builder · F|Interactive geometry, overlays, semantic text, playback and cancellation|Provide a working proof with independent timing, interruption, missing images and reduced motion.|
+|Frontend builder · F|Interactive geometry, overlays, semantic text, beat synchronization, clip trimming, playback and cancellation|Provide a working proof with independent timing, interruption, missing images and reduced motion.|
 |Backend or local practice engine|Authoritative result, validation and event identity where applicable|One outcome per action with no dependency on render speed or animation completion. No server work needed for purely visual timing.|
 |GitHub auditor|Keep the repository clean and navigable. Inspect tracked files, duplicates, stale instructions, generated artifacts, broken links, branch overlap and discoverability from a fresh checkout.|Report paths and revisions, impact, owner, recommended location or cleanup, dependencies and verification to X. Flag uncertain ownership. Audit is read-only unless a specific change is separately authorized.|
 |Coordinator · X|Cross-team acceptance, dependencies and release readiness|Confirm who owns outstanding issues, ensure G has checked offline and performance impact, obtain explicit product sign-off before any promotion|
@@ -30,7 +30,13 @@ Hand off the learner need, exact branch and path, decision needed, evidence and 
 |Activation|One action, one bounded response. Recover from interruption without replaying the event.|Lever pull, reel pace, duration to first stop, spacing between stops, extra turns, settling|Fixed body, label casing, separate lever and knob, positions, anchors and clearance envelope|
 |Performance|Play named clips for an event. End in a defined pose. Loops have counts or a cancellation owner.|Separate starts, cycle lengths, loop counts, pose accent, cut and hold for each performer or group|Registered pose sheet or rig, ground contact, frame order, stable still, grips, shadows and occlusion order|
 
-Start with one quiet cue for an always-visible scene. A flag edge can flutter while the hoist stays fixed. A bird can glide across open sky, then wait offscreen. Avoid simultaneous constant activity. For an activation, let the decisive action read even if a related animation is long. For a performance, keep one timeline with independent channels. The [preset file](motion/presets.json) and [browser demos](MOTION.md) show current options. Flag and bird are examples for future art, not exported clips.
+**Who creates the dance?** The Blender artist owns the physical choreography, including solos, turn, release and reconnection, fall, recovery, gaze, separate instrument gestures and where each contact happens in the music. Design approves tone and movement quality. The frontend designer specifies how it fits a learner action. The frontend builder owns cue selection, trimming, independent playback, the music clock, changes of tempo and cancellation. The local practice engine supplies the result. Platform G checks sound policies, decoding, interruption and offline costs. No server animation service is required.
+
+For a landscape, check at least three visible, credible cues with different rhythms. In Cartagena the flag ripples at the hoist, the boat rocks on the water and the gull glides out before a long break. For activation, keep one lever pull per draw and change reel speed without changing its pull. For performance, the band can continue while a one-shot dance holds. Use [the presets](motion/presets.json) and [motion guide](MOTION.md). All three are examples awaiting human review.
+
+### Copyable prompts for each role
+
+Use [PROMPTS.md](PROMPTS.md) for individual handoffs including Art, the GitHub auditor and a new chat.
 
 ### Copy into a new designer chat
 

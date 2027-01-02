@@ -1,0 +1,219 @@
+"""Eight-count salsa for the two plaza leads. Times are in beats, floor z=0."""
+from math import sin, cos, pi, tau, sqrt
+from mathutils import Vector
+from cast import head
+from wardrobe import LOOKS, dress, shirt
+
+
+def ease(b, left, right):
+    u=min(1,max(0,(b-left)/(right-left)))
+    return u*u*(3-2*u)
+
+
+def path(b, *keys):
+    value=keys[0][1]
+    for (lo,a),(hi,c) in zip(keys,keys[1:]):
+        value+=(c-a)*ease(b,lo,hi)
+    return value
+
+
+class Swirl:
+    """Adapt the wardrobe's lower ruffles to angular speed, leaving the waist pinned."""
+    def __init__(self,v,lift):
+        self.v,self.lift=v,lift
+        self.ball=v.ball
+
+    def rings(self,color,loops,n):
+        if loops[0][0][2]<.97:
+            def fly(x,y,z):
+                w=min(1,max(0,(1.055-z)*1.55))*self.lift
+                return x*(1+.28*w),y*(1+.29*w),z+.145*w
+            loops=[[fly(*p) for p in loop] for loop in loops]
+        self.v.rings(color,loops,n)
+
+
+def sole(v,look,foot,yaw,side):
+    with v.place(*foot,yaw+side*.20):
+        v.ball('25162a',0,-.078,.07,.345,.511,.132,20)
+        v.ball(look[5],0,-.088,.123,.343,.523,.206,20)
+        if look[0]=='flounce':
+            v.box(look[3],0,-.157,.20,.232,.071,.043,.018)
+
+
+def leg(v,look,skin,hip,foot,yaw,side,seated):
+    sole(v,look,foot,yaw,side)
+    ankle=foot+Vector((0,0,.16))
+    # A pole in front of the dancer keeps the knees bending towards the toes.
+    axis=hip-ankle
+    fwd=Vector((sin(yaw),-cos(yaw),.22+seated))
+    bend=fwd-axis*fwd.dot(axis)/axis.length_squared
+    knee=(hip+ankle)*.5 + bend.normalized()*sqrt(max(.002,.406**2-axis.length_squared*.25))
+    bare=look[0]=='flounce'
+    color=skin if bare else look[4]
+    r=.119 if bare else .187
+    v.rod(color,hip,knee,r*1.18,r,16)
+    v.ball(color,*knee,2*r,2*r,2*r,16)
+    v.rod(color,knee,ankle,r,r*.96,16)
+
+
+def step(b,side,out,turn,fall):
+    # Swing only between contacts. Opposed forward and back breaks on 1 and 5.
+    far=side==out
+    front=out if far else -out
+    start=Vector((side*.27,.08*side,0))
+    if far:
+        moves=[(0,1,(-out*.075,.42*front,0)),(2,3,(side*.315,.045,0))]
+    else:
+        moves=[(1,2,(side*.24,-.17*front,0)),(3,3.75,(side*.205,0,0))]
+    if turn:
+        # Compact pivot steps under the skirt. Each shoe lands before its mate moves.
+        if far:
+            moves.extend([(3.75,4.35,(.10,-.155,0)),(4.95,5.55,(-.185,.15,0)),
+                          (6.25,7,(side*.265,-.085,0))])
+        else:
+            moves.extend([(4.35,4.95,(-.17,-.065,0)),(5.55,6.25,(.24,.08,0))])
+    elif not fall:
+        if far:
+            moves.extend([(5,6,(side*.415,.09,0)),(6.45,7.25,(side*.27,-.08,0))])
+        else:
+            moves.extend([(4,5,(side*.11,-.32*front,0)),(6,6.45,(side*.255,.08,0))])
+    elif out==1:
+        if far:
+            moves.extend([(3.75,4.65,(.49,-.54,.31)),(4.65,5.6,(.40,-.68,0))])
+        else:
+            moves.extend([(4.65,5.74,(-.36,-.61,0))])
+    else:
+        moves.append((4 if far else 5,5 if far else 6,(side*.31,.10*side,0)))
+    for lo,hi,target in moves:
+        if b<=lo:break
+        end=Vector(target)
+        if b<hi:
+            u=(b-lo)/(hi-lo)
+            return start.lerp(end,ease(u,0,1))+Vector((0,0,.115*sin(pi*u)**2))
+        start=end
+    return start
+
+
+def arm(v,look,skin,s,hand,bend):
+    shoulder=Vector((s*.341,0,1.503))
+    elbow=(shoulder+hand)*.5+Vector((s*.114,-.094,bend))
+    bare=look[0]=='flounce'
+    c=skin if bare else look[2]
+    r=.142 if bare else .194
+    v.rod(c,shoulder,elbow,r,r*.86,16)
+    v.ball(c,*shoulder,2*r,2*r,2*r,16)
+    v.ball(skin if bare else look[3],*elbow,r*1.77,r*1.77,r*1.77,16)
+    v.rod(skin,elbow,hand,.133,.108,16)
+    v.ball(skin,*hand,.292,.287,.31,18)
+    v.ball(skin,hand.x-.072*s,hand.y-.09,hand.z+.061,.141,.129,.152)
+
+
+def dancers(v,cue,t):
+    if cue not in ('turn','stumble'):
+        raise ValueError(cue)
+    b=min(1,max(0,t))*8
+    miss=cue=='stumble'
+    twirl=ease(b,3.38,6.24)
+    flare=sin(pi*twirl)
+    release=ease(b,2.32,3.44)-(0 if miss else ease(b,6.03,7.04))
+    settle=ease(b,6.18,7.61)
+    surprise=ease(b,3.72,4.52)*(1-settle) if miss else 0
+    with v.place(0,-2.05,0,0,1.135):
+        for out in (-1,1):
+            lead=out<0
+            look=LOOKS['festival' if lead else 'linen']
+            skin='ce7847' if lead else 'ac5c37'
+            spinning=lead and not miss
+            seated=ease(b,4.5,5.69) if not lead and miss else 0
+            beat=sin(pi*b)**2*(1-settle)
+            sway=path(b,(0,0),(1,-.098),(2,-.02),(3,.078),(4,.04),
+                      (5,.008),(6,.124),(7,-.035),(8,-.035))
+            x=out*(.884+sway+.08*release)
+            y=-out*.136*sin(pi*b/2)*(1-settle)+.125*seated
+            base=.902-.06*beat-.071*ease(b,2.43,3)*(1-ease(b,3,3.66))
+            pelvis=base*(1-seated)+seated*(.231+.072*sin(pi*ease(b,5.68,6.37)))
+            yaw=-out*(.167+.215*release+.088*sin(pi*b/2)*(1-settle))
+            if spinning:yaw+=tau*twirl-.21*sin(pi*ease(b,2.36,3.48))
+            if miss and not lead:yaw*=1-seated
+            tilt=.046*beat+(.085*surprise if lead else -.28*surprise-.105*seated)
+            for s in (-1,1):
+                foot=step(b,s,out,spinning,miss)+Vector((out*.884,0,0))
+                hip=Vector((x+s*.18*cos(yaw),y+s*.18*sin(yaw),pelvis))
+                leg(v,look,skin,hip,foot,yaw,s,seated)
+            with v.place(x,y,pelvis,yaw,1,tilt), v.place(0,0,-.90):
+                v.rod(skin,(0,0,1.547),(0,0,1.94),.199,.213)
+                if lead:
+                    dress(Swirl(v,flare if spinning else 0),look,skin,'hold')
+                else:
+                    shirt(v,look,skin)
+                    v.ball(look[4],0,.04,.91,.80,.68,.461,20)
+                for s in (-1,1):
+                    outer=s==out
+                    # Invert the body transform for the shared handhold.
+                    dx,dy,dz=out*.071-x,-.34-y,1.36+.118*beat-pelvis
+                    front=-sin(yaw)*dx+cos(yaw)*dy
+                    grip=Vector((cos(yaw)*dx+sin(yaw)*dy,front*cos(tilt)+dz*sin(tilt),
+                                 .90-front*sin(tilt)+dz*cos(tilt)))
+                    if outer:
+                        hand=Vector((s*.832,-.263,1.34+.19*sin(pi*b/2)+.666*settle))
+                    else:
+                        hand=grip
+                    if miss:
+                        if lead:
+                            target=(s*.58,-.573,1.73) if outer else (s*.82,-.275,1.165)
+                        else:
+                            target=(s*.86,-.18,1.69+.36*surprise)
+                            if outer:
+                                target=Vector(target).lerp(Vector((.622,-.40,1.988)),settle)
+                            else:
+                                target=Vector(target).lerp(Vector((-.672,.14,.887)),seated)
+                    else:
+                        target=(s*.827,-.23,1.432+.58*flare) if outer else (
+                            s*.82,-.241,1.72+.407*sin(pi*ease(b,2.32,4.42)))
+                    hand=hand.lerp(Vector(target),release)
+                    arm(v,look,skin,s,hand,-.102 if hand.z>1.35 else .042)
+                glance=-out*(.17+.30*release)*(1-settle)
+                if spinning:glance+=.40*sin(tau*twirl)
+                nod=.119+.045*beat-.225*surprise*(1 if lead else -1)
+                expression='slip' if surprise>.36 else 'retry' if miss and seated else 'hold'
+                with v.place(0,0,2.064,glance,1,nod):
+                    head(v,skin,look[2],lead,expression,look)
+
+
+
+def solos(v,t):
+    """Separate four-count shines. Periodic poses, shared clock optional."""
+    phase=tau*t
+    with v.place(0,-2.05,0,0,1.135):
+        for out in (-1,1):
+            lead=out<0
+            look=LOOKS['festival' if lead else 'linen']
+            skin='ce7847' if lead else 'ac5c37'
+            p=phase if lead else phase+.27
+            wave=sin(p)
+            yaw=out*.41*sin(p-.74)
+            center=out*1.255
+            x=center+.169*wave
+            pelvis=.872+.051*cos(4*p-.43)
+            for s in (-1,1):
+                # Step to the outside and bring the foot back while weight is opposite.
+                tap=max(0,-s*wave)**2
+                foot=Vector((center+s*(.234+.205*tap),.046*s-(.24 if lead else .48)*tap,
+                             .083*sin(pi*tap)**2+(.017 if lead else .16)*tap))
+                hip=Vector((x+s*.18*cos(yaw),s*.18*sin(yaw),pelvis))
+                leg(v,look,skin,hip,foot,yaw,s,0)
+            with v.place(x,0,pelvis,yaw,1,.05*cos(2*p)),v.place(0,0,-.9):
+                v.rod(skin,(0,0,1.547),(0,0,1.94),.199,.213)
+                if lead:
+                    dress(Swirl(v,.36+.26*sin(2*p-.61)),look,skin,'hold')
+                else:
+                    shirt(v,look,skin)
+                    v.ball(look[4],0,.04,.91,.80,.68,.461,20)
+                for s in (-1,1):
+                    if lead:
+                        hand=Vector((s*(.779+.069*cos(p)),-.25,1.578+.529*s*cos(p)))
+                    else:
+                        hand=Vector((s*(.543+.228*s*wave),-.51,1.385+.277*s*wave+.13*sin(2*p)))
+                    arm(v,look,skin,s,hand,-.15)
+                with v.place(0,0,2.064,-.47*yaw+.13*wave,1,.119+.066*sin(2*p)):
+                    head(v,skin,look[2],lead,'hold',look)

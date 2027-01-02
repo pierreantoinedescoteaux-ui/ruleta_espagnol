@@ -132,15 +132,16 @@ def person(v,skin,lead,kind,pose):
             head(v,skin,shirt,lead,pose if dancer else 'hold',look)
         instruments(v,kind)
 
-def show(v,pose):
+def fill_light():
     import bpy
     bpy.ops.object.light_add(type='AREA', location=(2.5,-6,3.7))
     fill=bpy.context.object
     fill.rotation_euler=(-fill.location).to_track_quat('-Z','Y').to_euler()
     fill.data.size=5.0
     fill.data.energy=155
-    if pose not in ['jump','slip','hold','retry']:
-        raise ValueError(pose)
+
+
+def deck(v):
     # Plank floor, painted apron and raised side platforms for the musicians.
     for z,c,w,h in [(-.37,'8b3325',11.28,.28),(-.29,TEAL,11.54,.14),
                     (-.17,HONEY,11.65,.147)]:
@@ -152,6 +153,13 @@ def show(v,pose):
         for c,z,w,h in [('a6432e',.1,3.78,.196),(HONEY,.202,3.85,.09),
                         ('ffcf80',.279,3.81,.092)]:
             v.box(c,s*3.608,.091,z,w,2.388,h,.042)
+
+
+def show(v,pose):
+    if pose not in ['jump','slip','hold','retry']:
+        raise ValueError(pose)
+    fill_light()
+    deck(v)
     for x,tilt,skin,lead,kind in [
         (-4.52,.19,'f8c498',False,'conga'),
         (-2.97,.073,'603527',True,'bass'),

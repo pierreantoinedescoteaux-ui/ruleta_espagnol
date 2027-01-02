@@ -1,6 +1,6 @@
 ---
 name: ruleta-art
-description: Create, adapt and review Ruleta Village illustrations, lottery cabinets, city settings and cast poses with the repository's Blender library. Use for asset sourcing, detailing, isolated renders, artwork contracts or visual QA. Review-only by default.
+description: Create, adapt and review Ruleta Village illustrations, lottery cabinets, city settings, character performances and motion layers with the repository's Blender library. Use for asset sourcing, detailing, isolated renders, artwork contracts or visual QA. Review-only by default.
 ---
 
 # Ruleta art studio
@@ -11,11 +11,11 @@ Use the closest approved model as the starting point. Preserve its identity acro
 
 Locate tools/art-review/village-7/atelier on the art branch. From the repository root run `python3 -B tools/art-review/village-7/atelier/start.py "brief in English"`. Open the images it names. Read DIRECTION.md for settled choices, GUIDE.md for palette and ownership, and SOURCES.md when a part is missing. Keep this file usable from a different starting directory by resolving those paths against the atelier directory.
 
-For the next city, use the original full landscape or trail and remove foreground clutter. Never use the complete map miniature as a stage. For a new character, begin with cast.py, wardrobe.py and the revised hold and retry proofs. For abstract topics use an arrangement of real objects or an action, such as two settings and flowers for an invitation. Test the subject next to a plausible near miss.
+For the next city, use the original full landscape or trail and remove foreground clutter. Never use the complete map miniature as a stage. For a character, begin with cast.py, wardrobe.py and the hold and retry proofs. For movement, inspect the new Blender sequences and the performance study. For abstract topics use an arrangement of real objects or an action, such as two settings and flowers for an invitation. Test the subject next to a plausible near miss.
 
-When the current collection is insufficient, search creator catalogs, compare one intact licensed input and one adaptation at 56 px. Save the exact rights, revision, cost and acceptance or rejection. Add the working recipe and a retrieval test. Run test_routes.py before handoff. No silent remote fetch or approval is implied by a search result.
+Check local motion clips, rigs, architecture and props first. For gaps, search licensed motion and architecture libraries as well as creator catalogs. Compare one intact source and one adaptation at the target size. Use 56 px for a small object, a portrait crop for a venue and a full cycle for a performance. Verify retargeted contacts and the right to redistribute clips or meshes separately from renders. Save the exact rights, revision, cost and acceptance or rejection. Add the working recipe and a retrieval test. Run test_routes.py before handoff. No silent remote fetch or approval is implied by a search result.
 
-Use the restaurant terrace as a venue reference. Keep useful props callable independently and document their origins. See GUIDE.md for isolating a prop. For motion, follow MOTION.md, check portrait-size visibility and use the new cast and city stage as the Sprint target. Treat old sheets as timing fixtures only. For ownership, repository hygiene and escalation read ROLES.md.
+Use the restaurant terrace as a venue reference. Keep the facade, furniture and teaching props callable independently. For a subunit, look up the finished prop first, then isolate the entire object from restaurant.py. Preserve its origin, scale and material family. Reframe it without cropping the flattened location image. Follow GUIDE.md for the bowl example. For motion, follow MOTION.md, check portrait-size visibility and use the new cast and city stage as the Sprint target. Treat old sheets as timing fixtures only. For ownership, repository hygiene and escalation read ROLES.md.
 
 ## Establish authority
 
@@ -33,14 +33,23 @@ Search the actual repo for the role or silhouette before modeling. Inspect an ex
 |Map landmark or venue|scripts/render-cities.py and scripts/kit/README.md|Original named builder, paint, disk light, neutral transform, CC0 Kenney meshes and UV remapping|
 |Hills, plants, scenery|scripts/render-rumbo.py, render-trails.py and render-postcards.py|Rumbo mesh batches, place transforms, cloud and mountain recipes, local city colors|
 |Topic or prop|scripts/topics.py and topic-language.py, topic-world.py, topic-people.py|Orthographic frame, lathe, tubes, polished outlines, rounded volumes|
-|People and motion|scripts/topic-market.py, js/plaza.js, scripts/pair.js, band.js and render-reward.py|Keeper's face proportions, clothing cues, instrument order, pose references, sheet timing|
+|Character reference|scripts/topic-market.py, js/plaza.js, scripts/pair.js, band.js and render-reward.py|Keeper's face proportions, instrument order, legacy timing|
+|Choreography|atelier/duet.py, ensemble.py, dance_render.py, dance_pack.py and motion/stage.html.in|New cast, independent gestures, choreography, pose order, contacts and beat controls|
+|Location and subunit|atelier/restaurant.py, plaza.py and GUIDE.md|Reusable venue parts, individual props and their origins|
 |New cabinet or concert study|tools/art-review/village-7/atelier|studio.py, machine.py, cast.py, plaza.py, review.html and check.py|
 
-If the repo lacks a part, evaluate a licensed library before constructing one. First consider the same creator or kit. Verify permission to redistribute the exact source and output, pin a revision and attribution, and test scale, pivots, topology, palette and export. Compare adaptation time, render time, disk cost and style fit on one small example. Prefer existing compatible geometry when importing adds work. Document accepted and rejected trials. Keep unapproved third-party art out of the pack. No image-generation substitutes, emoji or audio.
+If the repo lacks a part, evaluate a licensed library before constructing one. First consider the same creator or kit. Verify permission to redistribute the exact source and output, pin a revision and attribution, and test scale, pivots, topology, palette and export. Trial one example and a second use. Compare rights research, cleanup, retargeting and visual review effort separately from render time and bytes. Use a local part if repeated repairs erase the value of reuse. Avoid estimating token savings from file size. Prefer existing compatible geometry when importing adds work. Document accepted and rejected trials. Keep unapproved third-party art out of the pack. Avoid image-generation substitutes, emoji and new audio. The isolated performance may reuse the existing local Classic player and its licensed cues.
 
 ## Design for change
 
-Read ROLES.md and MOTION.md before building the first model. Ask which parts might move later and which layers need to stay fixed. Emit a clean plate, aligned transparent moving parts with pivot units and a full still. Keep the art and front-end timeline separate. Choose ambient, activation or performance and use motion/presets.json. Movement pace and time are independent. Prefer a small place or arrangement to a giant food icon for a place. A single running shoe can work in a small slot. Use motion_lab.py, boat.py and check.py to test the isolated samples without Blender. Show start, peak and rest. A reused complete flat render can be a still until its source supplies hidden geometry. For a gap use gaps.py with the reason, add the reusable resolution to the shortest relevant route and run test_routes.py. Check every noun in a compound request even when a city or object matched.
+Read ROLES.md and MOTION.md before building the first model. Ask which parts might move later and which layers need to stay fixed. Emit a clean plate, aligned transparent moving parts with pivot units and a full still. Keep the art and front-end timeline separate. Choose ambient, activation or performance and use motion/presets.json. Treat a continuous loop, an interaction and a complex performance separately. Movement pace and duration are independent. Prefer a small place or arrangement to a giant food icon for a place. A single running shoe can work in a small slot. Use the isolated motion builds below to check the current samples without Blender. Show start, peak and rest. A reused complete flat render can be a still until its source supplies hidden geometry. For a gap use gaps.py with the reason, add the reusable resolution to the shortest relevant route and run test_routes.py. Check every noun in a compound request even when a city or object matched.
+
+## Motion checks
+
+- **Ambient.** At portrait size the Cartagena flag ripples at a fixed hoist, the boat rocks with minimal travel, and a gull crosses the frame periodically and leaves it fully. Inspect two cycles, including the quiet interval. If a small movement disappears, modestly increase one amplitude in the phone preset, then check both extremes at 320 and 412 px. Preserve the anchors and timing.
+- **Activation.** One draw drives one separate lever pull and one staggered sequence of rotating drums. Keep category plates and captions fixed. Vary `handleMs` alone, then vary `rate` while holding `reelMs` and `staggerMs` constant. Verify separate lever and reel timing, pivot contact, interruption and settlement.
+- **Performance.** Art owns physical choreography and reveals hidden surfaces with Blender. Inspect the step into the partner turn, stumble, comic seated landing and shy glance, both solos and four individually timed instrument gestures. Distinguish conga and bongo strikes from bass fingering and maraca arcs. Check contacts, weight transfer and expressions. F owns playback, crop, beat-map retiming, solo variation, band loops and cancellation. Compare the Classic 112 BPM setting against a silent custom beat map. With playback stopped, pass `setBeatMap(ms)` one timestamp per beat plus the end, starting at zero. Use uneven intervals and check the accents. Changing tempo or bars resets the map. Test beat trims, independent solo and band offsets and a held ending. Check the portrait crop separately. Keep the original stills and reduced-motion fallback available.
+- **Status.** Examples aligned with an approved style remain review proposals. Record which scenes and transitions were actually observed. Keep runtime approval separate.
 
 ## Detail from large to small
 
@@ -62,7 +71,7 @@ blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- draf
 
 This uses the original city render function in an ignored sandbox. Importing render-cities.py creates its output directory. The sandbox keeps that side effect away from production. Read all unguarded scripts before considering direct execution. Never invoke a live exporter from the app root during isolated review. The draft job halves both dimensions and uses six samples. Inspect its output under the sibling .work/atelier directory. Do not commit intermediates.
 
-For a final build remove `draft` and list only changed jobs. A change to one pose costs one foreground render. A change to one backdrop costs one city render. Rebuild both sides after a camera or shared transform change. These are the full commands for the atelier.
+For a final build remove `draft` and list only changed jobs. A change to one pose costs one foreground render. A change to one backdrop costs one city render. Rebuild both sides after a camera or shared transform change. These commands rebuild the cabinet, city views and static pose references.
 
 ```sh
 blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- three angle four two one lever knob
@@ -71,9 +80,28 @@ blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- hold
 python3 -B "$A/check.py"
 ```
 
+For motion review from existing assets, set `A` as above and run these packaging commands. Inspect the offline results as described in MOTION.md.
+
+```sh
+python3 -B "$A/performance.py"
+python3 -B "$A/verify_motion.py"
+# Optional video with the existing classic Sprint player and FFmpeg
+python3 -B "$A/salsa_clip.py"
+python3 -B "$A/motion_lab.py"
+python3 -B "$A/boat.py"
+```
+
+Only rebuild the dance geometry and sheets after a change to the modeled choreography or geometry. For a full rebuild run the following, then repeat the packaging commands. A timing or crop change can use the existing sheets.
+
+```sh
+blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/dance_render.py" -- band turn stumble solos
+python3 -B "$A/dance_pack.py"
+```
+
 ## Inspect and hand off
 
 1. Check dimensions, alpha, cropped corners, seams, contrast and byte cost. Inspect the real composites at 320 × 660 and 412 × 915, light and dark. Include a whole silhouette at 56 px for topic art. Check edges at natural and enlarged scale.
 2. Exercise rapid redraw, reduced motion, missing art, long text, 200% reading size and stable fallback. Confirm height, timer, input and response controls in the actual layout before any future integration. A study page cannot certify device behavior or the app.
 3. Compare baseline and candidate visually. Check that the subject reads at phone size, the setting supports the subject and feet stay on the right surface across all scenes. Reject a technically correct border if the brief requires a sculptural object. Record the evidence and unresolved choices in ART-PROGRESS.md.
 4. Deliver the model sources, filenames, local preview, measurements, licenses, reproducible commands and any exact contract incompatibilities. Distinguish simulated movement from exported clips. Only explicit approval can change the selected default. Check the diff and branch before any authorized push.
+5. For repository-wide discovery or cleanup, route the branch, paths, unresolved links and duplication risks to X. X can request a read-only GitHub auditor review and verify central role registration before any authorized update. Keep one authoritative entry and test discovery from a fresh checkout. See ROLES.md.

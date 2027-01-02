@@ -2,43 +2,52 @@
   "version": 1,
   "ambient": {
     "harbor": {
-      "durationMs": 12200,
-      "travelPx": 29,
-      "bobPx": 2,
-      "bobMs": 3000,
-      "rollMs": 3900,
-      "rollDeg": 1.3,
       "phone": {
-        "travelPx": 42,
-        "bobPx": 5,
-        "rollDeg": 2.4
-      }
+        "travelPx": 2.5,
+        "bobPx": 9,
+        "rollDeg": 5.2
+      },
+      "durationMs": 6400,
+      "travelPx": 2,
+      "bobPx": 7,
+      "bobMs": 3100,
+      "rollMs": 4450,
+      "rollDeg": 4.1,
+      "flagMs": 1470,
+      "birdMs": 26500,
+      "crossingMs": 8100
     },
     "quiet": {
       "durationMs": 17400,
-      "travelPx": 10,
-      "bobPx": 1.2,
+      "travelPx": 0.6,
+      "bobPx": 4,
       "bobMs": 3500,
       "rollMs": 5100,
-      "rollDeg": 0.8,
+      "rollDeg": 2.5,
       "phone": {
-        "travelPx": 17,
-        "bobPx": 2.6,
-        "rollDeg": 1.2
-      }
+        "travelPx": 0.8999999999999999,
+        "bobPx": 6,
+        "rollDeg": 3.5
+      },
+      "flagMs": 2250,
+      "birdMs": 35400,
+      "crossingMs": 7900
     },
     "breeze": {
       "durationMs": 9200,
-      "travelPx": 42,
-      "bobPx": 3,
+      "travelPx": 2.6,
+      "bobPx": 9,
       "bobMs": 2400,
       "rollMs": 3100,
-      "rollDeg": 2.15,
+      "rollDeg": 5,
       "phone": {
-        "travelPx": 51,
-        "bobPx": 6,
-        "rollDeg": 3.3
-      }
+        "travelPx": 2.9,
+        "bobPx": 11,
+        "rollDeg": 6
+      },
+      "flagMs": 1080,
+      "birdMs": 21400,
+      "crossingMs": 7900
     }
   },
   "activation": {
@@ -69,52 +78,94 @@
   },
   "performance": {
     "finale": {
-      "bandMs": 600,
-      "pairMs": 1000,
-      "bandLoops": 5,
-      "pairLoops": 3,
-      "delayMs": 0,
-      "column": 2,
-      "accentMs": 0,
-      "lift": 0,
-      "tilt": 0,
-      "hold": 15
-    },
-    "jump": {
-      "bandMs": 480,
-      "pairMs": 480,
-      "bandLoops": 1,
-      "pairLoops": 1,
-      "delayMs": 0,
-      "column": 1,
-      "accentMs": 410,
-      "lift": 7,
-      "tilt": 0,
-      "hold": 0
+      "cue": "turn",
+      "bpm": 112,
+      "offsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bars": 2,
+      "first": 0,
+      "last": 8
     },
     "slip": {
-      "bandMs": 480,
-      "pairMs": 480,
-      "bandLoops": 1,
-      "pairLoops": 1,
-      "delayMs": 0,
-      "column": 1,
-      "accentMs": 410,
-      "lift": 0,
-      "tilt": -9,
-      "hold": 0
+      "cue": "stumble",
+      "bpm": 112,
+      "offsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bars": 2,
+      "first": 0,
+      "last": 8
     },
-    "encore": {
-      "bandMs": 760,
-      "pairMs": 1320,
-      "bandLoops": 6,
-      "pairLoops": 3,
-      "delayMs": 440,
-      "column": 2,
-      "accentMs": 0,
-      "lift": 0,
-      "tilt": 0,
-      "hold": 15
+    "solos": {
+      "cue": "solos",
+      "bpm": 104,
+      "offsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bars": 4,
+      "first": 0,
+      "last": 8
+    },
+    "her": {
+      "cue": "her",
+      "bpm": 100,
+      "offsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bars": 2,
+      "first": 0,
+      "last": 8
+    },
+    "him": {
+      "cue": "him",
+      "bpm": 100,
+      "offsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bars": 2,
+      "first": 0,
+      "last": 8
+    },
+    "band": {
+      "cue": "band",
+      "bpm": 112,
+      "offsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bars": 4,
+      "first": 0,
+      "last": 8
     }
   }
 }

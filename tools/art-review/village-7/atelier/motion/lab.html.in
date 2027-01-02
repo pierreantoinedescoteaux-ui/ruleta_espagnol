@@ -18,16 +18,15 @@ iframe{display:block;width:100%;border:0;height:680px}
 <iframe title="Étude de mouvement" id="preview" sandbox="allow-scripts"></iframe>
 <script>
 const presets=/*PRESETS*/,templates=/*TEMPLATES*/
-const titles={harbor:'Au mouillage',quiet:'Presque immobile',breeze:'Petite brise',village:'Classique',lively:'Vif et prolongé',short:'Rapide',finale:'Finale',slip:'Faux pas',jump:'Réussite',encore:'Entrée décalée'}
+const titles={harbor:'Au mouillage',quiet:'Presque immobile',breeze:'Petite brise',village:'Classique',lively:'Vif et prolongé',short:'Rapide',finale:'Tour de salsa',slip:'Faux pas',solos:'Pas libres',her:'Solo · Jupe tricolore',him:'Solo · Chemise ivoire',band:'Groupe seul'}
 const by=id=>document.getElementById(id),choice=by('choice')
 let mode
 function draw(){
   const p=presets[mode][choice.value]
-  by('note').textContent=mode==='ambient'?'En boucle · Dérive '+p.durationMs/1000+' s · Houle '+p.bobMs/1000+' s · Roulis '+p.rollMs/1000+' s':
+  by('note').textContent=mode==='ambient'?'Drapeau · '+p.flagMs/1000+' s · Houle · '+p.bobMs/1000+' s · Retour du goéland · '+p.birdMs/1000+' s':
     mode==='activation'?'Réglage initial · Poignée '+p.handleMs+' ms · Premier arrêt '+p.reelMs+' ms · Décalage '+p.staggerMs+' ms':
-    'Musiciens '+p.bandLoops+' × '+p.bandMs+' ms · Duo '+p.pairLoops+' × '+p.pairMs+' ms · Décalage '+p.delayMs+' ms'
-  const shot=['slip','jump'].includes(choice.value)?choice.value:'hold'
-  by('preview').srcdoc=templates[mode].replace('/*CFG*/',JSON.stringify(mode==='performance'?{...p,shot}:p))
+    'Groupe classique · Réglage initial · '+p.bpm+' BPM'
+  by('preview').srcdoc=templates[mode].replace('/*CFG*/',JSON.stringify(p))
 }
 function show(id){
   mode=id

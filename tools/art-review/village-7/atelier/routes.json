@@ -16,9 +16,12 @@
         "wardrobe.py",
         "cast.py",
         "@assets/pair.webp",
-        "@js/plaza.js"
+        "@js/plaza.js",
+        "MOTION.md",
+        "duet.py",
+        "ensemble.py"
       ],
-      "brief": "Use the dressed six-person cast. Keep hand contacts, head proportions and an anchored stage. Original sprites are timing references.",
+      "brief": "Use the new cast. For physical movement start with duet.py and ensemble.py. Keep facial proportions and hand contacts. The hold job is a static reference. Old sheets are compatibility references only.",
       "job": "hold"
     },
     {
@@ -170,12 +173,20 @@
     },
     {
       "keywords": "isolate|subunit|soup bowl|restaurant props|restaurant menu|tiny building",
-      "files": ["GUIDE.md", "restaurant.py", "library.webp"],
+      "files": [
+        "GUIDE.md",
+        "restaurant.py",
+        "library.webp"
+      ],
       "brief": "Check the requested part. The terrace offers awning, chair, table, bowl, drink and planter. A menu is absent. Search other sources or record a gap before modeling."
     },
     {
       "keywords": "github auditor|repository hygiene|team directory|coordinator|who owns",
-      "files": ["ROLES.md", "@docs/areas/README.md", "@docs/areas/X.md"],
+      "files": [
+        "ROLES.md",
+        "@docs/areas/README.md",
+        "@docs/areas/X.md"
+      ],
       "brief": "Route repository hygiene to the GitHub auditor and shared decisions to coordinator X. Confirm active assignments and permissions."
     },
     {
@@ -188,6 +199,32 @@
       "job": "terrace",
       "lead": "food",
       "brief": "Show an inviting place, not an oversized dish. Use the terrace with awning, table and lunch. Compare to the more intimate setting for two."
+    },
+    {
+      "keywords": "choreography|choreographer|salsa|solo|solos|dance steps|stumble|beat map|retime|timing|partner turn|bpm|motion capture",
+      "files": [
+        "MOTION.md",
+        "ROLES.md",
+        "motion/presets.json",
+        "performance.py",
+        "duet.py",
+        "ensemble.py",
+        "dance_render.py",
+        "dance_pack.py",
+        "SOURCES.md"
+      ],
+      "brief": "Start with the existing Salsa.html player and rendered steps. Art owns choreography and F owns timing. Check licensed motion sources for gaps. Rebuild geometry only for an actual pose change."
+    },
+    {
+      "keywords": "architecture|building|buildings|facade|storefront|venue|mini village",
+      "files": [
+        "restaurant.py",
+        "SOURCES.md",
+        "GUIDE.md",
+        "@scripts/kit/README.md",
+        "@scripts/render-rumbo.py"
+      ],
+      "brief": "Check existing Colombian scenery and reusable terrace parts. Search creator libraries for missing shapes before custom modeling. A complete village is a future idea."
     }
   ]
 }

@@ -33,6 +33,16 @@ The [bottle](https://poly.pizza/m/1rtnvryfQZl) and [stethoscope](https://poly.pi
 
 Only the first section describes new hands-on imports. Do not assume a creator's full collection has one license. [Quaternius explains different pack terms](https://quaternius.com/faq). Record rejected matches as well as new sources. A useful result is a specific shape available for a known brief, with predictable rights, cleanup and output.
 
+## Architecture and movement gaps
+
+Use this search sequence for both geometry and choreography. Check the existing object or motion, then the original builder, then creator libraries. Compare at least two plausible sources for a real gap. Record the exact file, usage and redistribution terms, skeleton or units, adaptation effort, mobile proof and decision. Check downloadable source rights separately from rendered output rights. A source listing alone is insufficient to import anything. If no compatible option survives, reuse local parts and add only the missing geometry or motion. Save the new route and a failure example.
+
+|Need|Candidates checked|Decision here|
+|---|---|---|
+|Unfamiliar facade|[Kenney Modular Buildings](https://kenney-assets.itch.io/modular-buildings) and [Building Kit](https://kenney-assets.itch.io/building-kit) list CC0. Compare with the repository’s [existing kit](../../../../scripts/kit/README.md).|Use the existing Rumbo house for the terrace. For a missing structure, test one bay against local roof, trim, scale and daylight before importing the rest. Neither new kit was downloaded.|
+|Salsa or body movement|[CMU subject 60](https://mocap.cs.cmu.edu/search.php?subjectnumber=60) lists a salsa trial. [Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) lists CC0 humanoid clips.|CMU redistribution terms were not verified. Neither source provides a verified match to these specific procedural figures, contacts and instruments. A humanoid clip would require a skeleton and retargeting. The sample reuses local poses, head, wardrobe and instrument builders with new procedural movement. No external capture or rig imported. Reconsider retargeting if many distinct performances justify it.|
+|Clock and sound|[Existing app player](../../../../js/audio.js) and [CC0 recording ledger](../../../../docs/SOUND.md)|The offline performance uses the local classic player. The movie adjusts playback level. No new composition, remote music or new app audio files.|
+
 ## Economics
 
 The 500-request test repeats thirteen jobs and proves reuse mechanics. It does not simulate 500 distinct concepts. One warm pass here took 0.69 s and invoked no Blender renders. A damaged cache caused one 4.58 s recovery. Twelve jobs rendered in a 21.56 s batch on this shared CPU, with the terrace already cached. Timings fluctuate with contention. No dollar, labor or token savings are inferred. During a real course expansion record proposal count, share already covered, unique additions, search and repair minutes, failed visual checks, re-renders and delivered bytes. Judge buying or importing a kit by the recurring work avoided after cleanup and licensing.

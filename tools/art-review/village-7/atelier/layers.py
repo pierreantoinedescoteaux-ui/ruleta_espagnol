@@ -1,17 +1,9 @@
-"""Render the clean background and aligned transparent sail for offline motion."""
+"""Rebuild all Cartagena layers including the bare tower and pose strips."""
 from pathlib import Path
 import sys
 
-HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode=True
-# Reuse the guarded studio, with no top-level jobs.
-sys.argv=['layers','--']
-import studio
+from ambient import render
 
-dest=HERE/'motion'
-assert dest.resolve().parent==HERE
-dest.mkdir(exist_ok=True)
-studio.OUT=dest
-for job in ['sail','bay']:
-    studio.render(job)
+render(['sail','bay','flag','gull'])

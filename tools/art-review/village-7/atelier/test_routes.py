@@ -45,6 +45,8 @@ def run():
     assert 'amber' in brief('pharmacy') and 'official sources' in brief('unknown item')
     for cue in ['ambient loop', 'activation', 'performance', 'reel speed', 'handle']:
         assert any('motion/presets.json' in r['files'] for r in route(cue)),cue
+    assert any('duet.py' in row['files'] for row in route('retime choreography'))
+    assert any('SOURCES.md' in row['files'] for row in route('unfamiliar architecture'))
     assert 'ROLES.md' in route('GitHub auditor')[0]['files']
     assert 'restaurant.py' in route('isolate the soup bowl')[0]['files']
     assert any('menu is absent' in r['brief'] for r in route('restaurant menu'))
