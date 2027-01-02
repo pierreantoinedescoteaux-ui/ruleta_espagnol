@@ -1,7 +1,7 @@
 <!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Orquesta · Les musiciens du Sprint</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:640px;padding:14px;background:#fff8ea;color:#302338;font:600 16px/1.4 system-ui}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:auto;max-width:640px;padding:14px;background:#fff8ea;color:#302338;font:600 16px/1.4 system-ui}
 h1{font-size:26px;letter-spacing:-1px;margin:0}header,nav,section,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
 header{justify-content:space-between}small,p{font-size:14px;font-weight:500;margin:6px 0}button,select{font:inherit;border:0;background:white;color:inherit;min-height:44px;border-radius:13px;padding:8px 11px;box-shadow:0 2px #39203918;cursor:pointer;max-width:100%}
 button[aria-pressed=true],#play{background:#ffcb45;color:#312336}button:disabled{opacity:.54}nav button{flex:1;padding:6px}canvas{display:block;width:100%;height:auto;border-radius:19px;background:#9ad7df}
@@ -10,8 +10,15 @@ label{display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%}.tra
 input{min-width:0;width:100%;accent-color:#007567}summary{cursor:pointer;min-height:40px}#bar{font-variant-numeric:tabular-nums}#state{min-height:24px}
 @media(prefers-color-scheme:dark){body{background:#21192c;color:#fff4e8}select,button{background:#45384e}}
 </style>
-<header><h1>Orquesta</h1><small id=bar>16 temps</small></header>
+<header><h1>Orquesta</h1><label>Ville<select id=city disabled></select></label></header>
 <canvas width=600 height=360 aria-hidden=true></canvas>
+<footer><small id=bar>16 temps</small><button type=button id=plain aria-pressed=false>Fond uni</button></footer>
+<section><label>Éclairage<select id=light>
+<option value=original>Naturel</option><option value=soft>Voile léger</option>
+<option value=cast>Décor et scène voilés</option></select></label>
+<label id=depthRow hidden>Cartagena<select id=depth>
+<option value=original>Vue actuelle</option><option value=bay>Baie épurée</option>
+<option value=quiet>Baie épurée · relief</option></select></label></section>
 <progress value=0 max=16 aria-label="Position dans la boucle"></progress>
 <section><button id=play disabled>Jouer</button><button id=stop disabled>Arrêter</button><label>Tempo<select id=tempo><option>90</option><option selected>100</option><option>110</option></select></label></section>
 <p id=state role=status>Préparation…</p>
@@ -25,6 +32,7 @@ input{min-width:0;width:100%;accent-color:#007567}summary{cursor:pointer;min-hei
 <details open><summary>Écouter les pistes</summary><div id=tracks></div><p>La conga et les maracas entrent ensemble. Les pistes extraites peuvent se chevaucher. Un piano acoustique renforce les accords pincés. La trompette représente les cuivres. Un solo permet d’écouter une piste même avant son entrée.</p></details>
 <script>
 const staging=/*STAGING*/
+const places=/*CITIES*/, plates=/*PLATES*/, floors=/*FLOORS*/
 /*ENDING*/
 const calls=/*CHEERS*/, crowd={}
 let fullAt=Infinity, ending=null, audience=[], resultBus
@@ -40,6 +48,182 @@ const stage=document.createElement('canvas')
 stage.width=600
 stage.height=360
 const layer=stage.getContext('2d')
+// Home-city changes are independent of the transport. Only decode the
+// requested plate and, when necessary, one complete replacement family.
+const depthFiles=/*DEPTH*/
+const lighting=$('#light')
+let depthImages, depthRequest, plain=false
+const layout=$('#depth')
+const inBay=()=>currentCity==='cartagena' && layout.value!=='original' && depthImages
+const inDepth=()=>inBay() && layout.value==='quiet'
+function setLighting(mode){
+  lighting.value=['original','soft','cast'].includes(mode)?mode:'original'
+  refreshPose()
+}
+async function setDepth(mode){
+  if(![...layout.options].some(o=>o.value===mode))mode='original'
+  layout.value=mode
+  if(mode!=='original'&&!depthImages){
+    try{
+      depthRequest??=pictures(depthFiles)
+      depthImages=await depthRequest
+    }catch{
+      depthRequest=null
+      layout.value='original'
+    }
+  }
+  refreshPose()
+}
+layout.onchange=()=>setDepth(layout.value)
+lighting.onchange=()=>setLighting(lighting.value)
+function refreshPose(){
+  if(ending?.still)drawStage(ending.still.getContext('2d'),ending.previous)
+  if(displayed)present(displayed)
+}
+let backdropKey
+const backdrop=document.createElement('canvas')
+backdrop.width=600
+backdrop.height=360
+function scenery(){
+  const mode=lighting.value
+  const study=inBay()?layout.value:'original'
+  const key=currentCity+mode+study
+  if(backdropKey===key)return backdrop
+  const c=backdrop.getContext('2d')
+  c.drawImage(study!=='original'?depthImages.harbor:art.city,0,0)
+  if(mode!=='original'){
+    c.fillStyle='rgba(244,244,225,.36)'
+    c.fillRect(0,0,600,360)
+  }
+  backdropKey=key
+  return backdrop
+}
+// The wings already contain their floors. Estimate coverage from the
+// matching empty deck. Only the 52 px contact strip needs classification.
+// Keep one derived family at a time. No pixel reads in the animation loop.
+let mutedFloor, mutedApron
+function veil(source,empty=null,right=false){
+  const out=document.createElement('canvas')
+  out.width=source.width
+  out.height=source.height
+  const c=out.getContext('2d',{willReadFrequently:!!empty})
+  c.drawImage(source,0,0)
+  c.globalCompositeOperation='source-atop'
+  c.fillStyle='rgba(244,244,225,.36)'
+  if(!empty){
+    c.fillRect(0,0,out.width,out.height)
+    return out
+  }
+  const rgb=[244,244,225]
+  for(let y=96;y<out.height;y+=148){
+    const strip=c.getImageData(0,y,out.width,52)
+    const data=strip.data
+    for(let j=0,i=0;j<52;j++){
+      for(let x=0;x<out.width;x++,i+=4){
+        const start=right||(out.width===3456 && x%432>=216)?384:0
+        const k=(j*600+start+x%216)*4
+        if(!empty[k+3]||!data[i+3])continue
+        const delta=Math.max(Math.abs(data[i]-empty[k]),Math.abs(data[i+1]-empty[k+1]),Math.abs(data[i+2]-empty[k+2]))
+        const opacity=.36*(1-easeIn((delta-19)/46))
+        for(let n=0;n<3;n++)data[i+n]+=opacity*(rgb[n]-data[i+n])
+      }
+    }
+    c.putImageData(strip,0,y)
+  }
+  return out
+}
+function stageArt(){
+  if(plain||lighting.value!=='cast')return art
+  if(mutedFloor?.source!==art.deck){
+    const ref=document.createElement('canvas')
+    ref.width=600
+    ref.height=52
+    const c=ref.getContext('2d')
+    c.drawImage(art.deck,0,-228)
+    const empty=c.getImageData(0,0,600,52).data
+    mutedFloor={source:art.deck,deck:veil(art.deck)}
+    for(const k of ['band','keys','raise','rest'])mutedFloor[k]=veil(art[k],empty,k==='keys')
+  }
+  return mutedFloor
+}
+const rear=document.createElement('canvas')
+rear.width=600
+rear.height=360
+const rearLayer=rear.getContext('2d')
+
+function setPlainBackdrop(enabled){
+  plain=Boolean(enabled)
+  lighting.disabled=plain
+  $('#plain').setAttribute('aria-pressed',String(plain))
+  canvas.style.backgroundColor=plain?'transparent':''
+  refreshPose()
+}
+$('#plain').onclick=()=>setPlainBackdrop(!plain)
+const picker=$('#city')
+for(const [key,city] of Object.entries(places.cities))picker.add(new Option(city.name,key))
+let ready=false, currentCity, currentFloor, requested, loading, displayed
+async function picture(src){
+  const image=new Image()
+  image.src=src
+  await image.decode()
+  return image
+}
+async function pictures(files){
+  return Object.fromEntries(await Promise.all(Object.entries(files).map(async ([role,src])=>
+    [role,await picture(src)])))
+}
+async function switchScene(){
+  while(currentCity!==requested){
+    const key=requested
+    let floor=places.cities[key].floor, city, family
+    try{
+      city=await picture(plates[key])
+    }catch(error){
+      if(requested!==key)continue
+      if(key===places.fallback){
+        if(currentCity)return currentCity
+        throw error
+      }
+      requested=places.fallback
+      continue
+    }
+    if(requested!==key)continue
+    if(!Object.keys(floors.wood).every(role=>floors[floor]?.[role]))floor='wood'
+    if(currentFloor!==floor){
+      try{
+        family=await pictures(floors[floor])
+      }catch(error){
+        if(requested!==key)continue
+        if(floor==='wood'){
+          if(currentCity)return currentCity
+          throw error
+        }
+        floor='wood'
+        if(currentFloor!==floor)family=await pictures(floors.wood)
+      }
+    }
+    if(requested!==key)continue
+    Object.assign(art,{city},family)
+    currentCity=key
+    if(floor!==currentFloor)mutedFloor=null
+    currentFloor=floor
+    $('#depthRow').hidden=key!=='cartagena'
+    refreshPose()
+  }
+  return currentCity
+}
+function setHomeCity(id){
+  requested=typeof id==='string'&&Object.hasOwn(places.cities,id)?id:places.fallback
+  picker.value=requested
+  // Serialize rapid changes so stale decodes never flash or retain another floor.
+  if(!loading&&requested===currentCity)return Promise.resolve(currentCity)
+  if(!loading)loading=switchScene().finally(()=>{
+    picker.value=currentCity
+    loading=null
+  })
+  return loading
+}
+picker.onchange=()=>setHomeCity(picker.value)
 function duoAge(beat){
   const delay=Number($('#duet').value)
   return running&&level===4&&solo<0&&Number.isFinite(delay)?beat-fullAt-delay:-1
@@ -52,39 +236,57 @@ function paint(beat){
     if(scheduled&&n<=selected)return position(active,scheduled.at)
     return Infinity
   })
-  g.drawImage(art.city,0,0,600,360)
-  layer.clearRect(0,0,600,360)
-  layer.drawImage(art.deck,0,0)
-  drawBand(layer,art,beat,ending,arrivals,reduced.matches)
-  g.drawImage(stage,0,0)
   const age=duoAge(beat)
-  const cell=pairCell(age,beat,ending,reduced.matches)
+  displayed={beat,arrivals,age,end:ending,quiet:reduced.matches}
+  present(displayed)
+  $('progress').value=reduced.matches?0:beat%16
+  $('#bar').textContent='Boucle '+(1+Math.floor(Math.max(0,beat)/16))+' · '+(active?.bpm||tempo())+' BPM'
+}
+// Retain the last pose so even a stopped ending can change location.
+function present(view){
+  drawStage(layer,view)
+  g.clearRect(0,0,canvas.width,canvas.height)
+  if(!plain)g.drawImage(scenery(),0,0)
+  g.drawImage(stage,0,0)
+}
+function drawStage(target,{beat,arrivals,age,end,quiet}){
+  target.clearRect(0,0,600,360)
+  const depth=inDepth()?staging.cartagenaStudy:null
+  const band=depth?rearLayer:target
+  if(depth)band.clearRect(0,0,600,360)
+  const material=stageArt()
+  band.drawImage(material.deck,0,0)
+  drawBand(band,material,beat,end,arrivals,quiet)
+  if(depth){
+    target.drawImage(rear,...depth.rearRect)
+    target.drawImage(material===art?depthImages.apron:(mutedApron??=veil(depthImages.apron)),0,0)
+  }
+  const cell=pairCell(age,beat,end,quiet)
   if(cell){
     const [clip,n]=cell,cols=['turn','stumble'].includes(clip)?9:8
     const w=art[clip].width/cols,h=art[clip].height/({turn:11,stumble:9,join:4,solos:4})[clip]
-    g.save()
-    g.imageSmoothingQuality='high'
-    g.globalAlpha=reduced.matches?1:easeIn(age/1.2)
-    g.translate(...staging.frontFeet)
-    g.scale(staging.frontZoom,staging.frontZoom)
-    g.translate(...staging.sourceFeet.map(v=>-v))
-    g.drawImage(art[clip],n%cols*w,Math.floor(n/cols)*h,w,h,144,120,312,218)
-    g.restore()
+    target.save()
+    target.imageSmoothingQuality='high'
+    target.globalAlpha=quiet?1:easeIn(age/1.2)
+    const pose=depth||staging
+    target.translate(...pose.frontFeet)
+    target.scale(pose.frontZoom,pose.frontZoom)
+    target.translate(...staging.sourceFeet.map(v=>-v))
+    target.drawImage(art[clip],n%cols*w,Math.floor(n/cols)*h,w,h,144,120,312,218)
+    target.restore()
   }
-  if(ending?.still){
-    g.save()
-    g.globalAlpha=1-easeIn((beat-ending.request)/Math.max(.01,ending.hit-ending.request))
-    g.drawImage(ending.still,0,0)
-    g.restore()
+  if(end?.still){
+    target.save()
+    target.globalAlpha=1-easeIn((beat-end.request)/Math.max(.01,end.hit-end.request))
+    target.drawImage(end.still,0,0)
+    target.restore()
   }
-  $('progress').value=reduced.matches?0:beat%16
-  $('#bar').textContent='Boucle '+(1+Math.floor(Math.max(0,beat)/16))+' · '+(active?.bpm||tempo())+' BPM'
 }
 function status(){
   const text=solo>=0?'Solo · '+names[solo]:level===0?'Scène vide · Silence':level+' · '+names.slice(1,level+1).join(' + ')
   $('#state').textContent=text+(scheduled?' · Au prochain temps':next?' · Tempo en attente':'')
   document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',i===selected))
-  if(!running&&art.keys?.naturalWidth)paint(0)
+  if(!running&&ready)paint(0)
 }
 function gainFor(k,n){
   const open=solo>=0?k===solo:n>0&&k<=n
@@ -175,7 +377,8 @@ function finish(win){
     const still=document.createElement('canvas')
     still.width=600
     still.height=360
-    still.getContext('2d').drawImage(canvas,0,0)
+    still.getContext('2d').drawImage(stage,0,0)
+    ending.previous=displayed
     ending.still=still
     ending.request=beat
   }
@@ -317,9 +520,10 @@ $('#play').onclick=start
 $('#stop').onclick=stop
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 window.onpagehide=stop
-Promise.all(Object.entries(images).map(async ([key,src])=>{
-  const im=art[key]=new Image()
-  im.src=src
-  await im.decode()
-})).then(()=>{status();$('#play').disabled=false}).catch(()=>{$('#state').textContent='Images indisponibles'})
+Promise.all([setHomeCity(places.fallback),pictures(images)]).then(([,poses])=>{
+  Object.assign(art,poses)
+  ready=true
+  status()
+  picker.disabled=$('#play').disabled=false
+}).catch(()=>{$('#state').textContent='Images indisponibles'})
 </script></html>

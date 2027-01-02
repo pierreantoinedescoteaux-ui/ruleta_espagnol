@@ -30,6 +30,7 @@ def run():
         }''')
         p.click('nav button:last-child')
         p.select_option('#duet','4')
+        p.select_option('#light','cast')
         for action in ['win','miss','cancel','reduced']:
             if action=='reduced':p.emulate_media(reduced_motion='reduce')
             p.click('#play')

@@ -8,13 +8,16 @@
   },
   "routes": [
     {
-      "keywords": "sprint|musician|band|dancers|performers|character|outfit|dance|dancer|duo|cast|hair|wardrobe",
+      "keywords": "sprint|stage|backdrop|musician|band|dancers|performers|character|outfit|dance|dancer|duo|cast|hair|wardrobe",
       "files": [
         "art/hold.webp",
         "art/retry.webp",
         "art/slip.webp",
         "wardrobe.py",
         "cast.py",
+        "platforms.py",
+        "motion/cities.json",
+        "sound/test_cities.py",
         "@assets/pair.webp",
         "@js/plaza.js",
         "MOTION.md",

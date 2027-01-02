@@ -84,6 +84,45 @@ def demo():
     return x
 
 
+def backdrops(motion):
+    """Each cities.json key names an opaque art/<id>.webp with the plaza camera."""
+    from io import BytesIO
+    from PIL import Image
+    spec=json.loads((motion/'cities.json').read_text())
+    assert spec['cities'][spec['fallback']]['floor']=='wood'
+    size=tuple(json.loads((motion/'staging.json').read_text())['stage'])
+    plates={}
+    for key in spec['cities']:
+        assert key.isascii() and key.isalnum() and spec['cities'][key]['floor'] in spec['floors']
+        with Image.open(motion.parent/'art'/(key+'.webp')) as src:
+            assert src.size==(1080,648) and src.mode=='RGB',key
+            assert src.width*size[1]==src.height*size[0]
+            out=BytesIO()
+            src.resize(size,Image.Resampling.LANCZOS).save(out,'WEBP',quality=90,method=5)
+            plates[key]=out.getvalue()
+    # The wings include the deck behind each player's feet. The five
+    # related images must agree on dimensions and always change as a unit.
+    floors={}
+    sizes={'deck':size,'band':(1728,740),'keys':(1728,740),'rest':(3456,148),'raise':(3456,148)}
+    for name,folder in spec['floors'].items():
+        family={}
+        for role,dims in sizes.items():
+            path=motion/folder/('ritmo.webp' if role=='band' else role+'.webp')
+            if not path.exists() and name!='wood':
+                print('Incomplete floor, using wood:',name)
+                break
+            with Image.open(path) as img:
+                assert img.size==dims and img.mode=='RGBA',path
+            family[role]=path.read_bytes()
+        else:
+            floors[name]=family
+    return spec,plates,floors
+
+
+def urls(images):
+    return {k:'data:image/webp;base64,'+b64(v) for k,v in images.items()}
+
+
 def package(compact=False):
     spec=json.loads((dest/'loop.json').read_text())
     assert list(spec['parts'])==order
@@ -115,8 +154,8 @@ def package(compact=False):
             bank[bpm].append(b64(target.read_bytes()))
         print(key,flush=True)
     motion=here.parent/'motion'
-    assets={k:motion/(k+'.webp') for k in ['deck','solos','join','turn','stumble','keys','rest','raise']}
-    assets.update(city=here.parent/'art/cartagena.webp',band=motion/'ritmo.webp')
+    assets={k:motion/(k+'.webp') for k in ['solos','join','turn','stumble']}
+    cities,plates,floors=backdrops(motion)
     images={k:v.read_bytes() for k,v in assets.items()}
     if compact:
         # Resize each cell separately to avoid contamination from neighboring poses.
@@ -134,14 +173,18 @@ def package(compact=False):
             small.save(out,'WEBP',quality=89,method=5)
             images[name]=out.getvalue()
     cheers={k:b64((here/(k+'.mp3')).read_bytes()) for k in ['bravo','ole','crowd']}
-    page=(here/'mixer.html.in').read_text().replace('/*BANK*/',json.dumps(bank)).replace('/*PICTURES*/',
-        json.dumps({k:'data:image/webp;base64,'+b64(v) for k,v in images.items()}))
+    depth={name:(motion/(name+'.webp')).read_bytes() for name in ('harbor','apron')}
+    page=(here/'mixer.html.in').read_text().replace('/*BANK*/',json.dumps(bank))
+    page=page.replace('/*DEPTH*/',json.dumps(urls(depth)))
+    page=page.replace('/*PICTURES*/',json.dumps(urls(images))).replace('/*CITIES*/',json.dumps(cities))
+    page=page.replace('/*PLATES*/',json.dumps(urls(plates))).replace('/*FLOORS*/',
+        json.dumps({name:urls(family) for name,family in floors.items()}))
     page=page.replace('/*STAGING*/',(motion/'staging.json').read_text())
     page=page.replace('/*BAND*/',(motion/'band.js').read_text())
     page=page.replace('/*ENDING*/',(motion/'ending.js').read_text()).replace('/*CHEERS*/',json.dumps(cheers))
     if compact:
         page=page.replace('<option>90</option>','').replace('<option>110</option>','')
-        print('compact WebP bytes',sum(map(len,images.values())))
+        print('compact WebP bytes',sum(len(v) for bank in (images,plates,depth,*floors.values()) for v in bank.values()))
     (work/('Orquesta-Mobile.html' if compact else 'Orquesta.html')).write_text(page)
     return page
 

@@ -6,6 +6,10 @@
 
 ## Directed
 
+**Prefer rounded, gently unequal shapes across assets and especially layouts.** Let the overall outline curve. Vary the lengths of arcs, the spacing of groups and the size of supporting forms. Preserve a stable reading order, alignment for text and controls, predictable hit areas and level contact surfaces. Keep straight edges where the subject or operation needs them. At phone size, hide internal detail and inspect the silhouette. A rectangular slab with four small corner bevels still reads as a box. Compare the shared [wood and grass silhouettes](platforms.py).
+
+**Make depth legible.** For a performance, the central dancers should read first, with smaller musicians on a higher, more distant ground line. Compare exactly the same pose over the chosen scenery and a uniform field at 320 and 412 px. If the cast loses depth on the city plate, quiet the scenery behind faces and hands before changing character scale. Keep the city as a separate reusable layer. Try a light fade on scenery first, then on scenery and floor together. Preserve the performers’ colors. Avoid visible projector pools. Compare [these treatments](../review/cartagena-focus.webp) before adding new geometry. See the [paired proof](../review/stage-depth.webp).
+
 **Start with a simple physical scene.** For a place, social intention or large header, show enough of the setting to imagine stepping into it. Leave breathing room around the action. Draw on Colombia and the wider South American setting through local architecture, materials, landscape and everyday details. A giant hamburger makes a restaurant feel like an emoji. A table, seats and a glimpse of the room establish the place. In a small running illustration an ordinary shoe works well.
 
 |When asked for|Keep|Return for revision if|
@@ -59,6 +63,13 @@ Choose by purpose. Continuous decoration uses ambient motion, an interaction use
 - The selected camera, six views and costumes are references for review. Exact color values, new city compositions, asset promotion, replacements and production use still need the appropriate review. A passed test or preferred view grants no default switch.
 - For an ambiguous brief, record the intended action and the competing interpretation before modeling. Date versus calendar, physical training versus rail travel, and a pharmacy counter versus a medical consultation need distinct visual cues. Seek a meaning decision only when the course context cannot resolve it.
 
+## Coverage and recurring fixes
+
+1. **List what could fail.** Break the brief and later corrections into subjects, actions, states and interactions. Include the smallest view, fallback and interrupted path where relevant. For each, record the expected behavior and an observed result with a file, frame or timestamp. Mark failures and untested cases explicitly. A good group shot leaves individual gestures unverified.
+2. **Reproduce cheaply.** Isolate one troublesome crop, gesture or phrase. Compare it with the closest working example under the same conditions. If the cause is unclear, search local decisions and source first, then authoritative documentation or licensed examples as needed. Verify version, usage and redistribution rights before reuse. Record the relevant source, hypothesis and result. Change one thing, then retry the failure and a neighboring case that used to work.
+3. **Check the whole result.** Repeat the [human review](#human-review-before-handoff). For complex work, use an independent reviewer when permitted. Give them the brief and proof before sharing the diagnosis. Reproduce findings, fix confirmed issues within scope and repeat affected checks. If reviewing alone, take a separate pass and say so. Name the owner and fallback for unresolved issues.
+4. **Make a recurring fix findable.** For a transferable failure, update the owning skill with the trigger, smallest check, remedy and limit, or link its existing procedure. Add a regression test for a measurable failure or a comparison for a judgment call. Keep isolated preferences and run history in the checkpoint. Merge duplicate advice. Starting from [AGENTS.md](../AGENTS.md) without chat history, try a different brief and verify the lesson is discoverable and catches the same fault. Record what was actually rechecked.
+
 ## Human review before handoff
 
 Start at normal speed, at the size the learner will see, with the controls and feedback in place. Ask a fresh viewer what happened, where they looked and what they could do next. If the intended action needs an explanation or a zoom, revise the composition. Use slow playback to find the cause.
@@ -79,6 +90,8 @@ For UI, motion, art and sound, start with the smallest meaningful proof. One pho
 For a full Sprint win the entire ensemble faces the audience and smiles. Music ends on the pose. Let the room clap and cheer, then keep only small changes in posture and raised hands. Never restart the cheer from a loop. For the miss, let the man land, drop the music and playing gestures, and let her smile change to a shy or startled glance at the audience. Keep the comedy gentle. Review the whole beat in portrait as well as the isolated faces. The [sound study](SOUND-STUDY.md) and choreography are first proposals.
 
 ### Latest Sprint listening and movement decisions
+
+The user liked the revised v7 performance and wants to retain the city backgrounds for now. The uniform classic backdrop may make the characters easier to see. Preserve the plates independently for later reuse and keep the background a frontend choice. Compare foreground readability before choosing any production treatment.
 
 Require a silent empty stage, a visible and audible change at each entrance and a clear view of every instrument after the dancers enter. Establish foreground depth with floor position, scale and shadow together. Compare the whole cast at phone size. Inspect all moving props for scale consistency, overlap and contact at both extremes and during transitions. See [motion checks](MOTION.md). Let a complete band play before introducing the dancers in this review. Session length stays flexible.
 

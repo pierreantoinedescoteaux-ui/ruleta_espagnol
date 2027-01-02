@@ -35,12 +35,12 @@ Open review.html locally within this checkout. In managed Chromium sessions that
 |cali.webp|1080 × 648|158858|
 |bogota.webp|1080 × 648|161654|
 |leticia.webp|1080 × 648|148174|
-|hold.webp|1080 × 648|102622|
-|jump.webp|1080 × 648|111916|
-|slip.webp|1080 × 648|102434|
-|retry.webp|1080 × 648|101442|
+|hold.webp|1080 × 648|109316|
+|jump.webp|1080 × 648|112932|
+|slip.webp|1080 × 648|108824|
+|retry.webp|1080 × 648|108146|
 
-The 17 wordless images total 2,066,698 bytes including the angle proof. The production delta is zero. The seventeen scene and cabinet exports use original geometry and existing Ruleta builders. The shared studio also supports the locally licensed [Kenney city kit](../../../../scripts/kit/README.md). These settings reuse individual postcard and Rumbo parts at landscape scale. The six map tiles are distinct UI assets. Cartagena uses the original postcard sailboat function, tower, rampart and bay. Medellín uses the original cable, auto-colored hillside houses and two mountain layers. Salento has a café, wax palms and coffee rows. Cali uses sunset balconies, Bogotá has Monserrate and brick towers against blue sky, and Leticia looks over the river to stilt homes. The app’s full travel postcards cover three places plus a festival scene. All six have vertical trail backdrops. The stage rebuilds those scenes with a shared camera so their perspective matches the stage. The six foreground characters adapt the market keeper's facial construction and plaza instrument identities. Wardrobe recipes preserve the two leads’ silhouettes while changing hem lift by pose. The dancer wears loose curls and layered tricolor ruffles. Her partner wears a loose ivory shirt and pleated brown trousers. The musicians wear bright street jackets. The source photos are excluded.
+The 17 wordless images total 2,087,502 bytes including the angle proof. The production delta is zero. The seventeen scene and cabinet exports use original geometry and existing Ruleta builders. The shared studio also supports the locally licensed [Kenney city kit](../../../../scripts/kit/README.md). These settings reuse individual postcard and Rumbo parts at landscape scale. The six map tiles are distinct UI assets. Cartagena uses the original postcard sailboat function, tower, rampart and bay. Medellín uses the original cable, auto-colored hillside houses and two mountain layers. Salento has a café, wax palms and coffee rows. Cali uses sunset balconies, Bogotá has Monserrate and brick towers against blue sky, and Leticia looks over the river to stilt homes. The app’s full travel postcards cover three places plus a festival scene. All six have vertical trail backdrops. The stage rebuilds those scenes with a shared camera so their perspective matches the stage. The six foreground characters adapt the market keeper's facial construction and plaza instrument identities. Wardrobe recipes preserve the two leads’ silhouettes while changing hem lift by pose. The dancer wears loose curls and layered tricolor ruffles. Her partner wears a loose ivory shirt and pleated brown trousers. The musicians wear bright street jackets. The source photos are excluded.
 
 ## Decisions for design and F
 
@@ -57,25 +57,32 @@ For an optional silent walkthrough after checking the gallery use `python3 -B to
 
 ### Motion package
 
-See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.md). Orquesta.html and Orquesta-Sprint-7.mp4 are the current five-person band study. The earlier Salsa.html and Salsa-V5.mp4 compare the four-person cast, alternate endings and separate [sampled score](SOUND-STUDY.md). Select Classic for the old player. All review files are local. The timing, sheet mapping and crop are private review fixtures. The v1 contract and production fallbacks are unchanged.
+See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.md). Orquesta-Mobile.html and Orquesta.html support [six locations and two surfaces](MOTION.md#home-city-backdrops). Orquesta-Sprint-7.mp4 shows the Cartagena performance. The earlier Salsa.html and Salsa-V5.mp4 compare the four-person cast, alternate endings and separate [sampled score](SOUND-STUDY.md). Select Classic for the old player. All review files are local. The timing, sheet mapping and crop are private review fixtures. The v1 contract and production fallbacks are unchanged.
 
 |Motion WebP|Bytes|
 |---|---:|
-|[band.webp](motion/band.webp)|663,866|
+|[apron.webp](motion/apron.webp)|6,002|
+|[harbor.webp](motion/harbor.webp)|28,488|
+|[band.webp](motion/band.webp)|651,556|
 |[bay.webp](motion/bay.webp)|143,878|
-|[deck.webp](motion/deck.webp)|14,248|
+|[deck.webp](motion/deck.webp)|14,582|
 |[flag.webp](motion/flag.webp)|39,900|
 |[gull.webp](motion/gull.webp)|23,628|
 |[join.webp](motion/join.webp)|452,138|
-|[keys.webp](motion/keys.webp)|267,618|
-|[raise.webp](motion/raise.webp)|117,826|
-|[rest.webp](motion/rest.webp)|117,352|
-|[ritmo.webp](motion/ritmo.webp)|327,042|
+|[keys.webp](motion/keys.webp)|261,728|
+|[raise.webp](motion/raise.webp)|115,948|
+|[rest.webp](motion/rest.webp)|116,084|
+|[Meadow deck](motion/meadow/deck.webp)|16,302|
+|[Meadow keys](motion/meadow/keys.webp)|284,006|
+|[Meadow salute](motion/meadow/raise.webp)|124,602|
+|[Meadow rest](motion/meadow/rest.webp)|124,264|
+|[Meadow rhythm](motion/meadow/ritmo.webp)|345,756|
+|[ritmo.webp](motion/ritmo.webp)|324,246|
 |[sail.webp](motion/sail.webp)|9,548|
 |[solos.webp](motion/solos.webp)|453,030|
 |[stumble.webp](motion/stumble.webp)|1,091,206|
 |[turn.webp](motion/turn.webp)|1,252,530|
 
-The fourteen movement files total 4,973,810 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 7,115,736 bytes of WebP. The [note bank](sound/instruments.json), [percussion and audience additions](sound/accents.json) and the first 38,924-byte audience excerpt together add 653,170 bytes. The [Orquesta loop bank](sound/loop/loop.json) adds 849,244 bytes. Combined art and sound in this accounting total 8,618,150 bytes. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
+The 21 movement files total 5,879,422 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 8,042,152 bytes of WebP. The [note bank](sound/instruments.json), [percussion and audience additions](sound/accents.json) and the first 38,924-byte audience excerpt together add 653,170 bytes. The [Orquesta loop bank](sound/loop/loop.json) adds 849,244 bytes. Combined art and sound in this accounting total 9,544,566 bytes. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
 
 The optional [object studies](SOURCES.md) are independent of these seventeen images. Their fetch is explicit and the app has no new runtime dependencies.

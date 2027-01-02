@@ -17,6 +17,8 @@ Read the root and Village `AGENTS.md`, `docs/SOUND.md`, then [roles](../../../RO
 
 For any scored character or prop, use the [sync protocol](../../../SPRINT-AUDIO.md#sync-protocol-for-a-new-phrase). Compare the same backing phrase before and after each entry on a small speaker. Review windup, contact, follow-through, rest and the last beat independently for every part. Run `python3 -B "$A/sound/check_sync.py" --film --inspect` for the current Orquesta proof. Test both editable exits with `python3 -B "$A/sound/test_endings.py"`. MP4 is for review only.
 
+Use [coverage and recurring fixes](../../../DIRECTION.md#coverage-and-recurring-fixes) for layered sound and revisions. If a note breaks up, compare the same short phrase solo, in the mix and in the encoded proof at matched loudness. Isolate the first stage where the defect appears before changing the source. Retest a quieter passage and the ending. Keep reusable listening checks here and link any shared timing decision.
+
 ## Listen before expanding
 
 Run `python3 -B "$A/sound/test_mixer.py"` for the current five-person mixer. The 16-beat loop in sound/loop is the first listening reference. Require silence on an empty stage. Compare all four thresholds. Check each new sound against the visible hand contact in the encoded video. Listen for separation dropouts during horn calls. Run `python3 -B "$A/sound/keyboard.py"` and follow sound/KEYBOARD.md before any rebuild. Test two loops at bass, then request piano between beats. Test the horn rests, free and timed use, 90/100/110 BPM, muted tracks, a stop mid-transition and the visual response. The score controls eligibility. One audio clock controls all instrument gains and the matching character entries. Preserve this clock through mistakes and waiting.

@@ -14,6 +14,44 @@ L=A/'sound/loop'
 spec=json.loads((L/'loop.json').read_text())
 
 
+def pluck_offsets(y,sr,contacts):
+    # The low strings ring through rests. Locate the brighter pick attack
+    # relative to each note's own peak. Include the seam at step zero.
+    filt=signal.butter(3,(1200,5100),fs=sr,btype='bandpass',output='sos')
+    detail=signal.sosfilt(filt,y)
+    bins=detail.reshape(-1,sr//200).std(axis=1)  # 5 ms
+    offsets=np.arange(-40,40)  # ±200 ms, shorter than the closest pluck spacing
+    centers=np.asarray(contacts)*len(bins)//64
+    windows=bins[(centers[:,None]+offsets)%len(bins)]
+    rise=windows>=.5*windows.max(axis=1,keepdims=True)
+    return 5*offsets[rise.argmax(axis=1)]
+
+
+def late_or_early(contacts,delay):
+    return {step:int(ms) for step,ms in zip(contacts,delay) if abs(ms)>1000/30}
+
+
+def check_controls(y,sr,contacts):
+    # Move one well-separated attack without clicks at the edit boundaries.
+    step=max(contacts[1:-1],key=lambda s:min(abs(s-t) for t in contacts if t!=s))
+    center=step*len(y)//64
+    start,stop=center-sr//20,center+sr//4
+    note=y[start:stop].copy()
+    fade=sr//50
+    ramps=np.hanning(2*fade)
+    note[:fade]*=ramps[:fade]
+    note[-fade:]*=ramps[fade:]
+    for lag in (None,80,150):
+        altered=y.copy()
+        altered[start:stop]-=note
+        if lag is not None:
+            shift=lag*sr//1000
+            altered[start+shift:stop+shift]+=note
+        errors=late_or_early(contacts,pluck_offsets(altered,sr,contacts))
+        assert set(errors)=={step},('expected one bass fault',step,lag,errors)
+    print('Bass controls rejected a missing pluck and 80/150 ms delays at step',step)
+
+
 def check_sound():
     assert spec['parts']['upright']['pluckSteps']==S['contacts'][2]
     assert spec['parts']['upright']['stepsPerBeat']==4
@@ -34,6 +72,13 @@ def check_sound():
         strengths=levels[contacts,:23].max(axis=1)/levels.max()
         assert strengths.min()>.09,(name,strengths)
         print(name,len(contacts),'contacts, weakest local accent',round(strengths.min(),3))
+        if i==2:
+            delay=pluck_offsets(y,sr,contacts)
+            errors=late_or_early(contacts,delay)
+            assert not errors,('missing or mistimed upright attack (step, ms)',errors)
+            print('Upright attack offsets (ms)',delay.min(),'to',delay.max())
+            if '--controls' in sys.argv:
+                check_controls(y,sr,contacts)
         if '--inspect' in sys.argv:
             # Advice for another take. The artist selects the foreground gestures.
             print('grid strengths (%)',np.rint(100*levels.max(axis=1)/levels.max()).astype(int).tolist())

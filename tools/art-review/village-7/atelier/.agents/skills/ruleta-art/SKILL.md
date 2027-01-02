@@ -7,7 +7,11 @@ description: Create, adapt and review Ruleta Village illustrations, lottery cabi
 
 Use the closest approved model as the starting point. Preserve its identity across map, lesson, search and reward sizes. A single master model can have different crops, lighting adjustments or detail levels for distinct uses.
 
+Prefer rounded, gently asymmetric contours for assets and especially layouts. Inspect the whole silhouette at phone size. Preserve functional geometry and stable text alignment. For a layered scene compare the same foreground on plain and scenic backgrounds. Check which subject reads first and where each foot lands. Test a quiet fade separately from new geometry. Keep the performers vivid and avoid spotlight pools. For future animation provide separate floor, shadow and performer passes or reliable masks. See [art direction](../../../DIRECTION.md#directed) and the reusable [platform profiles](../../../platforms.py).
+
 For any scored character or prop, use the [sync protocol](../../../SPRINT-AUDIO.md#sync-protocol-for-a-new-phrase). Compare the same backing phrase before and after each entry on a small speaker. Review windup, contact, follow-through, rest and the last beat independently for every part. Run `python3 -B "$A/sound/check_sync.py" --film --inspect` for the current Orquesta proof. Test both editable exits with `python3 -B "$A/sound/test_endings.py"`. MP4 is for review only.
+
+Use [coverage and recurring fixes](../../../DIRECTION.md#coverage-and-recurring-fixes) for compound scenes and revisions. If a gesture disappears, compare the same pose alone and in the smallest composite. Check scale, crop and occlusion before remodeling. Try the opposite extreme and a different background. Keep the repeatable visual check here and link any shared timing decision.
 
 ## First action on a new brief
 

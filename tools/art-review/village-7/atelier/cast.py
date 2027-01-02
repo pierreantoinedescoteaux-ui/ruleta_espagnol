@@ -150,17 +150,8 @@ def fill_light():
 
 
 def deck(v):
-    # Plank floor, painted apron and raised side platforms for the musicians.
-    for z,c,w,h in [(-.37,'8b3325',11.28,.28),(-.29,TEAL,11.54,.14),
-                    (-.17,HONEY,11.65,.147)]:
-        v.box(c,0,-.48,z,w,6.76,h,.064)
-    for i in range(13):
-        v.box(['e99852','f8b25f','ffbd69'][i%3],0,-3.57+i*.515,-.065,11.54,
-              .513,.13,.027)
-    for s in [-1,1]:
-        for c,z,w,h in [('a6432e',.1,3.78,.196),(HONEY,.202,3.85,.09),
-                        ('ffcf80',.279,3.81,.092)]:
-            v.box(c,s*3.608,.091,z,w,2.388,h,.042)
+    from platforms import timber
+    timber(v)
 
 
 def show(v,pose):

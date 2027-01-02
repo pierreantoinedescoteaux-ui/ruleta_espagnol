@@ -24,7 +24,7 @@ def sailboat(v):
     return scope['sailboat']
 
 
-def scenery(v,t,name,clean=False):
+def scenery(v,t,name,clean=False,quiet=False):
     view=VIEWS[name]
     sky,terrain,hills=view['sky'],view['ground'],view['hills']
     x0={'cartagena':3.5,'leticia':-2.9,'salento':2.5,'bogota':-2.1,
@@ -55,26 +55,41 @@ def scenery(v,t,name,clean=False):
             v.box('048bbf',0,10.97,-.06,20,2.11,.12)
             v.box('03abce',0,9.17,-.06,20,1.54,.12)
             # Cartagena rampart, old town, tower and bay from the travel postcard.
-            v.box('e8a455',-4.3,7.9,.255,7.1,2.7,.64,.14)
-            v.box('ffdc82',-4.3,7.9,.589,7.18,2.78,.17,.063)
-            for j in range(6):
-                v.box('ffb451' if j%2 else 'f8bf69',-1.28-j,6.54,.27,.96,.18,.44,.04)
-            for x,y,c,trim in [(-5.5,7.61,'ffca23','276aa7'),(-3.81,8.01,'ff6180',v.cream),
-                               (-1.74,8.41,v.sea,v.cream)]:
-                v.house(x,y,.546,c,trim,.16*sin(x),2,z=.67)
-            with v.place(-2.88,6.93,.536,.09):
-                v.tower(0,0,.446)
-            for x in [-5.44,-4.65,-1.39]:
-                v.palm(x,6.69,.665,1.87,.12,.65)
-                v.bush(x,6.39,.66,.74)
-            for i in range(9):
+            if quiet:
+                from platforms import pad
+                pad(v,-4.38,10.98,3.01,1.04,.44,.54,'e8a455',2)
+                pad(v,-4.38,10.98,3.04,1.08,.58,.21,'ffdc82',2)
+                v.house(-4.18,11.03,.366,'ff8953',v.cream,.08,2,z=.58)
+                with v.place(-2.64,10.61,.48,.08):
+                    v.tower(0,0,.292)
+                v.palm(-5.37,10.88,.58,1.36,.12,.57)
+                v.bush(-1.99,10.53,.58,.66)
+            else:
+                v.box('e8a455',-4.3,7.9,.255,7.1,2.7,.64,.14)
+                v.box('ffdc82',-4.3,7.9,.589,7.18,2.78,.17,.063)
+                for j in range(6):
+                    v.box('ffb451' if j%2 else 'f8bf69',-1.28-j,6.54,.27,.96,.18,.44,.04)
+                for x,y,c,trim in [(-5.5,7.61,'ffca23','276aa7'),(-3.81,8.01,'ff6180',v.cream),
+                                   (-1.74,8.41,v.sea,v.cream)]:
+                    v.house(x,y,.546,c,trim,.16*sin(x),2,z=.67)
+                with v.place(-2.88,6.93,.536,.09):
+                    v.tower(0,0,.446)
+                for x in [-5.44,-4.65,-1.39]:
+                    v.palm(x,6.69,.665,1.87,.12,.65)
+                    v.bush(x,6.39,.66,.74)
+            for i in range(0 if quiet else 9):
                 h=.64+.5*cos(i*3.2)
                 v.box('8fd5e6',1.33+.57*i,11.86,h/2,.53,.51,h,.057)
             boat=sailboat(v)
-            if not clean:
+            if quiet:
+                boat(1.03,8.67,0,-.32,.445,v.coral)
+            elif not clean:
                 foreground_boat(v)
-            boat(.53,10.07,0,.13,.27,v.yellow)
-            v.palm(5.98,4.1,0,3.42,-.68,1.8)
+            if not quiet:boat(.53,10.07,0,.13,.27,v.yellow)
+            if quiet:
+                v.palm(6.53,5.7,0,2.88,-.98,1.38)
+            else:
+                v.palm(5.98,4.1,0,3.42,-.68,1.8)
         else:
             # Stilt homes line the river, with a canoe tied at the landing.
             for x,y in [(-4.4,7.66),(-2.48,8.67)]:
@@ -88,7 +103,7 @@ def scenery(v,t,name,clean=False):
             for j in range(8):
                 v.tree(2.48+j*.54,7+cos(j)*1.3,-.08,2.32+1.6*abs(cos(j)))
             v.palm(-5.95,4.3,0,3.7,.35,1.84)
-        for j in range(46):
+        for j in range(9 if quiet else 46):
             v.box('96eaca',v.rnd(-6,6),v.rnd(-2,11.84),.009,v.rnd(.16,.75),.07,.023,.01)
     elif name=='medellin':
         # Two suspended cars from Rumbo, above terraced houses from the postcard.

@@ -14,6 +14,11 @@
     318
   ],
   "frontZoom": 0.6,
+  "cartagenaStudy": {
+    "rearRect": [27, -12, 546, 327.6],
+    "frontFeet": [305, 315],
+    "frontZoom": 0.67
+  },
   "classicZoom": 0.72,
   "arrivalBeats": [
     2,

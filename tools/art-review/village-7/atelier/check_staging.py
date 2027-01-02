@@ -64,6 +64,44 @@ def geometry():
     assert 0<S['arrivalBeats'][0] and S['arrivalBeats'][-1]<S['duetBeat']==S['finishBeat']-16
 
 
+def depth_study():
+    # In the alternate layout the two rows can share x positions. Measure
+    # their actual silhouettes in 2D, including bent elbows and skirt sweeps.
+    from scipy.ndimage import distance_transform_edt
+    mode=S['cartagenaStudy']
+    x,y,w,h=mode['rearRect']
+    scale=w/600
+    assert abs(h/360-scale)<1e-6
+    apron=np.asarray(Image.open(M/'apron.webp').getchannel('A'))
+    original=np.asarray(Image.open(M/'deck.webp').convert('RGBA'),dtype=int)
+    meadow=np.asarray(Image.open(M/'meadow/deck.webp').getchannel('A'))>180
+    assert np.logical_xor(original[:,:,3]>180,meadow).sum()/meadow.sum()<.025
+    band=np.zeros_like(meadow)
+    for name,n,cw in [('ritmo',40,216),('keys',40,216),('raise',8,432),('rest',8,432)]:
+        src=np.asarray(Image.open(M/(name+'.webp')).convert('RGBA'),dtype=int)
+        cells=src.reshape(-1,148,8,cw,4).transpose(0,2,1,3,4).reshape(n,148,cw,4)
+        for i in range(0,cw,216):
+            left=384 if i or name=='keys' else 0
+            base=original[132:280,left:left+216]
+            wing=cells[:,:,i:i+216]
+            assert abs(wing[:,-3:,:,:3]-base[-3:,:,:3]).mean(axis=(1,2,3)).max()<12
+            marked=((abs(wing-base).max(axis=3)>70)&(wing[:,:,:,3]>190)).any(axis=0)
+            rows,cols=np.nonzero(marked)
+            band[np.rint((rows+132)*scale+y).astype(int),np.rint((cols+left)*scale+x).astype(int)]=True
+    gap=distance_transform_edt(~band)
+    clearance=600
+    for name in ('solos','join','turn','stumble'):
+        d=D[name]
+        for i,pose in enumerate(atlas(name,d['w'],d['h'],d['cols'],d['count'])):
+            yy,xx=np.nonzero(pose>190)
+            X,Y=np.rint((np.stack([xx+d['x'],yy+d['y']],axis=1)-S['sourceFeet'])
+                        *mode['frontZoom']+mode['frontFeet']).astype(int).T
+            assert (apron[Y[Y>=Y.max()-2],X[Y>=Y.max()-2]]==255).all(),(name,i)
+            clearance=min(clearance,gap[Y,X].min())
+    print('Cartagena depth study, minimum separation',round(clearance,1),'px')
+    assert clearance>=S['minimumGap']
+
+
 def movie():
     video=W/'Orquesta-Sprint-7.mp4'
     def decode(*args):
@@ -110,5 +148,6 @@ def movie():
 
 if __name__=='__main__':
     geometry()
+    depth_study()
     if '--film' in sys.argv:
         movie()

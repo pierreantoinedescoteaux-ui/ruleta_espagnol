@@ -27,6 +27,37 @@ Run `python3 -B tools/art-review/village-7/atelier/motion_lab.py` to build and t
 
 Read [the Orquesta handoff](SPRINT-AUDIO.md) first for the five-person lineup, beat scheduling, timed and untimed sessions, loop and pitch-preserving tempo controls. The original four-player roles below describe the alternate earlier player. Retain both sets for reuse. Keep the conga and maracas together at the first threshold when using the new group. The pianist and trumpeter stay behind the couple. Use separate hand and instrument poses and include rests.
 
+### Home city backdrops
+
+[Six stages at 412 px](../review/city-stages.webp) · Cartagena and Medellín, Salento and Cali, Bogotá and Leticia.
+
+**Frontend, Orquesta review only.** Select **Ville** or call `await setHomeCity('medellin')` in the offline mixer. A future host supplies the learner’s city ID from [cities.json](motion/cities.json). Swap the plate and matching floor together. Keep the dancers, beat, draft and result. Unknown IDs and failed plates fall back to Cartagena. A failed alternate floor falls back to the full wood set. Keep the app’s existing stage available.
+
+**Keep these decisions independent.** The review starts with the city and natural light. Use **Fond uni** or `setPlainBackdrop(true)` for the [plain comparison](../review/stage-depth.webp). The transparent stage, floor, instruments and shadows can be reused over a host surface. No home preferences or live settings change.
+
+- [Lighting comparison](../review/cartagena-focus.webp) at the same beat. Use `setLighting('original')` for A, `setLighting('soft')` for B or `setLighting('cast')` for C. B applies a warm 36% veil to the landscape. C adds the same veil to the stage while preserving the performers. Both work across the six existing cities without Blender. Avoid artificial spotlight pools. The veil strength is a trial.
+- [Depth comparison](../review/cartagena-depth.webp) in natural light. Cartagena only. Use `await setDepth('original')` for A, `await setDepth('bay')` for the quieter bay in B and `await setDepth('quiet')` for the same bay with the front step in C. From B to C, the band and deck scale to 91% together. The couple moves from 0.60 to 0.67 scale at (305,315). The two study images decode on demand. Keep the study optional pending review. No other city changes geometry.
+- **Implementation.** In [the offline mixer](sound/mixer.html.in), keep color on the background layers. Use the transparent performer sheets unchanged where possible. The current band includes its risers, so the mixer compares the lower 52 rows of each cell with the empty deck and caches one tinted set. Similar colors can confuse this estimate around shoes and instruments. Check the smallest composite. For future shoots supply a separate coverage mask or isolated performer and shadow passes for exact recoloring. Profile the extra canvas memory before adoption.
+- **Review.** Hold a pose at both phone widths. Change color alone, then try simpler scenery, then change depth alone. Look for boat hulls, walls and tree lines touching heads. Check the narrowest clearance across the turn and seated landing with `check_staging.py`. Keep the new [rounded floor profiles](platforms.py) and let the front row read first.
+
+**Fit in stage pixels.** Origin is top left. Scale the opaque 1080 × 648 RGB WebP to 600 × 360 without cropping. Draw the floor and musicians next, then the couple. Resize the full 5∶3 composition uniformly. Keep [staging.json](motion/staging.json) unchanged.
+
+|Area|Constraint for the next scene|
+|---|---|
+|Skyline|Keep a defining cue above y 160 (288 source pixels). The first visible musician pixels begin at y 168. Leave a quiet field behind the gestures.|
+|Musicians|Reserve 216 × 148 cells at (0, 132) and (384, 132). Keep branches, bright roof edges and small high-contrast details clear of the hands and instruments.|
+|Couple|The foot anchor maps from (300, 306) to (310, 318) at 0.6 scale. Current silhouettes span roughly x 219–403, y 217–331 including the seated landing.|
+|Ground|[Wood deck](motion/deck.webp) alpha spans x 12–594, y 234–357. Extend terrain behind the rear edge and around the sides. Check the perimeter for gaps.|
+
+**Use a complete floor set.** Cartagena, Bogotá and Cali use wood. Medellín, Salento and Leticia share the meadow. Each set contains `deck`, `ritmo`, `keys`, `rest` and `raise` WebPs. The musician sheets include platform surfaces and shadows. Recoloring or hiding the deck alone leaves rectangular patches. For a new surface follow [meadow.py](meadow.py). Vary the rim and planting, keeping flat contacts at Blender z = 0 for dancers and z = 0.325 for musicians. Rebuild the five files together and check shadows and seams through both exits. Reuse the set across compatible cities.
+
+**Blender handoff.** Set `A=tools/art-review/village-7/atelier` at repo root. Follow the [geography check](DIRECTION.md#geography-check). Register a lowercase alphabetic ID and scenery placement in [plaza.py](plaza.py) and its colors in the [stage palette](palette.json). Keep the shared 17° orthographic camera, width 12, and studio light.
+
+- **New backdrop only.** Run `blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- draft CITY` with the registered ID. Omit `draft` for `art/<id>.webp`. Add the name and floor ID to the city registry.
+- **Cartagena study only.** Run `blender -b -t 2 --factory-startup --python-exit-code 1 -P "$A/depth.py" --` for the simplified harbor and oval front step. Use the choreography build below for the wood deck, then the [five-person render commands](SPRINT-AUDIO.md) for its wings and exits.
+- **Meadow rebuild only.** Run `blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/meadow.py" --`, then `python3 -B "$A/meadow.py" pack` and `python3 -B "$A/meadow.py" check`.
+- **Review.** Run `python3 -B "$A/sound/test_cities.py"` with the DejaVu Sans Bold font available for the comparison captions. Inspect the empty stage, full band, widest turn and both endings at 320 and 412 px. Hide the city name and check whether the setting still reads.
+
 ### Handoff for choreography
 
 The [duo](duet.py) and [band](ensemble.py) use the new wardrobe, heads, studio and deck. They are procedural Blender pose sequences. The previous app sheets remain compatibility references in the original pack. The updated motion lab uses none of their pixels. See [ROLES.md](ROLES.md) for responsibility and [SOURCES.md](SOURCES.md) for sourcing before making another movement.

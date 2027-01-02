@@ -1,0 +1,15 @@
+{
+  "fallback": "cartagena",
+  "floors": {
+    "wood": ".",
+    "meadow": "meadow"
+  },
+  "cities": {
+    "cartagena": {"name": "Cartagena", "floor": "wood"},
+    "medellin": {"name": "Medellín", "floor": "meadow"},
+    "salento": {"name": "Salento", "floor": "meadow"},
+    "cali": {"name": "Cali", "floor": "wood"},
+    "bogota": {"name": "Bogotá", "floor": "wood"},
+    "leticia": {"name": "Leticia", "floor": "meadow"}
+  }
+}
