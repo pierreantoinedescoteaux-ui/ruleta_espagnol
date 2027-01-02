@@ -1,5 +1,7 @@
 # Ruleta · Le village
 
+**Mise à jour du 2 janvier 2027** · [Système Village 2](05/README.md) et [planches de revue](05/index.html). Ces décisions priment sur les variantes précédentes.
+
 **Plan du 1er janvier 2027** · Référence [main ff1a774](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/commit/ff1a7742d276876ad6c9620f217362b0a990a057), version 1.97.0, villes et unités illustrées intégrées. Ce dossier est une proposition. Aucun changement dans l’application.
 
 [Le système](04/README.md) · [Toutes les pages, jour et nuit](04/gabarits.md) · [Parcours et galerie](04/index.html) · [Vérifications](04/verification.md) · [Ordre de réalisation](04/realisation.md)

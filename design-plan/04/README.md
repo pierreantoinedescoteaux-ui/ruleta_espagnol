@@ -1,5 +1,7 @@
 # 04 · Le système du village
 
+**Mise à jour du 2 janvier 2027** · [Système Village 2](../05/README.md) et [planches de revue](../05/index.html). Ces décisions priment sur les variantes précédentes.
+
 1er janvier 2027 · Ruleta 1.97.0 · ff1a774 · Étude de conception
 
 [Parcours interactifs](index.html) · [Galerie](index.html#gallery) · [36 vues en deux thèmes et 80 entrées actuelles](gabarits.md) · [Mise en œuvre](realisation.md) · [Tests et limites](verification.md)

@@ -1,4 +1,8 @@
-# Ruleta · 1er janvier 2027 · Étape 4 terminée
+# Ruleta · 2 janvier 2027 · Phase de conception
+
+[05 · Village 2](05/README.md) actualise le système après la première revue. [80 planches annotées](05/planches.md) et [lecteur](05/index.html). Conception visuelle uniquement. Les maquettes reprennent les rendus Blender existants. Les décisions du 2 janvier priment sur les variantes de 04.
+
+## Archive du 1er janvier 2027 · Étape 4 terminée
 
 Branche design/plan. Référence main ff1a7742d276876ad6c9620f217362b0a990a057, Ruleta 1.97.0, vérifiée avant publication. Le plan est seul dans design-plan/. Aucune modification applicative, aucun compte, aucune intervention sur le déploiement.
 
