@@ -1,5 +1,7 @@
 # Ruleta · Village 7 art review
 
+**Latest review** · [3D cabinet, concert and reusable library](atelier/README.md) · [Visual decisions](atelier/DIRECTION.md) · [Agent entry](AGENTS.md). The comparisons below document the original v1 trim.
+
 [Comparison sheet](review/contact.webp) · [Trim study](review/trim.webp) · [Alpha detail](review/alpha.webp) · [Static states](review/static.webp) · [Manifest](pack/manifest.json) · [Checkpoint](ART-PROGRESS.md)
 
 **For human review only.** Keep the Village CSS treatment and original performers available. The five opt-in WebPs require no live 3D engine. Production asset and offline cache delta is zero. F owns the renderer, interactive geometry and any future fallback or selection decision.

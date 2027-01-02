@@ -1,0 +1,88 @@
+{
+  "chairstock": {
+    "builder": "chair",
+    "file": "armchair_pillows.obj",
+    "size": 2.72,
+    "height": 0.64
+  },
+  "chair": {
+    "builder": "chair",
+    "file": "armchair_pillows.obj",
+    "size": 2.72,
+    "height": 0.64,
+    "paint": {
+      "22": "ffbd1a",
+      "02": "00958e"
+    }
+  },
+  "lampstock": {
+    "builder": "lamp",
+    "file": "lamp_table.obj",
+    "size": 1.5,
+    "height": 0.54
+  },
+  "lamp": {
+    "builder": "lamp",
+    "file": "lamp_table.obj",
+    "size": 1.5,
+    "height": 0.54,
+    "paint": {
+      "11": "ffb915",
+      "22": "07888a",
+      "01": "813c31"
+    }
+  },
+  "cactusstock": {
+    "builder": "cactus",
+    "file": "cactus_small_A.obj",
+    "size": 0.83,
+    "height": 0.302
+  },
+  "cactus": {
+    "builder": "cactus",
+    "file": "cactus_small_A.obj",
+    "size": 0.83,
+    "height": 0.302,
+    "paint": {
+      "51": "863f2c",
+      "71": "20ad57",
+      "72": "eb573b"
+    }
+  },
+  "coralchair": {
+    "builder": "chair",
+    "file": "armchair_pillows.obj",
+    "size": 2.72,
+    "height": 0.64,
+    "paint": {
+      "22": "28d8c7",
+      "02": "e94453"
+    }
+  },
+  "bloom": {
+    "builder": "flower",
+    "paint": {
+      "petal": "ee2253",
+      "center": "ffbf18"
+    }
+  },
+  "rosette": {
+    "builder": "reward",
+    "paint": {
+      "petal": "fff1cf",
+      "center": "ffbf18"
+    }
+  },
+  "dinner": {
+    "builder": "dinner",
+    "pieces": [
+      "table_small.obj",
+      "chair_A.obj"
+    ],
+    "paint": {
+      "wood": "813c31",
+      "linen": "fff1cf",
+      "petal": "cd154d"
+    }
+  }
+}

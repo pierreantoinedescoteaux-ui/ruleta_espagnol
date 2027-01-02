@@ -1,5 +1,6 @@
 """Review-only Blender entry point. Run via the instructions in SKILL.md."""
 import sys
+import json
 from math import radians
 from pathlib import Path
 from runpy import run_path
@@ -35,6 +36,12 @@ if quick:
     jobs.remove('draft')
 
 
+recipes=json.loads((HERE/'recipes.json').read_text())
+LIB=WORK/('drafts' if quick else 'renders')
+LIB.mkdir(exist_ok=True)
+assert LIB.resolve().parent==WORK
+
+
 def render(name):
     def compose():
         # The city exporter resets Blender before calling compose.
@@ -45,7 +52,11 @@ def render(name):
         sc = bpy.context.scene
         v.finish.__globals__['scene'] = sc
         v.scene = sc
-        if name in ['one','two','three','four','angle']:
+        if name in recipes:
+            from parts import build
+            build(v,topics,recipes[name])
+            w,h=320,320
+        elif name in ['one','two','three','four','angle']:
             from machine import cabinet
             w,h = cabinet(v, topics, name)
         else:
@@ -62,7 +73,8 @@ def render(name):
         sc.render.threads_mode = 'FIXED'
         sc.render.threads = 4
     compose.__name__ = name
-    city.render(compose, destination=WORK if quick else OUT, quality=96)
+    city.render(compose, destination=LIB if name in recipes else WORK if quick else OUT,
+                quality=90 if name in recipes else 96)
 
 
 village = SimpleNamespace(**run_path(str(ROOT/'scripts/render-rumbo.py')))

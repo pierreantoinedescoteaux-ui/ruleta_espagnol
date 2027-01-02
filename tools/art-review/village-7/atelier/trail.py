@@ -2,6 +2,7 @@
 import runpy
 import shutil
 import sys
+import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -15,9 +16,9 @@ script.parent.mkdir(parents=True,exist_ok=True)
 shutil.copyfile(ROOT/'scripts/render-rumbo.py',script.with_name('render-rumbo.py'))
 code = source.read_text()
 # Restrict the substitution to color literals, plus the isolated file destination.
-for old,new in [('bdd0e4','9ae2ee'),('879abb','49bc8c'),('575c90','148475'),
-                ('9196bc','42aaba'),('bb7370','ed8544'),('6778a8','bc5143'),
-                ('afdef5','fff0c2'),('e6f1ff','fff9ec')]:
+palette=json.loads((HERE/'palette.json').read_text())['bogotaTrail']
+for old,new in palette['materialMap'].items():
+    assert len(new)==6 and 0<=int(new,16)<=0xffffff
     assert code.count("'"+old+"'")==1
     code=code.replace("'"+old+"'","'"+new+"'")
 line="scene.render.filepath=str(root/'assets/cities'/('trail-'+city+'.webp'))"

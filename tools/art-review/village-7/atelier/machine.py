@@ -46,6 +46,14 @@ def cabinet(v,t,name):
                         a0=k+m
                         faces.append((a0,a0+1,a0+7,a0+6))
             v.mesh(color,verts,faces,smooth=True)
+            # A fixed brass-and-enamel header in front of each moving barrel.
+            # Text is added by the host, in its own stationary layer.
+            for color,y,d,h,inset in [(INK,-2.013,.124,.765,-.08),
+                                       (GOLD,-2.075,.117,.701,-.065),
+                                       ('00454f',-2.136,.088,.544,.084)]:
+                box(color,x,y,z+.927,w-inset,d,h,.043)
+            for s in [-1,1]:
+                bolt(x+s*(w/2-.164),-2.182,z+.927,.073)
             for sign in [-1,1]:
                 box(GOLD,x+sign*(w/2+.036),-1.69,z,.052,.08,2.32,.024)
         if row: stripe(GOLD,-1.72,z+1.25,7.65,.21,.105)

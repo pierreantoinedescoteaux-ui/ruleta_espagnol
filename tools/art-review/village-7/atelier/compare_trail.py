@@ -1,6 +1,6 @@
 """Offline palette comparison. Reuse the actual map wash, mask and repeat."""
 from check import HERE, ROOT, WORK, embed, sync_playwright, which, Image
-from pathlib import Path
+import json
 import re
 
 
@@ -9,6 +9,7 @@ def compare():
     original=ROOT/'assets/cities/trail-bogota.webp'
     alt=HERE/'trail-bogota.webp'
     assert Image.open(alt).size==Image.open(original).size==(560,1120)
+    light,dark=json.loads((HERE/'palette.json').read_text())['bogotaTrail']['base']
     style=re.search(r'\.unit-road::before \{[^}]+\}',css)[0]
     land=re.search(r'--land:([^;]+);--scene:url\("[^"]*trail-bogota.webp',css)[1]
     assert 'repeat-y' in style and 'mask-image' in style
@@ -23,7 +24,7 @@ def compare():
     for theme in ('light','dark'):
         html+='<main class="'+theme+'">'
         for title,path,color in [('Actuel',original,land),('Image seule',alt,land),
-                                 ('Image et fond',alt,'light-dark(#c1f1eb,#1c4651)')]:
+                                 ('Image et fond',alt,f'light-dark(#{light},#{dark})')]:
             html+=f'<section><h2>{title}</h2><div class="unit-road" style="--scene:url({embed(path,"image/webp")});--land:{color}"></div></section>'
         html+='</main>'
     with sync_playwright() as pw:

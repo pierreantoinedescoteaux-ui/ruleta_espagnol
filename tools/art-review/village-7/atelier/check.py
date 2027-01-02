@@ -33,11 +33,18 @@ def drum_contrast(image, windows):
     assert '#091e31' in template
     for x,y,w,h in windows:
         for i in range(-47,48,2):
-            for j in range(-47,48,2):
+            for j in range(-19,47,2):
                 u=int(image.width*(x+w*i/100)/100)
                 v=int(image.height*(y+h*j/100)/100)
                 ratio=(.05+luminance(image.getpixel((u,v))))/(.05+ink)
                 assert ratio>=4.5,(u,v,ratio)
+        # Live labels sit on a separate stationary enamel plate.
+        for i in range(-32,33,2):
+            u=int(image.width*(x+w*i/100)/100)
+            for dy in (-11,0,11):
+                v=int(image.height*(y-.48*h)/100+.022*image.width*w*i/10000+dy)
+                ratio=1.05/(.05+luminance(image.getpixel((u,v))))
+                assert ratio>=4.5,('label',u,v,ratio)
 
 
 def package():
@@ -90,6 +97,29 @@ def check(page):
     }"""),page.evaluate("[innerWidth,count,step,document.documentElement.scrollWidth]")
 
 
+def check_motion(page):
+    # A frame halfway between words exposes both the outgoing and incoming faces.
+    # Compare the fixed captions themselves, including location, before and during.
+    labels = '''()=>[...document.querySelectorAll('.drum small')].map(e=>
+        [e.textContent,e.getBoundingClientRect().toJSON()])'''
+    fixed=page.evaluate(labels)
+    page.evaluate('''()=>{
+        document.getElementById('spin').click()
+        document.getAnimations().forEach(a=>{a.pause();a.currentTime=215})
+    }''')
+    assert page.evaluate(labels)==fixed and len(fixed)==3
+    assert page.evaluate('''()=>[...document.querySelectorAll('.drum')].every(slot=>{
+        const track=slot.querySelector('.track'), label=slot.querySelector('small')
+        const faces=[...track.children]
+        const visible=faces.filter(f=>Number(getComputedStyle(f).opacity)>0)
+        const tilt=visible.map(f=>new DOMMatrix(getComputedStyle(f).transform).m23)
+        return !track.contains(label) && !label.getAnimations().length &&
+            faces.at(-1).textContent!==faces.at(-2).textContent &&
+            visible.length===2 && Math.min(...tilt)<-.15 && Math.max(...tilt)>.15
+    })''')
+    assert page.evaluate('document.getAnimations().length>3')
+
+
 def test():
     html=package()
     with sync_playwright() as pw:
@@ -101,13 +131,10 @@ def test():
         check(page)
         page.screenshot(path=WORK/'preview.png',full_page=True)
         # Verify actual intermediate text motion, interruption and unique settlement.
+        check_motion(page)
+        page.locator('#machine').screenshot(path=WORK/'rolling.png')
         page.click('#spin')
-        page.wait_for_timeout(165)
-        assert page.evaluate('document.getAnimations().length>3')
-        assert page.evaluate("""()=>[...document.querySelectorAll('.track')].every(t=>
-            [...t.children].filter(node=>Number(getComputedStyle(node).opacity)>0).length<=2)""")
-        page.click('#spin')
-        page.wait_for_timeout(1200)
+        page.wait_for_timeout(1800)
         check(page)
         assert page.locator('.face').count()==3 and 'desconectarse' in page.inner_text('#summary')
         page.click('#angle')
@@ -126,8 +153,16 @@ def test():
                         page.click('#spin')
                         assert page.evaluate('!document.getAnimations().length')
                 page.screenshot(path=WORK/f'phone-{width}-{int(dark)}.png',full_page=True)
+                page.emulate_media(reduced_motion='no-preference')
+                check_motion(page)
+                page.locator('#machine').screenshot(path=WORK/f'rolling-{width}-{int(dark)}.png')
+                page.emulate_media(reduced_motion='reduce')
+                page.click('#spin')
+                check(page)
+                assert page.locator('.face').count()==3 and not page.evaluate('document.getAnimations().length')
                 page.click('#theme')
         page.set_viewport_size({'width':320,'height':660})
+        page.click('#counts button[data-key="3"]')
         page.evaluate("document.documentElement.style.fontSize='200%'")
         page.click('#spin')
         page.click('#spin')

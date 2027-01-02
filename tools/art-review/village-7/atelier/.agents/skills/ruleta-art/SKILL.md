@@ -7,12 +7,20 @@ description: Create, adapt and review Ruleta Village illustrations, lottery cabi
 
 Use the closest approved model as the starting point. Preserve its identity across map, lesson, search and reward sizes. A single master model can have different crops, lighting adjustments or detail levels for distinct uses.
 
+## First action on a new brief
+
+Locate tools/art-review/village-7/atelier on the art branch. From the repository root run `python3 -B tools/art-review/village-7/atelier/start.py "brief in English"`. Open the images it names. Read DIRECTION.md for settled choices, GUIDE.md for palette and ownership, and SOURCES.md when a part is missing. Keep this file usable from a different starting directory by resolving those paths against the atelier directory.
+
+For the next city, use the original full landscape or trail and remove foreground clutter. Never use the complete map miniature as a stage. For a new character, begin with cast.py, wardrobe.py and the revised hold and retry proofs. For abstract topics use an arrangement of real objects or an action, such as two settings and flowers for an invitation. Test the subject next to a plausible near miss.
+
+When the current collection is insufficient, search creator catalogs, compare one intact licensed input and one adaptation at 56 px. Save the exact rights, revision, cost and acceptance or rejection. Add the working recipe and a retrieval test. Run test_routes.py before handoff. No silent remote fetch or approval is implied by a search result.
+
 ## Establish authority
 
 1. Find the repository root, read AGENTS.md, the north star in docs/LEARNING-DESIGN.md, docs/areas/F.md, docs/IMAGES.md, docs/TOPIC-WORKFLOW.md and the relevant learner decisions. Inspect the current branch, changes and review checkpoint before editing. Protect concurrent work.
 2. Resolve origin/main and origin/design/plan. Record exact commits and any requested pin. Keep design in a separate read-only checkout. Read design-plan/README.md, COMPOSANTS.md and village/exigences.md and inspect the actual screens for the role in both themes. Check any newer visual guidance against the pin. Record conflicts and use the pin for reproducing older evidence. Do not import archived directions.
 3. Identify the role, consumer, space, focal point or foot line, allowed crop, live text, motion envelope, source license and fallback. For Roulette inspect C4, 45r, 46, 48 and 49. For Sprint inspect C7, 72d–f and mouvement.html. F owns components, accessibility, state, scoring and event timing. Check actual acceptance at the smallest display size.
-4. The second-pass study is a proposal. Neither the 3D cabinet nor the performer grouping changes the approved design or the v1 contract. Use fixtures independently of production. Work within the authorized art directory. Do not alter approved captures, production paths, cache manifests or app code, or publish any preview.
+4. The atelier study is a proposal. Neither the 3D cabinet nor the performer grouping changes the approved design or the v1 contract. Use fixtures independently of production. Work within the authorized art directory. Do not alter approved captures, production paths, cache manifests or app code, or publish any preview.
 
 ## Start from a library
 
@@ -48,7 +56,7 @@ blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- draf
 
 This uses the original city render function in an ignored sandbox. Importing render-cities.py creates its output directory. The sandbox keeps that side effect away from production. Read all unguarded scripts before considering direct execution. Never invoke a live exporter from the app root during isolated review. The draft job halves both dimensions and uses six samples. Inspect its output under the sibling .work/atelier directory. Do not commit intermediates.
 
-For a final build remove `draft` and list only changed jobs. A change to one pose costs one foreground render. A change to one backdrop costs one city render. Rebuild both sides after a camera or shared transform change. These are the full commands for the second study.
+For a final build remove `draft` and list only changed jobs. A change to one pose costs one foreground render. A change to one backdrop costs one city render. Rebuild both sides after a camera or shared transform change. These are the full commands for the atelier.
 
 ```sh
 blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- three angle four two one

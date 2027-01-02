@@ -1,0 +1,139 @@
+{
+  "leads": {
+    "boats": "https://kenney-assets.itch.io/watercraft-kit",
+    "food": "https://kaylousberg.itch.io/restaurant-bits",
+    "medical": "https://poly.pizza/search/medical",
+    "train": "https://quaternius.com/packs/modulartrain.html",
+    "furniture": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/tree/96d5930a8dbdb363409bbc2d3341718b00e17c9c"
+  },
+  "routes": [
+    {
+      "keywords": "sprint|musician|band|dancers|performers|character|outfit|dance|dancer|duo|cast|hair|wardrobe",
+      "files": [
+        "art/hold.webp",
+        "art/retry.webp",
+        "art/slip.webp",
+        "wardrobe.py",
+        "cast.py",
+        "@assets/pair.webp",
+        "@js/plaza.js"
+      ],
+      "brief": "Use the dressed six-person cast. Keep hand contacts, head proportions and an anchored stage. Original sprites are timing references.",
+      "job": "hold"
+    },
+    {
+      "keywords": "roulette|chiva|slot|reels|cabinet",
+      "files": [
+        "art/three.webp",
+        "machine.py",
+        "review.html"
+      ],
+      "brief": "Model real wells and a stationary header. Words stay live. Check the cylindrical spin and the v1 CSS fallback separately.",
+      "job": "three"
+    },
+    {
+      "keywords": "run|running|jog|jogging|runner|marathon",
+      "files": [
+        "@assets/topics/run.webp",
+        "@assets/medellin.webp",
+        "@scripts/topics.py",
+        "@scripts/render-postcards.py"
+      ],
+      "brief": "Reuse the shoe for a small unit. The existing runner and track support a larger outing."
+    },
+    {
+      "keywords": "hiking|hike|walking|trekking|trail|hills",
+      "files": [
+        "@assets/topics/hike.webp",
+        "@assets/salento.webp",
+        "@scripts/topic-trials.py"
+      ],
+      "brief": "Start with the hike silhouette. Use palms, trail and coffee rows for a wider view."
+    },
+    {
+      "keywords": "sailing|sailboat|yacht|boat|harbor|harbour",
+      "files": [
+        "@assets/cartagena.webp",
+        "art/cartagena.webp",
+        "plaza.py",
+        "@scripts/render-postcards.py"
+      ],
+      "brief": "Extract the existing sailboat with its rig and fabric. Add a jetty only for a larger scene.",
+      "job": "cartagena",
+      "lead": "boats"
+    },
+    {
+      "keywords": "date|dating|flirt|flirting|romance|invitation|restaurant|dinner|bouquet|romantic",
+      "files": [
+        "library.webp",
+        "@assets/topics/restaurant.webp",
+        "parts.py"
+      ],
+      "brief": "For an invitation, seat two around a small arrangement. For an order, show a place setting and dish. Check the distinction with course design.",
+      "job": "dinner",
+      "lead": "food"
+    },
+    {
+      "keywords": "cafe|coffee|barista|espresso",
+      "files": [
+        "@assets/topics/coffee.webp",
+        "@assets/cities/cafe.webp",
+        "@scripts/topics.py"
+      ],
+      "brief": "Reuse cup or storefront according to footprint. For company add a second place, not a floating pictogram.",
+      "lead": "food"
+    },
+    {
+      "keywords": "doctor|clinic|medical|hospital|stethoscope|nurse|pharmacy|pharmacist|medicine",
+      "files": [
+        "@assets/topics/body.webp",
+        "@assets/topics/market.webp",
+        "@scripts/topic-market.py"
+      ],
+      "brief": "GAP. These are references only. For pharmacy, adapt the counter and shelves with a paper bag and amber bottle. For a checkup, use a chair with a stethoscope. Avoid dosage, logos and cross emblems.",
+      "lead": "medical"
+    },
+    {
+      "keywords": "train|railway|locomotive|railroad|station",
+      "files": [
+        "@assets/cities/bus.webp",
+        "@scripts/render-chiva.py"
+      ],
+      "brief": "GAP. Use the bus for bevels and proportions only. Test one train cab at a platform before sourcing a full train.",
+      "lead": "train"
+    },
+    {
+      "keywords": "chair|table|furniture|armchair|lamp|cactus|sofa|home furnishings|bedroom",
+      "files": [
+        "library.webp",
+        "parts.py",
+        "recipes.json"
+      ],
+      "brief": "Compare the original to its adapted recipe. Other kit parts need license and mesh checks.",
+      "job": "chair",
+      "lead": "furniture"
+    },
+    {
+      "keywords": "reward|medal|trophy|collectible|achievement",
+      "files": [
+        "@assets/topics/group-run.webp",
+        "@scripts/topic-people.py",
+        "library.webp"
+      ],
+      "brief": "Keep rank, enamel frame and meaning independent of the illustration. Reuse motifs tied to activities.",
+      "job": "rosette"
+    },
+    {
+      "keywords": "map|city|scenery|landscape|backdrop|background|village",
+      "files": [
+        "@assets/rumbo.webp",
+        "cities.webp",
+        "@scripts/render-rumbo.py",
+        "@scripts/render-trails.py",
+        "plaza.py",
+        "palette.json"
+      ],
+      "brief": "Use full scenery and route views first. Break a landmark into parts. Frame from ground level at the stage. Preserve route coordinates."
+    }
+  ]
+}

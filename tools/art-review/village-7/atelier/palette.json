@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "status": "review",
+  "stage": {
+    "cartagena": {
+      "sky": [
+        "fffbd3",
+        "93f3ff",
+        "228ced"
+      ],
+      "ground": "00c0cc",
+      "hills": null
+    },
+    "leticia": {
+      "sky": [
+        "ffef98",
+        "c6eda1",
+        "1bcdb7"
+      ],
+      "ground": "078c96",
+      "hills": [
+        "68b66e",
+        "337a57"
+      ]
+    },
+    "salento": {
+      "sky": [
+        "ffeeb8",
+        "9cedf5",
+        "26b5ed"
+      ],
+      "ground": "9ece46",
+      "hills": [
+        "a0d685",
+        "519959"
+      ]
+    },
+    "bogota": {
+      "sky": [
+        "fff3bf",
+        "a8edff",
+        "44bafe"
+      ],
+      "ground": "80ba81",
+      "hills": [
+        "56b8c9",
+        "199778"
+      ]
+    },
+    "medellin": {
+      "sky": [
+        "ffd693",
+        "ffaf86",
+        "5488df"
+      ],
+      "ground": "72ba8c",
+      "hills": [
+        "579fc1",
+        "209880"
+      ]
+    },
+    "cali": {
+      "sky": [
+        "fff3ba",
+        "ffcd9a",
+        "ffa293"
+      ],
+      "ground": "ed947f",
+      "hills": [
+        "af86a0",
+        "51aa89"
+      ]
+    }
+  },
+  "bogotaTrail": {
+    "materialMap": {
+      "bdd0e4": "9ae2ee",
+      "879abb": "49bc8c",
+      "575c90": "148475",
+      "9196bc": "42aaba",
+      "bb7370": "ed8544",
+      "6778a8": "bc5143",
+      "afdef5": "fff0c2",
+      "e6f1ff": "fff9ec"
+    },
+    "base": [
+      "c1f1eb",
+      "1c4651"
+    ]
+  }
+}

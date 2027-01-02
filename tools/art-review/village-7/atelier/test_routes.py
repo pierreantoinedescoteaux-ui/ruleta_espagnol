@@ -1,0 +1,45 @@
+"""Fast orientation regression suite. No Blender, paid API or downloads."""
+from start import DATA, CITIES, HERE, locate, route, GENERATORS
+from contextlib import redirect_stdout
+from io import StringIO
+from start import main
+
+
+def run():
+    for row in DATA['routes']:
+        for file in row['files']:
+            locate(file)
+        if row.get('lead'):
+            assert DATA['leads'][row['lead']].startswith('https://')
+    for city in CITIES:
+        hits=route(city)
+        assert hits[0]['job']==city
+        for path in hits[0]['files']:
+            locate(path)
+    for text,expected in [
+        ('Sprint dancers','hold'),('lottery reels','three'),('sailing trip','cartagena'),
+        ('meeting a date at a cafe','dinner'),('flirting','dinner'),('living room lamp','lamp'),
+        ('a sprouting cactus','cactus'),('new reward','rosette'),('Bogotá','bogota'),
+        ('Medellín skyline','medellin')]:
+        assert expected in [r.get('job') for r in route(text)],text
+    for text,match in [
+        ('going for a run','topics/run'),('hiking','topics/hike'),('train for a marathon','topics/run'),
+        ('going to the pharmacy','GAP'),('doctor appointment','medical'),
+        ('station platform','modulartrain'),('calendar date','topics/time'),
+        ('restoring a violin','GAP'),('coffee','topics/coffee')]:
+        buf=StringIO()
+        with redirect_stdout(buf):
+            main(text)
+        assert match in buf.getvalue(),text
+    assert not any(r.get('job')=='dinner' for r in route('expiry date'))
+    assert not any(r.get('lead')=='train' for r in route('train for a marathon'))
+    from gaps import SITUATIONS, brief
+    for reason,(issue,fix) in SITUATIONS.items():
+        assert issue in brief('violin',reason) and fix in brief('violin',reason)
+    assert 'amber' in brief('pharmacy') and 'official sources' in brief('unknown item')
+    assert 'dinner'==route('a table for a date')[0]['job']
+    print('Passed all curated reference paths, six cities, example briefs, missing subjects and near misses.')
+
+
+if __name__=='__main__':
+    run()

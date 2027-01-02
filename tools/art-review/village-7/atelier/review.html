@@ -29,18 +29,25 @@ button.cta{background:#ffce37;color:#093449;border-color:#ffce37;box-shadow:0 4p
 #machine{filter:drop-shadow(0 7px 4px #4f210c24)}
 #machine img{user-select:none}
 #words{position:absolute;inset:0;pointer-events:none;color:#091e31}
-.drum{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;perspective:50cqw;overflow:hidden}
+.drum{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;overflow:visible}
 .face{position:absolute;display:grid;place-items:center;width:100%;height:100%;text-align:center;overflow-wrap:anywhere;line-height:1.04;font:800 4.55cqw/1.03 Baloo,sans-serif;letter-spacing:-.02em}
-.track{position:absolute;inset:27% 0 0;overflow:hidden;display:grid;place-items:center;perspective:50cqw}
-.drum small{position:absolute;top:8%;font:1000 2.92cqw/1.3 Nunito,sans-serif;margin-bottom:1cqw;text-transform:uppercase;letter-spacing:.035em}
+.track{position:absolute;inset:27% 0 0;overflow:hidden;display:grid;place-items:center;perspective:43cqw;transform:rotate(1.26deg)}
+.drum small{position:absolute;top:2%;left:50%;transform:translate(-50%,-50%) rotate(1.26deg);color:#fff;text-shadow:0 .13cqw .18cqw #003843;font:1000 2.81cqw/1.05 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.035em}
 #summary{line-height:1.4}
 #land{z-index:0;filter:saturate(.85) brightness(1.04)}
 #cast{z-index:1}
 #scene{background:#b8f2ff}
 @media(max-width:480px){
- .drum small{font-size:3.35cqw}
+ .drum small{font-size:3.03cqw}
  .face{font-size:4.65cqw}
 }
+.rolling{
+ background:linear-gradient(#44151d44,transparent 24%,#fff2 44%,transparent 70%,#28172c66);
+ mask-image:linear-gradient(transparent,#000 13% 87%,transparent),linear-gradient(to right,transparent,#000 4% 96%,transparent);
+ mask-composite:intersect
+}
+.rolling .face{backface-visibility:hidden;background:linear-gradient(#35182612,transparent 12% 88%,#190c2422);box-shadow:inset 0 .14cqw #fff8,inset 0 -.16cqw #58222c58}
+#machine.fallback small{background:#00575b;padding:.35cqw 1cqw;border-radius:1cqw}
 .hide{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 #result{color:var(--accent);font-weight:900}
 #summary{display:block;margin:14px 0 0;overflow-wrap:anywhere}
@@ -163,32 +170,45 @@ function draw(roll=false){
   values.forEach((value,i)=>{
     const [x,y,w,h]=layout.windows[i]
     const slot=document.createElement('div')
-    slot.className='drum'+(value.length>11&&!value.includes(' ')?' long':'')
+    slot.className='drum'
     Object.assign(slot.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
     $('words').append(slot)
     const animate=roll&&!matchMedia('(prefers-reduced-motion: reduce)').matches
-    const n=animate?4+i:0
+    const n=animate?5+i:0
     const label=document.createElement('small'),track=document.createElement('span')
     label.textContent=labels[count-1][i]
-    track.className='track'
+    track.className=animate?'track rolling':'track'
     slot.append(label,track)
     for(let j=0;j<=n;j++){
       const face=document.createElement('span')
       face.className='face'
-      const word=j===n?value:examples[(step+3+(j%3))%4][i]
+      const word=j===n?value:examples[(step+3-j%3)%examples.length][i]
       face.textContent=word==='desconectarse'?'desco\u00adnectarse':word
       if(word.length>11&&!word.includes(' '))face.style.fontSize='3.64cqw'
       track.append(face)
       if(!animate)continue
-      const duration=610+i*145
-      const at=k=>1-Math.pow(1-Math.max(0,Math.min(k/n,1)),.55)
-      const enter={transform:'translateY(-102%) rotateX(63deg)',opacity:0}
-      const exit={transform:'translateY(102%) rotateX(-63deg)',opacity:0}
-      const frames=[{offset:at(j),transform:'translateY(0) rotateX(0)',opacity:1}]
-      if(j>0) frames.unshift({offset:0,...enter},{offset:at(j-1),...enter})
-      if(j<n) frames.push({offset:at(j+1),...exit},{offset:1,...exit})
+      // Advance by one 60-degree drum sector per word. The back of the
+      // cylinder is occluded. Decelerate to a short, damped detent.
+      // Apothem for the hexagon, from a 12.67cqw-high window.
+      const radius=10.97
+      const duration=1140+i*185
+      const frames=[]
+      for(let k=0;k<=96;k++){
+        const u=k/96, t=Math.min(1,u/.91)
+        const settle=Math.max(0,(u-.91)/.09)
+        const travel=(n+.055)*t*t*(3-2*t)
+        const delta=travel-.055*settle*settle*(3-2*settle)-j
+        const angle=60*Math.min(1,Math.max(-1,delta))
+        frames.push({offset:u,
+          transform:`translateZ(-${radius}cqw) rotateX(${-angle}deg) translateZ(${radius}cqw)`,
+          opacity:Math.min(1,Math.max(0,(.89-Math.abs(delta))*6)),
+          filter:'brightness('+(1-.4*Math.abs(angle/60))+')'})
+      }
       const move=face.animate(frames,{duration,fill:'both',easing:'linear'})
-      if(j!==n)move.onfinish=()=>face.remove()
+      move.onfinish=()=>{
+        if(j!==n)face.remove()
+        else {move.cancel();track.classList.remove('rolling')}
+      }
     }
   })
   $('summary').textContent=angle?'Modèle à trois rouleaux · Vue de contrôle':values.join(' · ')

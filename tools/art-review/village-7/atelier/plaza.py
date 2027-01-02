@@ -4,20 +4,14 @@ import bpy
 from mathutils import Vector
 from pathlib import Path
 import ast
+import json
 
 CITIES = ['cartagena','medellin','salento','cali','bogota','leticia']
 ANGLE = radians(17)
 
 
 # Scene recipes use the postcard, Rumbo and trail palettes. No map tile imports.
-VIEWS = {
-    'cartagena': (('fffbd3','93f3ff','228ced'),'00c0cc',None),
-    'leticia': (('ffef98','c6eda1','1bcdb7'),'078c96',('68b66e','337a57')),
-    'salento': (('ffeeb8','9cedf5','26b5ed'),'9ece46',('a0d685','519959')),
-    'bogota': (('fff3bf','a8edff','44bafe'),'80ba81',('56b8c9','199778')),
-    'medellin': (('ffd693','ffaf86','5488df'),'72ba8c',('579fc1','209880')),
-    'cali': (('fff3ba','ffcd9a','ffa293'),'ed947f',('af86a0','51aa89')),
-}
+VIEWS = json.loads(Path(__file__).with_name('palette.json').read_text())['stage']
 
 
 def sailboat(v):
@@ -31,7 +25,8 @@ def sailboat(v):
 
 
 def scenery(v,t,name):
-    sky,terrain,hills=VIEWS[name]
+    view=VIEWS[name]
+    sky,terrain,hills=view['sky'],view['ground'],view['hills']
     x0={'cartagena':3.5,'leticia':-2.9,'salento':2.5,'bogota':-2.1,
         'medellin':2.76,'cali':-3.11}[name]
     # Camera-facing sky and hills. Match the vertical coordinates used in Rumbo.
@@ -46,9 +41,9 @@ def scenery(v,t,name):
     if name=='medellin':
         # The valley opens at center. Keep the cable against the light sky.
         for x,z,w in [(-5.7,5.86,6),(-2.6,5.08,5.7),(0,4.41,6),(4.3,4.81,7),(6.3,5.8,5)]:
-            v.mountain(x,z,22,w,6.8,'579fc1' if z>5 else '84cde2')
+            v.mountain(x,z,22,w,6.8,hills[0] if z>5 else '84cde2')
         for x,z,w in [(-5.6,4.95,7),(-3,4.44,6.4),(0,3.93,4.9),(4.8,4.06,6.5)]:
-            v.mountain(x,z,15,w,6,'209880' if z>4 else '45b69b')
+            v.mountain(x,z,15,w,6,hills[1] if z>4 else '45b69b')
     elif hills:
         for i,x in enumerate([-6,-2,2,6]):
             v.mountain(x,4.14+.60*cos(2*i+x0),19,8,6,hills[0])

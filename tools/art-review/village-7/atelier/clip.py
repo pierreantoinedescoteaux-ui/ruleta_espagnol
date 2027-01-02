@@ -27,9 +27,12 @@ with sync_playwright() as pw:
         page.evaluate('''poseKey=>{pose(poseKey);return Promise.all([...document.images].map(i=>i.decode()))}''',['jump','slip','retry','hold'][i%4])
         if i!=5:
             page.evaluate("""()=>{document.querySelector('#spin').click();window.anim=document.getAnimations();anim.forEach(a=>a.pause())}""")
-            for k in range(23):
+            for k in range(38):
                 page.evaluate('ms=>window.anim.forEach(a=>a.currentTime=ms)',k*1000/24)
                 frame()
+            # Complete each paused animation so the still shows the settled reel.
+            page.evaluate("anim.forEach(a=>a.finish())")
+            page.wait_for_function("!document.querySelector('.rolling')")
         frame(15 if i!=5 else 30)
     encoder.stdin.close()
     assert encoder.wait()==0
