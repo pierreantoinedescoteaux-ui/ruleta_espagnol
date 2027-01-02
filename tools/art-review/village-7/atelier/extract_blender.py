@@ -316,6 +316,10 @@ def assets():
         obj.scale=(1.4/size,)*3
         obj.location=((i%5-2)*3.4,(2-i//5)*3.4,0)
         sc.collection.objects.link(obj)
+    # A miniature can import unrelated scenery into this disposable scene.
+    # Purge unused materials and texture references before distributing assets.
+    bpy.data.orphans_purge(do_recursive=True)
+    assert not any(img.source=='FILE' for img in bpy.data.images)
     sc.render.filepath='//proof-'
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True,check_existing=False)

@@ -19,7 +19,8 @@ def records(folder):
         path=folder/(name+'.webp')
         assert path.resolve().parent==folder.resolve()
         assert all(item[k] for k in ['role','search','consumer'])
-        anchor=item.get('anchor',spec['anchor'])
+        item=item.copy()
+        anchor=item.pop('anchor',spec['anchor'])
         assert len(anchor)==2 and all(0<=v<=1 for v in anchor)
         with Image.open(path) as im:
             assert im.format=='WEBP' and im.n_frames==1 and im.mode=='RGBA'

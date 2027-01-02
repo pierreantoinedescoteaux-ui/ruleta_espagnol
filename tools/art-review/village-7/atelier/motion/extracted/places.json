@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "cities": {
+    "cartagena": {
+      "local": [
+        "scene/clock",
+        "scene/gate",
+        "scene/slender-palm"
+      ],
+      "reuse": [
+        "cartagena/shore",
+        "cartagena/sail",
+        "cartagena/water"
+      ]
+    },
+    "medellin": {
+      "local": [
+        "scene/andes",
+        "scene/gondolas",
+        "scene/cabin",
+        "scene/home-3",
+        "scene/home-12",
+        "scene/grove"
+      ],
+      "reuse": []
+    },
+    "salento": {
+      "local": [
+        "scene/finca",
+        "scene/cottage"
+      ],
+      "reuse": [
+        "scene/slender-palm",
+        "scene/grove",
+        "cartagena/cloud",
+        "scene/flower-bed"
+      ]
+    },
+    "leticia": {
+      "local": [
+        "scene/river-lodge",
+        "scene/stilts",
+        "scene/canoe"
+      ],
+      "reuse": [
+        "scene/grove",
+        "scene/slender-palm",
+        "cartagena/water"
+      ]
+    },
+    "cali": {
+      "local": [
+        "scene/congas",
+        "scene/flower-bed"
+      ],
+      "reuse": [
+        "scene/slender-palm",
+        "scene/home-12",
+        "scene/home-3",
+        "scene/grove"
+      ]
+    },
+    "bogota": {
+      "local": [
+        "scene/monserrate"
+      ],
+      "reuse": [
+        "scene/home-12",
+        "scene/grove",
+        "cartagena/cloud"
+      ]
+    }
+  }
+}

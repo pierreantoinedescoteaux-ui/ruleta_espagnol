@@ -39,6 +39,36 @@
       "finish": "foot-hills"
     },
     {
+      "id": "scene/cabin",
+      "src": "cabin.webp",
+      "width": 214,
+      "height": 219,
+      "anchor": [
+        0.5,
+        0.073
+      ],
+      "bytes": 7756,
+      "role": "prop",
+      "scene": "tile/medellin",
+      "picks": [
+        "box:1",
+        "box:2",
+        "box:3",
+        "box:4",
+        "box:5",
+        "box:6",
+        "box:7",
+        "box:8"
+      ],
+      "side": 240,
+      "consumer": "Medell\u00edn transit and a moving cable car layer",
+      "search": "medellin metrocable cabin gondola cable car transport commute",
+      "review": {
+        "use": "bundle",
+        "reason": "The upper grip attaches to a host wire. Use gondolas for the complete crossing. Keep the dark grip against a light background."
+      }
+    },
+    {
       "id": "scene/canoe",
       "src": "canoe.webp",
       "width": 234,
@@ -110,6 +140,52 @@
       }
     },
     {
+      "id": "scene/congas",
+      "src": "congas.webp",
+      "width": 220,
+      "height": 255,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 11956,
+      "role": "prop",
+      "scene": "tile/cali",
+      "picks": [
+        "drum:1",
+        "drum:2",
+        "drum:3",
+        "drum:4",
+        "drum:5",
+        "drum:6",
+        "drum:7",
+        "drum:8",
+        "drum:9",
+        "drum:10",
+        "drum:11",
+        "drum:12",
+        "box:1",
+        "box:2",
+        "box:3",
+        "box:4",
+        "box:5",
+        "box:6",
+        "box:7",
+        "box:8",
+        "box:9",
+        "box:10",
+        "box:11",
+        "box:12"
+      ],
+      "side": 280,
+      "consumer": "Cali music, dance and festival lessons",
+      "search": "cali conga drums salsa percussion instruments rhythm",
+      "review": {
+        "use": "bundle",
+        "reason": "Keep both shells, skins, hoops and lugs. Omit the floating notes, map base and imported buildings."
+      }
+    },
+    {
       "id": "scene/cottage",
       "src": "cottage.webp",
       "width": 272,
@@ -132,6 +208,100 @@
       "review": {
         "use": "bundle",
         "reason": "The flower dots read as planting beside the Salento cottage."
+      }
+    },
+    {
+      "id": "scene/finca",
+      "src": "finca.webp",
+      "width": 254,
+      "height": 273,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 21434,
+      "role": "landmark",
+      "scene": "plaza/salento",
+      "picks": [
+        "house:1"
+      ],
+      "side": 300,
+      "consumer": "Salento village market and shopping",
+      "search": "salento market finca produce fruit grocery shopping balcony stalls",
+      "review": {
+        "use": "single",
+        "reason": "The two-floor market includes its canopy, balcony and both produce stands within one builder call."
+      }
+    },
+    {
+      "id": "scene/flower-bed",
+      "src": "flower-bed.webp",
+      "width": 238,
+      "height": 69,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 4644,
+      "role": "terrain",
+      "scene": "plaza/cali",
+      "picks": [
+        "bush:1",
+        "bush:2",
+        "bush:3",
+        "bush:4",
+        "ball:2",
+        "ball:3",
+        "ball:4",
+        "ball:5"
+      ],
+      "side": 260,
+      "consumer": "Cali plazas and gardens",
+      "search": "cali garden flower bed hedge berries planting shrubs greenery",
+      "review": {
+        "use": "bundle",
+        "reason": "The short planted border needs the blooms and bushes together. Use along a path at ground level."
+      }
+    },
+    {
+      "id": "scene/gate",
+      "src": "gate.webp",
+      "width": 239,
+      "height": 251,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 9382,
+      "role": "landmark",
+      "scene": "tile/cartagena",
+      "picks": [
+        "box:1",
+        "box:2",
+        "box:3",
+        "box:4",
+        "box:5",
+        "box:6",
+        "box:7",
+        "box:8",
+        "box:9",
+        "box:10",
+        "arch:1",
+        "arch:2",
+        "arch:3",
+        "drum:1",
+        "drum:2",
+        "drum:3",
+        "rod:1",
+        "rod:2",
+        "ball:1"
+      ],
+      "side": 275,
+      "consumer": "Cartagena entrance and directions",
+      "search": "cartagena gate city wall plaza arches clock old town entrance",
+      "review": {
+        "use": "bundle",
+        "reason": "The three arches and tower need one continuous wall. Use the slender clock for narrow compositions."
       }
     },
     {
@@ -253,6 +423,35 @@
       }
     },
     {
+      "id": "scene/monserrate",
+      "src": "monserrate.webp",
+      "width": 269,
+      "height": 239,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 12176,
+      "role": "landmark",
+      "scene": "tile/bogota",
+      "picks": [
+        "box:1",
+        "box:2",
+        "box:3",
+        "roof:1",
+        "arch:1",
+        "arch:2",
+        "drum:1"
+      ],
+      "side": 295,
+      "consumer": "Bogot\u00e1 navigation, landmarks and day trips",
+      "search": "bogota monserrate sanctuary chapel church bell tower hill landmark architecture directions",
+      "review": {
+        "use": "bundle",
+        "reason": "Keep tower, arched openings, cornice and roof together. Place on a separate hill or terrace. Use a contrasting backdrop for the white walls."
+      }
+    },
+    {
       "id": "scene/planter",
       "src": "planter.webp",
       "width": 160,
@@ -273,6 +472,61 @@
       "review": {
         "use": "single",
         "reason": "Keep stems, blossoms and pot together."
+      }
+    },
+    {
+      "id": "scene/river-lodge",
+      "src": "river-lodge.webp",
+      "width": 262,
+      "height": 252,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 8098,
+      "role": "landmark",
+      "scene": "tile/leticia",
+      "picks": [
+        "box:1",
+        "box:2",
+        "box:3",
+        "box:4",
+        "box:5",
+        "arch:1",
+        "drum:1",
+        "drum:2",
+        "drum:3",
+        "drum:4"
+      ],
+      "side": 288,
+      "consumer": "Leticia river travel and accommodation",
+      "search": "leticia round river lodge cabin stilts amazon roof hut waterfront",
+      "review": {
+        "use": "bundle",
+        "reason": "Four legs, deck, doorway and layered roof form one round lodge. Place on a contrasting riverbank."
+      }
+    },
+    {
+      "id": "scene/slender-palm",
+      "src": "slender-palm.webp",
+      "width": 208,
+      "height": 224,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 6992,
+      "role": "prop",
+      "scene": "plaza/cartagena",
+      "picks": [
+        "palm:4"
+      ],
+      "side": 246,
+      "consumer": "tropical street and coastal landscape layouts",
+      "search": "cartagena palm leaning tree street tropical fronds beach",
+      "review": {
+        "use": "single",
+        "reason": "Plant the single trunk on a local support. Reuse the coastal island when a fixed base is needed."
       }
     },
     {

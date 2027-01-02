@@ -212,8 +212,8 @@
       "brief": "Show an inviting place, not an oversized dish. Use the terrace with awning, table and lunch. Compare to the more intimate setting for two."
     },
     {
-      "keywords": "extract|split|isolate|decompose|break apart|modular|reuse|teleferico|gondolas|mountains|clock tower|cable car|cutouts|restaurant|soup|canoe|scene parts",
-      "files": ["EXTRACT.md","motion/extracted/catalog.json","extract.py","review_parts.py","motion/extracted/medellin.json","../review/scene-parts.webp"],
+      "keywords": "extract|split|isolate|decompose|break apart|modular|reuse|teleferico|gondolas|mountains|clock tower|city gate|congas|river lodge|market stalls|monserrate|cable car|cutouts|restaurant|soup|canoe|scene parts",
+      "files": ["EXTRACT.md","scout.py","motion/extracted/places.json","motion/extracted/catalog.json","extract.py","review_parts.py","motion/extracted/medellin.json","../review/scene-parts.webp"],
       "brief": "Look for existing cutouts first. Scan the source before modeling. Compare variants and inspect isolated groups in context before indexing a single or a bundle."
     },
     {

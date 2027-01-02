@@ -10,7 +10,22 @@ from inventory import records
 
 
 def check():
+    from scout import expand
+    assert expand(['box:2-4','arch:1'])==['box:2','box:3','box:4','arch:1']
+    for bad in [['sky:1'],['rod:0'],['house:5-2'],['box:1-4','box:3'],['../red:1']]:
+        try:expand(bad)
+        except ValueError:continue
+        raise AssertionError(bad)
     verify(KIT)
+    entries={v['id']:v for v in records(KIT)['entries']}
+    cabin=entries['scene/cabin']
+    x,y=cabin['anchor']
+    assert .4<x<.6 and 0<y<.15 and entries['scene/grove']['anchor']==[.5,1]
+    with Image.open(KIT/cabin['src']) as im:
+        assert im.getpixel((round(x*im.width),round(y*im.height)))[3]>220
+    for item in entries.values():
+        if item['scene'].startswith('tile/'):
+            assert not any(k.startswith(('block:','base:')) for k in item['picks']),item['id']
     assert records(KIT)==json.loads((KIT/'catalog.json').read_text())
     for picks in ([],['sky:1'],['missing'],['tree:1','tree:1']):
         try:select(picks,['sky:1','tree:1'])

@@ -16,6 +16,7 @@ def run():
     for city in CITIES:
         hits=route(city)
         assert hits[0]['job']==city
+        assert 'motion/extracted/places.json' in hits[0]['files'] and 'scout.py '+city in hits[0]['brief']
         for path in hits[0]['files']:
             locate(path)
     for text,expected in [

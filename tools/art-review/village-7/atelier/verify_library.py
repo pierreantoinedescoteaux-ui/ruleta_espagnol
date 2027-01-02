@@ -106,7 +106,7 @@ def gallery(rows):
     input.oninput=()=>{
       let n=0
       for(const item of document.querySelectorAll('#grid figure')){
-        item.hidden=!input.value.toLowerCase().trim().split(/\\s+/).every(t=>item.dataset.query.includes(t))
+        item.hidden=!input.value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim().split(/\\s+/).every(t=>item.dataset.query.includes(t))
         if(!item.hidden)n++
       }
       document.querySelector('#count').textContent=n+' résultats'
@@ -131,6 +131,14 @@ def gallery(rows):
             for subject,identifier in [('soup','scene/soup'),('gondolas','scene/gondolas')]:
                 page.fill('input','cutout '+subject)
                 assert identifier in page.locator('#grid').inner_text()
+            for city in CITIES:
+                page.fill('input','cutout '+city)
+                found=page.locator('#grid').inner_text()
+                expected=[row['id'] for row in rows if city in row.get('cities',[])]
+                assert expected and all(key in found for key in expected),city
+            for query,key in [('Medellín cabin','scene/cabin'),('Bogotá monserrate','scene/monserrate'),('Leticia water','cartagena/water')]:
+                page.fill('input',query)
+                assert key in page.locator('#grid').inner_text(),query
             page.fill('input','chair')
             assert page.locator('#grid figure:visible').count()>=3
             page.fill('input','bogota')

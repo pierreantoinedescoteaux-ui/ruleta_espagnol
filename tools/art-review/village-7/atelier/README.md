@@ -1,6 +1,6 @@
 # Village 7 · Blender atelier
 
-[Split a Blender scene](EXTRACT.md) · [Individual pieces and bundles](../review/scene-parts.webp) · [Medellín](../review/medellin-kit.webp)
+[Six-city asset sheet](../review/city-parts.webp) · [Blender collection](native/Ruleta-parts.blend) · [Split a Blender scene](EXTRACT.md) · [Individual pieces and bundles](../review/scene-parts.webp) · [Medellín](../review/medellin-kit.webp)
 
 [Transparent component kit](CUTOUTS.md) · [Editable floor](motion/cutouts/plinth.js) · [Sky-free comparison](../review/cartagena-kit.webp) · [Searchable inventory](motion/cutouts/catalog.json)
 

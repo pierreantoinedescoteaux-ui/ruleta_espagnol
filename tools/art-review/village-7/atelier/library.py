@@ -1,5 +1,6 @@
 """Library-first batch planner. All render IDs are local and allow-listed."""
 import argparse
+import unicodedata
 from hashlib import sha256
 import json
 import re
@@ -79,11 +80,16 @@ def index():
         add('motion/'+layer,'motion layer','layers.py','review',HERE/'motion'/(layer+'.webp'),'cartagena')
     add('trail-study/bogota','city.scene','trail.py','review',HERE/'trail-bogota.webp')
     from inventory import collections
+    places=HERE/'motion/extracted/places.json'
+    city_sets=json.loads(places.read_text())['cities'] if places.exists() else {}
     for folder,catalog in collections():
         for entry in catalog['entries']:
             add(entry['id'],entry['role'],catalog['source'],catalog['status'],folder/entry['src'],
                 entry['search']+' '+entry['consumer']+' cutout')
-            records[-1].update(anchor=entry['anchor'],kind=catalog['kind'],rights=catalog['rights'])
+            row=records[-1]
+            row.update(anchor=entry['anchor'],kind=catalog['kind'],rights=catalog['rights'])
+            locations=[city for city,s in city_sets.items() if entry['id'] in s['local']+s['reuse']]
+            if locations:row['cities']=locations
     if len(records)!=len({r['id'] for r in records}):raise ValueError('Duplicate library id')
     return records
 
@@ -199,7 +205,7 @@ if __name__=='__main__':
             print(len(rows),'records')
         else:
             for row in rows:
-                if all(k.lower() in json.dumps(row).lower() for k in args.keys):
+                if all(unicodedata.normalize('NFKD',k.lower()).encode('ascii','ignore').decode() in json.dumps(row).lower() for k in args.keys):
                     print(row['id'],row['role'],row['status'],row['source'],row.get('path',''))
     else:
         build(args.keys,args.draft,args.force,args.action=='plan')

@@ -19,6 +19,25 @@
       0.824171
     ]
   },
+  "cabin": {
+    "calls": [
+      "box:1",
+      "box:2",
+      "box:3",
+      "box:4",
+      "box:5",
+      "box:6",
+      "box:7",
+      "box:8"
+    ],
+    "scene": "tile/medellin",
+    "xywh": [
+      0.15619,
+      0.221082,
+      0.437904,
+      0.448135
+    ]
+  },
   "canoe": {
     "calls": [
       "ball:1",
@@ -57,6 +76,41 @@
       0.365219
     ]
   },
+  "congas": {
+    "calls": [
+      "drum:1",
+      "drum:2",
+      "drum:3",
+      "drum:4",
+      "drum:5",
+      "drum:6",
+      "drum:7",
+      "drum:8",
+      "drum:9",
+      "drum:10",
+      "drum:11",
+      "drum:12",
+      "box:1",
+      "box:2",
+      "box:3",
+      "box:4",
+      "box:5",
+      "box:6",
+      "box:7",
+      "box:8",
+      "box:9",
+      "box:10",
+      "box:11",
+      "box:12"
+    ],
+    "scene": "tile/cali",
+    "xywh": [
+      0.208815,
+      0.275363,
+      0.501853,
+      0.581693
+    ]
+  },
   "cottage": {
     "calls": [
       "cottage:1",
@@ -69,6 +123,67 @@
       0.319571,
       0.699135,
       0.568047
+    ]
+  },
+  "finca": {
+    "calls": [
+      "house:1"
+    ],
+    "scene": "plaza/salento",
+    "xywh": [
+      0.101932,
+      0.115637,
+      0.226136,
+      0.405087
+    ]
+  },
+  "flower-bed": {
+    "calls": [
+      "bush:1",
+      "bush:2",
+      "bush:3",
+      "bush:4",
+      "ball:2",
+      "ball:3",
+      "ball:4",
+      "ball:5"
+    ],
+    "scene": "plaza/cali",
+    "xywh": [
+      0.615918,
+      0.523187,
+      0.248452,
+      0.12005
+    ]
+  },
+  "gate": {
+    "calls": [
+      "box:1",
+      "box:2",
+      "box:3",
+      "box:4",
+      "box:5",
+      "box:6",
+      "box:7",
+      "box:8",
+      "box:9",
+      "box:10",
+      "arch:1",
+      "arch:2",
+      "arch:3",
+      "drum:1",
+      "drum:2",
+      "drum:3",
+      "rod:1",
+      "rod:2",
+      "ball:1"
+    ],
+    "scene": "tile/cartagena",
+    "xywh": [
+      0.110783,
+      0.01983,
+      0.778434,
+      0.817519
     ]
   },
   "gondolas": {
@@ -133,6 +248,24 @@
       0.196885
     ]
   },
+  "monserrate": {
+    "calls": [
+      "box:1",
+      "box:2",
+      "box:3",
+      "roof:1",
+      "arch:1",
+      "arch:2",
+      "drum:1"
+    ],
+    "scene": "tile/bogota",
+    "xywh": [
+      0.219425,
+      0.050769,
+      0.597385,
+      0.530762
+    ]
+  },
   "planter": {
     "calls": [
       "planter:1"
@@ -143,6 +276,39 @@
       0.562132,
       0.169062,
       0.216611
+    ]
+  },
+  "river-lodge": {
+    "calls": [
+      "box:1",
+      "box:2",
+      "box:3",
+      "box:4",
+      "box:5",
+      "arch:1",
+      "drum:1",
+      "drum:2",
+      "drum:3",
+      "drum:4"
+    ],
+    "scene": "tile/leticia",
+    "xywh": [
+      0.189863,
+      0.235018,
+      0.620274,
+      0.5966
+    ]
+  },
+  "slender-palm": {
+    "calls": [
+      "palm:4"
+    ],
+    "scene": "plaza/cartagena",
+    "xywh": [
+      0.786909,
+      0.035728,
+      0.319691,
+      0.573804
     ]
   },
   "soup": {
