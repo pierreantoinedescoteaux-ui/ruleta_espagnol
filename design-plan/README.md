@@ -1,5 +1,11 @@
 # Ruleta · Le village
 
+**Revue en cours · Village 3 · 2 janvier 2027** — [Transmission au développement et à la coordination](07/transmission.md) · [Système](07/README.md) · [Planches fixes 41–80 et variantes](07/index.html) · [Repères](07/reperes.md). La revue de la seconde moitié contient 80 vues de changements, numérotées selon la série initiale. Les réglages restent provisoires. Les propositions attendent une revue avant réalisation.
+
+[06 · Changements des planches 01–40](06/README.md) · [38 vues](06/index.html). Pour un même sujet, consulter 07 puis 06, et conserver 05 pour le reste.
+
+## Historique
+
 **Mise à jour du 2 janvier 2027** · [Système Village 2](05/README.md) et [planches de revue](05/index.html). Ces décisions priment sur les variantes précédentes.
 
 **Plan du 1er janvier 2027** · Référence [main ff1a774](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/commit/ff1a7742d276876ad6c9620f217362b0a990a057), version 1.97.0, villes et unités illustrées intégrées. Ce dossier est une proposition. Aucun changement dans l’application.

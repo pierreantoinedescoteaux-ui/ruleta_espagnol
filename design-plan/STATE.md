@@ -1,5 +1,11 @@
 # Ruleta · 2 janvier 2027 · Phase de conception
 
+**Revue en cours · Village 3 · 2 janvier 2027** — [Transmission au développement et à la coordination](07/transmission.md) · [Système](07/README.md) · [Planches fixes 41–80 et variantes](07/index.html) · [Repères](07/reperes.md). La revue de la seconde moitié contient 80 vues de changements, numérotées selon la série initiale. Les réglages restent provisoires. Les propositions attendent une revue avant réalisation.
+
+[06 · Changements des planches 01–40](06/README.md) · [38 vues](06/index.html). Pour un même sujet, consulter 07 puis 06, et conserver 05 pour le reste.
+
+## Historique
+
 [05 · Village 2](05/README.md) actualise le système après la première revue. [80 planches annotées](05/planches.md) et [lecteur](05/index.html). Conception visuelle uniquement. Les maquettes reprennent les rendus Blender existants. Les décisions du 2 janvier priment sur les variantes de 04.
 
 ## Archive du 1er janvier 2027 · Étape 4 terminée
