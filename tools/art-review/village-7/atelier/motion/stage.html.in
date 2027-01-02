@@ -5,7 +5,7 @@
 figure{position:relative;overflow:hidden;margin:0 0 15px;border-radius:22px;aspect-ratio:5/3;background:#97e5ee}
 img,canvas{width:100%;height:100%;position:absolute;inset:0}
 nav,section{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-label,button,select{font:inherit;color:inherit;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+[hidden]{display:none!important}label,button,select{font:inherit;color:inherit;min-height:44px;display:inline-flex;align-items:center;gap:8px}
 button,select{padding:8px 14px;border:0;background:white;border-radius:14px;cursor:pointer;box-shadow:0 3px #39203912}
 button:disabled{opacity:.55;cursor:default}#start{background:#ffcb42}input{accent-color:#00695c;max-width:32vw}
 #beats{display:flex;gap:4px}i{height:6px;flex:1;background:#eadfcd;border-radius:6px}i.on{background:#007968}
@@ -14,22 +14,29 @@ p{font-size:14px;font-weight:550;margin:5px 0}summary{cursor:pointer;min-height:
 </style>
 <figure id=stage aria-hidden="true"><img alt="" id=city><img alt="" id=still><canvas width=600 height=360 hidden></canvas></figure>
 <div id=beats aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<nav><button id=start disabled>Jouer</button><button id=stop disabled>Arrêter</button><label><input type=checkbox id=sound checked>Son du Sprint</label></nav>
+<nav><button id=start disabled>Jouer</button><button id=stop disabled>Arrêter</button><label><input type=checkbox id=sound checked>Son</label></nav>
 <section><label>Figure<select id=cue><option value=turn>Tour de salsa</option><option value=stumble>Faux pas</option><option value=solos>Pas libres à deux</option><option value=her>Solo · Jupe tricolore</option><option value=him>Solo · Chemise ivoire</option><option value=band>Groupe seul</option></select></label>
 <label>Tempo <input type=range id=bpm min=76 max=140 step=1><output id=tempo></output></label></section>
+<section><label>Musique<select id=mix><option value=salsa>Salsa · Essai 1</option><option value=classic>Sprint classique</option></select></label>
+<label><input id=horns type=checkbox checked>Cuivres</label></section>
+<section id=finishers>
+<label id=audience><input type=checkbox id=crowd checked>Public</label>
+<label>Réaction<select id=ending></select></label>
+<label id=landing><input type=checkbox id=cut checked>Silence à la chute</label>
+<button id=lastPose>Voir la fin</button></section>
 <p id=result role=status>Préparation de la scène…</p>
 <details><summary>Découpage et décalages</summary>
 <section><label>Début <input id=first type=range min=0 max=7 value=0><output id=inpoint></output></label>
 <label>Fin <input id=last type=range min=1 max=8 value=8><output id=outpoint></output></label>
 <label>Mesures <select id=bars><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label></section>
-<p>Le groupe continue après la figure. Les pas libres et les solos se répètent sur quatre temps.</p>
+<p>Le tour complet finit devant le public. Le groupe continue si la figure est raccourcie. Les pas libres et les solos se répètent sur quatre temps.</p>
 <p>Décalages en millisecondes · Les changements s’appliquent à la prochaine lecture.</p><section id=timing></section></details>
 <script>
 const cfg=/*CFG*/,src=/*SRC*/,meta=/*META*/,wav=/*WAV*/
 const by=id=>document.getElementById(id), canvas=document.querySelector('canvas'), g=canvas.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const players=['conga','bass','maracas','bongo','pair','partner']
-const edits=['first','last','bars'].map(by)
+const edits=['first','last','bars','ending','cut','lastPose','mix','horns','crowd'].map(by)
 by('bars').value=String(cfg.bars)
 by('first').value=cfg.first
 by('last').value=cfg.last
@@ -42,7 +49,7 @@ function crop(which){
   by('inpoint').textContent=a.value
   by('outpoint').textContent=b.value
 }
-edits.forEach(el=>el.oninput=()=>crop(el))
+edits.slice(0,2).forEach(el=>el.oninput=()=>crop(el))
 crop()
 let first,last,bars,marks=null
 function setBeatMap(ms){
@@ -70,6 +77,15 @@ by('city').src=src.cartagena
 by('still').src=src.hold
 by('bpm').value=cfg.bpm
 by('cue').value=cfg.cue
+function endings(){
+  const cue=by('cue').value
+  by('finishers').hidden=!['turn','stumble'].includes(cue)
+  by('audience').hidden=cue!=='turn'
+  by('landing').hidden=cue!=='stumble'
+  const names=cue==='stumble'?['Gêne','Surprise']:['Bras levés','Main dans la main']
+  by('ending').replaceChildren(...names.map((name,i)=>new Option(name,String(i))))
+}
+endings()
 function tempo(){by('tempo').textContent=by('bpm').value+' BPM'}
 tempo()
 by('bpm').oninput=tempo
@@ -95,9 +111,36 @@ function settings(){
   bars=+by('bars').value
   total=(marks?marks.at(-1):4*bars*beatMs)+Math.max(0,...offsets)
 }
+// 5.75 beats is the seated landing. Keep the duo moving during the silent reaction.
+const impactBeat=5.75
+function landing(){
+  if(by('cue').value!=='stumble'||!by('cut').checked||last<impactBeat)return Infinity
+  const b=impactBeat-first
+  if(b<=0)return 0
+  if(b>bars*4)return Infinity
+  const lo=Math.floor(b)
+  const time=marks?marks[lo]+(marks[lo+1]-marks[lo])*(b-lo):b*beatMs
+  return Math.max(0,time+offsets[4])
+}
+function victory(){
+  if(by('cue').value!=='turn'||last!==8||bars*4<8-first)return Infinity
+  return Math.max(0,(marks?marks[8-first]:(8-first)*beatMs)+offsets[4])
+}
+function pulse(ms,period){
+  return .5-.5*Math.cos(2*Math.PI*Math.max(0,ms)/period)
+}
 function frames(ms){
   const count=lag=>Math.max(0,beatAt(ms-lag))
-  const band=offsets.slice(0,4).map(lag=>Math.round(count(lag)*8)%32)
+  const impact=landing(), b=meta.band
+  const win=victory()
+  const speed=by('mix').value==='salsa'?16:8
+  const band=offsets.slice(0,4).map((lag,i)=>ms>=win?
+    b.cheerCell+b.raiseFrames-1+Math.round(b.pulseFrames*pulse(ms-win,1840+i*172)):
+    ms>=win-Math.min(310,beatMs/2)?
+    b.cheerCell+Math.max(0,b.raiseFrames-1-Math.floor((win-ms)*b.raiseFrames/Math.min(310,beatMs/2))):
+    ms<impact?
+    Math.round(count(lag)*speed)%b.cycleFrames:
+    b.restCell+Math.min(b.restFrames-1,Math.round((beatAt(ms)-beatAt(impact))*8)))
   const single=['turn','stumble'].includes(by('cue').value)
   const pick=lag=>single?Math.round(8*Math.min(last,first+count(lag))):
     Math.round(8*(first+count(lag)%(last-first)))%32
@@ -116,7 +159,9 @@ function paint(ms){
     g.drawImage(images.band,(n%b.cols)*b.w+sx,Math.floor(n/b.cols)*b.h,width,b.h,x,b.y,width,b.h)
   }
   if(cue==='turn'||cue==='stumble'){
-    const n=indices[4]
+    let n=indices[4]+(by('ending').value==='1'&&indices[4]>=d.branchFrame?d.alternateCell-d.branchFrame:0)
+    const lift=Math.round(d.pulseFrames*pulse(ms-victory(),2120))
+    if(lift>0)n=d.pulseCell+Number(by('ending').value)*d.pulseFrames+lift-1
     g.drawImage(images[cue],(n%d.cols)*d.w,Math.floor(n/d.cols)*d.h,d.w,d.h,d.x,d.y,d.w,d.h)
   }else if(cue!=='band'){
     for(const side of [0,1]){
@@ -129,8 +174,19 @@ function paint(ms){
   document.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',ms>0&&beatAt(ms)%8>=i))
   return indices
 }
-function score(context,destination,when,unit){
-  for(let index=0;index<8*bars;index++){
+function score(context,master,when,unit,cutMs=Math.min(victory(),landing()),win=Number.isFinite(victory()),measures=bars){
+  const destination=context.createGain()
+  destination.gain.value=.6
+  destination.connect(master)
+  if(win&&by('crowd').checked)applause(master,when+cutMs/1000)
+  if(Number.isFinite(cutMs)){
+    const at=when+cutMs/1000
+    destination.gain.setValueAtTime(.6,Math.max(when,at-.035))
+    destination.gain.linearRampToValueAtTime(0,at)
+  }
+  if(by('mix').value==='salsa')return salsa(destination,when,unit,cutMs,measures,win&&cutMs===measures*4*unit)
+  for(let index=0;index<8*measures;index++){
+    if(index*unit/2>=cutMs)break
     arrange({output:destination,mode:'sprint',points:4,index:index%64},when+index*unit/2000)
   }
 }
@@ -155,7 +211,7 @@ function stop(final=true){
   if(!ready)return
   settings()
   paint(final||reduced.matches?total:0)
-  by('result').textContent=reduced.matches?'Mouvement réduit · Pose fixe':final?'Pose finale':'Huit temps · Groupe classique'
+  by('result').textContent=reduced.matches?'Mouvement réduit · Pose fixe':final?'Pose finale':'Huit temps · Prêts'
 }
 async function perform(){
   if(!ready||reduced.matches)return
@@ -169,7 +225,7 @@ async function perform(){
       await loadSounds()
       if(id!==token)return
       output=ctx.createGain()
-      output.gain.value=.6
+      output.gain.value=1
       output.connect(ctx.destination)
       startAt=ctx.currentTime+.08
       score(ctx,output,startAt,beatMs)
@@ -178,17 +234,22 @@ async function perform(){
   }
   if(!audioClock)startAt=performance.now()/1000
   running=true
-  by('result').textContent=audioClock?'Sur le rythme du Sprint':'Sans son'
+  by('result').textContent=audioClock?by('mix').selectedOptions[0].textContent:'Sans son'
   function tick(){
     if(id!==token)return
     const elapsed=((audioClock?ctx.currentTime:performance.now()/1000)-startAt)*1000
-    if(elapsed>=total||document.hidden)return stop()
+    if(document.hidden)return stop()
+    if(elapsed>=victory()){
+      by('result').textContent='Bravo ! · Salut au public'
+    }else if(elapsed>=total)return stop()
     paint(Math.max(0,elapsed))
     raf=requestAnimationFrame(tick)
   }
   tick()
 }
-by('cue').onchange=()=>stop(false)
+by('mix').onchange=()=>{stop(false);by('horns').parentElement.hidden=by('mix').value==='classic'}
+by('cue').onchange=()=>{endings();stop(false)}
+by('ending').onchange=by('cut').onchange=by('lastPose').onclick=()=>stop()
 by('start').onclick=perform
 by('stop').onclick=()=>stop()
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})

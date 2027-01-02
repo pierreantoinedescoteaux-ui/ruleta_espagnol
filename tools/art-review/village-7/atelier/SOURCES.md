@@ -41,7 +41,7 @@ Use this search sequence for both geometry and choreography. Check the existing 
 |---|---|---|
 |Unfamiliar facade|[Kenney Modular Buildings](https://kenney-assets.itch.io/modular-buildings) and [Building Kit](https://kenney-assets.itch.io/building-kit) list CC0. Compare with the repository’s [existing kit](../../../../scripts/kit/README.md).|Use the existing Rumbo house for the terrace. For a missing structure, test one bay against local roof, trim, scale and daylight before importing the rest. Neither new kit was downloaded.|
 |Salsa or body movement|[CMU subject 60](https://mocap.cs.cmu.edu/search.php?subjectnumber=60) lists a salsa trial. [Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) lists CC0 humanoid clips.|CMU redistribution terms were not verified. Neither source provides a verified match to these specific procedural figures, contacts and instruments. A humanoid clip would require a skeleton and retargeting. The sample reuses local poses, head, wardrobe and instrument builders with new procedural movement. No external capture or rig imported. Reconsider retargeting if many distinct performances justify it.|
-|Clock and sound|[Existing app player](../../../../js/audio.js) and [CC0 recording ledger](../../../../docs/SOUND.md)|The offline performance uses the local classic player. The movie adjusts playback level. No new composition, remote music or new app audio files.|
+|Clock and sound|[Existing app player](../../../../js/audio.js) and [CC0 recording ledger](../../../../docs/SOUND.md)|Choose the classic player or the original [salsa cue and CC0 bank](SOUND-STUDY.md) for review. The movie uses the latter with peak adjustment. App audio is unchanged.|
 
 ## Economics
 

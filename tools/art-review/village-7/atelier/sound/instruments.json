@@ -1,0 +1,103 @@
+{
+  "license": "CC0-1.0",
+  "credit": "VSCO 2 Community, Versilian Studios, Sam Gossner and contributors including Simon Dalzell, Ivy Audio",
+  "base": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2/",
+  "samples": {
+    "piano53.wav": {
+      "midi": 53,
+      "source": "Keys/Upright Piano/Player_dyn3_rr1_016.wav",
+      "sha256": "bbf92571a777aeadee8751bba780b8a9a0b5913980c252d805acde2069bedb89",
+      "bytes": 23084
+    },
+    "piano61.wav": {
+      "midi": 61,
+      "source": "Keys/Upright Piano/Player_dyn3_rr1_020.wav",
+      "sha256": "515e6d85e51050867174eb901dd2fdc8018e7be0e8f320d23cdeb854531ea4c8",
+      "bytes": 23084
+    },
+    "piano69.wav": {
+      "midi": 69,
+      "source": "Keys/Upright Piano/Player_dyn3_rr1_024.wav",
+      "sha256": "cc8b22d1779248f6edc88fa5d072b8ce8b51b06fbe62be3d3d19a324d1da9030",
+      "bytes": 23084
+    },
+    "piano77.wav": {
+      "midi": 77,
+      "source": "Keys/Upright Piano/Player_dyn3_rr1_028.wav",
+      "sha256": "bf6c7d1bbf94b66e4167ecafef413835eee568f6f750dae30c2f3b9250fd89f5",
+      "bytes": 23084
+    },
+    "trumpet67.wav": {
+      "midi": 67,
+      "source": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr1.wav",
+      "sha256": "fc88e87885839b5fb45e2fb63cc70afef0b3c0f13c129c7d0ee4aee3458f293d",
+      "bytes": 20204
+    },
+    "trumpet70.wav": {
+      "midi": 70,
+      "source": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v3_rr1.wav",
+      "sha256": "24860bfae8f7825130698c1ea73e129c63d8c817edf59c57c99a9116fe11f024",
+      "bytes": 20204
+    },
+    "trumpet74.wav": {
+      "midi": 74,
+      "source": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr1.wav",
+      "sha256": "7dcf2aec74e544c9cd139e2713c8a8bf358c26633b2fb3be254e998a0b010df9",
+      "bytes": 20204
+    },
+    "trumpet77.wav": {
+      "midi": 77,
+      "source": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v3_rr1.wav",
+      "sha256": "437da7831e11cab33263eadefc015b8eea4cd3fad81ebcdea6597b50198d4520",
+      "bytes": 20204
+    },
+    "trombone53.wav": {
+      "midi": 53,
+      "source": "Brass/Tenor Trombone/stac/tenortbn_stac_F2_v4_rr1.wav",
+      "sha256": "378b9f790ef731c18f9c8468faf973b0e848b8ff797795681d20812abbb25674",
+      "bytes": 20204
+    },
+    "trombone58.wav": {
+      "midi": 58,
+      "source": "Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v4_rr1.wav",
+      "sha256": "27829f7d7a636ef38df6129a83f3eff92f3a5058297a1a49d028464dc2f9d0bb",
+      "bytes": 20204
+    },
+    "trombone62.wav": {
+      "midi": 62,
+      "source": "Brass/Tenor Trombone/stac/tenortbn_stac_D3_v4_rr1.wav",
+      "sha256": "15fc0a2625e4cf3f6f55b4d4e251bb445d52bda4c1b59be49f816168ceec22fb",
+      "bytes": 20204
+    },
+    "bass31.wav": {
+      "midi": 31,
+      "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v3_rr1.wav",
+      "sha256": "9dc3c010e20999e524a7694abf27c12fb55296f2d9946d70917fa82b1d076136",
+      "bytes": 43244
+    },
+    "bass36.wav": {
+      "midi": 36,
+      "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr1.wav",
+      "sha256": "706d82ca773408bb6cd6f22466d5d017c1d36a9055f3a6b6af864407b26c5a0d",
+      "bytes": 43244
+    },
+    "bass40.wav": {
+      "midi": 40,
+      "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v3_rr1.wav",
+      "sha256": "7628daebe4a9f8524d46e6d58eee811f437e73c77eb6c21396152af58a062506",
+      "bytes": 43244
+    },
+    "bell2.wav": {
+      "midi": null,
+      "source": "Percussion/Cowbell1_Hit_v2_rr1_Sum.wav",
+      "sha256": "7d9f6e6b6b36fd792aead29df0268c53255b95a886aaf765e57b7593562ff9a6",
+      "bytes": 14444
+    },
+    "bell4.wav": {
+      "midi": null,
+      "source": "Percussion/Cowbell1_Hit_v4_rr1_Sum.wav",
+      "sha256": "f8eb126daed8ff63d287ae098d8319d5146d7d39e15c6cb46199d7d39d3860af",
+      "bytes": 14444
+    }
+  }
+}

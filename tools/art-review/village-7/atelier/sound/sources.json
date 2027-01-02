@@ -1,0 +1,109 @@
+{
+  "status": "Non-validated first iteration. Publisher references only. Examples are not an inventory of bundled files.",
+  "banks": [
+    {
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "revision": "52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "credits": "Versilian Studios / Sam Gossner, upright piano by Ivy Audio / Simon Dalzell",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/LICENSE",
+      "examples": [
+        {
+          "role": "upright piano, MIDI 61",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_020.wav",
+          "bytes": 4346848,
+          "gitBlob": "e6027651b23024f343a8eb7823f32b49742a35fe"
+        },
+        {
+          "role": "plucked contrabass",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr1.wav",
+          "bytes": 400396,
+          "gitBlob": "eb8c1aa8049e386288b71b7678098352a0c8f037"
+        },
+        {
+          "role": "trumpet staccato",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v2_rr1.wav",
+          "bytes": 213260,
+          "gitBlob": "e756e2573b1112d1c0a182ffedb71237006e8ff9"
+        },
+        {
+          "role": "tenor trombone staccato",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/Tenor%20Trombone/stac/tenortbn_stac_A%232_v2_rr1.wav",
+          "bytes": 179448,
+          "gitBlob": "ef7315518f9ea88e4b8195f7659f83fc7a6f6b08"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/sgossner/VCSL",
+      "revision": "7f9e4b50cf48d03092cbcb8091c77bc67cd81409",
+      "credits": "Versilian Studios LLC",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/LICENSE",
+      "examples": [
+        {
+          "role": "cowbell",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Idiophones/Struck%20Idiophones/Cowbells/Cowbell1_Normal_v2_rr1_Mid.wav",
+          "bytes": 174968,
+          "gitBlob": "4da038436cb5a3cbaf1e8531ce9bb310ff7f6d97"
+        },
+        {
+          "role": "muted cowbell",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Idiophones/Struck%20Idiophones/Cowbells/Cowbell1_Muted_v2_rr1_Mid.wav",
+          "bytes": 186792,
+          "gitBlob": "cafa850c4ad1896542632270955f91102b4a5897"
+        },
+        {
+          "role": "fast güiro scrape",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Idiophones/Struck%20Idiophones/Guiro/Guiro_Fast_rr1_Mid.wav",
+          "bytes": 267144,
+          "gitBlob": "cc72d7293736dff3a532b4c58fd7b15236ebe49d"
+        },
+        {
+          "role": "medium güiro scrape",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Idiophones/Struck%20Idiophones/Guiro/Guiro_Med_rr1_Mid.wav",
+          "bytes": 331892,
+          "gitBlob": "a5152ff5c9e52aeb54a8c937ea7fb87371158f54"
+        },
+        {
+          "role": "conga take 1",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Membranophones/Struck%20Membranophones/Conga/Conga_HitN_v2_rr1_Sum.wav",
+          "bytes": 140012,
+          "gitBlob": "9a0630a1212d56e838c98f87a8c6a68e9b4e9b9c"
+        },
+        {
+          "role": "conga take 2",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Membranophones/Struck%20Membranophones/Conga/Conga_HitN_v2_rr2_Sum.wav",
+          "bytes": 131952,
+          "gitBlob": "3e4fd53fc0836f0b1609b64ef090f3ed8ceecb91"
+        },
+        {
+          "role": "high bongó take 1",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Membranophones/Struck%20Membranophones/Bongos/BongoH_Hit1_v2_rr1_Mid.wav",
+          "bytes": 209356,
+          "gitBlob": "c6e9bb2d2026e6bda4b8ab199f5faae01a11f34a"
+        },
+        {
+          "role": "high bongó take 2",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Membranophones/Struck%20Membranophones/Bongos/BongoH_Hit1_v2_rr2_Mid.wav",
+          "bytes": 177716,
+          "gitBlob": "1817065ea6dfc94140e8826977931d3c26a75e2d"
+        },
+        {
+          "role": "Kawai grand piano",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav",
+          "bytes": 2613976,
+          "gitBlob": "09dfd90293a537066bd825dac73f823bf46d0aa9"
+        }
+      ]
+    }
+  ],
+  "audience": {
+    "title": "Small Auditorium Crowd Applause and Cheering",
+    "creator": "ElevatorFan2020",
+    "license": "CC0-1.0",
+    "source": "https://freesound.org/people/ElevatorFan2020/sounds/859009/",
+    "preview": "https://cdn.freesound.org/previews/859/859009_14269391-hq.mp3",
+    "previewSha256": "d12f7a36bd887a2f6adbbff49cb29528e5aec4bcae8fd3537673656e83945dd9"
+  }
+}

@@ -9,6 +9,9 @@ Use the closest approved model as the starting point. Preserve its identity acro
 
 ## First action on a new brief
 
+For a new screen, sound, model or movement, show a cheap meaningful proof or a complete in-context test and ask for user confirmation. If reusing a proven reference for the same use, cite the evidence and scope. Record decisions and pending checks separately. For synchronized work read the sibling ruleta-sound skill and SOUND-STUDY.md. Music owns the arrangement. Hand over beat contacts and inspect one complete result. Check the audience-facing smiles, one burst of group applause, silent ambient hold and separate embarrassed reaction after a silent landing.
+
+
 Locate tools/art-review/village-7/atelier on the art branch. From the repository root run `python3 -B tools/art-review/village-7/atelier/start.py "brief in English"`. Open the images it names. Read DIRECTION.md for settled choices, GUIDE.md for palette and ownership, and SOURCES.md when a part is missing. Keep this file usable from a different starting directory by resolving those paths against the atelier directory.
 
 For the next city, use the original full landscape or trail and remove foreground clutter. Never use the complete map miniature as a stage. For a character, begin with cast.py, wardrobe.py and the hold and retry proofs. For movement, inspect the new Blender sequences and the performance study. For abstract topics use an arrangement of real objects or an action, such as two settings and flowers for an invitation. Test the subject next to a plausible near miss.
@@ -48,7 +51,7 @@ Read ROLES.md and MOTION.md before building the first model. Ask which parts mig
 
 - **Ambient.** At portrait size the Cartagena flag ripples at a fixed hoist, the boat rocks with minimal travel, and a gull crosses the frame periodically and leaves it fully. Inspect two cycles, including the quiet interval. If a small movement disappears, modestly increase one amplitude in the phone preset, then check both extremes at 320 and 412 px. Preserve the anchors and timing.
 - **Activation.** One draw drives one separate lever pull and one staggered sequence of rotating drums. Keep category plates and captions fixed. Vary `handleMs` alone, then vary `rate` while holding `reelMs` and `staggerMs` constant. Verify separate lever and reel timing, pivot contact, interruption and settlement.
-- **Performance.** Art owns physical choreography and reveals hidden surfaces with Blender. Inspect the step into the partner turn, stumble, comic seated landing and shy glance, both solos and four individually timed instrument gestures. Distinguish conga and bongo strikes from bass fingering and maraca arcs. Check contacts, weight transfer and expressions. F owns playback, crop, beat-map retiming, solo variation, band loops and cancellation. Compare the Classic 112 BPM setting against a silent custom beat map. With playback stopped, pass `setBeatMap(ms)` one timestamp per beat plus the end, starting at zero. Use uneven intervals and check the accents. Changing tempo or bars resets the map. Test beat trims, independent solo and band offsets and a held ending. Check the portrait crop separately. Keep the original stills and reduced-motion fallback available.
+- **Performance.** Art owns physical choreography and reveals hidden surfaces with Blender. Inspect the step into the partner turn, stumble, comic seated landing and shy glance, both solos and four individually timed instrument gestures. Distinguish conga and bongo strikes from bass fingering and maraca arcs. Check contacts, weight transfer and expressions. F owns playback, crop, beat-map retiming, solo variation, band loops and cancellation. Compare the 100 BPM review salsa and selectable classic player at 112 BPM against a silent custom beat map. With playback stopped, pass `setBeatMap(ms)` one timestamp per beat plus the end, starting at zero. Use uneven intervals and check the accents. Changing tempo or bars resets the map. Test beat trims, independent solo and band offsets and a held ending. Check the portrait crop separately. Keep the original stills and reduced-motion fallback available.
 - **Status.** Examples aligned with an approved style remain review proposals. Record which scenes and transitions were actually observed. Keep runtime approval separate.
 
 ## Detail from large to small
@@ -85,7 +88,7 @@ For motion review from existing assets, set `A` as above and run these packaging
 ```sh
 python3 -B "$A/performance.py"
 python3 -B "$A/verify_motion.py"
-# Optional video with the existing classic Sprint player and FFmpeg
+# Optional video with the original Village salsa study and FFmpeg
 python3 -B "$A/salsa_clip.py"
 python3 -B "$A/motion_lab.py"
 python3 -B "$A/boat.py"
@@ -94,7 +97,7 @@ python3 -B "$A/boat.py"
 Only rebuild the dance geometry and sheets after a change to the modeled choreography or geometry. For a full rebuild run the following, then repeat the packaging commands. A timing or crop change can use the existing sheets.
 
 ```sh
-blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/dance_render.py" -- band turn stumble solos
+blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/dance_render.py" -- band rest applause solos turn stumble turn_alt stumble_alt cheer cheer_alt
 python3 -B "$A/dance_pack.py"
 ```
 

@@ -1,0 +1,36 @@
+---
+name: ruleta-sound
+description: Find, audition and document original music, isolated instrument samples and sound effects for Ruleta Village reviews. Covers source rights, playback cues, timing and listening decisions.
+---
+
+# Village sound review
+
+**Salsa · Essai 1 is unvalidated.** Work in the Village atelier on `art/village-7-pack`. Keep production code, app assets, caches and release decisions separate. From the repository root run the following with the actual brief.
+
+```sh
+git status --short --branch
+A=tools/art-review/village-7/atelier
+python3 -B "$A/start.py" "salsa sound and victory applause"
+```
+
+Read the root and Village `AGENTS.md`, `docs/SOUND.md`, then [roles](../../../ROLES.md), [the study and decisions](../../../SOUND-STUDY.md) and [motion guide](../../../MOTION.md). Define the learner action, vocal overlap, duration, loop or ending and fallback. Music owns original material and provenance. Art owns physical contacts. F owns playback, synchronization and cancellation. G checks interruption, decoding and offline cost. The practice engine chooses the outcome.
+
+## Listen before expanding
+
+Reuse the existing sheets and player. With Python, Pillow and Playwright installed, run `python3 -B "$A/performance.py"` from the same shell. Open `tools/art-review/village-7/.work/atelier/Salsa.html` offline.
+
+Offer an opt-in test with **Jouer**. Choose **Groupe seul**, two measures and 100 BPM. Compare **Sprint classique** with **Salsa · Essai 1** at matched perceived loudness. Toggle **Cuivres** for one more pass. For an effect, play one occurrence in context. Ask which take to keep and where the sound distracts.
+
+Seek explicit human approval before expanding or adopting a new direction. Skip repeat approval only for an exact previously validated reference in its approved use. A new edit, mix, timing, cue or context needs its own decision. Record the decision in the study using the template below its gap audit. Link the evidence from the relevant Village checkpoint. Tests, an existing app sample and lack of feedback confer no approval.
+
+## Resolve a gap
+
+1. Search `assets/sounds`, `js/audio.js` and the review bank first. [instruments.json](../../../sound/instruments.json) lists the packaged WAVs. [salsa.js](../../../sound/salsa.js) schedules the original parts. [crowd.mp3](../../../sound/crowd.mp3) is a separate victory effect.
+2. [sources.json](../../../sound/sources.json) lists candidate examples and audience provenance. Compare an existing take with a creator-published CC0 single note, hit or nonmusical effect. Verify rights to the recording, raw redistribution, edits and project use. Record creator, URL, license, revision, input checksum, trim, pitch, processing, local bytes and decision. Check for unintended speech, music and consent issues. Never download external music, loops or song transcriptions.
+3. [prepare.py](../../../sound/prepare.py) overwrites the review bank. Run it only for an intentional rebuild with verified originals as described in the study. If blocked, reuse a local sound, omit the layer or offer muted playback. Record the unresolved gap and next comparison.
+
+## Check and hand off
+
+Run `python3 -B "$A/test_routes.py"` and `python3 -B "$A/verify_motion.py"` with Chromium available. Check offline start, stop, replay, mute and two loop seams. At 76, 100 and 140 BPM check palm strikes, plucks and shaker reversals against sound. At 100 BPM with zero offsets and a full two-measure window, check one optional cheer at 4.8 s for the completed turn and silence at 3.45 s for the stumble with the cut enabled. Check a shortened ending too.
+
+Report what was heard on phone and headphones, measured bytes, missing checks and exact fallback. For future app integration, separately verify speech priority, microphone, background silence and recovery on device.

@@ -26,15 +26,22 @@ def frame(cue,i):
         v.scene=sc
         plaza.camera(v,studio.topics)
         cast.fill_light()
-        if cue=='band':
+        if cue in ('band','rest','applause'):
             cast.deck(v)
-            band(v,i/4)
+            if cue=='applause':
+                band(v,0,joy=min(1,(i+1)/6),pulse=max(0,(i-5)/8))
+            elif cue=='rest':
+                band(v,3.5,i/7)
+            else:
+                band(v,i/4)
         else:
             from duet import dancers,solos
-            if cue=="solos":
+            if cue.startswith("cheer"):
+                dancers(v,'turn',1,cue.endswith('_alt'),(i+1)/6)
+            elif cue=="solos":
                 solos(v,i/32)
             else:
-                dancers(v,cue,i/64)
+                dancers(v,cue.split('_')[0],i/64,cue.endswith('_alt'))
             bpy.ops.mesh.primitive_plane_add(size=9,location=(0,-2.05,0))
             bpy.context.object.is_shadow_catcher=True
         v.finish()
@@ -45,7 +52,7 @@ def frame(cue,i):
         sc.cycles.seed=7
         sc.cycles.device='CPU'
         sc.cycles.max_bounces=2
-        if cue!='band':
+        if cue not in ('band','rest','applause'):
             sc.render.use_border=True
             sc.render.border_min_x=.20
             sc.render.border_max_x=.80
@@ -55,8 +62,15 @@ def frame(cue,i):
     studio.city.render(compose,destination=dest,quality=95)
 
 
-for cue in args:
-    assert cue in ('band','turn','stumble','solos')
-    count=32 if cue in ('band','solos') else 65
-    for i in dict.fromkeys([0,count//2,count-1,*range(count)]):
+for arg in args:
+    cue,_,subset=arg.partition(':')
+    assert cue in ('band','turn','stumble','solos','turn_alt','stumble_alt','rest','applause','cheer','cheer_alt')
+    start=49 if cue in ('turn_alt','stumble_alt') else 0
+    count=14 if cue=="applause" else 6 if cue.startswith("cheer") else 8 if cue=='rest' else 32 if cue in ('band','solos') else 65
+    frames=list(range(start,count))
+    if subset:
+        subset={int(k) for k in subset.split(',')}
+        assert subset.issubset(frames)
+        frames=sorted(subset)
+    for i in dict.fromkeys([frames[-1],frames[0],frames[len(frames)//2],*frames]):
         frame(cue,i)

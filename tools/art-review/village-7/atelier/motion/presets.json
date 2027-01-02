@@ -79,7 +79,7 @@
   "performance": {
     "finale": {
       "cue": "turn",
-      "bpm": 112,
+      "bpm": 100,
       "offsets": [
         0,
         0,
@@ -94,7 +94,7 @@
     },
     "slip": {
       "cue": "stumble",
-      "bpm": 112,
+      "bpm": 100,
       "offsets": [
         0,
         0,
@@ -154,7 +154,7 @@
     },
     "band": {
       "cue": "band",
-      "bpm": 112,
+      "bpm": 100,
       "offsets": [
         0,
         0,

@@ -57,20 +57,20 @@ For an optional silent walkthrough after checking the gallery use `python3 -B to
 
 ### Motion package
 
-See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.md). The standalone performance uses the new dancers and four musicians. The short movie pairs them with the moving Cartagena background and classic Sprint audio. All review files are local. The timing, sheet mapping and crop are private review fixtures. The v1 contract and production fallbacks are unchanged.
+See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.md). The standalone performance uses the new dancers and four musicians. The short movie pairs them with the moving Cartagena background and the new [unvalidated salsa arrangement](SOUND-STUDY.md). Select Classic for the old player. All review files are local. The timing, sheet mapping and crop are private review fixtures. The v1 contract and production fallbacks are unchanged.
 
 |Motion WebP|Bytes|
 |---|---:|
-|[band.webp](motion/band.webp)|398,064|
+|[band.webp](motion/band.webp)|663,866|
 |[bay.webp](motion/bay.webp)|143,878|
 |[deck.webp](motion/deck.webp)|32,572|
 |[flag.webp](motion/flag.webp)|39,900|
 |[gull.webp](motion/gull.webp)|23,628|
 |[sail.webp](motion/sail.webp)|9,548|
-|[solos.webp](motion/solos.webp)|447,800|
-|[stumble.webp](motion/stumble.webp)|891,110|
-|[turn.webp](motion/turn.webp)|881,268|
+|[solos.webp](motion/solos.webp)|453,030|
+|[stumble.webp](motion/stumble.webp)|1,091,206|
+|[turn.webp](motion/turn.webp)|1,252,530|
 
-The nine movement files total 2,867,768 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 5,009,694 bytes of WebP. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
+The nine movement files total 3,710,158 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 5,852,084 bytes of WebP. The [instrument bank](sound/instruments.json) adds 392,384 bytes and the audience adds 38,924 bytes for 6,283,392 bytes in all. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
 
 The optional [object studies](SOURCES.md) are independent of these seventeen images. Their fetch is explicit and the app has no new runtime dependencies.

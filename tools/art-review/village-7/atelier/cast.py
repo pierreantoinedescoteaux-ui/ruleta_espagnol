@@ -32,14 +32,22 @@ def head(v,skin,shirt,lead,pose,look):
         else:
             oval(INK,x,-.525,.066,.103,.083,.151)
             oval('ffffff',x-.013,-.569,.096,.038,.026,.038)
-        v.line(HAIR,[(x+u,-.483+sign*u*.44,.224+.023*cos(20*u)-(.39*sign*u if pose=='retry' else 0))
+        shy=pose in ('shy','startled')
+        v.line(HAIR,[(x+u,-.483+sign*u*.44,.224+.023*cos(20*u)+(.052+.021*sign if shy else 0)-(.39*sign*u if pose in ('retry','shy') else 0))
                      for u in [-.08,-.04,0,.04,.08]],.018)
-        oval('ed7055',sign*.318,-.462,-.053,.155,.061,.074)
+        if shy:
+            oval('ff6050',sign*.313,-.473,-.058,.192,.069,.098)
+        else:
+            oval('ed7055',sign*.318,-.462,-.053,.155,.061,.074)
         if lead:
             oval(HONEY,sign*.537,-.176,-.12,.111,.108,.154)
     oval(skin,0,-.563,-.033,.131,.11,.106)
     if pose=='retry':
         v.line(HAIR,[(x,-.526+.62*x*x,-.159-2.5*x*x) for x in [i/50 for i in range(-6,7)]],.023)
+    elif pose=='shy':
+        v.line(HAIR,[(x,-.535+.60*x*x,-.169+.095*x) for x in [-.086,-.04,0,.042,.086]],.019)
+    elif pose=='startled':
+        oval(HAIR,0,-.533,-.169,.113,.052,.112)
     elif pose=='slip':
         oval(HAIR,0,-.532,-.167,.123,.044,.144)
     else:

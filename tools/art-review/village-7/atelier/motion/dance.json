@@ -1,11 +1,17 @@
 {
   "band": {
     "cols": 8,
-    "count": 32,
+    "count": 54,
     "w": 432,
     "h": 148,
     "x": 0,
-    "y": 132
+    "y": 132,
+    "cycleFrames": 32,
+    "restCell": 32,
+    "restFrames": 8,
+    "cheerCell": 40,
+    "raiseFrames": 6,
+    "pulseFrames": 8
   },
   "solos": {
     "cols": 8,
@@ -17,18 +23,26 @@
   },
   "turn": {
     "cols": 9,
-    "count": 65,
+    "count": 93,
     "w": 312,
     "h": 218,
     "x": 144,
-    "y": 120
+    "y": 120,
+    "phraseFrames": 65,
+    "branchFrame": 49,
+    "alternateCell": 65,
+    "pulseCell": 81,
+    "pulseFrames": 6
   },
   "stumble": {
     "cols": 9,
-    "count": 65,
+    "count": 81,
     "w": 312,
     "h": 218,
     "x": 144,
-    "y": 120
+    "y": 120,
+    "phraseFrames": 65,
+    "branchFrame": 49,
+    "alternateCell": 65
   }
 }

@@ -17,6 +17,12 @@ def template():
     assert all(s not in code for s in ('import ','fetch(','</script','eval('))
     sounds=['conga','bongo','clave','muted','maracas']+['nylon'+str(n) for n in json.loads(notes)]
     wav={k:base64.b64encode((ROOT/f'assets/sounds/{k}.wav').read_bytes()).decode() for k in sounds}
+    bank=HERE/'sound'
+    code+='\n'+(bank/'salsa.js').read_text()
+    files=json.loads((bank/'instruments.json').read_text())['samples']
+    for name in [*files,'crowd.mp3']:
+        assert re.fullmatch(r'(?:(?:piano|bass|trombone|trumpet|bell)[0-9]+\.wav|crowd\.mp3)',name)
+        wav[Path(name).stem]=base64.b64encode((bank/name).read_bytes()).decode()
     src={k:embed(M/(k+'.webp'),'image/webp') for k in ('deck','band','turn','stumble','solos')}
     for k in ('cartagena','hold'):
         src[k]=embed(HERE/'art'/(k+'.webp'),'image/webp')

@@ -32,16 +32,16 @@ class Swirl:
         self.v.rings(color,loops,n)
 
 
-def sole(v,look,foot,yaw,side):
-    with v.place(*foot,yaw+side*.20):
+def sole(v,look,foot,yaw,side,pitch):
+    with v.place(*foot,yaw+side*.20,1,pitch):
         v.ball('25162a',0,-.078,.07,.345,.511,.132,20)
         v.ball(look[5],0,-.088,.123,.343,.523,.206,20)
         if look[0]=='flounce':
             v.box(look[3],0,-.157,.20,.232,.071,.043,.018)
 
 
-def leg(v,look,skin,hip,foot,yaw,side,seated):
-    sole(v,look,foot,yaw,side)
+def leg(v,look,skin,hip,foot,yaw,side,seated,pitch=0):
+    sole(v,look,foot,yaw,side,pitch)
     ankle=foot+Vector((0,0,.16))
     # A pole in front of the dancer keeps the knees bending towards the toes.
     axis=hip-ankle
@@ -62,9 +62,12 @@ def step(b,side,out,turn,fall):
     front=out if far else -out
     start=Vector((side*.27,.08*side,0))
     if far:
-        moves=[(0,1,(-out*.075,.42*front,0)),(2,3,(side*.315,.045,0))]
+        # Compact back break, replace, outward flick and quick close.
+        moves=[(0,.48,(side*.165,.39*front,0)),(.5,1,(side*.25,.01,0)),
+               (1.5,2,(side*.42,-.338,.135)),(2,2.45,(side*.39,-.19,0)),
+               (2.5,3,(side*.315,.045,0))]
     else:
-        moves=[(1,2,(side*.24,-.17*front,0)),(3,3.75,(side*.205,0,0))]
+        moves=[(.99,1.5,(side*.153,-.425,0)),(2.5,3,(side*.241,-.11,0)),(3,3.75,(side*.205,0,0))]
     if turn:
         # Compact pivot steps under the skirt. Each shoe lands before its mate moves.
         if far:
@@ -108,7 +111,7 @@ def arm(v,look,skin,s,hand,bend):
     v.ball(skin,hand.x-.072*s,hand.y-.09,hand.z+.061,.141,.129,.152)
 
 
-def dancers(v,cue,t):
+def dancers(v,cue,t,alternate=False,pulse=0):
     if cue not in ('turn','stumble'):
         raise ValueError(cue)
     b=min(1,max(0,t))*8
@@ -130,9 +133,12 @@ def dancers(v,cue,t):
                       (5,.008),(6,.124),(7,-.035),(8,-.035))
             x=out*(.884+sway+.08*release)
             y=-out*.136*sin(pi*b/2)*(1-settle)+.125*seated
+            accent=sin(pi*b/3)**2 if b<3 else 0
+            x+=out*.081*sin(2*pi*b-.36)*accent
             base=.902-.06*beat-.071*ease(b,2.43,3)*(1-ease(b,3,3.66))
-            pelvis=base*(1-seated)+seated*(.231+.072*sin(pi*ease(b,5.68,6.37)))
+            pelvis=.037*pulse+base*(1-seated)+seated*(.231+.072*sin(pi*ease(b,5.68,6.37)))
             yaw=-out*(.167+.215*release+.088*sin(pi*b/2)*(1-settle))
+            yaw+=out*.194*sin(2*pi*b+.31)*accent
             if spinning:yaw+=tau*twirl-.21*sin(pi*ease(b,2.36,3.48))
             if miss and not lead:yaw*=1-seated
             tilt=.046*beat+(.085*surprise if lead else -.28*surprise-.105*seated)
@@ -171,11 +177,33 @@ def dancers(v,cue,t):
                         target=(s*.827,-.23,1.432+.58*flare) if outer else (
                             s*.82,-.241,1.72+.407*sin(pi*ease(b,2.32,4.42)))
                     hand=hand.lerp(Vector(target),release)
+                    if miss and lead:
+                        # Look down at the slip. Then face front with a hand by her cheek.
+                        react=ease(b,4.1,5.35)
+                        face=ease(b,5.98,7.04)
+                        if outer:
+                            hand=hand.lerp(Vector((-.48,-.47,1.87)),react)
+                            hand=hand.lerp(Vector((-.60,-.39,1.82) if not alternate else (-.75,-.3,1.72)),face)
+                        else:
+                            hand=hand.lerp(Vector((.526,-.454,1.33) if not alternate else (.757,-.38,1.64)),face)
+                    if not miss and outer and alternate:
+                        hand=hand.lerp(Vector((s*.68,-.24,1.16)),settle)
+                    if outer:hand.z+=.133*pulse
                     arm(v,look,skin,s,hand,-.102 if hand.z>1.35 else .042)
                 glance=-out*(.17+.30*release)*(1-settle)
                 if spinning:glance+=.40*sin(tau*twirl)
                 nod=.119+.045*beat-.225*surprise*(1 if lead else -1)
                 expression='slip' if surprise>.36 else 'retry' if miss and seated else 'hold'
+                if miss and lead:
+                    audience=ease(b,5.94,7.08)
+                    glance=glance*(1-audience)-yaw*audience
+                    nod=nod*(1-audience)+(-.127+.151*sin(pi*audience))*audience
+                    if b>=6.0:
+                        expression='startled' if alternate or b<6.82 else 'shy'
+                elif not miss and settle:
+                    glance-=(yaw-(tau if spinning else 0))*settle
+                    nod-=.307*settle+.067*pulse
+                    if 7.05<=b<7.47:expression='jump'
                 with v.place(0,0,2.064,glance,1,nod):
                     head(v,skin,look[2],lead,expression,look)
 
@@ -191,21 +219,27 @@ def solos(v,t):
             skin='ce7847' if lead else 'ac5c37'
             p=phase if lead else phase+.27
             wave=sin(p)
-            yaw=out*.41*sin(p-.74)
+            yaw=out*.37*sin(p-.74)+.135*sin(4*p)
             center=out*1.255
-            x=center+.169*wave
-            pelvis=.872+.051*cos(4*p-.43)
+            x=center+.183*wave+.047*sin(4*p-.21)
+            pelvis=.862+.059*cos(4*p-.43)
             for s in (-1,1):
-                # Step to the outside and bring the foot back while weight is opposite.
-                tap=max(0,-s*wave)**2
-                foot=Vector((center+s*(.234+.205*tap),.046*s-(.24 if lead else .48)*tap,
-                             .083*sin(pi*tap)**2+(.017 if lead else .16)*tap))
+                # Caleña-inspired toe, heel, kick and replace. Plant the
+                # opposite leg while the free shoe changes edge on half beats.
+                u=(p*2/pi+(2 if s>0 else 0))%4
+                toe=sin(pi*u)**2 if u<1 else 0
+                heel=sin(pi*(u-.5))**2 if .5<u<1.5 else 0
+                kick=sin(pi*(u-1))**2 if 1<u<2 else 0
+                pitch=.53*toe-.42*heel-.38*kick
+                foot=Vector((center+s*(.223+.206*toe-.094*heel+.26*kick),
+                             .04*s-.18*toe-.55*heel-.598*kick,
+                             .157*toe+.074*heel+.289*kick))
                 hip=Vector((x+s*.18*cos(yaw),s*.18*sin(yaw),pelvis))
-                leg(v,look,skin,hip,foot,yaw,s,0)
+                leg(v,look,skin,hip,foot,yaw+s*(.41*toe-.38*heel),s,0,pitch)
             with v.place(x,0,pelvis,yaw,1,.05*cos(2*p)),v.place(0,0,-.9):
                 v.rod(skin,(0,0,1.547),(0,0,1.94),.199,.213)
                 if lead:
-                    dress(Swirl(v,.36+.26*sin(2*p-.61)),look,skin,'hold')
+                    dress(Swirl(v,.61+.26*sin(2*p-.61)),look,skin,'hold')
                 else:
                     shirt(v,look,skin)
                     v.ball(look[4],0,.04,.91,.80,.68,.461,20)

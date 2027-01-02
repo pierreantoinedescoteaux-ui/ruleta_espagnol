@@ -43,6 +43,12 @@ def run():
     for reason,(issue,fix) in SITUATIONS.items():
         assert issue in brief('violin',reason) and fix in brief('violin',reason)
     assert 'amber' in brief('pharmacy') and 'official sources' in brief('unknown item')
+    sound=StringIO()
+    with redirect_stdout(sound):
+        main('find new sounds')
+    assert 'ruleta-sound/SKILL.md' in sound.getvalue() and 'ruleta-art' not in sound.getvalue()
+    for query in ['sound design','salsa music','audience cheering','instrument samples']:
+        assert any('SOUND-STUDY.md' in row['files'] for row in route(query)),query
     for cue in ['ambient loop', 'activation', 'performance', 'reel speed', 'handle']:
         assert any('motion/presets.json' in r['files'] for r in route(cue)),cue
     assert any('duet.py' in row['files'] for row in route('retime choreography'))

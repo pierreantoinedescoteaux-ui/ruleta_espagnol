@@ -69,6 +69,14 @@ def locate(item):
 def main(brief):
     hits=route(brief)
     print('Review only. Check current branch, authority and ART-PROGRESS.md before edits.')
+    sound=any('SOUND-STUDY.md' in hit['files'] for hit in hits)
+    if sound:
+        print('Read',BASE+'/.agents/skills/ruleta-sound/SKILL.md')
+        print('Check existing recordings, instrument coverage and rights. Share a short listening test for confirmation.')
+        if len(hits)==1:
+            for item in hits[0]['files']:
+                print(' ',locate(item))
+            return
     if len(hits)==1 and '@docs/areas/X.md' in hits[0]['files']:
         print(hits[0]['brief'])
         for item in hits[0]['files']:

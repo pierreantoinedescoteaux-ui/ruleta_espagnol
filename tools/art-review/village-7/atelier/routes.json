@@ -216,6 +216,11 @@
       "brief": "Start with the existing Salsa.html player and rendered steps. Art owns choreography and F owns timing. Check licensed motion sources for gaps. Rebuild geometry only for an actual pose change."
     },
     {
+      "keywords": "music|sound|sounds|sfx|song|soundtrack|audio|instrument|instruments|applause|cheer|cheering|arrangement|composer|clave|tumbao|percussion|brass|montuno",
+      "files": [".agents/skills/ruleta-sound/SKILL.md","SOUND-STUDY.md","ROLES.md","sound/instruments.json","sound/sources.json","sound/salsa.js","MOTION.md","@docs/SOUND.md"],
+      "brief": "Unvalidated music study. Check app direction first. Music owns the cue and licensed sources, Art owns contact poses and F owns playback and cancellation."
+    },
+    {
       "keywords": "architecture|building|buildings|facade|storefront|venue|mini village",
       "files": [
         "restaurant.py",

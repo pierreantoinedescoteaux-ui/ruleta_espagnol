@@ -33,16 +33,25 @@ def matte(cell,solo):
 def pack():
     specs={}
     for role,count,cols,rect in [
-            ('band',32,8,(0,132,600,280)),
+            ('band',54,8,(0,132,600,280)),
             ('solos',32,8,(144,120,456,338)),
-            ('turn',65,9,(144,120,456,338)),
-            ('stumble',65,9,(144,120,456,338))]:
+            ('turn',93,9,(144,120,456,338)),
+            ('stumble',81,9,(144,120,456,338))]:
         w,h=rect[2]-rect[0],rect[3]-rect[1]
         if role=='band':
             w=432
         sheet=Image.new('RGBA',(w*cols,h*((count+cols-1)//cols)))
         for i in range(count):
-            im=Image.open(WORK/(role+str(i).zfill(2)+'.webp')).convert('RGBA')
+            prefix,j=role,i
+            if role=='band' and i>=32:
+                prefix,j='rest',i-32
+            if role in ('turn','stumble') and i>=65:
+                prefix,j=role+'_alt',i-16
+            if role=='band' and i>=40:
+                prefix,j='applause',i-40
+            if role=='turn' and i>=81:
+                prefix,j=('cheer' if i<87 else 'cheer_alt'),(i-81)%6
+            im=Image.open(WORK/(prefix+str(j).zfill(2)+'.webp')).convert('RGBA')
             assert im.size==(600,360)
             if role=='band':
                 if not i:
@@ -63,6 +72,12 @@ def pack():
         path=OUT/(role+'.webp')
         sheet.save(path,quality=85,method=5)
         specs[role]=dict(cols=cols,count=count,w=w,h=h,x=rect[0],y=rect[1])
+        if role in ('turn','stumble'):
+            specs[role].update(phraseFrames=65,branchFrame=49,alternateCell=65)
+        if role=='band':
+            specs[role].update(cycleFrames=32,restCell=32,restFrames=8,cheerCell=40,raiseFrames=6,pulseFrames=8)
+        if role=='turn':
+            specs[role].update(pulseCell=81,pulseFrames=6)
         print(role,sheet.size,path.stat().st_size)
     (OUT/'dance.json').write_text(json.dumps(specs,indent=2)+'\n')
 
