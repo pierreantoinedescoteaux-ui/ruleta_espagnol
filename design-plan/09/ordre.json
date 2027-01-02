@@ -1,0 +1,1008 @@
+{
+  "all": [
+    [
+      "01",
+      "Mon objectif en un regard",
+      "Objectifs et calendrier"
+    ],
+    [
+      "01a",
+      "Un seul éditeur",
+      "Objectifs et calendrier"
+    ],
+    [
+      "01b",
+      "Niveau à une date",
+      "Objectifs et calendrier"
+    ],
+    [
+      "01c",
+      "Mots par jour",
+      "Objectifs et calendrier"
+    ],
+    [
+      "01d",
+      "Mots à une date",
+      "Objectifs et calendrier"
+    ],
+    [
+      "01e",
+      "Plan à une date",
+      "Objectifs et calendrier"
+    ],
+    [
+      "01f",
+      "Réponses par jour",
+      "Objectifs et calendrier"
+    ],
+    [
+      "01g",
+      "Après la journée",
+      "Objectifs et calendrier"
+    ],
+    [
+      "01h",
+      "Priorité aux rappels",
+      "Objectifs et calendrier"
+    ],
+    [
+      "02",
+      "Volet et signature",
+      "Objectifs et calendrier"
+    ],
+    [
+      "03",
+      "Recherche globale",
+      "Objectifs et calendrier"
+    ],
+    [
+      "04",
+      "Programme et calendrier",
+      "Objectifs et calendrier"
+    ],
+    [
+      "05",
+      "Pratique, objectif et sélection",
+      "Objectifs et calendrier"
+    ],
+    [
+      "05a",
+      "Rattraper une séance",
+      "Objectifs et calendrier"
+    ],
+    [
+      "05b",
+      "Travail fait en avance",
+      "Objectifs et calendrier"
+    ],
+    [
+      "05c",
+      "Une autre semaine possible",
+      "Objectifs et calendrier"
+    ],
+    [
+      "06",
+      "Une journée terminée",
+      "Objectifs et calendrier"
+    ],
+    [
+      "07",
+      "Pratiquer en avance",
+      "Objectifs et calendrier"
+    ],
+    [
+      "08",
+      "Cali",
+      "Voyage et unités"
+    ],
+    [
+      "09",
+      "Entre Cali et Bogotá",
+      "Voyage et unités"
+    ],
+    [
+      "10",
+      "Villes déjà parcourues",
+      "Voyage et unités"
+    ],
+    [
+      "11",
+      "Courir entre amis",
+      "Voyage et unités"
+    ],
+    [
+      "12",
+      "Une unité de 16 séances",
+      "Voyage et unités"
+    ],
+    [
+      "12a",
+      "Médaille acquise",
+      "Voyage et unités"
+    ],
+    [
+      "13",
+      "Un café à deux",
+      "Voyage et unités"
+    ],
+    [
+      "14",
+      "Les états d’une scène",
+      "Voyage et unités"
+    ],
+    [
+      "15",
+      "Formats · Courir entre amis",
+      "Voyage et unités"
+    ],
+    [
+      "15a",
+      "Formats · Pronoms personnels",
+      "Voyage et unités"
+    ],
+    [
+      "16",
+      "Formats · Courir entre amis",
+      "Voyage et unités"
+    ],
+    [
+      "17",
+      "Formats · Courir entre amis",
+      "Voyage et unités"
+    ],
+    [
+      "18",
+      "Lexique de l’unité",
+      "Lexique et acquis"
+    ],
+    [
+      "19",
+      "Explorer le Lexique",
+      "Lexique et acquis"
+    ],
+    [
+      "20",
+      "Pasar · fiche",
+      "Lexique et acquis"
+    ],
+    [
+      "21",
+      "Pasar · sept autres sens",
+      "Lexique et acquis"
+    ],
+    [
+      "22",
+      "Pasar · autre fiche",
+      "Lexique et acquis"
+    ],
+    [
+      "23",
+      "Banco · deux sens",
+      "Lexique et acquis"
+    ],
+    [
+      "24",
+      "Estimation d’un sens",
+      "Lexique et acquis"
+    ],
+    [
+      "25",
+      "Solide et hors cible",
+      "Lexique et acquis"
+    ],
+    [
+      "25a",
+      "Ton avis et celui de Ruleta",
+      "Lexique et acquis"
+    ],
+    [
+      "26a",
+      "Retrouver une branche",
+      "Lexique et acquis"
+    ],
+    [
+      "26b",
+      "Parcourir un groupe",
+      "Lexique et acquis"
+    ],
+    [
+      "26c",
+      "Une note pour tout le lot",
+      "Lexique et acquis"
+    ],
+    [
+      "26d",
+      "Dans une unité",
+      "Lexique et acquis"
+    ],
+    [
+      "26e",
+      "Plusieurs types de résultats",
+      "Lexique et acquis"
+    ],
+    [
+      "26f",
+      "Formats · Course à pied · 38 sens",
+      "Lexique et acquis"
+    ],
+    [
+      "26g",
+      "Sélection continue",
+      "Lexique et acquis"
+    ],
+    [
+      "26h",
+      "Exclure sans noter",
+      "Lexique et acquis"
+    ],
+    [
+      "26i",
+      "Tous les mots du palier",
+      "Lexique et acquis"
+    ],
+    [
+      "27a",
+      "Les mots de cette séance",
+      "Lexique et acquis"
+    ],
+    [
+      "27b",
+      "Troisième barre",
+      "Lexique et acquis"
+    ],
+    [
+      "27c",
+      "La série reste à cinq",
+      "Lexique et acquis"
+    ],
+    [
+      "28",
+      "Vérifier le lot",
+      "Lexique et acquis"
+    ],
+    [
+      "29",
+      "Après le lot",
+      "Lexique et acquis"
+    ],
+    [
+      "30",
+      "Choix multiple",
+      "Pratique et aide"
+    ],
+    [
+      "31",
+      "Des choix ciblés",
+      "Pratique et aide"
+    ],
+    [
+      "32a",
+      "Micro à portée du pouce",
+      "Pratique et aide"
+    ],
+    [
+      "32b",
+      "Premier indice · 20 %",
+      "Pratique et aide"
+    ],
+    [
+      "32c",
+      "Deuxième indice · 40 %",
+      "Pratique et aide"
+    ],
+    [
+      "32d",
+      "Troisième indice · 60 %",
+      "Pratique et aide"
+    ],
+    [
+      "32e",
+      "En déplacement",
+      "Pratique et aide"
+    ],
+    [
+      "33a",
+      "Saisie et écoute",
+      "Pratique et aide"
+    ],
+    [
+      "33b",
+      "Après un silence",
+      "Pratique et aide"
+    ],
+    [
+      "34",
+      "Traduction dépliée",
+      "Pratique et aide"
+    ],
+    [
+      "35a",
+      "Premier mot",
+      "Pratique et aide"
+    ],
+    [
+      "35b",
+      "Groupe verbal",
+      "Pratique et aide"
+    ],
+    [
+      "35c",
+      "Dernière amorce",
+      "Pratique et aide"
+    ],
+    [
+      "35d",
+      "Modèle révélé · à reprendre",
+      "Pratique et aide"
+    ],
+    [
+      "35e",
+      "Aide mot par mot",
+      "Pratique et aide"
+    ],
+    [
+      "36a",
+      "Transcription en direct",
+      "Pratique et aide"
+    ],
+    [
+      "36b",
+      "Transcription modifiable",
+      "Pratique et aide"
+    ],
+    [
+      "37",
+      "Écoute seule",
+      "Pratique et aide"
+    ],
+    [
+      "38",
+      "Autorisation",
+      "Pratique et aide"
+    ],
+    [
+      "39",
+      "La loupe en séance",
+      "Pratique et aide"
+    ],
+    [
+      "39a",
+      "Avec le clavier ouvert",
+      "Pratique et aide"
+    ],
+    [
+      "39b",
+      "Tableau depuis un mot",
+      "Pratique et aide"
+    ],
+    [
+      "39c",
+      "Autres sens sur place",
+      "Pratique et aide"
+    ],
+    [
+      "39d",
+      "La table sans quitter la phrase",
+      "Pratique et aide"
+    ],
+    [
+      "40",
+      "Une seule préposition",
+      "Pratique et aide"
+    ],
+    [
+      "40a",
+      "Un mot manquait",
+      "Pratique et aide"
+    ],
+    [
+      "41",
+      "Séance réussie",
+      "Bilan et correction"
+    ],
+    [
+      "41a",
+      "Deux reprises possibles",
+      "Bilan et correction"
+    ],
+    [
+      "41b",
+      "Le bronze prend forme",
+      "Bilan et correction"
+    ],
+    [
+      "41c",
+      "Et maintenant, la journée",
+      "Bilan et correction"
+    ],
+    [
+      "41d",
+      "La correction d’abord",
+      "Bilan et correction"
+    ],
+    [
+      "41e",
+      "Ajuster une seule erreur",
+      "Bilan et correction"
+    ],
+    [
+      "41f",
+      "Un accent oublié",
+      "Bilan et correction"
+    ],
+    [
+      "41g",
+      "Une coquille",
+      "Bilan et correction"
+    ],
+    [
+      "41h",
+      "Les aides de cette séance",
+      "Bilan et correction"
+    ],
+    [
+      "42",
+      "Un seul compteur",
+      "Bilan et correction"
+    ],
+    [
+      "42a",
+      "Comprendre le rythme",
+      "Bilan et correction"
+    ],
+    [
+      "43",
+      "Pratiquer ou parcourir",
+      "Pratiquer"
+    ],
+    [
+      "43a",
+      "Formats · Mes mots",
+      "Pratiquer"
+    ],
+    [
+      "43b",
+      "Erreurs fréquentes",
+      "Pratiquer"
+    ],
+    [
+      "43c",
+      "Période et fréquence",
+      "Pratiquer"
+    ],
+    [
+      "44",
+      "Une ligne par unité",
+      "Pratiquer"
+    ],
+    [
+      "44a",
+      "Une unité ouverte",
+      "Pratiquer"
+    ],
+    [
+      "45",
+      "Repartir du dernier choix",
+      "Pratiquer"
+    ],
+    [
+      "45a",
+      "Modifier le contenu",
+      "Pratiquer"
+    ],
+    [
+      "45b",
+      "Formats · Conjugaison",
+      "Pratiquer"
+    ],
+    [
+      "45c",
+      "Retrouver un infinitif",
+      "Pratiquer"
+    ],
+    [
+      "45d",
+      "Formats · Conjugaison",
+      "Pratiquer"
+    ],
+    [
+      "45e",
+      "Les verbes irréguliers",
+      "Pratiquer"
+    ],
+    [
+      "45f",
+      "Un verbe dans sa famille",
+      "Pratiquer"
+    ],
+    [
+      "45g",
+      "Cibler les exceptions",
+      "Pratiquer"
+    ],
+    [
+      "45h",
+      "Formats · Conjugaison",
+      "Pratiquer"
+    ],
+    [
+      "45i",
+      "Tous les verbes",
+      "Pratiquer"
+    ],
+    [
+      "45j",
+      "Choisir les infinitifs",
+      "Pratiquer"
+    ],
+    [
+      "45k",
+      "Formats · Infinitifs",
+      "Pratiquer"
+    ],
+    [
+      "46",
+      "La forme dans la phrase",
+      "Verbes et Roulette"
+    ],
+    [
+      "46a",
+      "Clavier · même tirage",
+      "Verbes et Roulette"
+    ],
+    [
+      "46b",
+      "Blocs · même tirage",
+      "Verbes et Roulette"
+    ],
+    [
+      "47",
+      "Réussite en surimpression",
+      "Verbes et Roulette"
+    ],
+    [
+      "48",
+      "Du français à la forme",
+      "Verbes et Roulette"
+    ],
+    [
+      "48a",
+      "Une famille seulement",
+      "Verbes et Roulette"
+    ],
+    [
+      "49",
+      "Rappel de phrase",
+      "Verbes et Roulette"
+    ],
+    [
+      "50",
+      "Uniquement en cas d’erreur",
+      "Verbes et Roulette"
+    ],
+    [
+      "51",
+      "Pause explicite",
+      "Verbes et Roulette"
+    ],
+    [
+      "51a",
+      "Deux rouleaux · transformation",
+      "Verbes et Roulette"
+    ],
+    [
+      "52",
+      "Répondre par une forme",
+      "Verbes et Roulette"
+    ],
+    [
+      "53",
+      "Répondre par une phrase",
+      "Verbes et Roulette"
+    ],
+    [
+      "54",
+      "Bilan de la série",
+      "Verbes et Roulette"
+    ],
+    [
+      "55",
+      "Passé simple",
+      "Verbes et Roulette"
+    ],
+    [
+      "55a",
+      "Glisser vers la construction",
+      "Verbes et Roulette"
+    ],
+    [
+      "55b",
+      "Réguliers · toutes les familles",
+      "Verbes et Roulette"
+    ],
+    [
+      "55c",
+      "Réguliers · toutes les familles",
+      "Verbes et Roulette"
+    ],
+    [
+      "55d",
+      "Le pronom de llamarse",
+      "Verbes et Roulette"
+    ],
+    [
+      "55e",
+      "Ce qui change dans voy a tener",
+      "Verbes et Roulette"
+    ],
+    [
+      "55f",
+      "Terminaisons ajoutées",
+      "Verbes et Roulette"
+    ],
+    [
+      "55g",
+      "Une règle dépliée",
+      "Verbes et Roulette"
+    ],
+    [
+      "56",
+      "Rappels et erreurs",
+      "Révisions et fiches"
+    ],
+    [
+      "56b",
+      "Formats · 12 rappels",
+      "Révisions et fiches"
+    ],
+    [
+      "57",
+      "Règle · opposition",
+      "Révisions et fiches"
+    ],
+    [
+      "57a",
+      "Règle · exemples",
+      "Révisions et fiches"
+    ],
+    [
+      "57b",
+      "Règle · matrice",
+      "Révisions et fiches"
+    ],
+    [
+      "57c",
+      "Toutes les règles",
+      "Révisions et fiches"
+    ],
+    [
+      "57d",
+      "Formats · Grammaire",
+      "Révisions et fiches"
+    ],
+    [
+      "58",
+      "Un choix en contexte",
+      "Révisions et fiches"
+    ],
+    [
+      "59",
+      "Modifier une fiche",
+      "Révisions et fiches"
+    ],
+    [
+      "59a",
+      "Classement et étiquettes",
+      "Révisions et fiches"
+    ],
+    [
+      "59b",
+      "Exemples et traductions",
+      "Révisions et fiches"
+    ],
+    [
+      "59c",
+      "Mémo et note privée",
+      "Révisions et fiches"
+    ],
+    [
+      "59d",
+      "Première fiche personnelle",
+      "Révisions et fiches"
+    ],
+    [
+      "59e",
+      "Une fiche incomplète",
+      "Révisions et fiches"
+    ],
+    [
+      "60",
+      "Aucun favori",
+      "Révisions et fiches"
+    ],
+    [
+      "61",
+      "Bienvenue",
+      "Première visite et parcours"
+    ],
+    [
+      "61a",
+      "Un mot, puis une phrase",
+      "Première visite et parcours"
+    ],
+    [
+      "62",
+      "Ton point de départ",
+      "Première visite et parcours"
+    ],
+    [
+      "62a",
+      "Tes acquis · facultatif",
+      "Première visite et parcours"
+    ],
+    [
+      "63",
+      "Un objectif facultatif",
+      "Première visite et parcours"
+    ],
+    [
+      "64",
+      "Vue d’ensemble",
+      "Première visite et parcours"
+    ],
+    [
+      "64a",
+      "D’où vient le niveau ?",
+      "Première visite et parcours"
+    ],
+    [
+      "64b",
+      "Un objet dans la ville",
+      "Première visite et parcours"
+    ],
+    [
+      "64c",
+      "Objet trouvé",
+      "Première visite et parcours"
+    ],
+    [
+      "65",
+      "Réglages",
+      "Réglages · à revoir"
+    ],
+    [
+      "66",
+      "Sauvegarde",
+      "Réglages · à revoir"
+    ],
+    [
+      "67",
+      "Conflit de copies",
+      "Réglages · à revoir"
+    ],
+    [
+      "68",
+      "Hors connexion",
+      "Réglages · à revoir"
+    ],
+    [
+      "69",
+      "Outils de séance",
+      "Réglages · à revoir"
+    ],
+    [
+      "70",
+      "Aide sur les icônes",
+      "Réglages · à revoir"
+    ],
+    [
+      "71",
+      "Formats · Favoris · 30 mots",
+      "Sprint et parcours"
+    ],
+    [
+      "71a",
+      "Formats · Favoris · 30 mots",
+      "Sprint et parcours"
+    ],
+    [
+      "71b",
+      "Contrôle de fin d’unité",
+      "Sprint et parcours"
+    ],
+    [
+      "72",
+      "Sprint volontaire",
+      "Sprint et parcours"
+    ],
+    [
+      "72a",
+      "Sprint de l’unité",
+      "Sprint et parcours"
+    ],
+    [
+      "72b",
+      "Fin du temps choisi",
+      "Sprint et parcours"
+    ],
+    [
+      "72c",
+      "Seuil non atteint",
+      "Sprint et parcours"
+    ],
+    [
+      "72d",
+      "La finale du Sprint",
+      "Sprint et parcours"
+    ],
+    [
+      "74",
+      "Une unité de verbes sur la carte",
+      "Sprint et parcours"
+    ],
+    [
+      "74a",
+      "Le présent en ville",
+      "Sprint et parcours"
+    ],
+    [
+      "74b",
+      "Formats · Le présent en ville",
+      "Sprint et parcours"
+    ],
+    [
+      "74c",
+      "Changer de contexte",
+      "Sprint et parcours"
+    ],
+    [
+      "75",
+      "Filtres en ligne",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "75a",
+      "Une famille à la fois",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "75b",
+      "Critères repliés",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "75c",
+      "Aucun résultat",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "76",
+      "Médailles obtenues",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "76a",
+      "Le métal suit l’unité",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "77",
+      "Affichage et son",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "78",
+      "Une séance en pause",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "78a",
+      "Reprise dans le programme",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "79",
+      "Lexique sans jauges",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "80",
+      "Sens unique",
+      "Bibliothèque et accueil"
+    ],
+    [
+      "I1",
+      "Parcours et actions",
+      "Système visuel"
+    ],
+    [
+      "I2",
+      "Réponse et progression",
+      "Système visuel"
+    ],
+    [
+      "I3",
+      "Commandes et objectifs",
+      "Système visuel"
+    ],
+    [
+      "C1",
+      "Couleurs et mesures",
+      "Bibliothèque"
+    ],
+    [
+      "C2",
+      "Départ et formats",
+      "Bibliothèque"
+    ],
+    [
+      "C3",
+      "Zone de réponse",
+      "Bibliothèque"
+    ],
+    [
+      "C4",
+      "Rouleaux",
+      "Bibliothèque"
+    ],
+    [
+      "C5",
+      "Règles et références",
+      "Bibliothèque"
+    ],
+    [
+      "C6",
+      "États et corrections",
+      "Bibliothèque"
+    ],
+    [
+      "C7",
+      "Groupe et danse",
+      "Bibliothèque"
+    ],
+    [
+      "C8",
+      "Signes complémentaires",
+      "Bibliothèque"
+    ]
+  ],
+  "short": [
+    "01g",
+    "32a",
+    "41",
+    "41b",
+    "41c",
+    "41d",
+    "41e",
+    "42",
+    "43",
+    "44a",
+    "45",
+    "45a",
+    "45d",
+    "45f",
+    "46",
+    "47",
+    "50",
+    "51",
+    "55f",
+    "55d",
+    "56",
+    "57a",
+    "59d",
+    "71b",
+    "72c",
+    "72d",
+    "74",
+    "74a",
+    "78",
+    "C4"
+  ],
+  "focus": [
+    "41e",
+    "45d",
+    "71b",
+    "74a",
+    "01g"
+  ]
+}

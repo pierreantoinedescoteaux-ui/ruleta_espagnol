@@ -1,0 +1,75 @@
+/* Village 6 · Règles transversales */
+#glass{--sun6:#ffcd42;--cream6:#fff0b3;--stamp6:#69420b;--err6:#ae244a;--bad6:#ffe7e8}
+.dark #glass{--err6:#ffabb7;--bad6:#592434}
+#glass .context6{display:grid;gap:5px}
+#glass .context6 b{font-weight:900}
+#glass .context6 small{font-weight:800;white-space:nowrap}
+#glass .context6 .uProgress{min-height:21px}
+#glass .context6 .meter{flex:1}
+#glass .info6{display:grid;place-items:center;width:44px;height:44px;flex:none}
+#glass .guided6{padding:9px 13px;border-radius:13px;background:var(--mint);margin:2px 0 6px;color:var(--green)}
+#glass .guided6 small{color:inherit;font-weight:750}
+#glass .auto6.selected5 b,#glass .auto6>.flex>.ico{color:var(--soft)}
+#glass .auto6 .chosen{background:var(--line);color:var(--soft)}
+#glass .auto6>.flex{min-height:37px}
+#glass .save6,#glass .saved6,#glass .skip6{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;color:var(--green);font-size:.96rem;font-weight:900}
+#glass .save6,#glass .saved6{background:var(--card);border-radius:13px;box-shadow:0 2px var(--drop);padding:4px 9px}
+#glass .saved6{background:var(--mint)}
+#glass .save6 .ico,#glass .saved6 .ico{width:19px}
+#glass .dayMark6,#glass .won4:not(.selected4),#glass .woven4{background:linear-gradient(160deg,#fff5b3,#ffcd43);box-shadow:inset 0 -3px #e59b22;color:var(--stamp6);border-radius:50%;position:relative}
+#glass .selected4.won4{background-image:none;border-radius:50%;box-shadow:inset 0 0 0 3px var(--sun6),0 2px #00395c}
+#glass .dayMark6{width:37px;height:37px;display:grid;place-items:center}
+#glass .dayMark6 .ico{stroke-width:3;width:21px}
+#glass .won4:before,#glass .woven4:before,#glass .dayMark6:before,#glass .finishedCity b:before{content:"";position:absolute;right:-2%;top:-6%;width:36%;height:36%;background:#ffaf16;clip-path:polygon(50% 0,66% 34%,100% 50%,66% 66%,50% 100%,34% 66%,0 50%,34% 34%);border:0}
+#glass .finishedCity b:before{position:static;width:17px;height:17px}
+#glass .uDay>.woven4{border-radius:50%;box-shadow:inset 0 -5px #df911d,0 0 0 7px #ffcc372f}
+#glass .uDay>.woven4:after{content:"";position:absolute;left:-7%;top:58%;width:23%;height:23%;background:#ffaf16;clip-path:polygon(50% 0,66% 34%,100% 50%,66% 66%,50% 100%,34% 66%,0 50%,34% 34%)}
+#glass .solution6{padding:16px 18px;border-radius:20px;background:var(--card);box-shadow:0 3px var(--drop);font-size:1.4rem;font-weight:800;line-height:1.75}
+#glass .fix6{display:inline-block;white-space:normal}
+#glass .fix6 del,#glass .fix6 ins{padding:1px 4px;border-radius:6px}
+#glass .fix6 del{background:var(--bad6);color:var(--err6);text-decoration-thickness:2px}
+#glass .fix6 ins{background:var(--mint);color:var(--green);text-decoration:none}
+#glass .grade6{padding:4px 0;font-size:.97rem}
+#glass .grade6+.grade6{border-top:1px solid var(--line)}
+#glass .grade6 .uSelect{min-height:44px;font-size:.9rem}
+#glass .menu6{padding:3px 8px;background:var(--faint);border-radius:15px;margin:3px 0 7px}
+#glass .choice6{display:flex;align-items:center;text-align:left;width:100%;border-radius:12px;padding:6px 10px;min-height:47px;font-size:.94rem}
+#glass .choice6 small{display:block;font-size:.83rem;font-weight:700}
+#glass .active6{background:var(--mint);color:var(--green)}
+#glass .active6 small{color:inherit}
+#glass .verb6{padding:19px 20px;display:grid;gap:10px;background:var(--card);border-radius:20px;box-shadow:0 3px var(--drop)}
+#glass .irreg6{background:var(--cream6);color:var(--stamp6);box-shadow:inset 0 -2px #eab028;border-radius:5px;padding:0 2px;font-weight:950}
+#glass .uAnchor:has(.uGood){display:flex;flex-direction:column;gap:24px;padding-bottom:9px}
+#glass .uGood{position:static;align-self:flex-end;margin-right:6%;transform:rotate(-5deg)}
+#glass .uMachine>.flex>b{padding-right:6px;font-size:.89rem}
+#glass .challenge6{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:24px 0 15px}
+#glass .challenge6 h1{font-size:2.18rem;line-height:1.1}
+#glass .challenge6>.flex{color:var(--green)}
+#glass .badge6{display:grid;place-items:center;border-radius:50%;height:144px;width:144px;margin:8px auto;background:radial-gradient(circle at 52% 30%,#fffef6,#ffe6a9);border:5px solid white;box-shadow:0 0 0 5px #ffbf30,0 8px 0 3px #d4841e;position:relative}
+#glass .rays6:before,#glass .rays6:after{content:"";position:absolute;left:1px;top:75px;width:39px;height:8px;background:#ffb620;box-shadow:7px -21px 0 -1px #ffc838,7px 21px 0 -1px #ffc838;border-radius:12px;transform:rotate(8deg)}
+#glass .rays6:after{left:auto;right:1px;transform:rotate(172deg)}
+#glass .skip6{padding:0 12px;border-radius:14px;background:var(--card);box-shadow:0 2px var(--drop)}
+#glass .res6{display:flex;align-items:center;align-self:start;width:fit-content;gap:8px;border-radius:16px;padding:8px 15px;background:var(--mint);color:var(--green);font-weight:900}
+#glass .res6.slip{color:var(--err6);background:var(--bad6)}
+#glass .leap6 .uDancers{transform:translateY(-12px);background-position-y:40%}
+#glass .slip .uDancers{transform:rotate(-7deg);background-position-y:73.3333%}
+#glass .good6{background:var(--mint);color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+#glass .family6{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#glass .family6>.stack{background:#ffdc74;color:#12344a;text-align:center;border-radius:16px;padding:15px 4px;gap:2px;box-shadow:inset 0 -4px #08375719}
+#glass .family6>.stack:nth-child(2){background:#8be6e8}
+#glass .family6>.stack:nth-child(3){background:#ffaea0}
+#glass .family6 small{color:inherit}
+@media(max-width:365px){
+ #glass .solution6{padding:12px;font-size:1.27rem}
+ #glass .uMachine>.flex>b{font-size:.78rem}
+ #glass .uLvl{padding:5px 7px;font-size:.82rem}
+ #glass .grade6>.flex{gap:4px}
+ #glass .grade6 .uSelect{padding:5px 8px}
+ #glass .context6 .flex{gap:6px}
+}
+#glass .rays6{position:relative;width:250px;max-width:100%}
+#glass .keybody4>.fixed6{flex:none;padding-bottom:5px}
+#glass .keybody4 .context6{gap:1px}
+#glass .keybody4 .context6 img{width:26px;height:26px}
+#review select{min-width:0}
+#glass .content>.uInput{flex:0 0 auto;min-height:88px}
