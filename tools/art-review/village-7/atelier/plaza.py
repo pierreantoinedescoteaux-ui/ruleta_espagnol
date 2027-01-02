@@ -14,7 +14,7 @@ VIEWS = {
     'cartagena': (('fffbd3','93f3ff','228ced'),'00c0cc',None),
     'leticia': (('ffef98','c6eda1','1bcdb7'),'078c96',('68b66e','337a57')),
     'salento': (('ffeeb8','9cedf5','26b5ed'),'9ece46',('a0d685','519959')),
-    'bogota': (('fae1be','adc7e9','718fb7'),'879abb',('788db2','465e85')),
+    'bogota': (('fff3bf','a8edff','44bafe'),'80ba81',('56b8c9','199778')),
     'medellin': (('ffd693','ffaf86','5488df'),'72ba8c',('579fc1','209880')),
     'cali': (('fff3ba','ffcd9a','ffa293'),'ed947f',('af86a0','51aa89')),
 }
@@ -130,9 +130,9 @@ def scenery(v,t,name):
             v.house(x,5.63,.49,'e57545',v.cream,.18*sin(x),2,z=0)
         for i,x in enumerate([1.44,2.25,3.1,4,4.83,5.61]):
             h=[1.47,2.05,2.92,1.87,2.35,1.13][i]
-            v.box(['b76b50','647590','674861'][i%3],x,6,h/2,.76,1.1,h,.062)
+            v.box(['d56842','42aaba','a44b43'][i%3],x,6,h/2,.76,1.1,h,.062)
             for j in range(1,int(h/.4)):
-                v.box('ffd893',x,5.4,j*.4,.51,.06,.13,.02)
+                v.box('fff0c2',x,5.4,j*.4,.51,.06,.13,.02)
     else:
         v.ball('ffe98d',3.26,10,1.52,1.83,.38,1.83,36)
         v.house(-4.81,6.87,.78,'ffcb67','007d84',.34,2,z=0)

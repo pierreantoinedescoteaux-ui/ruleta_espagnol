@@ -53,7 +53,7 @@ For a final build remove `draft` and list only changed jobs. A change to one pos
 ```sh
 blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- three angle four two one
 blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- cartagena medellin salento cali bogota leticia
-blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- hold jump slip
+blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- hold jump slip retry
 python3 -B "$A/check.py"
 ```
 
