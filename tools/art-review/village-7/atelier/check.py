@@ -118,7 +118,7 @@ def check_motion(page):
     fixed=page.evaluate(labels)
     page.evaluate('''()=>{
         document.getElementById('spin').click()
-        document.getAnimations().forEach(a=>{a.pause();a.currentTime=215})
+        seekReelDraw(215)
     }''')
     assert page.evaluate(labels)==fixed and len(fixed)==3
     assert page.evaluate('''()=>[...document.querySelectorAll('.drum')].every(slot=>{
@@ -130,7 +130,7 @@ def check_motion(page):
             faces.at(-1).textContent!==faces.at(-2).textContent &&
             visible.length===2 && Math.min(...tilt)<-.15 && Math.max(...tilt)>.15
     })''')
-    assert page.evaluate('document.getAnimations().length>3')
+    assert page.evaluate('rolling.drums.length===3 && document.querySelectorAll(".face").length===6')
     check_pull(page)
 
 
@@ -151,35 +151,77 @@ def check_controls(page):
         page.click(f'#counts button[data-key="{n}"]')
         page.select_option('#speed',str(speed))
         page.evaluate('document.images[0].decode()')
-        assert page.evaluate('''rate=>{
+        assert page.evaluate("""rate=>{
             document.getElementById('spin').click()
-            const active=document.getAnimations()
-            active.forEach(a=>{a.pause();a.currentTime=215})
-            return active.length>2 && active.every(a=>a.playbackRate===rate)
-        }''',speed)
+            const duration=seekReelDraw(215)
+            return motion.rate===rate && duration===1800+300*(count-1) &&
+                rolling.handleAnimations.every(a=>a.effect.getTiming().duration===680) &&
+                rolling.drums.every(d=>d.track.children.length===2)
+        }""",speed)
         check_pull(page)
         if n==4:
             page.locator('#machine').screenshot(path=WORK/'four-pull.png')
     # An interrupted draw starts from the current pose and springs back.
-    assert page.evaluate('''async()=>{
+    # A live rate update extends the remaining travel without moving deadlines.
+    assert page.evaluate("""()=>{
         const knob=document.getElementById('knob')
         const y=()=>new DOMMatrix(getComputedStyle(knob).transform).f
         const before=y()
         document.getElementById('spin').click()
-        const active=document.getAnimations()
-        active.forEach(a=>{a.pause();a.currentTime=0})
+        seekReelDraw(0)
         if(Math.abs(y()-before)>1)return false
-        active.forEach(a=>a.currentTime=80)
+        seekReelDraw(80)
         if(y()>=before*.5)return false
-        active.forEach(a=>a.currentTime=215)
+        seekReelDraw(215)
         if(y()<before*.9)return false
+        const d=rolling.drums[0], old=d.sectors, position=d.position, handle=y()
         setReelSpeed(1.25)
-        await Promise.all(active.map(a=>a.ready))
-        if(!active.every(a=>a.playbackRate===1.25))return false
-        active.forEach(a=>a.currentTime=motion.handleMs)
-        return y()===0
-    }''')
-    page.evaluate('setReelSpeed(1)')
+        seekReelDraw(215)
+        if(d.sectors<=old || d.duration!==1800 || Math.abs(position-d.position)>.005 ||
+           y()!==handle)return false
+        seekReelDraw(motion.handleMs)
+        if(y()!==0 || !d.track.classList.contains('rolling'))return false
+        seekReelDraw(2400)
+        return !rolling && document.querySelectorAll('.face').length===3
+    }""")
+    def sample(rate,duration,handle):
+        page.select_option('#speed',str(rate))
+        page.select_option('#duration',str(duration))
+        page.select_option('#handleDuration',str(handle))
+        return page.evaluate("""()=>{
+            document.getElementById('spin').click()
+            const end=seekReelDraw(500), d=rolling.drums[0]
+            const data=[d.sectors,d.position,d.duration,rolling.handleAnimations[0].effect.getTiming().duration,end]
+            seekReelDraw(end)
+            return data
+        }""")
+    standard=sample(1,1800,680)
+    faster=sample(2,1800,680)
+    longer=sample(2,2600,680)
+    lever=sample(2,2600,400)
+    assert standard[0]<faster[0]<longer[0] and standard[1]<faster[1]
+    assert abs(longer[1]-faster[1])<.3 and longer[:3]==lever[:3]
+    assert standard[2:]==faster[2:]==[1800,680,2400]
+    assert longer[2:]==[2600,680,3200] and lever[2:]==[2600,400,3200]
+    assert page.evaluate("""()=>{
+        const draw=()=>{
+          document.getElementById('spin').click()
+          const end=seekReelDraw(200)
+          const sectors=rolling.drums[0].sectors
+          if(document.querySelectorAll('.face').length!==6 || end!==8000)return NaN
+          seekReelDraw(end)
+          return sectors
+        }
+        setReelMotion({rate:4,reelMs:6000,staggerMs:1000,easing:'linear',extraTurns:0})
+        const base=draw()
+        setReelMotion({extraTurns:8})
+        if(draw()!==base+48 || rolling)return false
+        for(const patch of [{rate:NaN},{handleMs:0},{reelMs:Infinity},{extraTurns:.5},{easing:'unknown'}]){
+            try{setReelMotion(patch);return false}catch(e){if(!(e instanceof RangeError))return false}
+        }
+        setReelMotion(settings.motion)
+        return document.querySelectorAll('.face').length===3
+    }""")
     page.click('#counts button[data-key="3"]')
 
 
@@ -197,15 +239,14 @@ def test():
         check_motion(page)
         page.locator('#machine').screenshot(path=WORK/'rolling.png')
         page.click('#spin')
-        page.wait_for_timeout(1800)
+        page.wait_for_function('!rolling',timeout=5000)
         check(page)
         assert page.locator('.face').count()==3 and 'desconectarse' in page.inner_text('#summary')
         page.click('#angle')
         check(page)
         assert not page.locator('#words').is_visible() and not page.locator('#handle').is_visible()
+        page.click('#angle')
         check_controls(page)
-        page.click('#angle')
-        page.click('#angle')
         page.emulate_media(reduced_motion='reduce')
         for width,height in [(320,660),(412,915)]:
             page.set_viewport_size({'width':width,'height':height})
@@ -216,7 +257,7 @@ def test():
                         check(page)
                         assert page.locator('.face').count()==n
                         page.click('#spin')
-                        assert page.evaluate('!document.getAnimations().length')
+                        assert page.evaluate('!rolling && !document.getAnimations().length')
                 page.screenshot(path=WORK/f'phone-{width}-{int(dark)}.png',full_page=True)
                 page.emulate_media(reduced_motion='no-preference')
                 check_motion(page)

@@ -85,8 +85,8 @@ def gallery(rows):
         ('cactusstock','KayKit · cactus'),('cactus','Pot et floraison'),
         ('coffee','Référence · café'),('verbs','Référence · verbes'),
         ('group-run','Référence · médaille'),('rosette','Étude · rosette'),
-        ('restaurant','Référence · restaurant'),('dinner','Une table pour deux'),
-        ('hike','Référence · randonnée'),('run','Référence · course'),
+        ('restaurant','Référence · restaurant'),('terrace','Déjeuner en terrasse'),('dinner','Une table pour deux'),
+        ('hike','Référence · randonnée'),('run','Référence · course'),('meet','Référence · rencontre'),('daily','Référence · quotidien'),('time','Référence · heure'),
         ('market','Référence · marché'),('pharmacy','À la pharmacie'),
         ('visit','Chez le médecin'),('body','Référence · corps')]
     for key,label in items:

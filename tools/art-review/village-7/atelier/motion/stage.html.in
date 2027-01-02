@@ -1,0 +1,64 @@
+<!doctype html><html lang="fr"><meta charset=utf-8>
+<style>
+*{box-sizing:border-box}body{font:700 16px/1.4 system-ui;margin:0 auto;color:#392039}
+#stage{aspect-ratio:3/2;background-size:cover;border-radius:18px;position:relative;overflow:hidden}
+i{display:block;position:absolute;bottom:22%;width:21%;aspect-ratio:1;background-size:400% 800%;background-repeat:no-repeat}
+#pair{left:25%;bottom:6%;width:50%;aspect-ratio:3/2;background-size:300% 1600%;transform-origin:50% 94%}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin:13px 0;align-items:center}
+button{font:inherit;background:#ffcb42;color:inherit;min-height:44px;padding:8px 18px;border:0;border-radius:12px;cursor:pointer}
+p{margin:8px 0;font-size:14px}
+</style>
+<div id="stage" aria-hidden="true"><i style="left:1%"></i><i style="left:20%"></i><i style="right:20%"></i><i style="right:1%"></i><i id="pair"></i></div>
+<nav><button id="start">Jouer</button><button id="stop">Arrêter</button><span id="result" role="status"></span></nav>
+<p>Étude du rythme avec les personnages actuels de l’application. Les nouvelles tenues sont présentées en poses fixes dans l’atelier.</p>
+<script>
+const cfg=/*CFG*/,src=/*SRC*/
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const by=id=>document.getElementById(id)
+const pair=by('pair'),band=[...document.querySelectorAll('i:not(#pair)')]
+by('stage').style.backgroundImage='url('+src.stage+')'
+band.forEach((node,i)=>{node.style.backgroundImage='url('+src.band+')';node.style.backgroundPositionX=i*100/3+'%'})
+pair.style.backgroundImage='url('+src.pair+')'
+pair.style.backgroundPositionX=cfg.column*50+'%'
+let raf, running=false
+const total=Math.max(cfg.bandMs*cfg.bandLoops,cfg.delayMs+Math.max(cfg.pairMs*cfg.pairLoops,cfg.accentMs))
+function row(ms,period,n,count,hold){
+  if(ms<0)return 0
+  return ms>=period*count?hold:Math.min(n-1,Math.floor((ms%period)*n/period))
+}
+function paint(ms){
+  const t=ms-cfg.delayMs
+  const b=row(ms,cfg.bandMs,8,cfg.bandLoops,0)
+  const p=row(t,cfg.pairMs,16,cfg.pairLoops,cfg.hold)
+  band.forEach(n=>n.style.backgroundPositionY=b*100/7+'%')
+  pair.style.backgroundPositionY=p*100/15+'%'
+  const f=cfg.accentMs?Math.max(0,Math.min(1,t/cfg.accentMs)):0
+  pair.style.transform='translateY('+(-4*f*(1-f)*cfg.lift)+'%) rotate('+(Math.sin(f*Math.PI*1.5)*(1-f)*cfg.tilt*1.42)+'deg)'
+  return [b,p]
+}
+function stop(){
+  cancelAnimationFrame(raf)
+  running=false
+  paint(total)
+  by('result').textContent=reduced.matches?'Pose fixe':'Pose finale'
+  by('start').disabled=by('stop').disabled=reduced.matches
+}
+function play(){
+  stop()
+  if(reduced.matches)return
+  running=true
+  by('result').textContent='En mouvement'
+  const begin=performance.now()
+  function tick(now){
+    if(now-begin>=total||document.hidden)return stop()
+    paint(now-begin)
+    raf=requestAnimationFrame(tick)
+  }
+  tick(begin)
+}
+by('start').onclick=play
+by('stop').onclick=stop
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+reduced.onchange=stop
+stop()
+</script></html>

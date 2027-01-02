@@ -1,6 +1,6 @@
 # Village 7 · Blender atelier
 
-[Motion handoff](MOTION.md) · [Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)
+[Owners and copyable prompts](ROLES.md) · [Motion handoff](MOTION.md) · [Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)
 
 [Overview](overview.webp) · [Six cities](cities.webp) · [Local study](review.html) · [Art skill](.agents/skills/ruleta-art/SKILL.md) · [Blender entry point](studio.py) · [Checks and offline packaging](check.py)
 
@@ -10,11 +10,13 @@ The original v1 pack remains in [the parent folder](../README.md). This separate
 
 > Use branch art/village-7-pack. From the repo root run `python3 -B tools/art-review/village-7/atelier/start.py "the requested brief"`. Follow the local skill and DIRECTION.md, open the listed proofs and inspect the existing builder before proposing a new model. Use gaps.py when evidence or coverage is missing. Stay review-only.
 
-The local scope matters. A new chat starting at the repository root or on main might not discover this folder automatically. Give it the branch and command above. Inside this review tree AGENTS.md points to the skill. No instructions were added to the application root.
+A new chat starting at the repository root or on main might not discover this folder automatically. Give it the branch and command above. Inside this review tree AGENTS.md points to the skill.
 
-The skill is scoped to the review folder. From elsewhere, give the full path. No repo-wide agent settings changed. For coordination, the design references checked were origin/design/plan at 0051ccf13e2df36732e8cc99d30d056103d656f0 and origin/main at ff1a7742d276876ad6c9620f217362b0a990a057. They define the interaction, reference plates and responsibilities. The detail guidance in the skill is proposed art direction.
+For coordination, the design references checked were origin/design/plan at 0051ccf13e2df36732e8cc99d30d056103d656f0 and origin/main at ff1a7742d276876ad6c9620f217362b0a990a057. They define the interaction, reference plates and responsibilities. The detail guidance in the skill is proposed art direction.
 
 ## Inspect the work
+
+For a longer draw in the offline gallery, increase reel speed and time to first stop while leaving the lever at 680 ms. From the repo root run `python3 -B tools/art-review/village-7/atelier/motion_lab.py` to build and verify Motion.html with ten editable presets for the bay, cabinet and original performers. See [the motion settings](MOTION.md) for independent timing, limits and ownership.
 
 Open review.html locally within this checkout. In managed Chromium sessions that block file navigation, check.py embeds the bytes and uses Playwright page.set_content offline. Choose a reel count and draw again. The working view uses an 8° turn and 9° elevation. The stronger oblique view always shows the three-position model. The arched hand-painted roof, staggered floral details and brass sleeves surround physical curved drums. The city selector and reaction buttons independently switch the two Sprint layers. The page has no account, storage, audio, scoring or production dependencies. From the repo root run `python3 -B tools/art-review/village-7/atelier/check.py` for a single-file offline HTML gallery under the ignored `../.work/atelier/` relative to this directory. It includes both font licenses. See the skill for draft and final render commands.
 

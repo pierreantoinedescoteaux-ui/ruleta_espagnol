@@ -70,7 +70,7 @@ def index():
         if key in RECIPES:
             r=RECIPES[key]
             add(key,'reward.object' if r['builder']=='reward' else 'unit.object',
-                'clinic.py' if r['builder']=='clinic' else 'parts.py','CC0 trial' if 'file' in r or 'pieces' in r else 'study',tags=r['builder']+' '+r.get('file',''))
+                r['builder']+'.py' if r['builder'] in ['clinic','restaurant'] else 'parts.py','CC0 trial' if 'file' in r or 'pieces' in r else 'study',tags=r['builder']+' '+r.get('file',''))
         else:
             role,builder=('cabinet','machine') if key in SHELL else (
                 ('ensemble','cast') if key in CAST else ('sprint.stage','plaza'))
@@ -104,6 +104,8 @@ def fingerprint(job,draft,version):
             files.append(ROOT/'scripts/render-postcards.py')
     else:
         files.extend([HERE/'parts.py',HERE/'sourcekit.py'])
+        if data.get('builder')=='restaurant':
+            files.append(HERE/'restaurant.py')
         if data.get('builder')=='clinic':
             files.append(HERE/'clinic.py')
         if 'pieces' in data:

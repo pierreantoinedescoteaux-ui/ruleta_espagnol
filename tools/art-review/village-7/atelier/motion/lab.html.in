@@ -1,0 +1,40 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Village 7 · Mouvement</title>
+<style>
+*{box-sizing:border-box}body{background:#fff8e9;color:#392039;font:700 16px/1.4 system-ui;max-width:840px;margin:auto;padding:24px}
+h1{font-size:clamp(26px,5vw,40px);letter-spacing:-.045em;margin:0 0 18px}
+small{color:#00695c;text-transform:uppercase;letter-spacing:.115em}nav{display:flex;flex-wrap:wrap;gap:8px}
+button,select{min-height:44px;border-radius:13px;border:none;font:inherit;padding:6px 14px;background:white;color:#392039;cursor:pointer;box-shadow:0 3px #3920391c;max-width:100%}
+button[aria-pressed=true]{background:#00695c;color:white}
+label{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 14px}
+#note{font-size:15px;font-weight:550;margin-bottom:14px}
+iframe{display:block;width:100%;border:0;height:680px}
+@media(max-width:500px){body{padding:12px}button{padding:6px 9px}nav{font-size:14px}}
+</style>
+<small>Village 7 · Atelier</small><h1>Le mouvement</h1>
+<nav><button id=ambient>Ambiance</button><button id=activation>Tirage</button><button id=performance>Scène</button></nav>
+<label>Réglage <select id=choice></select></label>
+<div id=note></div>
+<iframe title="Étude de mouvement" id="preview" sandbox="allow-scripts"></iframe>
+<script>
+const presets=/*PRESETS*/,templates=/*TEMPLATES*/
+const titles={harbor:'Au mouillage',quiet:'Presque immobile',breeze:'Petite brise',village:'Classique',lively:'Vif et prolongé',short:'Rapide',finale:'Finale',slip:'Faux pas',jump:'Réussite',encore:'Entrée décalée'}
+const by=id=>document.getElementById(id),choice=by('choice')
+let mode
+function draw(){
+  const p=presets[mode][choice.value]
+  by('note').textContent=mode==='ambient'?'En boucle · Dérive '+p.durationMs/1000+' s · Houle '+p.bobMs/1000+' s · Roulis '+p.rollMs/1000+' s':
+    mode==='activation'?'Réglage initial · Poignée '+p.handleMs+' ms · Premier arrêt '+p.reelMs+' ms · Décalage '+p.staggerMs+' ms':
+    'Musiciens '+p.bandLoops+' × '+p.bandMs+' ms · Duo '+p.pairLoops+' × '+p.pairMs+' ms · Décalage '+p.delayMs+' ms'
+  by('preview').srcdoc=templates[mode].replace('/*CFG*/',JSON.stringify(p))
+}
+function show(id){
+  mode=id
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.id===id))
+  choice.replaceChildren(...Object.keys(presets[id]).map(k=>new Option(titles[k]||k,k)))
+  draw()
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.id))
+choice.onchange=draw
+show('ambient')
+</script></html>

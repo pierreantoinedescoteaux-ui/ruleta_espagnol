@@ -13,9 +13,10 @@
 |cactus_small_A|9,152|7,610|Pot and stems already read. The gold edge and small blossom make it closer to the other objects.|
 |table_small and chair_A|Combined study only|12,248|Reused two pieces for a place setting for two. A local bouquet and cloth carry the distinguishing detail.|
 |Local flower and rosette|Original construction|6,426 and 13,584|Reuse a physical detail across plant, upholstery, table and optional collectible. No rank or status baked into the art.|
-|Local pickup and consultation|Local construction|11,460 and 9,922|Use the rounded bag, tubular handle and existing studio surfaces. Pharmacy uses a sachet, capped bottle and blister strip. Doctor uses a leather case and stethoscope.|
+|Local pickup and consultation|Local construction|11,460 and 9,922|Use the rounded bag, tubular handle and existing studio surfaces. Pharmacy uses a bag, capped bottle and blister strip. Doctor uses a leather case and stethoscope.|
+|Restaurant terrace|Rumbo house|18,118|Open the street frontage, keep the tiled roof, outdoor seating, a planted pot and lunch. This venue study replaces no existing file.|
 
-All twelve are isolated 320 px experiments. The first three stock comparisons use the same geometry and atlas with the Village camera and light, without source normals or vendor-specific shaders. A palette-only replacement worked for the main chair surfaces. The lamp needed shape editing. The plain room assets alone do not capture local architecture, relationships or all of a lesson's intent.
+All thirteen are isolated 320 px experiments. The first three stock comparisons use the same geometry and atlas with the Village camera and light, without source normals or vendor-specific shaders. A palette-only replacement worked for the main chair surfaces. The lamp needed shape editing. The plain room assets alone do not capture local architecture, relationships or all of a lesson's intent.
 
 ## Shortlist for a missing part
 
@@ -34,4 +35,4 @@ Only the first section describes new hands-on imports. Do not assume a creator's
 
 ## Economics
 
-The 500-request test repeats twelve jobs and proves reuse mechanics. It does not simulate 500 distinct concepts. One warm pass here took 0.79 s and invoked no Blender renders. A damaged cache caused one 4.74 s recovery. All twelve jobs rendered in a 17.56 s batch on this shared CPU. Timings fluctuate with contention. No dollar, labor or token savings are inferred. During a real course expansion record proposal count, share already covered, unique additions, search and repair minutes, failed visual checks, re-renders and delivered bytes. Judge buying or importing a kit by the recurring work avoided after cleanup and licensing.
+The 500-request test repeats thirteen jobs and proves reuse mechanics. It does not simulate 500 distinct concepts. One warm pass here took 0.69 s and invoked no Blender renders. A damaged cache caused one 4.58 s recovery. Twelve jobs rendered in a 21.56 s batch on this shared CPU, with the terrace already cached. Timings fluctuate with contention. No dollar, labor or token savings are inferred. During a real course expansion record proposal count, share already covered, unique additions, search and repair minutes, failed visual checks, re-renders and delivered bytes. Judge buying or importing a kit by the recurring work avoided after cleanup and licensing.

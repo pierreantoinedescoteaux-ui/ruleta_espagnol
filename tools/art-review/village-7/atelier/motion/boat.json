@@ -14,8 +14,10 @@
     796,
     275
   ],
-  "durationMs": 8200,
-  "travelPx": 45,
-  "bobPx": 2.4,
-  "rollDeg": 1.6
+  "durationMs": 12200,
+  "travelPx": 29,
+  "bobPx": 2,
+  "rollDeg": 1.3,
+  "bobMs": 3000,
+  "rollMs": 3900
 }

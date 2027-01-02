@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "ambient": {
+    "harbor": {
+      "durationMs": 12200,
+      "travelPx": 29,
+      "bobPx": 2,
+      "bobMs": 3000,
+      "rollMs": 3900,
+      "rollDeg": 1.3
+    },
+    "quiet": {
+      "durationMs": 17400,
+      "travelPx": 10,
+      "bobPx": 1.2,
+      "bobMs": 3500,
+      "rollMs": 5100,
+      "rollDeg": 0.8
+    },
+    "breeze": {
+      "durationMs": 9200,
+      "travelPx": 42,
+      "bobPx": 3,
+      "bobMs": 2400,
+      "rollMs": 3100,
+      "rollDeg": 2.15
+    }
+  },
+  "activation": {
+    "village": {
+      "rate": 1,
+      "reelMs": 1800,
+      "staggerMs": 300,
+      "handleMs": 680,
+      "easing": "smooth",
+      "extraTurns": 0
+    },
+    "lively": {
+      "rate": 1.5,
+      "reelMs": 2500,
+      "staggerMs": 320,
+      "handleMs": 680,
+      "easing": "smooth",
+      "extraTurns": 1
+    },
+    "short": {
+      "rate": 1,
+      "reelMs": 850,
+      "staggerMs": 190,
+      "handleMs": 520,
+      "easing": "smooth",
+      "extraTurns": 0
+    }
+  },
+  "performance": {
+    "finale": {
+      "bandMs": 600,
+      "pairMs": 1000,
+      "bandLoops": 5,
+      "pairLoops": 3,
+      "delayMs": 0,
+      "column": 2,
+      "accentMs": 0,
+      "lift": 0,
+      "tilt": 0,
+      "hold": 15
+    },
+    "jump": {
+      "bandMs": 480,
+      "pairMs": 480,
+      "bandLoops": 1,
+      "pairLoops": 1,
+      "delayMs": 0,
+      "column": 1,
+      "accentMs": 410,
+      "lift": 7,
+      "tilt": 0,
+      "hold": 0
+    },
+    "slip": {
+      "bandMs": 480,
+      "pairMs": 480,
+      "bandLoops": 1,
+      "pairLoops": 1,
+      "delayMs": 0,
+      "column": 1,
+      "accentMs": 410,
+      "lift": 0,
+      "tilt": -9,
+      "hold": 0
+    },
+    "encore": {
+      "bandMs": 760,
+      "pairMs": 1320,
+      "bandLoops": 6,
+      "pairLoops": 3,
+      "delayMs": 440,
+      "column": 2,
+      "accentMs": 0,
+      "lift": 0,
+      "tilt": 0,
+      "hold": 15
+    }
+  }
+}

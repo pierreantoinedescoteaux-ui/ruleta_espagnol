@@ -6,6 +6,8 @@
 
 ## Directed
 
+**Start with a simple physical scene.** For a place, social intention or large header, show enough of the setting to imagine stepping into it. Leave breathing room around the action. Draw on Colombia and the wider South American setting through local architecture, materials, landscape and everyday details. A giant hamburger makes a restaurant feel like an emoji. A table, seats and a glimpse of the room establish the place. In a small running illustration an ordinary shoe works well.
+
 |When asked for|Keep|Return for revision if|
 |---|---|---|
 |A Village asset|The material depth of the Cartagena postcard, rounded edges, warm light, rich color and crafted detail. Keep the adult interface compact and quiet.|A flat badge or a generic emoji could replace the asset without losing any information about the world. Volume only appears in the enlarged view.|
@@ -19,6 +21,7 @@
 ## Working choices and checks
 
 - **Phone size first.** Compare with the [object board](library.webp) at 56 px on cream and dark surfaces. For a lamp the shade and base should read separately. For dinner the chairs should face the table and the bouquet should leave both place settings visible. If an accent disappears, simplify before adding geometry. A small imperfection is acceptable when the subject is clear.
+- **Scale the composition.** At thumbnail size, keep the identifying silhouette legible. At header size, check the room around it, the crop and the live title area. Reuse the same parts in both views. For a running header, an optional overhead arrangement can pair the shoe with running clothes, a watch and a blank race bib. If a prop crowds the title or obscures the main subject, remove it. Save the arrangement as a reusable recipe when another unit can use it.
 - **Change the context.** A café order can use a cup. A shared invitation needs a second place. Running can use the existing shoe, hiking the trail markers and sailing the postcard boat. Compare adjacent units with their captions hidden, then restore labels. If two intentions look identical, try a distinct prop or arrangement. Avoid claiming that an illustration alone distinguishes flirting from meeting a friend.
 - **Color belongs to the scene.** Review the actual composite, including light and dark overlays. Keep bright, clear daylight where appropriate. A hue shift alone cannot establish a location. Compare [Bogotá’s trail variants](trail-comparison.webp) separately from its Sprint skyline. Preserve meaningful UI colors, layout and route geometry during a palette-only pass.
 - **Cast and motion.** Swap the same foreground over every city. A success jump needs a grounded shadow, a surprised misstep needs a supporting foot, and the finale needs a stable hold. Keep a gently disappointed retry available for an unsuccessful Sprint. Compare all faces, grips and shadows after a wardrobe change. Preserve the result, timer, keyboard and feedback space.
@@ -40,7 +43,11 @@ Hide the city names on the [six-scene sheet](cities.webp). Check these anchors a
 
 ## Motion readiness
 
-A new draw actuates the right-hand lever. Keep its pivot attached and the knob round, including on interruption. The frontend must be able to vary speed without Blender. For a new scene, identify likely movers before export and leave clean scenery behind them. Provide a resting view for reduced motion. See [the handoff](MOTION.md) for examples.
+Choose motion by its purpose. Identify moving parts before export, leave clean scenery behind them and provide a resting view for reduced motion. Keep speed and timing adjustable by the frontend. See [MOTION.md](MOTION.md) for presets and ownership.
+
+- **Quiet ambient loop.** A boat can drift while the bay stays still. Watch two full cycles for a jump at the seam or motion that competes with reading.
+- **One-shot activation.** A new draw pulls the right-hand lever once and turns the reels. Keep the pivot attached and the knob round through interruption and return to rest.
+- **Configurable ensemble performance.** Coordinate dancers and musicians using adjustable entrances, reaction timing and a finale hold. Check feet and grips at each transition. Keep results and input available independently of the performance.
 
 ## Open
 

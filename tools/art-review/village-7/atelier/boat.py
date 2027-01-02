@@ -32,11 +32,12 @@ with sync_playwright() as pw:
     first=page.evaluate('motion.currentTime')
     page.wait_for_timeout(80)
     assert first==page.evaluate('motion.currentTime')
+    assert page.evaluate("tracks.length===3 && tracks.every(a=>a.playState==='paused')")
     page.select_option('#speed','2')
-    assert page.evaluate('motion.playbackRate')==2
+    assert page.evaluate('tracks.every(a=>a.playbackRate===2)')
     page.click('#toggle')
     assert page.evaluate("motion.playState=='running'")
-    page.evaluate('motion.pause()')
+    page.evaluate('tracks.forEach(a=>a.pause())')
     for i in [1,3]:
         page.evaluate('i=>motion.currentTime=spec.durationMs*i/4',i)
         page.locator('figure').screenshot(path=WORK/f'bay-{i}.png')

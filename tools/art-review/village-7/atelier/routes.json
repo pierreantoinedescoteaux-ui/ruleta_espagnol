@@ -63,7 +63,7 @@
       "lead": "boats"
     },
     {
-      "keywords": "asking someone out|ask someone out|going out together|dating|flirt|flirting|romance|invitation|restaurant|dinner|bouquet|romantic",
+      "keywords": "asking someone out|ask someone out|going out together|dating|flirt|flirting|romance|invitation|dinner|bouquet|romantic",
       "files": [
         "library.webp",
         "@assets/topics/restaurant.webp",
@@ -156,14 +156,28 @@
       "brief": "Use full scenery and route views first. Break a landmark into parts. Frame from ground level at the stage. Preserve route coordinates."
     },
     {
-      "keywords": "animation|animate|motion|moving|parallax|boat|sailboat|sailing|lever|spin|handle",
+      "keywords": "animation|animate|motion|moving|parallax|boat|sailboat|sailing|lever|spin|handle|ambient|activation|performance|loop|reel speed|animation presets|motion presets",
       "files": [
+        "ROLES.md",
+        "motion/presets.json",
+        "motion_lab.py",
         "motion/boat.json",
         "layers.py",
         "review.html",
         "MOTION.md"
       ],
-      "brief": "Check if the part is separable with a clean plate and stable pivot. Use the existing browser motion and an accessible still before touching geometry."
+      "brief": "Choose ambient, activation or performance. Give each moving part independent timing. Check the clean plate, pivot and fallback still. Try the browser presets before changing geometry."
+    },
+    {
+      "keywords": "restaurant|terrace|going out for lunch|dining out|ordering lunch",
+      "files": [
+        "restaurant.py",
+        "library.webp",
+        "@assets/rumbo.webp"
+      ],
+      "job": "terrace",
+      "lead": "food",
+      "brief": "Show an inviting place, not an oversized dish. Use the terrace with awning, table and lunch. Compare to the more intimate setting for two."
     }
   ]
 }

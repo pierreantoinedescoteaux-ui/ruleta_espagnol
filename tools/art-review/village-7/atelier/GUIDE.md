@@ -14,7 +14,7 @@ python3 -B "$A/library.py" index
 
 The first two commands need only Python. It prints a short brief, actual paths and likely pitfalls. It uses curated English phrases plus subject IDs. Read its output as suggestions. An ambiguous word or a compound request may need separate searches. The index requires Pillow and Node 24. It reads the actual `topicArt` resolver and writes `../.work/atelier/catalog.json`. Search by one subject, unit ID, role, builder or costume. Additional terms narrow the result. The [proof](library.webp) compares the screen-sized outputs.
 
-At this revision 47 learning batch records refer to 44 distinct unit IDs and 23 different image paths. No unresolved image in that sample. This does not cover every route, course concept or future lesson. The index includes 102 records across local images, outfits, review shots and experimental recipes. A record can be a reuse of an existing file. It is not a new model count.
+At this revision 47 learning batch records refer to 44 distinct unit IDs and 23 different image paths. No unresolved image in that sample. This does not cover every route, course concept or future lesson. The index includes 103 records across local images, outfits, review shots and experimental recipes. A record can be a reuse of an existing file. It is not a new model count.
 
 ## Triage gaps
 
@@ -31,7 +31,7 @@ Run `python3 -B "$A/gaps.py" "requested object" --reason style` and substitute m
 
 ### Worked example · invitation
 
-The existing restaurant tile identifies a venue. For an invitation, two angled chairs, two settings and a small bouquet suggest the occasion without a heart or face icon. [The comparison](library.webp) includes both. The five tested external meshes include a square table and dining chair. The dinner recipe reuses that chair twice, covers the table in curved linen and instantiates a local flower four times. The same flower construction appears in the pot, the cushion and a reward study. Test the smallest view with the label hidden, then restore the accessible name in the host. If the dinner reads only as a restaurant, keep the name explicit and use the larger illustration in the header. These trials do not establish comprehension by learners.
+For a venue start from restaurant.py and the terrace job. The old burger is a baseline for comparison. Reuse the house and awning and adjust the table props. For an invitation, two angled chairs, two settings and a small bouquet suggest the occasion without a heart or face icon. [The comparison](library.webp) includes both. The five tested external meshes include a square table and dining chair. The dinner recipe reuses that chair twice, covers the table in curved linen and instantiates a local flower four times. The same flower construction appears in the pot, the cushion and a reward study. Test the smallest view with the label hidden, then restore the accessible name in the host. If the dinner reads only as a restaurant, keep the name explicit and use the larger illustration in the header. These trials do not establish comprehension by learners.
 
 ## Build, inspect, repeat
 
@@ -58,7 +58,7 @@ python3 -B "$A/verify_library.py"
 
 Scratch path is `tools/art-review/village-7/.work/atelier/`. Library outputs land in drafts or renders beneath it. Stage and cabinet drafts go directly under scratch. Their final renders go to the review-only atelier/art folder. A clean checkout initially lacks build receipts. Plan assumes a render until the first local verification. Once built, changing a recipe only invalidates that job. A shared Python source invalidates its dependent family conservatively. Stage colors are keyed by city. Inputs, Blender version, draft mode, output dimensions, alpha and checksum determine cache hits. Use `--force` after a toolchain change or when testing reproducibility. Run one build writer at a time in a worktree. Never run the original city, trail or postcard exporter directly from this workflow.
 
-The regression test requests 500 uses of twelve recipes. It validates deduplication, a warm cache, a damaged image, a missing image, a changed paint recipe, dry runs, repeatability, local source checks and the offline catalog. The three-reel UI and Sprint tests are separate. The workbook is a local inspection surface and supplies no production resolver.
+The regression test requests 500 uses of thirteen recipes. It validates deduplication, a warm cache, a damaged image, a missing image, a changed paint recipe, dry runs, repeatability, local source checks and the offline catalog. The three-reel UI and Sprint tests are separate. The workbook is a local inspection surface and supplies no production resolver.
 
 ## Palette and lighting
 
@@ -74,7 +74,7 @@ python3 -B "$A/compare_trail.py"
 
 ## Ownership and scale
 
-Use [MOTION.md](MOTION.md) before composing any scene, character, interactive prop or background that might move. Decide on clean plates, stills and attachment points while geometry is still open. The shell and bay demonstrations support code-only timing edits.
+Start with [ROLES.md](ROLES.md) for the ownership table and the two copyable briefs. Use [MOTION.md](MOTION.md) before composing any scene, character, interactive prop or background that might move. Decide on clean plates, stills and attachment points while geometry is still open. The shell and bay demonstrations support code-only timing edits.
 
 |Trigger|Owner and output|
 |---|---|

@@ -101,7 +101,10 @@ def build(v,t,recipe):
             with v.place(.071,-.029,.548,.26,.124,-.32):
                 flower(v,dict(petal='ff2756',center='ffbf18'))
         return
-    if kind=='clinic':
+    if kind=='restaurant':
+        import restaurant
+        restaurant.build(v,t,recipe)
+    elif kind=='clinic':
         import clinic
         clinic.build(v,t,recipe)
     elif kind=='dinner':
