@@ -28,6 +28,9 @@ button.cta{background:#ffce37;color:#093449;border-color:#ffce37;box-shadow:0 4p
 #scene{border-radius:22px;overflow:hidden;aspect-ratio:5/3}
 #machine{filter:drop-shadow(0 7px 4px #4f210c24)}
 #machine img{user-select:none}
+#handle{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+#machine.raw #handle,#machine.fallback #handle,#handle[hidden]{display:none}
+#speed{max-width:100%}
 #words{position:absolute;inset:0;pointer-events:none;color:#091e31}
 .drum{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;overflow:visible}
 .face{position:absolute;display:grid;place-items:center;width:100%;height:100%;text-align:center;overflow-wrap:anywhere;line-height:1.04;font:800 4.55cqw/1.03 Baloo,sans-serif;letter-spacing:-.02em}
@@ -66,8 +69,13 @@ footer{font-size:.89rem;color:var(--muted);margin:26px 0}
 <section>
 <div class="row"><div><div class="eyebrow">01 · Roulette</div><h2>La Chiva</h2></div>
 <nav id="counts" aria-label="Nombre de rouleaux"></nav></div>
-<div id="machine" class="art"><img id="shell" alt=""><div id="words" aria-hidden="true"></div></div>
-<div class="row"><button class="cta" id="spin">Nouveau tirage</button><button id="angle" aria-pressed="false">Vue de biais</button></div>
+<div id="machine" class="art"><img id="shell" alt="">
+<div id="handle" aria-hidden="true"><img id="lever" alt=""><img id="knob" alt=""></div><div id="words" aria-hidden="true"></div></div>
+<div class="row"><button class="cta" id="spin">Nouveau tirage</button>
+<select id="speed" aria-label="Vitesse du tirage">
+<option value="0.5">Vitesse ×0,5</option><option value="1" selected>Vitesse ×1</option>
+<option value="1.5">Vitesse ×1,5</option><option value="2">Vitesse ×2</option>
+</select><button id="angle" aria-pressed="false">Vue de biais</button></div>
 <div id="summary" aria-live="polite"></div>
 </section>
 <section>
@@ -82,7 +90,17 @@ footer{font-size:.89rem;color:var(--muted);margin:26px 0}
 const $=id=>document.getElementById(id)
 const settings={
   "study": "village-7-atelier",
-  "version": 1,
+  "version": 2,
+  "handle": {
+    "layers": ["lever", "knob"],
+    "size": [1072,620],
+    "units": "source pixels, centered over shell at full width",
+    "pivot": [977,381],
+    "tip": [998,207],
+    "quarterTurn": [976,433],
+    "axisOffset": [24.28,0.54]
+  },
+  "motion": {"reelMs":1140, "staggerMs":185, "handleMs":680, "pullDegrees":62},
   "units": "percent from top left, center x, center y, width, height",
   "layouts": [
     {
@@ -146,6 +164,66 @@ const samples=[
 ]
 const labels=[['Lieu'],['Mot','Cible'],['Verbe','Temps','Sujet'],['Lieu','Jour','Heure','Activité']]
 let count=3,step=0,angle=false
+const {handle,motion}=settings
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const [width,height]=handle.size, [px,py]=handle.pivot
+$('lever').style.transformOrigin=(100*px/width)+'% '+(100*py/height)+'%'
+for(const part of handle.layers){
+  $(part).onerror=()=>{$('handle').hidden=true}
+  $(part).src=path(part)
+}
+
+// setReelSpeed(1.25) changes current and future draws without rebuilding art.
+// Rates are multiples of the nominal durations in settings.motion.
+let rate=1
+function setReelSpeed(speed){
+  if(!Number.isFinite(speed)||speed<.25||speed>4)throw new RangeError('Vitesse de 0,25 à 4')
+  rate=speed
+  const menu=$('speed')
+  if(![...menu.options].some(o=>Number(o.value)===rate)){
+    menu.querySelector('[data-custom]')?.remove()
+    const option=new Option('Vitesse ×'+String(rate).replace('.',','),String(rate))
+    option.dataset.custom='true'
+    menu.add(option)
+  }
+  menu.value=String(rate)
+  for(const a of $('machine').getAnimations({subtree:true}))a.updatePlaybackRate(rate)
+}
+$('speed').onchange=()=>setReelSpeed(Number($('speed').value))
+function play(node,frames,duration,fill='none'){
+  const a=node.animate(frames,{duration,fill})
+  a.playbackRate=rate
+  return a
+}
+function pullHandle(animate){
+  const previous=$('handle').getAnimations({subtree:true})
+  // Resume from the previous physical angle on a rapid second draw.
+  const old=previous[0], start=old ? old.angleAt(old.effect.getComputedTiming().progress??0) : 0
+  for(const a of previous)a.cancel()
+  if(!animate||$('handle').hidden)return
+  const stops=[[0,start]]
+  if(start>10)stops.push([.12,start*.32])
+  stops.push([.34,motion.pullDegrees],[.69,-7],[.86,2],[1,0])
+  function angleAt(t){
+    const j=stops.findIndex(([at],i)=>i&&t<=at)
+    const [a,from]=stops[j-1], [b,to]=stops[j]
+    const f=(t-a)/(b-a)
+    return from+(to-from)*f*f*(3-2*f)
+  }
+  // Orthographic projection of a turn about the Blender axle. Preserve
+  // the shaft width, anchor its foot and move the round knob as a whole.
+  const [x,y]=handle.tip, [qx,qy]=handle.quarterTurn, [ax,ay]=handle.axisOffset
+  const shaft=[],knob=[]
+  for(let i=0;i<=60;i++){
+    const theta=angleAt(i/60)*Math.PI/180
+    const dx=(x-px-ax)*(Math.cos(theta)-1)+(qx-px-ax)*Math.sin(theta)
+    const dy=(y-py-ay)*(Math.cos(theta)-1)+(qy-py-ay)*Math.sin(theta)
+    shaft.push({transform:`matrix(1,0,${dx/(y-py)},${1+dy/(y-py)},0,0)`})
+    knob.push({transform:`translate(${100*dx/width}%,${100*dy/height}%)`})
+  }
+  play($('lever'),shaft,motion.handleMs).angleAt=angleAt
+  play($('knob'),knob,motion.handleMs).angleAt=angleAt
+}
 function choices(id,items,select){
   for(const [key,label] of Object.entries(items)){
     const b=document.createElement('button')
@@ -166,6 +244,8 @@ function draw(roll=false){
   $('machine').className='art'+(angle?' raw':'')
   $('machine').style.aspectRatio=angle?'1072/744':layout.size.join('/')
   if($('shell').getAttribute('src')!==path(img))$('shell').src=path(img)
+  const animate=roll&&!reduced.matches
+  pullHandle(animate)
   $('words').replaceChildren()
   values.forEach((value,i)=>{
     const [x,y,w,h]=layout.windows[i]
@@ -173,7 +253,6 @@ function draw(roll=false){
     slot.className='drum'
     Object.assign(slot.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
     $('words').append(slot)
-    const animate=roll&&!matchMedia('(prefers-reduced-motion: reduce)').matches
     const n=animate?5+i:0
     const label=document.createElement('small'),track=document.createElement('span')
     label.textContent=labels[count-1][i]
@@ -191,7 +270,7 @@ function draw(roll=false){
       // cylinder is occluded. Decelerate to a short, damped detent.
       // Apothem for the hexagon, from a 12.67cqw-high window.
       const radius=10.97
-      const duration=1140+i*185
+      const duration=motion.reelMs+i*motion.staggerMs
       const frames=[]
       for(let k=0;k<=96;k++){
         const u=k/96, t=Math.min(1,u/.91)
@@ -204,7 +283,7 @@ function draw(roll=false){
           opacity:Math.min(1,Math.max(0,(.89-Math.abs(delta))*6)),
           filter:'brightness('+(1-.4*Math.abs(angle/60))+')'})
       }
-      const move=face.animate(frames,{duration,fill:'both',easing:'linear'})
+      const move=play(face,frames,duration,'both')
       move.onfinish=()=>{
         if(j!==n)face.remove()
         else {move.cancel();track.classList.remove('rolling')}
@@ -214,6 +293,7 @@ function draw(roll=false){
   $('summary').textContent=angle?'Modèle à trois rouleaux · Vue de contrôle':values.join(' · ')
 }
 choices('counts',{1:'1',2:'2',3:'3',4:'4'},key=>{count=Number(key);step=0;angle=false;draw()})
+reduced.onchange=()=>{if(reduced.matches)draw()}
 $('spin').onclick=()=>{angle=false;step=(step+1)%4;draw(true)}
 $('angle').onclick=()=>{angle=!angle;draw()}
 $('shell').onerror=()=>{$('machine').className='art fallback'}

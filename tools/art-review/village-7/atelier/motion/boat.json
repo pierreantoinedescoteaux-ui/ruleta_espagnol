@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "cartagena-boat",
+  "mode": "review-only",
+  "size": [
+    1080,
+    648
+  ],
+  "fit": "contain",
+  "fallback": "../art/cartagena.webp",
+  "base": "bay.webp",
+  "layer": "sail.webp",
+  "pivotPx": [
+    796,
+    275
+  ],
+  "durationMs": 8200,
+  "travelPx": 45,
+  "bobPx": 2.4,
+  "rollDeg": 1.6
+}

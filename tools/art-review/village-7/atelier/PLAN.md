@@ -17,3 +17,12 @@ Use Persistent if active, otherwise activate Goal if available after this plan. 
 5. **Hand off.** Include a skill for execution and design guidelines for human decisions. Define triggers, owner boundaries, fallback, promotion and asset retirement. Show a mobile comparison and measure file bytes and rebuilds. Save the evidence and source in the branch and verify the remote hash. No approval or real device QA is implied.
 
 Optimize for unique learning concepts, locality and recognizability per reviewed hour. A different lesson ID does not justify new artwork. Avoid enumerating all outfits × poses × cities × themes. Track lookup, cleanup, QA and repair time on future batches before budgeting. A render benchmark alone cannot measure those costs.
+
+
+## Next autonomous session
+
+Use the following Goal brief when that control is available. Define the batch from actual curriculum requests, without assuming that this trial authorizes more production work.
+
+> Read AGENTS.md inside the review directory and run the local start command on each approved brief. Deliver a coverage table by learning intent and consumer. Group by shared subject and list reused files, edits, net-new geometry and unresolved rights separately. Show one mobile proof, one near miss and one missing-source fallback per family before scaling. Retain an existing file wherever appropriate. For a batch of unfamiliar settings, verify landscape identity and remove any unwanted map-pin composition. For likely animation, deliver clean plates and movable layers at the outset. Submit the package for human review with links, measured costs, fixture results, rejected sources, open gaps and recovery instructions. Do not integrate or publish unless separately authorized.
+
+Stop and repair if a fresh agent cannot locate the reference or a brand cue disappears at target size. Allow an unresolved item to use the existing fallback and continue independent subjects. For the next platform step, consider promoting the tested discovery command and skill into the shared repo after review. Preserve its path and a smoke test on a clean checkout.

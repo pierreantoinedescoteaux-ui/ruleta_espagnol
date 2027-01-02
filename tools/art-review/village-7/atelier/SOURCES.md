@@ -13,8 +13,9 @@
 |cactus_small_A|9,152|7,610|Pot and stems already read. The gold edge and small blossom make it closer to the other objects.|
 |table_small and chair_A|Combined study only|12,248|Reused two pieces for a place setting for two. A local bouquet and cloth carry the distinguishing detail.|
 |Local flower and rosette|Original construction|6,426 and 13,584|Reuse a physical detail across plant, upholstery, table and optional collectible. No rank or status baked into the art.|
+|Local pickup and consultation|Local construction|11,460 and 9,922|Use the rounded bag, tubular handle and existing studio surfaces. Pharmacy uses a sachet, capped bottle and blister strip. Doctor uses a leather case and stethoscope.|
 
-All ten are isolated 320 px experiments. The first three stock comparisons use the same geometry and atlas with the Village camera and light, without source normals or vendor-specific shaders. A palette-only replacement worked for the main chair surfaces. The lamp needed shape editing. The plain room assets alone do not capture local architecture, relationships or all of a lesson's intent.
+All twelve are isolated 320 px experiments. The first three stock comparisons use the same geometry and atlas with the Village camera and light, without source normals or vendor-specific shaders. A palette-only replacement worked for the main chair surfaces. The lamp needed shape editing. The plain room assets alone do not capture local architecture, relationships or all of a lesson's intent.
 
 ## Shortlist for a missing part
 
@@ -27,8 +28,10 @@ All ten are isolated 320 px experiments. The first three stock comparisons use t
 |Sailing|[Original Cartagena sailboat](../../../../scripts/render-postcards.py), then [Kenney Watercraft](https://kenney-assets.itch.io/watercraft-kit)|Original boat reused in the new panorama. Kenney lists 40+ CC0 models. No second import needed for this boat.|
 |Doctor or pharmacy|[Medical discovery](https://poly.pizza/search/medical), [stethoscope lead](https://poly.pizza/m/a1ukOFrR9nJ)|No approved model here. Check per-model terms. A health pickup would misrepresent a consultation. Try the local tube helper, furniture and market counter before adding an attribution obligation.|
 
+The [bottle](https://poly.pizza/m/1rtnvryfQZl) and [stethoscope](https://poly.pizza/m/a1ukOFrR9nJ) by Poly by Google both list Creative Commons Attribution. They are leads only. For these simple forms the local tube and rounded box helpers worked with no additional source files or attribution dependencies. The two clinic proofs are new proposals. A model of a clinic or pharmacy interior is still open.
+
 Only the first section describes new hands-on imports. Do not assume a creator's full collection has one license. [Quaternius explains different pack terms](https://quaternius.com/faq). Record rejected matches as well as new sources. A useful result is a specific shape available for a known brief, with predictable rights, cleanup and output.
 
 ## Economics
 
-The 500-request test repeats ten jobs and proves reuse mechanics. It does not simulate 500 distinct concepts. One warm pass here took 0.77 s and invoked no Blender renders. A damaged cache caused one 4.68 s recovery. A batch of nine objects rendered in 24.31 s on this shared CPU and the two-place study ran separately. Timings fluctuate with contention. No dollar, labor or token savings are inferred. During a real course expansion record proposal count, share already covered, unique additions, search and repair minutes, failed visual checks, re-renders and delivered bytes. Judge buying or importing a kit by the recurring work avoided after cleanup and licensing.
+The 500-request test repeats twelve jobs and proves reuse mechanics. It does not simulate 500 distinct concepts. One warm pass here took 0.79 s and invoked no Blender renders. A damaged cache caused one 4.74 s recovery. All twelve jobs rendered in a 17.56 s batch on this shared CPU. Timings fluctuate with contention. No dollar, labor or token savings are inferred. During a real course expansion record proposal count, share already covered, unique additions, search and repair minutes, failed visual checks, re-renders and delivered bytes. Judge buying or importing a kit by the recurring work avoided after cleanup and licensing.

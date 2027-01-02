@@ -36,6 +36,10 @@ Search the actual repo for the role or silhouette before modeling. Inspect an ex
 
 If the repo lacks a part, evaluate a licensed library before constructing one. First consider the same creator or kit. Verify permission to redistribute the exact source and output, pin a revision and attribution, and test scale, pivots, topology, palette and export. Compare adaptation time, render time, disk cost and style fit on one small example. Prefer existing compatible geometry when importing adds work. Document accepted and rejected trials. Keep unapproved third-party art out of the pack. No image-generation substitutes, emoji or audio.
 
+## Design for change
+
+Read MOTION.md before building the first model. Ask which parts might move later and which layers need to stay fixed. Emit a clean plate, aligned transparent moving parts with pivot units and a full still. Keep the art and front-end timeline separate. Use boat.py and check.py to test the isolated samples without Blender. Show start, peak and rest. A reused complete flat render can be a still until its source supplies hidden geometry. For a gap use gaps.py with the reason, add the reusable resolution to the shortest relevant route and run test_routes.py. Check every noun in a compound request even when a city or object matched.
+
 ## Detail from large to small
 
 - **Silhouette.** Sketch in geometry first. Match viewing elevation, ground plane, bevel scale and line of sight to the nearest approved example. A recognizable profile must survive the intended crop. Review a front and oblique clay or color proof. If the final view loses all volume, change the model or light before increasing samples.
@@ -59,7 +63,7 @@ This uses the original city render function in an ignored sandbox. Importing ren
 For a final build remove `draft` and list only changed jobs. A change to one pose costs one foreground render. A change to one backdrop costs one city render. Rebuild both sides after a camera or shared transform change. These are the full commands for the atelier.
 
 ```sh
-blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- three angle four two one
+blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- three angle four two one lever knob
 blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- cartagena medellin salento cali bogota leticia
 blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/studio.py" -- hold jump slip retry
 python3 -B "$A/check.py"

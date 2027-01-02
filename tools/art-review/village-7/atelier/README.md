@@ -1,6 +1,6 @@
 # Village 7 · Blender atelier
 
-[Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)
+[Motion handoff](MOTION.md) · [Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)
 
 [Overview](overview.webp) · [Six cities](cities.webp) · [Local study](review.html) · [Art skill](.agents/skills/ruleta-art/SKILL.md) · [Blender entry point](studio.py) · [Checks and offline packaging](check.py)
 
@@ -20,11 +20,13 @@ Open review.html locally within this checkout. In managed Chromium sessions that
 
 |Output in art/|Dimensions|Bytes|
 |---|---:|---:|
-|one.webp|1072 × 620|131134|
-|two.webp|1072 × 620|134708|
-|three.webp|1072 × 620|138080|
-|four.webp|1072 × 870|183224|
+|one.webp|1072 × 620|119280|
+|two.webp|1072 × 620|129864|
+|three.webp|1072 × 620|133414|
+|four.webp|1072 × 870|177912|
 |angle.webp|1072 × 744|126758|
+|lever.webp|1072 × 620|4734|
+|knob.webp|1072 × 620|3816|
 |cartagena.webp|1080 × 648|167588|
 |medellin.webp|1080 × 648|191772|
 |salento.webp|1080 × 648|124460|
@@ -36,11 +38,11 @@ Open review.html locally within this checkout. In managed Chromium sessions that
 |slip.webp|1080 × 648|102434|
 |retry.webp|1080 × 648|101442|
 
-The 15 wordless images total 2,084,824 bytes including the angle proof. The production delta is zero. The fifteen scene and cabinet exports use original geometry and existing Ruleta builders. The shared studio also supports the locally licensed [Kenney city kit](../../../../scripts/kit/README.md). These settings reuse individual postcard and Rumbo parts at landscape scale. The six map tiles are distinct UI assets. Cartagena uses the original postcard sailboat function, tower, rampart and bay. Medellín uses the original cable, auto-colored hillside houses and two mountain layers. Salento has a café, wax palms and coffee rows. Cali uses sunset balconies, Bogotá has Monserrate and brick towers against blue sky, and Leticia looks over the river to stilt homes. The app’s full travel postcards cover three places plus a festival scene. All six have vertical trail backdrops. The stage rebuilds those scenes with a shared camera so their perspective matches the stage. The six foreground characters adapt the market keeper's facial construction and plaza instrument identities. Wardrobe recipes preserve the two leads’ silhouettes while changing hem lift by pose. The dancer wears loose curls and layered tricolor ruffles. Her partner wears a loose ivory shirt and pleated brown trousers. The musicians wear bright street jackets. The source photos are excluded.
+The 17 wordless images total 2,066,698 bytes including the angle proof. The production delta is zero. The seventeen scene and cabinet exports use original geometry and existing Ruleta builders. The shared studio also supports the locally licensed [Kenney city kit](../../../../scripts/kit/README.md). These settings reuse individual postcard and Rumbo parts at landscape scale. The six map tiles are distinct UI assets. Cartagena uses the original postcard sailboat function, tower, rampart and bay. Medellín uses the original cable, auto-colored hillside houses and two mountain layers. Salento has a café, wax palms and coffee rows. Cali uses sunset balconies, Bogotá has Monserrate and brick towers against blue sky, and Leticia looks over the river to stilt homes. The app’s full travel postcards cover three places plus a festival scene. All six have vertical trail backdrops. The stage rebuilds those scenes with a shared camera so their perspective matches the stage. The six foreground characters adapt the market keeper's facial construction and plaza instrument identities. Wardrobe recipes preserve the two leads’ silhouettes while changing hem lift by pose. The dancer wears loose curls and layered tricolor ruffles. Her partner wears a loose ivory shirt and pleated brown trousers. The musicians wear bright street jackets. The source photos are excluded.
 
 ## Decisions for design and F
 
-- **Roller windows.** A transparent nine-slice border cannot locate the new rigid drums. This study uses an opaque body with transparency around the silhouette. It leaves the v1 manifest alone. If approved, consider a distinct optional cabinet adapter using contain plus one normalized rectangle per reel. The local `settings.layouts` fixture stores center x, center y, width and height as percentages. Divide by 100 for fractions. Keep all words, language, focus, timing and hit targets outside the image. The lever is decorative. Preserve all three verb reels. Use CSS when fit or text scale requires it.
+- **Roller windows.** A transparent nine-slice border cannot locate the new rigid drums. This study uses an opaque body with transparency around the silhouette. It leaves the v1 manifest alone. If approved, consider a distinct optional cabinet adapter using contain plus one normalized rectangle per reel. The local `settings.layouts` fixture stores center x, center y, width and height as percentages. Divide by 100 for fractions. Keep all words, language, focus, timing and hit targets outside the image. The two lever layers are decorative. Their motion and speed are client-controlled. See MOTION.md for pivot units, browser-only control and the separate city example. Preserve all three verb reels. Use CSS when fit or text scale requires it.
 - **Readability.** The demo keeps a separate text summary that scales with font preferences. The in-window words scale with the image. At 320 px they are small. An actual practice renderer must keep the larger, reflowable reading surface. Test whether the cabinet leaves enough room for a keyboard and feedback. The fixed cabinet requires more vertical room than the first trim.
 - **Contact and timing.** Six city scenes and four transparent foregrounds yield 24 combinations. The floor, cast and shadows are rendered together from the same 17° camera. The duo raises both feet at the success apex, shifts weight for a missed step and holds hands at rest or during a disappointed retry. These are pose studies with the full group. They do not replace timed individual performer entrances or the existing sheets. Keep those sheets and the CSS stage as the fallback until any future rig decision. The v1 stage role can vary by city. A combined ensemble layer would need separate opt-in handling. Review face contrast, instrument spacing and scenery density on small phones.
 - **Local verification.** Checks sample the stationary caption plates and the drum backgrounds under live text for at least 4.5∶1 nominal contrast with the ink. Chromium exercises four layouts at four draws in two themes and two viewports, interrupted motion, reduced motion, a 200% summary, missing foreground and missing cabinet. For every city and pose, compare pixels in the performer area before and after drawing the cast. A color filter initially brought the background to the front while the cast still passed a DOM visibility check. Explicit stacking and this pixel test guard against recurrence. The labels sit on fixed brass and enamel plates. Words rotate in 60° sectors about a shared axis in CSS 3D, with staggered stops and a small rebound. Checks compare header coordinates and opposing tilts mid-spin. The cabinet is a pre-rendered WebP. Actual device use and live routes remain untested.
@@ -51,4 +53,6 @@ Building the cabinet once per geometry lets new words use it without another ren
 
 For an optional silent walkthrough after checking the gallery use `python3 -B tools/art-review/village-7/atelier/clip.py` with FFmpeg installed.
 
-The optional [object studies](SOURCES.md) are independent of these fifteen images. Their fetch is explicit and the app has no new runtime dependencies.
+The independent city motion study adds 145,880 bytes for the clean bay and 9,548 for the transparent boat, or 155,428 bytes. Its static fallback already appears in the table. The separate trail candidate is 75,228 bytes. Together with the 17 exports these proposed WebPs total 2,297,354 bytes. The earlier pack, library experiments, source and evidence are separate.
+
+The optional [object studies](SOURCES.md) are independent of these seventeen images. Their fetch is explicit and the app has no new runtime dependencies.

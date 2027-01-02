@@ -127,15 +127,21 @@ def cabinet(v,t,name):
     ball(GOLD,cx,-1.68,z+.08,1.08,.295,.93,32)
     stripe(GOLD,-1.826,3.84+H,2.32,.139,.293)
     stripe(EDGE,-1.915,3.95+H,8.51,.154,.105)
-    # Lever is a decorative part of the model, with no separate hit target.
+    # Keep the axle on the fixed body. The inspection view includes both moving parts.
     x=cx+4.35
     for c,dx,r in [(INK,.05,.43),(GOLD,.29,.36),(TEAL,.47,.28)]:
         rod(c,(x+dx-.16,-.14,2+H/2),(x+dx+.16,-.14,2+H/2),r)
-    rod(GOLD,(x+.47,-.14,2+H/2),(x+.72,-.38,3.72+H/2),.123)
-    ball(RED,x+.72,-.38,3.84+H/2,.71,.71,.74,32)
-    ball('ff9474',x+.58,-.67,4.01+H/2,.13,.085,.16,20)
+    # Use the identical camera and materials for an isolated arm and ball.
+    # The separate knob stays round when the shaft tilts towards the viewer.
+    if name in ('lever','knob'):
+        v.groups.clear()
+    if name in ('lever','angle'):
+        rod(GOLD,(x+.47,-.14,2+H/2),(x+.72,-.38,3.72+H/2),.123)
+    if name in ('knob','angle'):
+        ball(RED,x+.72,-.38,3.84+H/2,.71,.71,.74,32)
+        ball('ff9474',x+.58,-.67,4.01+H/2,.13,.085,.16,20)
     # Brass pinstripes on the curved side housing.
-    for side in (-1,1):
+    for side in (() if name in ("lever","knob") else (-1,1)):
         for y in (.29,.47):
             box(GOLD,cx+side*4.43,y,2.56+H/2,.055,.068,3.48+H,.025)
     for c,rough,metal in [(RED,.29,.07),(GOLD,.30,.35),(EDGE,.28,.31),(TEAL,.36,.08)]:

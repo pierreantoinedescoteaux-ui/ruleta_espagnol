@@ -84,5 +84,21 @@
       "linen": "fff1cf",
       "petal": "cd154d"
     }
+  },
+  "pharmacy": {
+    "builder": "clinic",
+    "subject": "pickup",
+    "paint": {
+      "bag": "f7b850",
+      "strap": "bd5135"
+    }
+  },
+  "visit": {
+    "builder": "clinic",
+    "subject": "visit",
+    "paint": {
+      "bag": "00a69b",
+      "strap": "00616a"
+    }
   }
 }

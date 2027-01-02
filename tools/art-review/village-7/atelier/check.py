@@ -52,9 +52,14 @@ def package():
     sizes = {}
     expected = {layout['image']:layout['size'] for layout in cfg['layouts']}
     expected['angle']=[1072,744]
+    handle=cfg['handle']
+    for key in handle['layers']:
+        expected[key]=handle['size']
+    x0,y0=handle['pivot']
+    x1,y1=handle['tip']
     for key in [*cfg['poses'],*cfg['cities']]:
         expected[key]=cfg['stageSize']
-    assert len(expected)==15 and {p.name for p in (HERE/'art').iterdir()}=={k+'.webp' for k in expected}
+    assert len(expected)==17 and {p.name for p in (HERE/'art').iterdir()}=={k+'.webp' for k in expected}
     for key,size in expected.items():
         p=HERE/'art'/(key+'.webp')
         assert p.resolve().parent==HERE/'art'
@@ -69,6 +74,14 @@ def package():
         for layout in cfg['layouts']:
             if layout['image']==key:
                 drum_contrast(im,layout['windows'])
+                dy=(size[1]-handle['size'][1])//2
+                assert a.getpixel((x0,y0+dy))==255
+                assert a.getpixel((x1,y1+dy))==0
+                assert a.getpixel(((x0+x1)//2,(y0+y1)//2+dy))==0
+        if key=='lever':
+            assert a.getpixel((x0,y0))==255
+        if key=='knob':
+            assert a.getpixel((x1,y1))==255
         if key in cfg['poses']:
             assert a.getpixel((540,540))==255
         sources[key]=embed(p,'image/webp')
@@ -118,6 +131,56 @@ def check_motion(page):
             visible.length===2 && Math.min(...tilt)<-.15 && Math.max(...tilt)>.15
     })''')
     assert page.evaluate('document.getAnimations().length>3')
+    check_pull(page)
+
+
+def check_pull(page):
+    # At 215 ms the shaft has foreshortened and the knob is near the axle.
+    assert page.evaluate('''()=>{
+        const lever=document.getElementById('lever'), knob=document.getElementById('knob')
+        const stem=new DOMMatrix(getComputedStyle(lever).transform)
+        const tip=new DOMMatrix(getComputedStyle(knob).transform)
+        return lever.getAnimations().length===1 && knob.getAnimations().length===1 &&
+            stem.d>0 && stem.d<.35 && tip.f>knob.clientHeight*.19 &&
+            document.documentElement.scrollWidth<=innerWidth
+    }''')
+
+
+def check_controls(page):
+    for n,speed in [(1,.5),(2,1.5),(4,2),(3,1)]:
+        page.click(f'#counts button[data-key="{n}"]')
+        page.select_option('#speed',str(speed))
+        page.evaluate('document.images[0].decode()')
+        assert page.evaluate('''rate=>{
+            document.getElementById('spin').click()
+            const active=document.getAnimations()
+            active.forEach(a=>{a.pause();a.currentTime=215})
+            return active.length>2 && active.every(a=>a.playbackRate===rate)
+        }''',speed)
+        check_pull(page)
+        if n==4:
+            page.locator('#machine').screenshot(path=WORK/'four-pull.png')
+    # An interrupted draw starts from the current pose and springs back.
+    assert page.evaluate('''async()=>{
+        const knob=document.getElementById('knob')
+        const y=()=>new DOMMatrix(getComputedStyle(knob).transform).f
+        const before=y()
+        document.getElementById('spin').click()
+        const active=document.getAnimations()
+        active.forEach(a=>{a.pause();a.currentTime=0})
+        if(Math.abs(y()-before)>1)return false
+        active.forEach(a=>a.currentTime=80)
+        if(y()>=before*.5)return false
+        active.forEach(a=>a.currentTime=215)
+        if(y()<before*.9)return false
+        setReelSpeed(1.25)
+        await Promise.all(active.map(a=>a.ready))
+        if(!active.every(a=>a.playbackRate===1.25))return false
+        active.forEach(a=>a.currentTime=motion.handleMs)
+        return y()===0
+    }''')
+    page.evaluate('setReelSpeed(1)')
+    page.click('#counts button[data-key="3"]')
 
 
 def test():
@@ -139,7 +202,9 @@ def test():
         assert page.locator('.face').count()==3 and 'desconectarse' in page.inner_text('#summary')
         page.click('#angle')
         check(page)
-        assert not page.locator('#words').is_visible()
+        assert not page.locator('#words').is_visible() and not page.locator('#handle').is_visible()
+        check_controls(page)
+        page.click('#angle')
         page.click('#angle')
         page.emulate_media(reduced_motion='reduce')
         for width,height in [(320,660),(412,915)]:
@@ -186,6 +251,12 @@ def test():
                 mid=delta.crop((int(.28*delta.width),int(.44*delta.height),
                                 int(.72*delta.width),int(.63*delta.height)))
                 assert sum(mid.histogram()[20:])>mid.width*mid.height*.25, (city,pose,'cast hidden')
+        page.evaluate("document.querySelector('#knob').src='data:image/webp;base64,AAAA'")
+        page.wait_for_selector('#handle',state='hidden')
+        page.emulate_media(reduced_motion='no-preference')
+        page.click('#spin')
+        assert page.locator('#summary').is_visible() and page.locator('.rolling').count()==3
+        assert page.evaluate("document.querySelector('#handle').getAnimations({subtree:true}).length===0")
         page.evaluate("document.querySelector('#cast').src='data:image/webp;base64,AAAA'")
         page.wait_for_selector('#cast',state='hidden')
         assert page.locator('#result').is_visible() and not errors,errors
@@ -196,7 +267,7 @@ def test():
     run(['montage',*[str(WORK/f'{k}-{cfg["poses"][i%4]}.png') for i,k in enumerate(cfg['cities'])],
          '-tile','2x3','-geometry','640x384+8+8','-background','#fff9eb',
          str(WORK/'cities.jpg')],check=True)
-    print('Passed all 24 combinations, 64 settled text cases, redraw and missing cast.')
+    print('Passed all 24 combinations, 64 settled text cases, redraw, handle, speeds and missing art.')
 
 
 if __name__=='__main__':

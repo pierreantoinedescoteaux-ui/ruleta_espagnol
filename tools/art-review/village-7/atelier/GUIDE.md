@@ -12,13 +12,13 @@ python3 -B "$A/library.py" search restaurant
 python3 -B "$A/library.py" index
 ```
 
-The first command needs only Python. It prints a short brief, actual paths and likely pitfalls. It uses curated English phrases plus subject IDs. Read its output as suggestions. An ambiguous word or a compound request may need separate searches. The index requires Pillow and Node 24. It reads the actual `topicArt` resolver and writes `../.work/atelier/catalog.json`. Search by one subject, unit ID, role, builder or costume. Additional terms narrow the result. The [proof](library.webp) compares the screen-sized outputs.
+The first two commands need only Python. It prints a short brief, actual paths and likely pitfalls. It uses curated English phrases plus subject IDs. Read its output as suggestions. An ambiguous word or a compound request may need separate searches. The index requires Pillow and Node 24. It reads the actual `topicArt` resolver and writes `../.work/atelier/catalog.json`. Search by one subject, unit ID, role, builder or costume. Additional terms narrow the result. The [proof](library.webp) compares the screen-sized outputs.
 
-At this revision 47 learning batch records refer to 44 distinct unit IDs and 23 different image paths. No unresolved image in that sample. This does not cover every route, course concept or future lesson. The index includes 96 records across local images, outfits, review shots and experimental recipes. A record can be a reuse of an existing file. It is not a new model count.
+At this revision 47 learning batch records refer to 44 distinct unit IDs and 23 different image paths. No unresolved image in that sample. This does not cover every route, course concept or future lesson. The index includes 102 records across local images, outfits, review shots and experimental recipes. A record can be a reuse of an existing file. It is not a new model count.
 
 ## Triage gaps
 
-Run `python3 -B "$A/gaps.py" "requested object" --reason style` and substitute missing, meaning, rights, geometry, small, place, motion, budget or offline as appropriate. Search suggestions are queries for human or agent research, not verified assets. Also test changed context, such as calendar date versus dinner date. For an unknown setting or intent, choose search terms for tangible parts first.
+Run `python3 -B "$A/gaps.py" "requested object" --reason style` and substitute missing, meaning, rights, geometry, small, place, motion, budget or offline as appropriate. Search suggestions are queries for human or agent research, not verified assets. Also test changed context, such as calendar date versus dinner date. For an unknown setting or intent, choose search terms for tangible parts first. Mention every required object in the brief, then check coverage for each. Run the gap command explicitly for any unmentioned object even when a place or related part matched.
 
 ## Choose the cheapest credible solution
 
@@ -42,6 +42,7 @@ python3 -B "$A/test_routes.py"
 python3 -B "$A/library.py" plan hold cartagena three
 python3 -B "$A/library.py" build bloom rosette --draft
 python3 -B "$A/library.py" build bloom rosette
+python3 -B "$A/boat.py"
 python3 -B "$A/check.py"
 python3 -B "$A/clip.py"
 ```
@@ -57,7 +58,7 @@ python3 -B "$A/verify_library.py"
 
 Scratch path is `tools/art-review/village-7/.work/atelier/`. Library outputs land in drafts or renders beneath it. Stage and cabinet drafts go directly under scratch. Their final renders go to the review-only atelier/art folder. A clean checkout initially lacks build receipts. Plan assumes a render until the first local verification. Once built, changing a recipe only invalidates that job. A shared Python source invalidates its dependent family conservatively. Stage colors are keyed by city. Inputs, Blender version, draft mode, output dimensions, alpha and checksum determine cache hits. Use `--force` after a toolchain change or when testing reproducibility. Run one build writer at a time in a worktree. Never run the original city, trail or postcard exporter directly from this workflow.
 
-The regression test requests 500 uses of ten recipes. It validates deduplication, a warm cache, a damaged image, a missing image, a changed paint recipe, dry runs, repeatability, local source checks and the offline catalog. The three-reel UI and Sprint tests are separate. The workbook is a local inspection surface and supplies no production resolver.
+The regression test requests 500 uses of twelve recipes. It validates deduplication, a warm cache, a damaged image, a missing image, a changed paint recipe, dry runs, repeatability, local source checks and the offline catalog. The three-reel UI and Sprint tests are separate. The workbook is a local inspection surface and supplies no production resolver.
 
 ## Palette and lighting
 
@@ -72,6 +73,8 @@ python3 -B "$A/compare_trail.py"
 ```
 
 ## Ownership and scale
+
+Use [MOTION.md](MOTION.md) before composing any scene, character, interactive prop or background that might move. Decide on clean plates, stills and attachment points while geometry is still open. The shell and bay demonstrations support code-only timing edits.
 
 |Trigger|Owner and output|
 |---|---|

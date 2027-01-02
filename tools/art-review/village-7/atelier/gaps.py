@@ -26,6 +26,7 @@ SITUATIONS={
 }
 SOURCES=['site:quaternius.com/packs','site:kenney-assets.itch.io','site:kaylousberg.itch.io']
 PROPS={
+    'airport':('airport check in luggage passenger plane','desk, luggage and recognizable airplane tail'),
     'pharmacy':('pharmacy counter amber medicine bottle','market counter, shelf, amber bottle and paper bag'),
     'doctor':('stethoscope exam chair','chair with a curved tube and listening disc'),
     'train':('passenger locomotive train platform','carriage windows, wheel set, platform edge'),

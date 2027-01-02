@@ -38,6 +38,10 @@ Hide the city names on the [six-scene sheet](cities.webp). Check these anchors a
 |Bogotá|Show Monserrate above brick and turquoise buildings, green hills and clear sky. Avoid a gray wash that suggests pollution.|
 |Leticia|Separate the river, stilt homes, canoe and rainforest edge. Keep the dark riverbank distinct from Cartagena’s open Caribbean bay.|
 
+## Motion readiness
+
+A new draw actuates the right-hand lever. Keep its pivot attached and the knob round, including on interruption. The frontend must be able to vary speed without Blender. For a new scene, identify likely movers before export and leave clean scenery behind them. Provide a resting view for reduced motion. See [the handoff](MOTION.md) for examples.
+
 ## Open
 
 - The [original interchangeable pack](../README.md) and [cabinet and cast study](README.md) have different geometry. Keep the original fallback. F owns the host contract, large-type behavior, event timing and accessible labels. The current pose studies do not settle the rig, animation sheets or when a retry should play.

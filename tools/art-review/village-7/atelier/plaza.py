@@ -24,7 +24,7 @@ def sailboat(v):
     return scope['sailboat']
 
 
-def scenery(v,t,name):
+def scenery(v,t,name,clean=False):
     view=VIEWS[name]
     sky,terrain,hills=view['sky'],view['ground'],view['hills']
     x0={'cartagena':3.5,'leticia':-2.9,'salento':2.5,'bogota':-2.1,
@@ -71,7 +71,8 @@ def scenery(v,t,name):
                 h=.64+.5*cos(i*3.2)
                 v.box('8fd5e6',1.33+.57*i,11.86,h/2,.53,.51,h,.057)
             boat=sailboat(v)
-            boat(2.84,8.48,0,-.32,.49,v.coral)
+            if not clean:
+                foreground_boat(v)
             boat(.53,10.07,0,.13,.27,v.yellow)
             v.palm(5.98,4.1,0,3.42,-.68,1.8)
         else:
@@ -142,6 +143,10 @@ def scenery(v,t,name):
         v.palm(4.64,5.35,0,2.13,.06,1.04)
 
 
+def foreground_boat(v):
+    sailboat(v)(2.84,8.48,0,-.32,.49,v.coral)
+
+
 def concert(v,t,name):
     t.frame(0,0,2.0,0,ANGLE,12)
     key=next(o for o in bpy.context.scene.objects if o.type=='LIGHT')
@@ -149,7 +154,11 @@ def concert(v,t,name):
     key.data.energy=2340
     key.data.size=5.6
     key.rotation_euler=(Vector((0,1,1))-key.location).to_track_quat('-Z','Y').to_euler()
-    if name in CITIES:
+    if name=='sail':
+        foreground_boat(v)
+    elif name=='bay':
+        scenery(v,t,'cartagena',clean=True)
+    elif name in CITIES:
         scenery(v,t,name)
     else:
         from cast import show

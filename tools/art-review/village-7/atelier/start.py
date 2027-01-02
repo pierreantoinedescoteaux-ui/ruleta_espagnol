@@ -20,11 +20,22 @@ def normalize(raw):
 
 def route(raw):
     q=normalize(raw)
-    if re.search(r'\b(calendar|birth|expiry|expiration|today s|what day|arrival) date\b',q):
-        q=q.replace(' date ',' time ')
+    ambiguous=False
+    if ' date ' in q:
+        if re.search(r'\b(calendar|birth|expiry|expiration|today|what date|day|arrival|flight|time|departure|schedule|event|due)\b',q):
+            q=q.replace(' date ',' time ')
+        elif re.search(r'\b(on a|meeting a|dinner|first|romantic|coffee|for a|blind|lunch|someone)\s+date\b',q):
+            q=q.replace(' date ',' dating ')
+        else:
+            ambiguous=True
+            q=q.replace(' date ',' ')
     if re.search(r'\b(train for|train a|train my|train the|train at the gym)\b',q):
         q=q.replace(' train ',' ')
     hits=[]
+    if ambiguous:
+        hits.append(dict(files=['@assets/topics/time.webp','library.webp'],brief='AMBIGUOUS. Check calendar versus social invitation before choosing a recipe.'))
+    if ' time ' in q:
+        hits.append(dict(files=['@assets/topics/time.webp','@scripts/topic-time.py'],brief='Use the time reference for a calendar or schedule.'))
     for city in CITIES:
         if normalize(city) in q:
             refs=['art/'+city+'.webp','@assets/cities/trail-'+city+'.webp','plaza.py','palette.json']

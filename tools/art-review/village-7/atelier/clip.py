@@ -1,5 +1,6 @@
 from playwright.sync_api import sync_playwright
 from subprocess import Popen, PIPE
+from math import ceil
 from pathlib import Path
 from shutil import which
 
@@ -26,9 +27,16 @@ with sync_playwright() as pw:
         page.select_option('#city',city)
         page.evaluate('''poseKey=>{pose(poseKey);return Promise.all([...document.images].map(i=>i.decode()))}''',['jump','slip','retry','hold'][i%4])
         if i!=5:
-            page.evaluate("""()=>{document.querySelector('#spin').click();window.anim=document.getAnimations();anim.forEach(a=>a.pause())}""")
-            for k in range(38):
-                page.evaluate('ms=>window.anim.forEach(a=>a.currentTime=ms)',k*1000/24)
+            speed=[1,.5,1.5,2,1][i]
+            page.select_option('#speed',str(speed))
+            duration=page.evaluate("""()=>{
+                document.getElementById('spin').click()
+                window.anim=document.getAnimations()
+                anim.forEach(a=>a.pause())
+                return Math.max(...anim.map(a=>a.effect.getTiming().duration/a.playbackRate))
+            }""")
+            for k in range(ceil(duration*24/1000)):
+                page.evaluate('ms=>anim.forEach(a=>a.currentTime=ms*a.playbackRate)',k*1000/24)
                 frame()
             # Complete each paused animation so the still shows the settled reel.
             page.evaluate("anim.forEach(a=>a.finish())")

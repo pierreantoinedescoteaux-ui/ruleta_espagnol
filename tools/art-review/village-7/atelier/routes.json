@@ -22,7 +22,7 @@
       "job": "hold"
     },
     {
-      "keywords": "roulette|chiva|slot|reels|cabinet",
+      "keywords": "roulette|chiva|slot|reels|cabinet|lever|handle|knob|spin",
       "files": [
         "art/three.webp",
         "machine.py",
@@ -63,7 +63,7 @@
       "lead": "boats"
     },
     {
-      "keywords": "date|dating|flirt|flirting|romance|invitation|restaurant|dinner|bouquet|romantic",
+      "keywords": "asking someone out|ask someone out|going out together|dating|flirt|flirting|romance|invitation|restaurant|dinner|bouquet|romantic",
       "files": [
         "library.webp",
         "@assets/topics/restaurant.webp",
@@ -84,14 +84,34 @@
       "lead": "food"
     },
     {
-      "keywords": "doctor|clinic|medical|hospital|stethoscope|nurse|pharmacy|pharmacist|medicine",
+      "keywords": "doctor|clinic|medical|hospital|stethoscope|nurse|checkup",
       "files": [
-        "@assets/topics/body.webp",
-        "@assets/topics/market.webp",
-        "@scripts/topic-market.py"
+        "library.webp",
+        "clinic.py",
+        "@scripts/topics.py"
       ],
-      "brief": "GAP. These are references only. For pharmacy, adapt the counter and shelves with a paper bag and amber bottle. For a checkup, use a chair with a stethoscope. Avoid dosage, logos and cross emblems.",
-      "lead": "medical"
+      "job": "visit",
+      "lead": "medical",
+      "brief": "A consultation uses a leather case with a stethoscope. Check the tubing and handle silhouette against the pickup bag."
+    },
+    {
+      "keywords": "pharmacy|pharmacist|medicine|prescription|drugstore",
+      "files": [
+        "library.webp",
+        "clinic.py",
+        "@assets/topics/market.webp"
+      ],
+      "job": "pharmacy",
+      "lead": "medical",
+      "brief": "For a pickup use a bag, capped amber bottle and blister pack. No brand, dosage or cross emblem. Compare with the consultation."
+    },
+    {
+      "keywords": "airport|airplane|flight|boarding pass|air travel|luggage",
+      "files": [
+        "@assets/topics/market.webp",
+        "@assets/cities/bus.webp"
+      ],
+      "brief": "GAP. For airport check-in use a desk, luggage and the silhouette of a plane. Adapt the market counter. Compare against the train station."
     },
     {
       "keywords": "train|railway|locomotive|railroad|station",
@@ -134,6 +154,16 @@
         "palette.json"
       ],
       "brief": "Use full scenery and route views first. Break a landmark into parts. Frame from ground level at the stage. Preserve route coordinates."
+    },
+    {
+      "keywords": "animation|animate|motion|moving|parallax|boat|sailboat|sailing|lever|spin|handle",
+      "files": [
+        "motion/boat.json",
+        "layers.py",
+        "review.html",
+        "MOTION.md"
+      ],
+      "brief": "Check if the part is separable with a clean plate and stable pivot. Use the existing browser motion and an accessible still before touching geometry."
     }
   ]
 }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartagena · Sur la baie</title>
+<style>
+*{box-sizing:border-box}body{background:#fff8e9;color:#392039;font:700 17px/1.4 system-ui;margin:0;padding:clamp(12px,3vw,38px)}
+main{margin:auto;max-width:880px}header,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:clamp(24px,5vw,38px);letter-spacing:-.04em;margin:0 0 12px}small{display:block;color:#00695c;text-transform:uppercase;letter-spacing:.1em}
+figure{margin:0 0 22px;position:relative;aspect-ratio:5/3;border-radius:24px;overflow:hidden;background:#9ae2ee;box-shadow:0 5px #39203922}
+img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none}
+button,select{border:0;font:inherit;color:inherit;background:white;min-height:46px;padding:8px 16px;border-radius:15px;box-shadow:0 3px #39203924}
+button{background:#ffcb42;min-width:132px;cursor:pointer}select{margin-left:8px}p{font-weight:500}button:disabled,select:disabled{opacity:.7}
+@media(prefers-color-scheme:dark){body{color:#fff8e9;background:#241b33}small{color:#80ead5}select,button{color:#392039}}
+</style>
+<main><small>Cartagena · Étude de mouvement</small><h1>Sur la baie</h1>
+<figure aria-hidden="true"><img alt="" id="still"><img alt="" id="base" hidden><img alt="" id="boat" hidden></figure>
+<nav><button id="toggle" disabled>Pause</button>
+<label>Vitesse<select id="speed" disabled><option value=".5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option></select></label></nav>
+<p id="status" role="status">Vue fixe de la baie de Cartagena</p></main>
+<script>
+const spec=/*DATA*/, images=/*FILES*/
+const $=id=>document.getElementById(id)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let motion, revision=0, playing=true
+$('still').src=images.fallback
+function update(){
+  if(!motion)return
+  motion.playbackRate=Number($('speed').value)
+  playing?motion.play():motion.pause()
+  $('toggle').textContent=playing?'Pause':'Reprendre'
+  $('status').textContent=playing?'Le voilier se balance au mouillage.':'Mouvement en pause.'
+}
+async function setup(){
+  const id=++revision
+  motion?.cancel()
+  motion=null
+  $('speed').disabled=$('toggle').disabled=true
+  $('base').hidden=$('boat').hidden=true
+  $('still').hidden=false
+  $('status').textContent='Vue fixe de la baie de Cartagena'
+  if(reduced.matches||!$('boat').animate)return
+  try{
+    $('base').src=images.base
+    $('boat').src=images.layer
+    await Promise.all([$('base').decode(),$('boat').decode()])
+    if(id!==revision)return
+    const [w,h]=spec.size
+    $('boat').style.transformOrigin=spec.pivotPx.map((x,i)=>100*x/spec.size[i]+'%').join(' ')
+    const frames=Array.from({length:121},(_,i)=>{
+      const t=2*Math.PI*i/120
+      const x=100*spec.travelPx*Math.sin(t)/w
+      const y=100*spec.bobPx*Math.sin(4*t)/h
+      return {transform:'translate('+x+'%,'+y+'%) rotate('+spec.rollDeg*Math.sin(4*t+.48)+'deg)'}
+    })
+    motion=$('boat').animate(frames,{duration:spec.durationMs,iterations:Infinity,easing:'linear'})
+    $('base').hidden=$('boat').hidden=false
+    $('still').hidden=true
+    $('speed').disabled=$('toggle').disabled=false
+    update()
+  }catch{ /* Keep the complete local still if either layer is missing. */ }
+}
+$('toggle').onclick=()=>{playing=!playing;update()}
+$('speed').onchange=update
+reduced.onchange=setup
+setup()
+</script></html>

@@ -56,7 +56,7 @@ def render(name):
             from parts import build
             build(v,topics,recipes[name])
             w,h=320,320
-        elif name in ['one','two','three','four','angle']:
+        elif name in ['one','two','three','four','angle','lever','knob']:
             from machine import cabinet
             w,h = cabinet(v, topics, name)
         else:

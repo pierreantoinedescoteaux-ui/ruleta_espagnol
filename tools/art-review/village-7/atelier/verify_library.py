@@ -86,7 +86,9 @@ def gallery(rows):
         ('coffee','Référence · café'),('verbs','Référence · verbes'),
         ('group-run','Référence · médaille'),('rosette','Étude · rosette'),
         ('restaurant','Référence · restaurant'),('dinner','Une table pour deux'),
-        ('hike','Référence · randonnée'),('run','Référence · course')]
+        ('hike','Référence · randonnée'),('run','Référence · course'),
+        ('market','Référence · marché'),('pharmacy','À la pharmacie'),
+        ('visit','Chez le médecin'),('body','Référence · corps')]
     for key,label in items:
         path=output(key) if key in RECIPES else ROOT/'assets/topics'/(key+'.webp')
         tiny=image(path,56)

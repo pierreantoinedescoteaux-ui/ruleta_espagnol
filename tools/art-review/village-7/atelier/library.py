@@ -15,7 +15,7 @@ ROOT=HERE.parents[3]
 RECIPES=json.loads((HERE/'recipes.json').read_text())
 CITIES='cartagena medellin salento cali bogota leticia'.split()
 CAST='hold jump slip retry'.split()
-SHELL='one two three four angle'.split()
+SHELL='one two three four angle lever knob'.split()
 JOBS=SHELL+CITIES+CAST+list(RECIPES)
 if len(set(JOBS))!=len(JOBS) or not all(re.fullmatch('[a-z]+',n) for n in JOBS):
     raise ValueError('Duplicate or unsafe job ID')
@@ -70,11 +70,13 @@ def index():
         if key in RECIPES:
             r=RECIPES[key]
             add(key,'reward.object' if r['builder']=='reward' else 'unit.object',
-                'parts.py','CC0 trial' if 'file' in r or 'pieces' in r else 'study',tags=r['builder']+' '+r.get('file',''))
+                'clinic.py' if r['builder']=='clinic' else 'parts.py','CC0 trial' if 'file' in r or 'pieces' in r else 'study',tags=r['builder']+' '+r.get('file',''))
         else:
             role,builder=('cabinet','machine') if key in SHELL else (
                 ('ensemble','cast') if key in CAST else ('sprint.stage','plaza'))
             add(key,role,builder+'.py','review',HERE/'art'/(key+'.webp'))
+    for layer in ['sail','bay']:
+        add('motion/'+layer,'motion layer','layers.py','review',HERE/'motion'/(layer+'.webp'),'cartagena')
     add('trail-study/bogota','city.scene','trail.py','review',HERE/'trail-bogota.webp')
     return records
 
@@ -102,6 +104,8 @@ def fingerprint(job,draft,version):
             files.append(ROOT/'scripts/render-postcards.py')
     else:
         files.extend([HERE/'parts.py',HERE/'sourcekit.py'])
+        if data.get('builder')=='clinic':
+            files.append(HERE/'clinic.py')
         if 'pieces' in data:
             files.extend(source(n) for n in ['LICENSE.txt',*data['pieces']])
         if 'file' in data:

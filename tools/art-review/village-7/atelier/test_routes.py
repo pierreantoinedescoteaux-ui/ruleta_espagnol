@@ -24,14 +24,20 @@ def run():
         assert expected in [r.get('job') for r in route(text)],text
     for text,match in [
         ('going for a run','topics/run'),('hiking','topics/hike'),('train for a marathon','topics/run'),
-        ('going to the pharmacy','GAP'),('doctor appointment','medical'),
+        ('going to the pharmacy','build pharmacy'),('doctor appointment','medical'),
         ('station platform','modulartrain'),('calendar date','topics/time'),
         ('restoring a violin','GAP'),('coffee','topics/coffee')]:
         buf=StringIO()
         with redirect_stdout(buf):
             main(text)
         assert match in buf.getvalue(),text
-    assert not any(r.get('job')=='dinner' for r in route('expiry date'))
+    for text in ['expiry date','date of birth','flight date','asking someone what date it is']:
+        assert not any(r.get('job')=='dinner' for r in route(text))
+        assert any('@assets/topics/time.webp' in r['files'] for r in route(text))
+    assert 'AMBIGUOUS' in route('date')[0]['brief']
+    assert route('asking someone out')[0]['job']=='dinner'
+    assert any('GAP' in r['brief'] for r in route('airport lesson in Bogotá'))
+    assert route('going to the doctor')[0]['job']=='visit'
     assert not any(r.get('lead')=='train' for r in route('train for a marathon'))
     from gaps import SITUATIONS, brief
     for reason,(issue,fix) in SITUATIONS.items():
