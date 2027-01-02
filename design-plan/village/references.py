@@ -12,7 +12,7 @@ PILOT = ['01', '15', '26a', '32a', '41e']
 SIZES = [(320, 660), (412, 915)]
 ROLES = ['paper','card','ink','soft','line','green','mint','red','pink','honey','lav',
          'sun','blue','sea','sky','deep','faint','shade','shell5','edge5','sun6','cream6',
-         'stamp6','err6','bad6']
+         'stamp6','err6','bad6','exception7','onException7']
 MEASURE = """() => {
  const el = document.querySelector('#glass')
  const result = {}

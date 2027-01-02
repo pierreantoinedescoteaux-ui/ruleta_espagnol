@@ -1,4 +1,4 @@
-# Village 6 · Index
+# Village 7 · Index
 
 ◆ Revue courte · ★ Décision à examiner en priorité. Les numéros restent ceux des séries initiales. Les états sans lettre précèdent leurs variantes. Les fiches I et C sont des références.
 
@@ -18,7 +18,7 @@
 
 **01f** · [Réponses par jour](index.html#p01f) — La version courte tient dans la même fenêtre. La cible quotidienne de réponses ne demande ni date ni thème.
 
-◆ **01g** · [Accueil · journée réussie](index.html#p01g) — Même accueil, même village, même progression du cours. La réussite du jour libère la carte principale pour la prochaine suggestion.
+**01g** · [Accueil · journée réussie](index.html#p01g) — Même accueil, même village, même progression du cours. La réussite du jour libère la carte principale pour la prochaine suggestion.
 
 **01h** · [Accueil · rappels suggérés](index.html#p01h) — La recommandation vient du moteur. Il peut privilégier une révision ou la prochaine unité, sans déplacer la navigation.
 
@@ -28,7 +28,7 @@
 
 **04** · [Programme et calendrier](index.html#p04) — Même vue depuis la série, Mon plan et le volet. Le petit trait repère aujourd’hui, le bleu indique le jour consulté. La séance s’ouvre sous le mois.
 
-◆ **05** · [Pratique, objectif et sélection](index.html#p05) — Menthe pour la pratique, soleil doré pour l’objectif et bleu pour la sélection. Le petit trait repère aujourd’hui. Le bandeau ouvre les séances en retard.
+**05** · [Pratique, objectif et sélection](index.html#p05) — Menthe pour la pratique, soleil doré pour l’objectif et bleu pour la sélection. Le petit trait repère aujourd’hui. Le bandeau ouvre les séances en retard.
 
 **05a** · [Rattraper une séance](index.html#p05a) — Chaque ligne ouvre la séance indiquée. Avec de l’avance, le même volet présente les séances déjà créditées et la date de pratique.
 
@@ -58,7 +58,7 @@
 
 **14** · [Les états d’une scène](index.html#p14) — Le statut des dialogues reprend celui du catalogue global. La coche seule suffit à signaler la fin.
 
-◆ **15** · [Formats · Courir entre amis](index.html#p15) — Le bouton voisin de Commencer ouvre cette feuille. Le parcours guidé coche les activités compatibles et en choisit l’ordre selon les réponses. Décocher le parcours rétablit le choix manuel.
+**15** · [Formats · Courir entre amis](index.html#p15) — Le bouton voisin de Commencer ouvre cette feuille. Le parcours guidé coche les activités compatibles et en choisit l’ordre selon les réponses. Décocher le parcours rétablit le choix manuel.
 
 **15a** · [Formats · Pronoms personnels](index.html#p15a) — Un seul sélecteur. Le contenu choisi détermine les formats disponibles. Fermer retrouve la sélection de départ.
 
@@ -110,6 +110,8 @@
 
 **27c** · [La série reste à cinq](index.html#p27c) — La salida remplace la cuesta au même endroit. Annuler restaure le mot et son avis. Si les candidats manquent, garder une série plus courte.
 
+◆ **27d** · [Découvrir un lot](index.html#p27d) — Après la vérification des acquis, présenter ensemble les mots à découvrir. Chaque ligne conserve son écoute. Aucun point pour la simple consultation.
+
 **28** · [Vérifier le lot](index.html#p28) — Un lot utilise le même vocabulaire que la fiche. Garder le choix séparé de suspendre un rappel.
 
 **29** · [Après le lot](index.html#p29) — La liste retrouve sa position. Annuler restaure la valeur personnelle de chaque sens, sans toucher aux résultats observés.
@@ -122,7 +124,7 @@
 
 **31a** · [Vérifier la phrase](index.html#p31a) — L’unité, le format et la progression restent visibles entre la sélection et la validation. La même ligne de contexte se retrouve en 32a.
 
-◆ **32a** · [Micro à portée du pouce](index.html#p32a) — Le mot apparaît uniquement dans la phrase. Le bouton central arrête l’écoute. Clavier et blocs restent à portée, le micro barré coupe la voix partout.
+**32a** · [Micro à portée du pouce](index.html#p32a) — Le mot apparaît uniquement dans la phrase. Le bouton central arrête l’écoute. Clavier et blocs restent à portée, le micro barré coupe la voix partout.
 
 **32b** · [Premier indice · 20 %](index.html#p32b) — Chaque indice dévoile 20 % de plus, arrondis au supérieur. Pour rápidamente, les trois préfixes ont 3, 5 puis 7 lettres.
 
@@ -178,11 +180,11 @@
 
 **41b** · [Le bronze prend forme](index.html#p41b) — Après le Sprint réussi, le métal se dessine autour de l’objet puis du cadre. Un impact bref ponctue la fin. Sans mouvement, le rang apparaît directement.
 
-◆ **41c** · [Et maintenant, la journée](index.html#p41c) — Seulement si le programme le confirme, le jour se marque après la médaille. Retour automatique à l’accueil, sans démarrer une autre séance.
+**41c** · [Et maintenant, la journée](index.html#p41c) — Seulement si le programme le confirme, le jour se marque après la médaille. Retour automatique à l’accueil, sans démarrer une autre séance.
 
 **41d** · [La phrase corrigée](index.html#p41d) — Chaque correction suit le mot barré. Les trois classements proposés restent modifiables indépendamment. Continuer valide l’ensemble.
 
-◆ **41e** · [Choisir sur place](index.html#p41e) — Un choix par écart. La liste se déplie dans la page. Toucher une autre ligne y déplace la liste sans perdre les choix. L’icône d’information précise les effets.
+**41e** · [Choisir sur place](index.html#p41e) — Un choix par écart. Choisir une catégorie referme aussitôt la liste et rend le focus à la ligne. Les autres choix et le défilement sont conservés.
 
 **41f** · [Un accent oublié](index.html#p41f) — Quand le sens et la forme sont clairs, un accent oublié ne bloque pas la suite. Une ambiguïté réelle doit être vérifiée.
 
@@ -218,11 +220,11 @@
 
 **45c** · [Retrouver un infinitif](index.html#p45c) — La consigne et la réponse ont la même taille. Seul le sens de l’infinitif est entraîné. Le micro est indépendant du champ.
 
-◆ **45d** · [Formats · Conjugaison](index.html#p45d) — L’engrenage déplie ou replie le choix de niveau. Enregistrer par défaut conserve le choix.
+**45d** · [Formats · Conjugaison](index.html#p45d) — L’engrenage déplie ou replie le choix de niveau. Enregistrer par défaut conserve le choix.
 
 **45e** · [Les verbes irréguliers](index.html#p45e) — Depuis Verbes, choisir un verbe ou le groupe entier. La pratique inclut les formes régulières. Le filtre Exceptions seulement reste volontaire.
 
-◆ **45f** · [Une seule table](index.html#p45f) — La fiche présente la famille et le statut du verbe. Une seule table, navigable par temps. L’or indique les particularités. Tout voir ouvre les exceptions.
+◆ **45f** · [Repérer les exceptions](index.html#p45f) — Le violet relie l’étiquette Irrégulier aux quatre formes concernées. Tenemos reste neutre. Le repère disparaît en rappel autonome.
 
 **45g** · [Cibler les exceptions](index.html#p45g) — Exception volontaire. Une cible comme tengo s’exerce seule si ce filtre est actif. Par défaut, elle alterne avec les autres formes de tener.
 
@@ -234,25 +236,29 @@
 
 **45k** · [Formats · Infinitifs](index.html#p45k) — Après le choix des infinitifs, le sélecteur garde uniquement les formats compatibles. Le rappel de mémoire mène à 45c.
 
-◆ **45l** · [Découvrir un verbe](index.html#p45l) — Vocabulaire limité aux verbes. La découverte indique famille et régularité. Le lot peut mêler nouveautés, rappels prévus et erreurs récentes.
+◆ **45l** · [Découvrir les infinitifs](index.html#p45l) — Même liste que pour les autres mots en 27d. Les verbes ajoutent la famille, la régularité et la grille si une table est disponible. Retour au même lot.
 
 **45m** · [Préférence enregistrée](index.html#p45m) — Enregistrer mémorise le réglage par défaut sans lancer la séance. Le même emplacement confirme l’action. Commencer peut aussi servir pour un seul essai.
 
-◆ **45n** · [Exceptions par temps](index.html#p45n) — Chaque temps déplie toutes ses exceptions. Toucher tienes ouvre le présent sur tú. Le retour conserve la ligne et les groupes dépliés.
+◆ **45n** · [Exceptions par temps](index.html#p45n) — Une ligne suffit si toutes les personnes sont concernées. Sinon, déplier le nombre d’exceptions et choisir une personne. Toucher tienes cible la ligne tú.
 
-◆ **45o** · [Retrouver la forme](index.html#p45o) — Ligne ciblée en bleu, exceptions en or. Le raccourci ramène à la liste au même endroit. Aucune mise en évidence pendant le rappel autonome.
+◆ **45o** · [Comparer avec un verbe régulier](index.html#p45o) — Le même encart de règle accueille une comparaison. Une ligne bleue indique la personne choisie. Retour retrouve le temps ouvert et sa position.
 
 **45p** · [Comment fonctionne le parcours ?](index.html#p45p) — L’icône d’information du parcours ouvre cette explication dans chaque sélecteur. Fermer conserve le sujet et le mode.
 
+◆ **45q** · [De l’infinitif à la Roulette](index.html#p45q) — Proposition facultative, y compris lors d’une prochaine visite. Le lot regroupe seulement les infinitifs récents retrouvés plusieurs fois. Dix est un exemple.
+
+◆ **45r** · [Uniquement les verbes du lot](index.html#p45r) — Les 12 tirages utilisent uniquement les 10 verbes retenus. Les formes à produire et les répétitions varient. Le filtre temporaire préserve les préférences habituelles.
+
 ## Verbes et Roulette
 
-◆ **46** · [La forme dans la phrase](index.html#p46) — Même barre et mêmes commandes que dans le dialogue. Le niveau fait partie du tirage. Le mot se forme directement dans le blanc.
+**46** · [La forme dans la phrase](index.html#p46) — Même barre et mêmes commandes que dans le dialogue. Le niveau fait partie du tirage. Le mot se forme directement dans le blanc.
 
 **46a** · [Clavier · même tirage](index.html#p46a) — Le clavier modifie le blanc lui-même. Changer de mode conserve le texte et les paramètres du tirage.
 
 **46b** · [Blocs · même tirage](index.html#p46b) — Sélectionner une forme l’insère dans la phrase. La reconnaissance reste distincte du rappel autonome.
 
-◆ **47** · [Réussite en surimpression](index.html#p47) — Une brève étiquette décalée remplace le bilan intermédiaire. La grille ne bouge pas. Le trait autour de Continuer indique le délai automatique réglable.
+**47** · [Réussite en surimpression](index.html#p47) — Une brève étiquette décalée remplace le bilan intermédiaire. La grille ne bouge pas. Le trait autour de Continuer indique le délai automatique réglable.
 
 **48** · [Du français à la forme](index.html#p48) — L’infinitif est en français. La phrase espagnole reste visible et une seule forme est attendue.
 
@@ -260,9 +266,9 @@
 
 **49** · [Roulette · dire toute la phrase](index.html#p49) — Niveau 3. Retrouver le verbe depuis le français, le conjuguer et dire toute la phrase. Si elle est juste, passer au tirage suivant.
 
-**50** · [Roulette · correction orale](index.html#p50) — Niveau 3, après une phrase dictée. Seul le verbe demande une correction ici. Aucune étape supplémentaire en cas de réussite.
+**50** · [Roulette · correction orale](index.html#p50) — Niveau 3, après une phrase dictée. Une erreur donne une ligne avec le même sélecteur que 50a. Aucune étape supplémentaire en cas de réussite.
 
-◆ **50a** · [Plusieurs erreurs à l’oral](index.html#p50a) — Chaque écart dispose du menu de 41e. Écarter une erreur de transcription conserve les deux autres. La correction détaillée est absente du Sprint chronométré.
+**50a** · [Plusieurs erreurs à l’oral](index.html#p50a) — Chaque écart dispose du menu de 41e. Écarter une erreur de transcription conserve les deux autres. La correction détaillée est absente du Sprint chronométré.
 
 **51** · [Pause explicite](index.html#p51) — La pause vient du bouton ou de l’interruption de l’application. Les rouleaux ne l’ouvrent pas. Le compteur secondaire mesure les combinaisons déjà rencontrées.
 
@@ -288,7 +294,7 @@
 
 **55f** · [Terminaisons ajoutées](index.html#p55f) — La comparaison ajoute les terminaisons –ar puis –er sur chaque ligne. Un second toucher les retire, sans changer de personne.
 
-◆ **55g** · [Une règle avec ses exemples](index.html#p55g) — Le contenu déplié grandit avec les exemples. La page défile librement, le titre et le retour restent accessibles. Replier retrouve la même ligne.
+◆ **55g** · [Llamar ou llamarse ?](index.html#p55g) — Chaque explication précède ses exemples. Llamarse sert pour soi et pour les autres. Le même encart peut s’allonger et défiler avec la page.
 
 ## Révisions et fiches
 
@@ -362,13 +368,13 @@
 
 **71a** · [Formats · Favoris · 30 mots](index.html#p71a) — Le Sprint volontaire peut se faire sans chrono. Le contrôle de fin d’unité garde ses propres paramètres obligatoires.
 
-★ **71b** · [Défi de l’unité · choix multiple](index.html#p71b) — Le nom et l’objet de l’unité annoncent le défi. Proposition pour le choix multiple, 90 secondes pour 30 questions. La scène apparaît au premier tirage.
+**71b** · [Défi de l’unité · choix multiple](index.html#p71b) — Le nom et l’objet de l’unité annoncent le défi. Proposition pour le choix multiple, 90 secondes pour 30 questions. La scène apparaît au premier tirage.
 
-★ **71c** · [Défi de l’unité · de mémoire](index.html#p71c) — Autre configuration du même contrôle. Proposition pour le rappel, 150 secondes pour 30 questions. Le parcours fixe le format et la durée.
+**71c** · [Défi de l’unité · de mémoire](index.html#p71c) — Autre configuration du même contrôle. Proposition pour le rappel, 150 secondes pour 30 questions. Le parcours fixe le format et la durée.
 
 **72** · [Sprint volontaire](index.html#p72) — Le réglage du lot libre est indépendant du contrôle. Deux musiciens déclenchent le solo. Passer compte comme une erreur.
 
-◆ **72a** · [Le contrôle en jeu](index.html#p72a) — Répondre ou passer avance aussitôt. Aucun menu de classement pendant le chrono. Après le troisième musicien, le duo rejoint la scène.
+**72a** · [Le contrôle en jeu](index.html#p72a) — Répondre ou passer avance aussitôt. Aucun menu de classement pendant le chrono. Après le troisième musicien, le duo rejoint la scène.
 
 **72b** · [Fin du temps choisi](index.html#p72b) — Fin du chrono d’un Sprint volontaire. Poursuivre sans chrono est possible ici seulement. Les mots non tentés ne deviennent pas des erreurs.
 
@@ -382,17 +388,19 @@
 
 **72g** · [Le contrôle de mémoire](index.html#p72g) — Même règle pour le rappel, avec un délai adapté et la zone de réponse commune. Seule la réponse validée ou passée est évaluée.
 
-**74** · [Une unité de verbes sur la carte](index.html#p74) — Le repère Présent · Verbes ouvre un ensemble de formes et de contextes. Il remplace un verbe isolé sur le chemin.
+**74** · [Une unité de verbes sur la carte](index.html#p74) — Le repère ouvre la leçon sur les terminaisons régulières du présent. Les exceptions restent accessibles depuis Verbes.
 
-★ **74a** · [Un temps, trois familles](index.html#p74a) — Une seule leçon pour les trois familles du présent. La progression porte sur la règle et sa réutilisation. Le sens de chaque verbe et ses exceptions ont leur propre suivi.
+★ **74a** · [Le présent régulier](index.html#p74a) — Une unité, un objectif et une seule étape en cours. La barre indique la progression. Continuer ouvre l’exercice. Le tableau sert de référence.
 
-**74b** · [Formats · Présent · Les trois familles](index.html#p74b) — Le parcours choisit parmi les formats cochés. Les exercices changent de verbes pour vérifier que la règle est transférable.
+**74b** · [Formats · Le présent régulier](index.html#p74b) — Le menu de formats reste à côté de Continuer. Le périmètre reste le présent régulier des trois familles.
 
-★ **74c** · [Appliquer la règle ailleurs](index.html#p74c) — Après vivir, essayer abrir. Fournir le sens isole la conjugaison. Abrimos renseigne sur le présent en –ir, sans crédit automatique pour le vocabulaire.
+★ **74c** · [Un mot dans la phrase](index.html#p74c) — La voix remplit le champ dans la phrase. Toucher le champ arrête l’écoute et permet de corriger le texte. Le sens fourni ne reçoit aucun crédit.
 
 **74d** · [Retrouver la terminaison](index.html#p74d) — Exemple de retour demandé après la réponse. Le rappel autonome reste sans couleur ni exemple préalable. La règle peut être consultée à tout moment.
 
-**74e** · [Réviser les exceptions](index.html#p74e) — Tengo est un cas propre à tener. Une erreur sur ce mot ne remet pas en cause le présent régulier en –er. Le parcours peut alterner formes usuelles et exceptions.
+**74e** · [Réviser les exceptions](index.html#p74e) — Séance distincte depuis Verbes. Tengo est propre à tener. Une erreur sur ce mot ne remet pas en cause le présent régulier en –er. Le parcours peut alterner formes usuelles et exceptions.
+
+★ **74f** · [Corriger la transcription](index.html#p74f) — La transcription reste modifiable avant validation. Le clavier remplace la voix. Aucun envoi automatique pendant la correction. La réponse attendue ici est abrimos.
 
 ## Bibliothèque et accueil
 
@@ -434,7 +442,7 @@
 
 **C3** · [Zone de réponse](index.html#pC3) — En haut, compteur et rythme facultatif. En bas, micro central et deux modes adjacents. Grille et indice conservent leurs positions.
 
-◆ **C4** · [Rouleaux](index.html#pC4) — Verbes aux niveaux 1, 2 et 3, toujours trois rouleaux. Les exemples à un, deux et quatre rouleaux illustrent la souplesse du composant pour les autres activités.
+**C4** · [Rouleaux](index.html#pC4) — Verbes aux niveaux 1, 2 et 3, toujours trois rouleaux. Les exemples à un, deux et quatre rouleaux illustrent la souplesse du composant pour les autres activités.
 
 **C5** · [Règles et références](index.html#pC5) — Choisir la structure selon la relation à montrer. Une grille de conjugaison est attachée à chaque exemple verbal pertinent.
 
@@ -443,3 +451,5 @@
 **C7** · [Groupe et danse](index.html#pC7) — Conserver les couches sonores, le rythme des arrivées et les poses de fin. Cette référence utilise les fichiers de l’application existante.
 
 **C8** · [Signes complémentaires](index.html#pC8) — Le réglage local est un engrenage. Les curseurs ouvrent les réglages généraux. Le microphone barré désactive la capture partout.
+
+**C9** · [Découverte et transfert](index.html#pC9) — Même ligne de découverte pour chaque sens. Les verbes ajoutent leurs données et leur table. Le violet reste réservé aux irrégularités en consultation.

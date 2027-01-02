@@ -93,4 +93,22 @@ const band=(count,final=false)=>{
  if(count>=2) figures.splice(Math.ceil(count/2),0,d('uDancers '+(final?'encore':count===2?'solo':'duet')))
  return d('uStage'+(final?' finale':''),d('uPeople',...figures))
 }
-module.exports={context,pair,solution,info,milestone,sprintSkip,settingsSaved,d,flex,spread,stack,card,group,grow,h,title,p,b,small,label,tag,es,icon,button,tool,close,back,mute,link,cta,img,line,head,body,foot,page,bare,layer,meter,chips,rowTitle,config,browse,defaultAction,picker,sprintOptions,spinOptions,progress,practiceHead,clause,speaker,tools,sample,inline,input,nextButton,dock,rule,compare,matrix,turn,status,machine,toast,confetti,coin,frame,celebrate,stats,grade,buttonRow,band}
+// Famille, irrégularité et conjugaison sont des données facultatives de la même ligne.
+const exceptional=t=>'<span class="exception7">'+t+'</span>'
+const discovery=items=>d('discovery7',...items.map(([word,meaning,family,irregular,hasTable])=>
+ d('item7',grow(h(es(word)),small(meaning),family?d('meta7',b(family),irregular?exceptional('Irrégulier'):small('Régulier')):''),
+ tool('sound','Écouter '+word,'green'),hasTable?tool('table','Conjugaison de '+word,'green'):'')))
+const ruleGroup=(name,why,examples)=>d('group7',h(name),p(why),...examples.map(([spanish,french])=>sample(spanish,french,false)))
+const lessonProgress=(n,total,text)=>d('lesson7',spread(small('Étape '+n+' sur '+total),b(text)),meter(n,total))
+const editable=(before,text,after,state='listening')=>d('uSentence edit7 '+state,es(before+' <span class="field7">'+(text||'&nbsp;')+'</span> '+after),tools())
+// Les segments décrivent la phrase et déterminent le nombre de lignes.
+// Un identifiant par occurrence permet de distinguer deux mots identiques.
+const corrections=(parts,{open,heading=label,explanation=''}={})=>{
+ const errors=parts.filter(part=>typeof part!=='string')
+ const names={error:'Erreur',typo:'Coquille',ignore:'Ne pas compter'}
+ const sentence=solution(...parts.map(part=>typeof part==='string'?part:pair(part.original,part.expected)))
+ if(!errors.length)return sentence
+ const rows=errors.map(({id,original,expected,category='error'})=>grade(original,expected,names[category],id===open))
+ return sentence+explanation+(heading?heading(errors.length+(errors.length>1?' corrections':' correction')):'')+group(...rows)
+}
+module.exports={corrections,exceptional,discovery,ruleGroup,lessonProgress,editable,context,pair,solution,info,milestone,sprintSkip,settingsSaved,d,flex,spread,stack,card,group,grow,h,title,p,b,small,label,tag,es,icon,button,tool,close,back,mute,link,cta,img,line,head,body,foot,page,bare,layer,meter,chips,rowTitle,config,browse,defaultAction,picker,sprintOptions,spinOptions,progress,practiceHead,clause,speaker,tools,sample,inline,input,nextButton,dock,rule,compare,matrix,turn,status,machine,toast,confetti,coin,frame,celebrate,stats,grade,buttonRow,band}

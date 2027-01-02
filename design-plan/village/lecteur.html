@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ruleta · Village 6 · Planches fixes</title>
+<title>Ruleta · Village 7 · Planches fixes</title>
 <link rel="stylesheet" href="fondations.css">
 <link rel="stylesheet" href="bibliotheque.css">
 <body>
@@ -14,7 +14,7 @@ function openPlate(){
  const k=keys.includes(location.hash.slice(1))?location.hash.slice(1):'home'
  choice.value=k
  byId('desk').replaceChildren(byId(k).content.cloneNode(true))
- document.title=choice.selectedOptions[0].text+' · Village 6'
+ document.title=choice.selectedOptions[0].text+' · Village 7'
  window.scrollTo(0,0)
 }
 function step(n){location.hash=keys[(keys.length+choice.selectedIndex+n)%keys.length]}

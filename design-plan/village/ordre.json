@@ -256,6 +256,11 @@
       "Lexique et acquis"
     ],
     [
+      "27d",
+      "Découvrir un lot",
+      "Lexique et acquis"
+    ],
+    [
       "28",
       "Vérifier le lot",
       "Lexique et acquis"
@@ -522,7 +527,7 @@
     ],
     [
       "45f",
-      "Une seule table",
+      "Repérer les exceptions",
       "Pratiquer"
     ],
     [
@@ -552,7 +557,7 @@
     ],
     [
       "45l",
-      "Découvrir un verbe",
+      "Découvrir les infinitifs",
       "Pratiquer"
     ],
     [
@@ -567,12 +572,22 @@
     ],
     [
       "45o",
-      "Retrouver la forme",
+      "Comparer avec un verbe régulier",
       "Pratiquer"
     ],
     [
       "45p",
       "Comment fonctionne le parcours ?",
+      "Pratiquer"
+    ],
+    [
+      "45q",
+      "De l’infinitif à la Roulette",
+      "Pratiquer"
+    ],
+    [
+      "45r",
+      "Uniquement les verbes du lot",
       "Pratiquer"
     ],
     [
@@ -682,7 +697,7 @@
     ],
     [
       "55g",
-      "Une règle avec ses exemples",
+      "Llamar ou llamarse ?",
       "Verbes et Roulette"
     ],
     [
@@ -902,17 +917,17 @@
     ],
     [
       "74a",
-      "Un temps, trois familles",
+      "Le présent régulier",
       "Sprint et parcours"
     ],
     [
       "74b",
-      "Formats · Présent · Les trois familles",
+      "Formats · Le présent régulier",
       "Sprint et parcours"
     ],
     [
       "74c",
-      "Appliquer la règle ailleurs",
+      "Un mot dans la phrase",
       "Sprint et parcours"
     ],
     [
@@ -923,6 +938,11 @@
     [
       "74e",
       "Réviser les exceptions",
+      "Sprint et parcours"
+    ],
+    [
+      "74f",
+      "Corriger la transcription",
       "Sprint et parcours"
     ],
     [
@@ -1034,35 +1054,29 @@
       "C8",
       "Signes complémentaires",
       "Bibliothèque"
+    ],
+    [
+      "C9",
+      "Découverte et transfert",
+      "Bibliothèque"
     ]
   ],
   "short": [
-    "01g",
-    "05",
-    "15",
-    "32a",
-    "41c",
-    "41e",
+    "74a",
+    "74c",
+    "74f",
+    "27d",
     "45l",
-    "45d",
+    "45q",
+    "45r",
     "45f",
     "45n",
     "45o",
-    "46",
-    "47",
-    "50a",
-    "55g",
-    "71b",
-    "71c",
-    "72a",
-    "74a",
-    "74c",
-    "C4"
+    "55g"
   ],
   "focus": [
-    "71b",
-    "71c",
     "74a",
-    "74c"
+    "74c",
+    "74f"
   ]
 }

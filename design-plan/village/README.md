@@ -1,17 +1,20 @@
-# Ruleta · Village 6 · Bibliothèque de conception
+# Ruleta · Village 7 · Bibliothèque de conception
 
 2 janvier 2027 · Référence Ruleta 1.97.0 sur main `ff1a774`. Conception uniquement. Les données sont fictives. Les réglages généraux restent provisoires et la prononciation dédiée reste à concevoir. Les actions de l’application sont figées dans le lecteur.
 
-[Lecteur intégral](index.html) · [Index des 207 planches](reperes.md) · [Réactions et finale du Sprint](mouvement.html) · [Exigences pour la réalisation](exigences.md)
+[Lecteur intégral](index.html) · [Index des 212 planches](reperes.md) · [Réactions et finale du Sprint](mouvement.html) · [Exigences pour la réalisation](exigences.md)
 
 ## Revue ciblée
 
-196 écrans et états de l’application, 3 répertoires d’icônes et 8 fiches de composants. La sélection de 21 planches montre chaque changement une seule fois, sauf lorsqu’il faut comparer deux états. Les quatre étoiles portent sur deux choix de conception.
+200 écrans et états de l’application, 3 répertoires d’icônes et 9 fiches de composants. Les trois premières pages de la sélection forment le parcours prioritaire. Dans l’[essai local](essai.html), arrêter l’écoute simulée, modifier « abrigo » puis valider « abrimos ». Le menu du bandeau permet aussi de classer les écarts d’une phrase. Aucune capture réelle.
 
 |Pages de la sélection|Planches|À vérifier|
 |---|---|---|
-|16 et 17|[71b](index.html#p71b) et [71c](index.html#p71c)|Le défi de 30 questions propose 90 s en choix multiple ou 150 s de mémoire. La durée et le seuil de 24 restent des hypothèses de réglage.|
-|19 et 20|[74a](index.html#p74a) et [74c](index.html#p74c)|Les trois familles se travaillent ensemble pour un temps donné. Pour vérifier le transfert, vivre sert de modèle et ouvrir sert d’essai. Le sens du verbe est fourni.|
+|1 à 3|[74a](index.html#p74a), [74c](index.html#p74c), [74f](index.html#p74f)|Le présent régulier est le but. Une seule étape en cours et une seule action principale. Le mot dicté se corrige directement dans la phrase.|
+|4 et 5|[27d](index.html#p27d), [45l](index.html#p45l)|Même liste pour découvrir des mots et des infinitifs. La table est disponible sur la ligne du verbe.|
+|6 et 7|[45q](index.html#p45q), [45r](index.html#p45r)|Après plusieurs rappels réussis, proposer une Roulette limitée aux verbes affichés. Le nombre de verbes reste à calibrer.|
+|8 à 10|[45f](index.html#p45f), [45n](index.html#p45n), [45o](index.html#p45o)|Même violet pour le statut et les formes irrégulières. Résumé par temps, détail par personne, puis comparaison avec la famille.|
+|11|[55g](index.html#p55g)|Chaque sens précède ses exemples. Le pronom suit le sujet.|
 
 ### Règles transversales de cette édition
 
@@ -19,7 +22,7 @@
 2. **Jour gagné.** Un soleil doré avec un éclat marque l’objectif dans le calendrier, sa légende, la célébration et l’accueil. La pratique seule reste menthe. Une sélection gagnée conserve son fond bleu et le bord doré. La date reste lisible. Annoncer date, activité, réussite et sélection séparément.
 3. **Information.** L’icône d’information ouvre une définition locale. Son nom accessible précise le sujet. Le distinguer de l’ampoule qui révèle un indice et de l’engrenage qui modifie un réglage. Réutiliser le même tracé dans les menus et le répertoire. La fermeture revient à la commande d’origine.
 4. **Parcours guidé.** Cocher toutes les activités admissibles en atténuant les coches automatiques. Une courte explication apparaît dans la feuille sans recouvrir les choix. Les activités cochées représentent les options du moteur. Décocher le parcours rétablit la sélection manuelle. Enregistrer par défaut remplace le réglage mémorisé. La confirmation reste au même endroit.
-5. **Corriger dans la phrase.** Présenter la réponse à 22 px. Barrer chaque écart en rouge et placer sa correction en vert immédiatement après. Garder la paire ensemble si elle tient. Placer les lignes de classement sous la phrase à 15–16 px. Un choix par ligne, plusieurs lignes modifiables. La liste active se déplie sur place. Ouvrir une autre ligne replie la précédente. L’icône d’information donne les définitions sans imposer une étape de plus.
+5. **Corriger dans la phrase.** Présenter la réponse à 22 px. Barrer chaque écart en rouge et placer sa correction en vert immédiatement après. Garder la paire ensemble si elle tient. Placer les lignes de classement sous la phrase à 15–16 px. Un choix par ligne, plusieurs lignes modifiables. La liste active se déplie sur place. Ouvrir une autre ligne replie la précédente. Choisir referme aussitôt le menu et restaure le focus. Le même composant reçoit une liste de longueur variable. Zéro écart masque tout le classement. L’icône d’information donne les définitions sans imposer une étape de plus.
 6. **Espace de retour.** Ancrer la réussite dans une zone libre après la réponse. Réserver de la hauteur si nécessaire. Ne masquer ni texte, ni outils, ni action. L’encart de théorie grandit avec ses exemples. Une explication longue défile avec la page et retrouve la forme consultée.
 7. **Roulette.** Les trois niveaux de conjugaison ont toujours trois rouleaux. Le premier montre l’infinitif espagnol, le temps et le sujet. Le suivant demande aussi de retrouver le verbe depuis le français. Le troisième attend la phrase entière. C4 documente les autres nombres de rouleaux pour d’autres activités.
 
@@ -34,9 +37,10 @@ Partir de la tâche, du contenu et de l’état. Choisir une composition ci-dess
 |[C3](index.html#pC3) · séance|`practiceHead`, `progress`, `clause`, `inline`, `input`, `dock`|Sous le titre, unité ou sélection, barre et fraction, puis cadence si active. Consigne au-dessus du contenu. Champ unique dans la phrase pour un mot, zone entière pour une phrase. Au pouce, micro ou arrêt au centre, autres entrées de part et d’autre.|
 |[C4](index.html#pC4) · tirage|`machine`|Une à quatre valeurs libellées selon l’activité, toujours trois pour conjuguer. Niveau dans le cadre clair. Garder la même barre, la même consigne et la même zone de réponse. Autoriser le retour à la ligne sur petit écran.|
 |[C5](index.html#pC5) · théorie|`rule`, `compare`, `matrix`, `sample`|Règle courte sous la forme concernée, exemples au dépliage. Comparaison pour deux notions opposées. Tableau pour un paradigme. Exemples annotés pour une règle contextuelle. Omettre un bloc sans contenu.|
-|[C6](index.html#pC6) · états|`status`, `toast`, `nextButton`, `stats`, `grade`|Coche compacte à la fin, ligne de reprise plus haute, icône pour la suite. Réussite décalée dans l’espace libre. Correction dans la phrase, classement compact dessous. Trois totaux sous la progression du bilan.|
+|[C6](index.html#pC6) · états|`status`, `toast`, `nextButton`, `stats`, `corrections`, `grade`|Coche compacte à la fin, ligne de reprise plus haute, icône pour la suite. Réussite décalée dans l’espace libre. Correction dans la phrase, classement compact dessous. Trois totaux sous la progression du bilan.|
 |[C7](index.html#pC7) · célébrer|`band`, `celebrate`, `frame`, `coin`|Scène centrée. Dans le bilan, objet et unité dans le tiers supérieur. Le rang obtenu colore l’anneau et le cadre. Garder les chiffres secondaires.|
 |[C8](index.html#pC8) et [I1–I3](index.html#pI1) · signes|`icon`, `tool`, `tools`|Un sens par signe. Haut-parleur, traduction, œil dans cet ordre sous le texte. Traduction courte dessous. L’œil masque les deux textes et laisse l’audio. Ampoule pour l’aide, grille pour le verbe, livre coché pour Mes acquis.|
+|[C9](index.html#pC9) · découverte et transfert|`discovery`, `lessonProgress`, `editable`, `exceptional`|Données grammaticales facultatives, étape passive, champ éditable et violet réservé à la référence et la découverte.|
 
 ### Formats et points d’entrée
 
@@ -63,6 +67,7 @@ Le dossier contient sa propre base de styles et ses fragments de maquette. Les s
 |bibliotheque.cjs, bibliotheque.css, symboles.json|Fonctions de dessin, variantes et répertoire de tracés.|
 |planches.cjs, catalogue.cjs|Assemblage des états et des fiches visuelles.|
 |revue.cjs, mouvement.cjs|Génération du lecteur, des repères, de l’ordre et de l’étude muette.|
+|essai.cjs, essai.html|Étude interactive de la transcription et du classement, composée des mêmes planches et segments synthétiques.|
 |inventaire.cjs, references.py|Contrôle des compositions, extraction du registre, des jetons et des mesures.|
 |pilote.json|Entrées synthétiques pour la future galerie de composants.|
 
@@ -71,6 +76,7 @@ Depuis ce dossier, pour reproduire les fichiers de conception dans une copie de 
 ```sh
 node revue.cjs
 node mouvement.cjs
+node essai.cjs
 python3 references.py
 node inventaire.cjs
 ```

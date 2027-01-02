@@ -1,6 +1,6 @@
 # Références pour la première comparaison
 
-Les cinq vues sont extraites du lecteur Village 6 à échelle 1, sans le bandeau de revue. Largeurs de 320 et 412 pixels, hauteurs de fenêtre de 660 et 915 pixels. Les captures conservent la hauteur nécessaire au contenu. Le candidat doit aussi fonctionner par défilement lorsque la hauteur manque.
+Les cinq vues sont extraites du lecteur Village 7 à échelle 1, sans le bandeau de revue. Largeurs de 320 et 412 pixels, hauteurs de fenêtre de 660 et 915 pixels. Les captures conservent la hauteur nécessaire au contenu. Le candidat doit aussi fonctionner par défilement lorsque la hauteur manque.
 
 |Planche|320 clair|320 sombre|412 clair|412 sombre|
 |---|---|---|---|---|

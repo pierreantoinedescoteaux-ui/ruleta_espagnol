@@ -1,4 +1,4 @@
-> **Archive historique.** Pour la réalisation, ouvrir [Village 6](../../README.md).
+> **Archive historique.** Pour la réalisation, ouvrir [la référence active](../../README.md).
 
 # Village 3 · Système et revue des planches 41 à 80
 

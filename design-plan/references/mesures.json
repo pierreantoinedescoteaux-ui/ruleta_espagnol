@@ -25,7 +25,9 @@
       "cream6": "#fff0b3",
       "stamp6": "#69420b",
       "err6": "#ae244a",
-      "bad6": "#ffe7e8"
+      "bad6": "#ffe7e8",
+      "exception7": "#6740ab",
+      "onException7": "#fff"
     },
     "01": {
       "titre": {
@@ -484,7 +486,9 @@
       "cream6": "#fff0b3",
       "stamp6": "#69420b",
       "err6": "#ffabb7",
-      "bad6": "#592434"
+      "bad6": "#592434",
+      "exception7": "#d3b5ff",
+      "onException7": "#29134a"
     },
     "01": {
       "titre": {
@@ -943,7 +947,9 @@
       "cream6": "#fff0b3",
       "stamp6": "#69420b",
       "err6": "#ae244a",
-      "bad6": "#ffe7e8"
+      "bad6": "#ffe7e8",
+      "exception7": "#6740ab",
+      "onException7": "#fff"
     },
     "01": {
       "titre": {
@@ -1402,7 +1408,9 @@
       "cream6": "#fff0b3",
       "stamp6": "#69420b",
       "err6": "#ffabb7",
-      "bad6": "#592434"
+      "bad6": "#592434",
+      "exception7": "#d3b5ff",
+      "onException7": "#29134a"
     },
     "01": {
       "titre": {

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruleta · Village 7 · Essai guidé</title>
+<link rel="stylesheet" href="fondations.css">
+<link rel="stylesheet" href="bibliotheque.css">
+<style>
+#note{max-width:412px;padding:9px 14px;margin:auto;background:var(--mint);color:var(--green);font-weight:850}
+#glass main{min-height:calc(100dvh - 96px)}
+#glass main button:not([aria-disabled]),#glass main button:not([aria-disabled]) *{cursor:pointer}
+#glass main .field7:is(input){cursor:text;width:6em;font-weight:900}
+#glass [hidden]{display:none!important}
+#glass button[aria-disabled]{pointer-events:none}
+#glass main:focus{outline:none}
+</style><body>
+<header id="review">
+<select id="scenario" aria-label="Essai guidé">
+<option value="74a">74a · Leçon</option><option value="74c">74c · Écoute simulée</option>
+<option value="74f">74f · Modifier le mot</option><option value="74d">74d · Vérification</option>
+<option value="41e">41e · Trois erreurs</option><option value="50">50 · Une erreur</option>
+<option value="six">Essai · Six erreurs</option>
+</select>
+<button id="reset" aria-label="Recommencer cette étape">↺</button>
+<button id="theme" aria-label="Changer de thème">◐</button>
+</header>
+<p id="note" role="status"></p>
+<section id="glass"></section>
+<template id="p74a"><main tabindex="-1"><div class="behind"><div class="bar"><button type="button" class="round" title="Menu" aria-label="Menu" ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 5H21M3 12H21M3 19H21"/></svg></button><h1 class="">Cali</h1><button type="button" class="round" title="Colombie" aria-label="Colombie" ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2Z M9 3v16m6-14v16"/></svg></button><button type="button" class="round" title="Rechercher" aria-label="Rechercher" ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg></button></div><div class="trail"><svg class="pathline" viewBox="0 0 400 730" preserveAspectRatio="none"><path d="M144 70C120 170 288 140 256 236S121 324 140 408 277 496 240 585" fill="none" stroke="#fff8e9" stroke-width="20"/><path d="M144 70C120 170 288 140 256 236S121 324 140 408 277 496 240 585" fill="none" stroke="#a05d3c" stroke-dasharray="6 8" stroke-width="3"/></svg><button type="button" class="stop " style="left:36%;top:36px"><div class="med "><img alt="" class="" src="../../assets/topics/people.webp" width="65" height="65"></div><b>Se présenter</b></button><button type="button" class="stop active" style="left:64%;top:202px"><div class="med "><img alt="" class="" src="../../assets/topics/run.webp" width="65" height="65"></div><b>Courir entre amis</b></button><button type="button" class="stop " style="left:35%;top:370px"><div class="med "><img alt="" class="" src="../../assets/topics/verbs.webp" width="65" height="65"></div><b>Présent régulier</b></button><button type="button" class="stop " style="left:60%;top:544px"><div class="med "><img alt="" class="" src="../../assets/topics/coffee.webp" width="65" height="65"></div><b>Un café à deux</b></button></div><nav class="nav" aria-label="Navigation"><button type="button" class="" ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3Z M9 20v-7h6v7"/></svg>Aujourd’hui</button><button type="button" class="" aria-current="page"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2Z M9 3v16m6-14v16"/></svg>Carte</button><button type="button" class="" ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 8 12 4l8 4-8 4Zm0 4 8 4 8-4M4 16l8 4 8-4"/></svg>Pratiquer</button><button type="button" class="" ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Lexique</button></nav></div><div class="scrim"></div><div class="sheetSpace"></div><div class="sheet"><div class="content"><div class="flex split"><div class="eyebrow">Cali · Conjugaison</div><button type="button" class="round" aria-label="Fermer" title="Fermer"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="front meet lessonHead7"><img src="../../assets/topics/verbs.webp" alt="" width="66" height="66"><h1>Le présent régulier</h1><p>Conjugue les verbes en –ar, –er et –ir au présent.</p></div><div class="lesson7"><div class="flex split"><small>Étape 2 sur 3</small><b>Appliquer les terminaisons</b></div><div class="meter"><i style="width:66.66666666666667%"></i></div></div><div class="uStart"><button type="button" class="primary" >Continuer<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg></button><button type="button" class="uIcon" aria-label="Autres formats" title="Autres formats"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 17h6M17 14v6"/></svg></button></div><button type="button" class="link" ><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M3 14h18M10 4v16"/></svg>Tableau du présent</button></div></div></main></template>
+<template id="p74c"><main tabindex="-1"><div class="bar"><button type="button" class="round" aria-label="Retour" title="Retour"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><h1>De mémoire</h1><button type="button" class="round silence4" aria-label="Couper le micro partout" title="Couper le micro partout"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5a3 3 0 0 1 6 1v5M9 10v1a3 3 0 0 0 4 3M5 11a7 7 0 0 0 12 5M19 11v2M12 18v3m-4 0h8"/></svg></button><button type="button" class="round" aria-label="Dictionnaire" title="Dictionnaire"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg></button><button type="button" class="round" aria-label="Pause" title="Pause"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button></div><div class="content"><div class="context6"><div class="flex"><img src="../../assets/topics/verbs.webp" alt="" width="36" height="36"><div class="grow"><b>Présent · Réguliers</b></div></div><div class="uProgress"><div class="meter"><i style="width:25%"></i></div><b>2 / 8</b></div></div><div class="uPromptBar"><div class="eyebrow">Complète la phrase</div><button type="button" class="green" aria-label="Conjugaison" title="Conjugaison"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M3 14h18M10 4v16"/></svg></button><button type="button" class="green" aria-label="Indice" title="Indice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8Zm1 4h4"/></svg></button></div><div class="uSentence plain5">Nous ouvrons la porte.</div><div class="flex split"><h2><span lang="es">abrir · ouvrir</span></h2><button type="button" class="green" aria-label="Écouter" title="Écouter"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button></div><div class="uSentence edit7 listening"><span lang="es">Nosotros <span class="field7">&nbsp;</span> la puerta.</span><div class="uTools"><button type="button" class="green" aria-label="Écouter" title="Écouter"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button type="button" class="green" aria-label="Traduire" title="Traduire"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12m-6-3v3m3 0Q10 14 3 17M5 9q2 5 7 7m1 5 4-11 5 11m-7.5-4h6"/></svg></button><button type="button" class="green" aria-label="Masquer le texte" title="Masquer le texte"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Zm7 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg></button></div></div></div><div class="actions"><div class="uDock"><div class="uListening"><div class="pulse5"></div><small>Écoute en cours</small></div><div class="uMics"><button type="button" class="uMode" aria-label="Clavier" title="Clavier"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8"/></svg></button><button type="button" class="uMainMic live" aria-label="Arrêter l’écoute" title="Arrêter l’écoute"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6h12v12H6Z"/></svg></button><button type="button" class="uMode" aria-label="Blocs" title="Blocs"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h7v6H3Zm11 0h7v6h-7ZM3 14h12v6H3Zm16 0h2v6h-2Z"/></svg></button></div><button type="button" class="primary" disabled>Vérifier <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></svg></button></div></div></main></template>
+<template id="p74f"><main tabindex="-1"><div class="bar"><button type="button" class="round" aria-label="Retour" title="Retour"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><h1>De mémoire</h1><button type="button" class="round silence4" aria-label="Couper le micro partout" title="Couper le micro partout"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5a3 3 0 0 1 6 1v5M9 10v1a3 3 0 0 0 4 3M5 11a7 7 0 0 0 12 5M19 11v2M12 18v3m-4 0h8"/></svg></button><button type="button" class="round" aria-label="Dictionnaire" title="Dictionnaire"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg></button><button type="button" class="round" aria-label="Pause" title="Pause"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button></div><div class="content"><div class="context6"><div class="flex"><img src="../../assets/topics/verbs.webp" alt="" width="36" height="36"><div class="grow"><b>Présent · Réguliers</b></div></div><div class="uProgress"><div class="meter"><i style="width:25%"></i></div><b>2 / 8</b></div></div><div class="uPromptBar"><div class="eyebrow">Complète la phrase</div><button type="button" class="green" aria-label="Conjugaison" title="Conjugaison"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M3 14h18M10 4v16"/></svg></button><button type="button" class="green" aria-label="Indice" title="Indice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8Zm1 4h4"/></svg></button></div><div class="uSentence plain5">Nous ouvrons la porte.</div><div class="flex split"><h2><span lang="es">abrir · ouvrir</span></h2><button type="button" class="green" aria-label="Écouter" title="Écouter"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button></div><div class="uSentence edit7 editing"><span lang="es">Nosotros <span class="field7">abrigo</span> la puerta.</span><div class="uTools"><button type="button" class="green" aria-label="Écouter" title="Écouter"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button type="button" class="green" aria-label="Traduire" title="Traduire"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12m-6-3v3m3 0Q10 14 3 17M5 9q2 5 7 7m1 5 4-11 5 11m-7.5-4h6"/></svg></button><button type="button" class="green" aria-label="Masquer le texte" title="Masquer le texte"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Zm7 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg></button></div></div></div><div class="actions"><div class="uDock"><small></small><div class="uMics"><button type="button" class="uMode current" aria-label="Clavier" title="Clavier"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8"/></svg></button><button type="button" class="uMainMic" aria-label="Parler" title="Parler"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button><button type="button" class="uMode" aria-label="Blocs" title="Blocs"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h7v6H3Zm11 0h7v6h-7ZM3 14h12v6H3Zm16 0h2v6h-2Z"/></svg></button></div><button type="button" class="primary" >Vérifier<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></svg></button></div></div></main></template>
+<template id="p74d"><main tabindex="-1"><div class="bar"><button type="button" class="round" aria-label="Retour" title="Retour"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><h1>De mémoire</h1><button type="button" class="round silence4" aria-label="Couper le micro partout" title="Couper le micro partout"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5a3 3 0 0 1 6 1v5M9 10v1a3 3 0 0 0 4 3M5 11a7 7 0 0 0 12 5M19 11v2M12 18v3m-4 0h8"/></svg></button><button type="button" class="round" aria-label="Dictionnaire" title="Dictionnaire"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg></button><button type="button" class="round" aria-label="Pause" title="Pause"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button></div><div class="content"><div class="context6"><div class="flex"><img src="../../assets/topics/verbs.webp" alt="" width="36" height="36"><div class="grow"><b>Présent · Réguliers</b></div></div><div class="uProgress"><div class="meter"><i style="width:25%"></i></div><b>2 / 8</b></div></div><div class="uPromptBar"><div class="eyebrow">Complète la phrase</div><button type="button" class="green" aria-label="Conjugaison" title="Conjugaison"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M3 14h18M10 4v16"/></svg></button><div class="uReserved"></div></div><div class="uSentence"><span lang="es">Nosotros <span class="uBlank">abrimos</span> la puerta.</span><div class="uTools"><button type="button" class="green" aria-label="Écouter" title="Écouter"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button type="button" class="green" aria-label="Traduire" title="Traduire"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12m-6-3v3m3 0Q10 14 3 17M5 9q2 5 7 7m1 5 4-11 5 11m-7.5-4h6"/></svg></button><button type="button" class="green" aria-label="Masquer le texte" title="Masquer le texte"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Zm7 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg></button></div></div><div class="uRule"><div class="flex"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h13v18H3ZM7 8h5m-5 4h4M20 5v11m0 3v.2"/></svg><div class="grow"><b>Nosotros · –ir</b><small>Même terminaison pour les deux verbes.</small></div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></div><div class="uRuleMore"><table class="vTable uTable"><thead><tr><th>Infinitif</th><th>Présent</th></tr></thead><tbody><tr><td>vivir</td><td>viv<b>imos</b></td></tr><tr class="picked"><td>abrir</td><td>abr<b>imos</b></td></tr></tbody></table></div></div></div><div class="actions"><button type="button" class="primary" >Continuer<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></main></template>
+<template id="p41e"><main tabindex="-1"><div class="bar"><button type="button" class="round" aria-label="Fermer" title="Fermer"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><h1>Ta réponse</h1><button type="button" class="green info6" aria-label="Comprendre les catégories" title="Comprendre les catégories"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0M12 11v6M12 7v.2"/></svg></button></div><div class="content"><small>Hier, j’ai apporté une bouteille d’eau à Ana après avoir couru dans le parc.</small><div class="solution6"><span lang="es">Ayer <span class="fix6"><del>me</del> <ins>le</ins></span> llevé una <span class="fix6"><del>botela</del> <ins>botella</ins></span> de agua a Ana después de correr en el <span class="fix6"><del>banco</del> <ins>parque</ins></span>.</span></div><div class="eyebrow">3 corrections</div><div class="block"><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">me → <b>le</b></span></div><button type="button" class="uSelect" >Erreur<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div></div><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">botela → <b>botella</b></span></div><button type="button" class="uSelect" >Coquille<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button></div><div class="menu6"><button type="button" class="choice6" ><div class="grow"><b>Erreur</b><small>À revoir</small></div></button><button type="button" class="choice6 active6" ><div class="grow"><b>Coquille</b><small>Faute de frappe, niveau conservé</small></div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></svg></button><button type="button" class="choice6" ><div class="grow"><b>Ne pas compter</b><small>Écarter ce mot du résultat</small></div></button></div></div><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">banco → <b>parque</b></span></div><button type="button" class="uSelect" >Erreur<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div></div></div></div><div class="actions"><button type="button" class="primary" >Continuer<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></main></template>
+<template id="p50"><main tabindex="-1"><div class="bar"><button type="button" class="round" aria-label="Retour" title="Retour"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><h1>Roulette</h1><button type="button" class="round silence4" aria-label="Couper le micro partout" title="Couper le micro partout"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5a3 3 0 0 1 6 1v5M9 10v1a3 3 0 0 0 4 3M5 11a7 7 0 0 0 12 5M19 11v2M12 18v3m-4 0h8"/></svg></button><button type="button" class="round" aria-label="Dictionnaire" title="Dictionnaire"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg></button><button type="button" class="round" aria-label="Pause" title="Pause"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button></div><div class="content"><div class="context6"><div class="flex"><img src="../../assets/topics/verbs.webp" alt="" width="36" height="36"><div class="grow"><b>Tous les verbes</b></div></div><div class="uProgress"><div class="meter"><i style="width:75%"></i></div><b>9 / 12</b></div></div><div class="uMachine n3"><div class="flex split"><div class="uLvl"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 7h.1M12 12h.1M17 17h.1M7 17h.1M17 7h.1"/></svg>Niveau 3</div><b>Phrase entière</b></div><div class="uReels"><div class="uReel"><small>Verbe</small><h2>sortir</h2></div><div class="uReel"><small>Temps</small><h2>Passé simple</h2></div><div class="uReel"><small>Sujet</small><h2>nosotros</h2></div></div></div><div class="flex split"><div class="flex"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><div class="eyebrow">Phrase entière · à l’oral</div></div><button type="button" class="green" aria-label="Conjugaison" title="Conjugaison"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M3 14h18M10 4v16"/></svg></button></div><small>Hier, nous sommes sortis tôt.</small><div class="solution6"><span lang="es">Ayer <span class="fix6"><del>salieron</del> <ins>salimos</ins></span> temprano.</span></div><div class="flex split"><div class="eyebrow">1 correction</div><button type="button" class="green info6" aria-label="Comprendre les catégories" title="Comprendre les catégories"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0M12 11v6M12 7v.2"/></svg></button></div><div class="block"><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">salieron → <b>salimos</b></span></div><button type="button" class="uSelect" >Erreur<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div></div></div></div><div class="actions"><button type="button" class="primary" >Réessayer<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v6l4 2"/></svg></button></div></main></template>
+<template id="psix"><main tabindex="-1"><div class="bar"><button type="button" class="round" aria-label="Retour" title="Retour"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><h1>Ta réponse</h1></div><div class="content"><small>Hier, je suis allé au parc avec Ana et ensuite je suis allé au marché avec Juan.</small><div class="solution6"><span lang="es">Ayer <span class="fix6"><del>fue</del> <ins>fui</ins></span> al <span class="fix6"><del>parqe</del> <ins>parque</ins></span> <span class="fix6"><del>com</del> <ins>con</ins></span> Ana y después <span class="fix6"><del>fue</del> <ins>fui</ins></span> al <span class="fix6"><del>mercdo</del> <ins>mercado</ins></span> <span class="fix6"><del>com</del> <ins>con</ins></span> Juan.</span></div><div class="eyebrow">6 corrections</div><div class="block"><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">fue → <b>fui</b></span></div><button type="button" class="uSelect" >Erreur<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div></div><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">parqe → <b>parque</b></span></div><button type="button" class="uSelect" >Coquille<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div></div><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">com → <b>con</b></span></div><button type="button" class="uSelect" >Erreur<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div></div><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">fue → <b>fui</b></span></div><button type="button" class="uSelect" >Erreur<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div></div><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">mercdo → <b>mercado</b></span></div><button type="button" class="uSelect" >Coquille<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div></div><div class="grade6"><div class="flex split"><div class="grow"><span lang="es">com → <b>con</b></span></div><button type="button" class="uSelect" >Erreur<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div></div></div></div><div class="actions"><button type="button" class="primary" >Continuer<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></main></template>
+<script>(function study(){
+  const find = selector=>document.querySelector(selector)
+  const glass = find('#glass'), chooser = find('#scenario'), note = find('#note')
+  const copy = id=>find('#p'+id).content.cloneNode(true)
+  const say = text=>{note.textContent = text}
+  const instructions = {
+    '74a':'Touchez Continuer pour essayer la leçon.',
+    '74c':'Micro simulé. Touchez le champ ou le carré rouge pour corriger le mot.',
+    '74f':'Touchez « abrigo », remplacez-le par « abrimos » puis vérifiez.',
+    '74d':'Réponse validée. Continuez pour essayer le classement des erreurs.',
+    '41e':'Choisissez une catégorie. Le menu se ferme et les autres choix restent en place.',
+    'six':'Classez séparément les deux occurrences de « fue ». Les six choix sont indépendants.',
+    '50':'Une seule erreur. Ouvrez le sélecteur et changez son classement.'
+  }
+  function classify(){
+    const rows = [...glass.querySelectorAll('.uSelect')]
+    const menu = glass.querySelector('.menu6') || copy('41e').querySelector('.menu6')
+    menu.id = 'categories'
+    menu.setAttribute('role','group')
+    const check = menu.querySelector('svg')
+    let current
+    function close(restore){
+      if(!current)return
+      current.setAttribute('aria-expanded','false')
+      current.querySelector('svg').style.transform=''
+      menu.hidden=true
+      if(restore)current.focus({preventScroll:true})
+      current=null
+    }
+    function toggle(row){
+      const same = current===row
+      close(false)
+      if(same)return
+      current=row
+      row.setAttribute('aria-expanded','true')
+      row.querySelector('svg').style.transform='rotate(180deg)'
+      row.closest('.grade6').append(menu)
+      menu.setAttribute('aria-label',row.previousElementSibling.textContent)
+      menu.hidden=false
+      for(const option of menu.querySelectorAll('button')){
+        const selected=option.querySelector('b').textContent===row.textContent
+        option.classList.toggle('active6',selected)
+        option.setAttribute('aria-pressed',String(selected))
+        if(selected)option.append(check)
+        option.onclick=()=>{
+          row.firstChild.nodeValue=option.querySelector('b').textContent
+          close(true)
+        }
+      }
+    }
+    for(const row of rows){
+      const description = row.previousElementSibling
+      description.id='segment-'+rows.indexOf(row)
+      row.setAttribute('aria-describedby',description.id)
+      row.setAttribute('aria-controls','categories')
+      row.setAttribute('aria-expanded','false')
+      row.querySelector('svg').replaceWith(copy('41e').querySelector('.uSelect svg'))
+      row.onclick=()=>toggle(row)
+    }
+    glass.onkeydown=e=>{if(e.key==='Escape')close(true)}
+    if(rows.length>1)toggle(rows[1])
+    else {rows[0].closest('.grade6').append(menu);menu.hidden=true}
+  }
+  function show(id){
+    chooser.value=id
+    glass.onkeydown=null
+    glass.replaceChildren(copy(id))
+    say(instructions[id])
+    const main=glass.querySelector('main')
+    const primary=main.querySelector('.sheet .primary') || main.querySelector('.primary')
+    if(id==='74a')primary.onclick=()=>show('74c')
+    if(id==='74c'){
+      const stop=main.querySelector('.uMainMic')
+      stop.onclick=()=>show('74f')
+      const field=document.createElement('button')
+      field.type='button'
+      field.className='field7'
+      field.setAttribute('aria-label','Arrêter et modifier la transcription')
+      field.innerHTML='&nbsp;'
+      field.onclick=()=>{
+        show('74f')
+        glass.querySelector('input').focus()
+      }
+      main.querySelector('.field7').replaceWith(field)
+    }
+    if(id==='74f'){
+      const field=main.querySelector('.field7')
+      const input=document.createElement('input')
+      input.type='text'
+      input.lang='es'
+      input.spellcheck=false
+      input.autocomplete='off'
+      input.setAttribute('aria-label','Forme de abrir pour nosotros')
+      input.value=field.textContent
+      input.className='field7'
+      field.replaceWith(input)
+      input.onfocus=()=>input.select()
+      input.oninput=()=>{primary.disabled=!input.value.trim()}
+      primary.onclick=()=>{
+        if(input.value.trim().toLowerCase()==='abrimos')return show('74d')
+        say('Essayez « abrimos ». Le brouillon reste modifiable.')
+        input.focus()
+      }
+      input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)primary.click()}
+    }
+    if(id==='74d')primary.onclick=()=>show('41e')
+    if(main.querySelector('.grade6')){
+      classify()
+      primary.onclick=()=>show(id==='41e'?'50':id==='50'?'74c':'74a')
+    }
+    for(const button of main.querySelectorAll('button')){
+      if(!button.onclick && !button.matches('.choice6')){
+        button.setAttribute('aria-disabled','true')
+        button.tabIndex=-1
+      }
+    }
+    window.scrollTo(0,0)
+    main.focus({preventScroll:true})
+  }
+  chooser.onchange=()=>show(chooser.value)
+  find('#reset').onclick=()=>show(chooser.value)
+  find('#theme').onclick=()=>document.documentElement.classList.toggle('dark')
+  show('74a')
+})()</script>
+</body></html>

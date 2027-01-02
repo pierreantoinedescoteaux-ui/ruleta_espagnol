@@ -2,7 +2,7 @@
 
 **Objectif** · Construire une bibliothèque d’interface réutilisable et démontrer sa fidélité sur cinq compositions. Pour démarrer dans un nouveau fil, transmettre le paragraphe suivant et le lien de cette branche.
 
-> Tu prends le chantier F de Ruleta. Lis design-plan/README.md, FRONTEND.md, ECARTS.md et COMPOSANTS.md sur design/plan. Utilise Village 6 comme référence visuelle. Travaille dans ta propre branche depuis la dernière version de main. Construis d’abord une galerie isolée en HTML, CSS et modules JavaScript natifs avec des données fictives. Fais fonctionner 01, 15, 26a, 32a et 41e à partir des mêmes composants. Compare les deux thèmes et les deux largeurs. Montre les écarts restants avant la migration. Conserve les parcours, les preuves d’apprentissage, les récompenses, les sauvegardes et le fonctionnement hors connexion. Aucun changement de production ni déploiement à cette étape.
+> Tu prends le chantier F de Ruleta. Lis design-plan/README.md, FRONTEND.md, ECARTS.md et COMPOSANTS.md sur design/plan. Utilise Village 7 comme référence visuelle. Travaille dans ta propre branche depuis la dernière version de main. Construis d’abord une galerie isolée en HTML, CSS et modules JavaScript natifs avec des données fictives. Fais fonctionner 01, 15, 26a, 32a et 41e à partir des mêmes composants. Compare les deux thèmes et les deux largeurs. Montre les écarts restants avant la migration. Conserve les parcours, les preuves d’apprentissage, les récompenses, les sauvegardes et le fonctionnement hors connexion. Aucun changement de production ni déploiement à cette étape.
 
 ## 1 · Séparer la référence et le travail
 
@@ -33,9 +33,9 @@ Dans la copie de travail, consulter [les règles du dépôt](../AGENTS.md), [F](
 |[15](village/index.html#p15) · Formats|Ouvrir depuis 11, parcourir les formats compatibles et l’information sur le guidage|Retrouver le même composant en 43a et 45d, avec une portée différente. Annuler conserve le choix précédent. Enregistrer confirme sans démarrage.|
 |[26a](village/index.html#p26a) · Lexique|Recherche « animal », branche et deux sens, même portée pour les actions|Ouvrir une fiche et revenir au filtre et au défilement. Utiliser une autre portée en 18. Aucun changement d’estimation à la consultation.|
 |[32a](village/index.html#p32a) · Réponse|Troisième question sur quatre, mot dans la phrase, micro simulé en écoute|Arrêter, passer au clavier et conserver le texte. Réutiliser les commandes avec une phrase entière et en Roulette 46. Tester le refus sans demander d’autorisation réelle.|
-|[41e](village/index.html#p41e) · Correction|Trois écarts, liste ouverte pour botela, deux autres lignes visibles|Passer directement à la troisième ligne, ignorer un écart et soumettre une fois. Même correction sur 50a. Ne produire aucun historique réel.|
+|[41e](village/index.html#p41e) · Correction|Trois écarts, liste ouverte pour botela, deux autres lignes visibles|Passer directement à la troisième ligne, ignorer un écart et soumettre une fois. Le choix replie immédiatement la liste et restaure le focus. Vérifier zéro, un, trois et six écarts avec le même composant, y compris un mot répété. Ne produire aucun historique réel.|
 
-[Références côte à côte](references/README.md) · [Données synthétiques des essais](village/pilote.json).
+[Références côte à côte](references/README.md) · [Données synthétiques des essais](village/pilote.json) · [Essai interactif local](village/essai.html). Comparer aussi la reprise de saisie de 32a au champ de 74c–f, sans autorisation micro. Les nouveaux cas étendent les composants du pilote. Garder les cinq vues de référence.
 
 ## 4 · Vérifier avant propagation
 

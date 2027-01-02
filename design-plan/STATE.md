@@ -8,12 +8,13 @@
 
 |Vérification de conception|Résultat|
 |---|---|
-|Régénération des maquettes sans l’archive|207 planches, dont 11 références. 32 chemins de ressources dans la maquette et ses feuilles de style.|
-|Identifiants et légendes|Revue intégrale 207 pages. Extraits de 21, 11 et 4 pages. Ordre et signets vérifiés.|
-|Comparaison avant et après rangement|20 rendus des cinq vues identiques pixel par pixel, à 320 et 412 px dans les deux thèmes.|
+|Régénération des maquettes sans l’archive|212 planches, dont 12 références. 32 chemins de ressources dans la maquette et ses feuilles de style.|
+|Identifiants et légendes|Revue intégrale 212 pages. Extraits de 11, 12 et 3 pages. Ordre et signets vérifiés.|
+|Comparaison avec Village 6|20 rendus des cinq vues identiques pixel par pixel, à 320 et 412 px dans les deux thèmes.|
 |Largeur et chargement|Les deux largeurs et les deux thèmes ont été contrôlés dans Chromium. Aucune image manquante ni débordement horizontal de la page principale détecté.|
+|Essai local|Transcription simulée et classement à une, trois et six lignes testés à 320 et 412 px. Génération contrôlée pour 0, 1, 2, 3, 6 et 30 écarts.|
 |Dépôt de référence|Point de contrôle réussi, dont 191 fichiers de tests Node. Le contrôle porte sur le dépôt existant.|
 
 **Limites.** La bibliothèque de production, les adaptateurs, les tests d’interaction et la migration des écrans restent à réaliser. Le clavier physique, la reconnaissance vocale, les lecteurs d’écran et les sauvegardes réelles ne sont pas évalués par ces maquettes. La séquence des personnages est une étude muette. Aucune nouvelle ressource Blender. Aucun changement de navigation, gamification, apprentissage ou persistance en production.
 
-**Points ouverts.** Calibrer les paramètres du contrôle Sprint et sa relation aux critères réels des médailles. Valider la mesure du transfert entre verbes, la compatibilité des acquis et le traitement de l’exclusion. Confirmer les réglages 65–70 et 77. Les idées 51a et 64b–c restent exploratoires. Le mode de prononciation dédié reste hors de cette livraison. Les images de l’application et les fonctions existantes absentes des maquettes restent disponibles dans le dépôt.
+**Points ouverts.** Valider avec C, D et G la sélection et le report des infinitifs de 45q. Calibrer les paramètres du contrôle Sprint et sa relation aux critères réels des médailles. Valider la mesure du transfert entre verbes, la compatibilité des acquis et le traitement de l’exclusion. Confirmer les réglages 65–70 et 77. Les idées 51a et 64b–c restent exploratoires. Le mode de prononciation dédié reste hors de cette livraison. Les images de l’application et les fonctions existantes absentes des maquettes restent disponibles dans le dépôt.

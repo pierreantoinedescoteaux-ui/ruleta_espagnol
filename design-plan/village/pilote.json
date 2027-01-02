@@ -2,6 +2,10 @@
   "version": 1,
   "profile": "synthetic",
   "storage": "memory-only",
+  "longExample": {
+    "prompt":"Hier, je suis allé au parc avec Ana et ensuite je suis allé au marché avec Juan.",
+    "parts":["Ayer ",{"id":"go1","original":"fue","expected":"fui"}," al ",{"id":"park","original":"parqe","expected":"parque","category":"typo"}," ",{"id":"with1","original":"com","expected":"con"}," Ana y después ",{"id":"go2","original":"fue","expected":"fui"}," al ",{"id":"market","original":"mercdo","expected":"mercado","category":"typo"}," ",{"id":"with2","original":"com","expected":"con"}," Juan."]
+  },
   "screens": {
     "01": {
       "currentTab": "today",
@@ -50,7 +54,7 @@
       "parts":["Ayer ",{"id":"pronoun","original":"me","expected":"le","category":"error"}," llevé una ",{"id":"noun","original":"botela","expected":"botella","category":"typo"}," de agua a Ana después de correr en el ",{"id":"place","original":"banco","expected":"parque","category":"error"},"."],
       "open":"noun",
       "categories":["error","typo","ignore"],
-      "cases":["open-next","ignore-place","submit-twice","retry-on-failure","long-text"]
+      "cases":["zero-errors","single-error","many-errors","repeated-word","auto-collapse-on-select","restore-focus","open-next","ignore-place","submit-twice","retry-on-failure","long-text"]
     }
   }
 }

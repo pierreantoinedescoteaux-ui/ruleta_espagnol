@@ -73,3 +73,49 @@
 #glass .keybody4 .context6 img{width:26px;height:26px}
 #review select{min-width:0}
 #glass .content>.uInput{flex:0 0 auto;min-height:88px}
+/* Village 7 · une intention par étape */
+#glass{--exception7:#6740ab;--onException7:#fff}
+.dark #glass{--exception7:#d3b5ff;--onException7:#29134a}
+#glass .exception7{display:inline-block;font-size:.88rem;line-height:1.3;font-weight:900;padding:4px 10px;border-radius:10px;color:var(--onException7);background:var(--exception7)}
+#glass .uTable .exception7{font-size:1rem;padding:3px 9px;border-radius:8px}
+#glass .uRule .uTable .exception7{padding:1px 2px;border-radius:4px}
+#glass .uTable:has(.exception7) td{height:48px}
+#glass .discovery7{background:var(--card);padding:0 16px;border-radius:20px;box-shadow:0 3px var(--drop)}
+#glass .item7,#glass .meta7,#glass .person7{display:flex;align-items:center;gap:8px}
+#glass .item7{padding:14px 0;gap:3px}
+#glass .item7+.item7,#glass .tense7+.tense7,#glass .group7+.group7{border-top:1px solid var(--line)}
+#glass .item7 h2{font-size:1.35rem}
+#glass .item7>.grow>small{font-size:1rem}
+#glass .item7 button{display:grid;place-items:center;flex:0 0 44px}
+#glass .meta7{margin-top:6px;font-size:.88rem;flex-wrap:wrap}
+#glass .meta7 .exception7{font-size:.81rem;padding:2px 8px}
+#glass .meta7 b{color:var(--green)}
+#glass .recent7{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;padding:18px 20px;font-size:1.14rem;font-weight:850;background:var(--card);border-radius:20px;box-shadow:0 3px var(--drop)}
+#glass .tense7{padding:16px 0}
+#glass .tense7 h2{font-size:1.28rem}
+#glass .persons7{margin-top:12px;border-radius:15px;background:var(--faint);padding:4px 12px}
+#glass .person7{text-align:left;width:100%;font-size:.95rem;min-height:51px}
+#glass .person7+.person7{border-top:1px solid var(--line)}
+#glass .person7 .ico{width:18px}
+#glass .group7{display:grid;gap:9px}
+#glass .group7+.group7{padding-top:16px;border-color:var(--drop)}
+#glass .group7 .bubble{background:var(--card);color:var(--ink)}
+#glass .group7 .translation{color:var(--soft)}
+#glass .group7 .uExample h2{font-size:1.18rem}
+#glass .group7 .uExample{padding:12px 14px;gap:6px}
+#glass .front.lessonHead7{padding:20px 12px 23px;gap:10px;text-align:center}
+#glass .lessonHead7 p{max-width:29ch;font-size:1rem;line-height:1.45}
+#glass .lesson7{display:grid;gap:10px;padding:6px 0}
+#glass .lesson7>.flex{flex-wrap:wrap;gap:4px 8px}
+#glass .lesson7 .meter{height:8px}
+#glass .lesson7 b{font-size:.97rem}
+#glass .field7{display:inline-block;vertical-align:baseline;padding:6px 10px;min-width:5.6em;min-height:44px;line-height:1.36;border:2px solid var(--blue);border-radius:11px;background:var(--faint);text-align:center;color:var(--ink)}
+#glass .editing .field7{outline:3px solid var(--lav)}
+#glass .editing span.field7:after{content:"";height:1em;border-right:2px solid var(--blue);margin-left:2px}
+@media(max-width:355px){
+ #glass .discovery7{padding:0 10px}
+ #glass .meta7{gap:5px}
+ #glass .item7 .grow{min-width:0}
+ #glass .person7{font-size:.86rem}
+ #glass .lesson7>.flex{flex-direction:column;align-items:start}
+}

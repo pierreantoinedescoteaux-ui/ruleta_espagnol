@@ -3,11 +3,11 @@ const fs=require('node:fs')
 const {icon}=require('./bibliotheque.cjs')
 const index=require('./planches.cjs')
 require('./catalogue.cjs')(index)
-const short='01g 05 15 32a 41c 41e 45l 45d 45f 45n 45o 46 47 50a 55g 71b 71c 72a 74a 74c C4'.split(' ')
-const focus=['71b','71c','74a','74c']
+const short='74a 74c 74f 27d 45l 45q 45r 45f 45n 45o 55g'.split(' ')
+const focus=['74a','74c','74f']
 const sort=n=>n.startsWith('I')?9000+Number(n[1]):n.startsWith('C')?9100+Number(n[1]):parseInt(n)*100+(n[2]?n.charCodeAt(2)-96:0)
 const sorted=[...index.values()].sort((a,b)=>sort(a.id)-sort(b.id))
-let tags='',last='',templates='',notes='# Village 6 · Index\n\n◆ Revue courte · ★ Décision à examiner en priorité. Les numéros restent ceux des séries initiales. Les états sans lettre précèdent leurs variantes. Les fiches I et C sont des références.\n'
+let tags='',last='',templates='',notes='# Village 7 · Index\n\n◆ Revue courte · ★ Décision à examiner en priorité. Les numéros restent ceux des séries initiales. Les états sans lettre précèdent leurs variantes. Les fiches I et C sont des références.\n'
 for(const {id,name,part,note,html} of sorted){
  if(!html||!part||!name||!note||html.includes('undefined'))throw Error('Planche incomplète '+id)
  if(last!==part){tags+=(last?'</optgroup>':'')+'<optgroup label="'+part+'">';last=part;notes+='\n## '+part+'\n'}

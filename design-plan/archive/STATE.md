@@ -1,4 +1,4 @@
-> **Archive historique.** Pour la réalisation, ouvrir [Village 6](../README.md).
+> **Archive historique.** Pour la réalisation, ouvrir [la référence active](../README.md).
 
 # Ruleta · 2 janvier 2027 · Phase de conception
 

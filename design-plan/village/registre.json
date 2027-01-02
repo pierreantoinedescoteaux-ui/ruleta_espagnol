@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "base": "ff1a774",
   "pilot": [
     "01",
@@ -9,6 +9,10 @@
     "41e"
   ],
   "roles": {
+    "decouverte": "discovery7",
+    "irregularite": "exception7",
+    "objectifLecon": "lesson7",
+    "edition": "field7",
     "structure": "bar nav actions content",
     "feuille": "sheet centered",
     "calendrier": "month4 day4 goalTile",
@@ -927,8 +931,24 @@
       ]
     },
     {
-      "id": "28",
+      "id": "27d",
       "page": 52,
+      "name": "Découvrir un lot",
+      "part": "Lexique et acquis",
+      "status": "maquette",
+      "pilot": false,
+      "link": "index.html#p27d",
+      "components": [
+        "decouverte",
+        "structure"
+      ],
+      "images": [
+        "assets/topics/run.webp"
+      ]
+    },
+    {
+      "id": "28",
+      "page": 53,
       "name": "Vérifier le lot",
       "part": "Lexique et acquis",
       "status": "maquette",
@@ -944,7 +964,7 @@
     },
     {
       "id": "29",
-      "page": 53,
+      "page": 54,
       "name": "Après le lot",
       "part": "Lexique et acquis",
       "status": "maquette",
@@ -959,7 +979,7 @@
     },
     {
       "id": "30",
-      "page": 54,
+      "page": 55,
       "name": "Choix multiple",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -976,7 +996,7 @@
     },
     {
       "id": "31",
-      "page": 55,
+      "page": 56,
       "name": "Des choix ciblés",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -994,7 +1014,7 @@
     },
     {
       "id": "31a",
-      "page": 56,
+      "page": 57,
       "name": "Vérifier la phrase",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1012,7 +1032,7 @@
     },
     {
       "id": "32a",
-      "page": 57,
+      "page": 58,
       "name": "Micro à portée du pouce",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1030,7 +1050,7 @@
     },
     {
       "id": "32b",
-      "page": 58,
+      "page": 59,
       "name": "Premier indice · 20 %",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1048,7 +1068,7 @@
     },
     {
       "id": "32c",
-      "page": 59,
+      "page": 60,
       "name": "Deuxième indice · 40 %",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1066,7 +1086,7 @@
     },
     {
       "id": "32d",
-      "page": 60,
+      "page": 61,
       "name": "Troisième indice · 60 %",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1084,7 +1104,7 @@
     },
     {
       "id": "32e",
-      "page": 61,
+      "page": 62,
       "name": "En déplacement",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1102,7 +1122,7 @@
     },
     {
       "id": "33a",
-      "page": 62,
+      "page": 63,
       "name": "Saisie et écoute",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1120,7 +1140,7 @@
     },
     {
       "id": "33b",
-      "page": 63,
+      "page": 64,
       "name": "Après un silence",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1138,7 +1158,7 @@
     },
     {
       "id": "34",
-      "page": 64,
+      "page": 65,
       "name": "Traduction dépliée",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1156,7 +1176,7 @@
     },
     {
       "id": "35a",
-      "page": 65,
+      "page": 66,
       "name": "Premier mot",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1174,7 +1194,7 @@
     },
     {
       "id": "35b",
-      "page": 66,
+      "page": 67,
       "name": "Groupe verbal",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1192,7 +1212,7 @@
     },
     {
       "id": "35c",
-      "page": 67,
+      "page": 68,
       "name": "Dernière amorce",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1210,7 +1230,7 @@
     },
     {
       "id": "35d",
-      "page": 68,
+      "page": 69,
       "name": "Modèle révélé · à reprendre",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1226,7 +1246,7 @@
     },
     {
       "id": "35e",
-      "page": 69,
+      "page": 70,
       "name": "Aide mot par mot",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1243,7 +1263,7 @@
     },
     {
       "id": "36a",
-      "page": 70,
+      "page": 71,
       "name": "Transcription en direct",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1261,7 +1281,7 @@
     },
     {
       "id": "36b",
-      "page": 71,
+      "page": 72,
       "name": "Transcription modifiable",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1279,7 +1299,7 @@
     },
     {
       "id": "37",
-      "page": 72,
+      "page": 73,
       "name": "Écoute seule",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1297,7 +1317,7 @@
     },
     {
       "id": "38",
-      "page": 73,
+      "page": 74,
       "name": "Autorisation",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1315,7 +1335,7 @@
     },
     {
       "id": "39",
-      "page": 74,
+      "page": 75,
       "name": "La loupe en séance",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1329,7 +1349,7 @@
     },
     {
       "id": "39a",
-      "page": 75,
+      "page": 76,
       "name": "Avec le clavier ouvert",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1346,7 +1366,7 @@
     },
     {
       "id": "39b",
-      "page": 76,
+      "page": 77,
       "name": "Tableau depuis un mot",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1363,7 +1383,7 @@
     },
     {
       "id": "39c",
-      "page": 77,
+      "page": 78,
       "name": "Autres sens sur place",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1381,7 +1401,7 @@
     },
     {
       "id": "39d",
-      "page": 78,
+      "page": 79,
       "name": "La table sans quitter la phrase",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1400,7 +1420,7 @@
     },
     {
       "id": "40",
-      "page": 79,
+      "page": 80,
       "name": "Une seule préposition",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1419,7 +1439,7 @@
     },
     {
       "id": "40a",
-      "page": 80,
+      "page": 81,
       "name": "Un mot manquait",
       "part": "Pratique et aide",
       "status": "maquette",
@@ -1438,7 +1458,7 @@
     },
     {
       "id": "41",
-      "page": 81,
+      "page": 82,
       "name": "Séance réussie",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1454,7 +1474,7 @@
     },
     {
       "id": "41a",
-      "page": 82,
+      "page": 83,
       "name": "Deux reprises possibles",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1471,7 +1491,7 @@
     },
     {
       "id": "41b",
-      "page": 83,
+      "page": 84,
       "name": "Le bronze prend forme",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1488,7 +1508,7 @@
     },
     {
       "id": "41c",
-      "page": 84,
+      "page": 85,
       "name": "Et maintenant, la journée",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1507,7 +1527,7 @@
     },
     {
       "id": "41d",
-      "page": 85,
+      "page": 86,
       "name": "La phrase corrigée",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1521,7 +1541,7 @@
     },
     {
       "id": "41e",
-      "page": 86,
+      "page": 87,
       "name": "Choisir sur place",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1535,7 +1555,7 @@
     },
     {
       "id": "41f",
-      "page": 87,
+      "page": 88,
       "name": "Un accent oublié",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1551,7 +1571,7 @@
     },
     {
       "id": "41g",
-      "page": 88,
+      "page": 89,
       "name": "Une seule coquille",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1565,7 +1585,7 @@
     },
     {
       "id": "41h",
-      "page": 89,
+      "page": 90,
       "name": "Les aides de cette séance",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1582,7 +1602,7 @@
     },
     {
       "id": "41i",
-      "page": 90,
+      "page": 91,
       "name": "Comprendre le classement",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1597,7 +1617,7 @@
     },
     {
       "id": "42",
-      "page": 91,
+      "page": 92,
       "name": "Un seul compteur",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1615,7 +1635,7 @@
     },
     {
       "id": "42a",
-      "page": 92,
+      "page": 93,
       "name": "Comprendre le rythme",
       "part": "Bilan et correction",
       "status": "maquette",
@@ -1634,7 +1654,7 @@
     },
     {
       "id": "43",
-      "page": 93,
+      "page": 94,
       "name": "Pratiquer ou parcourir",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1652,7 +1672,7 @@
     },
     {
       "id": "43a",
-      "page": 94,
+      "page": 95,
       "name": "Formats · Mes mots",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1672,7 +1692,7 @@
     },
     {
       "id": "43b",
-      "page": 95,
+      "page": 96,
       "name": "Erreurs fréquentes",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1686,7 +1706,7 @@
     },
     {
       "id": "43c",
-      "page": 96,
+      "page": 97,
       "name": "Période et fréquence",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1701,7 +1721,7 @@
     },
     {
       "id": "44",
-      "page": 97,
+      "page": 98,
       "name": "Une ligne par unité",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1720,7 +1740,7 @@
     },
     {
       "id": "44a",
-      "page": 98,
+      "page": 99,
       "name": "Une unité ouverte",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1736,7 +1756,7 @@
     },
     {
       "id": "45",
-      "page": 99,
+      "page": 100,
       "name": "Repartir du dernier choix",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1751,7 +1771,7 @@
     },
     {
       "id": "45a",
-      "page": 100,
+      "page": 101,
       "name": "Modifier le contenu",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1767,7 +1787,7 @@
     },
     {
       "id": "45b",
-      "page": 101,
+      "page": 102,
       "name": "Formats · Conjugaison",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1784,7 +1804,7 @@
     },
     {
       "id": "45c",
-      "page": 102,
+      "page": 103,
       "name": "Retrouver un infinitif",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1802,7 +1822,7 @@
     },
     {
       "id": "45d",
-      "page": 103,
+      "page": 104,
       "name": "Formats · Conjugaison",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1820,7 +1840,7 @@
     },
     {
       "id": "45e",
-      "page": 104,
+      "page": 105,
       "name": "Les verbes irréguliers",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1835,13 +1855,14 @@
     },
     {
       "id": "45f",
-      "page": 105,
-      "name": "Une seule table",
+      "page": 106,
+      "name": "Repérer les exceptions",
       "part": "Pratiquer",
       "status": "maquette",
       "pilot": false,
       "link": "index.html#p45f",
       "components": [
+        "irregularite",
         "structure",
         "depart",
         "aide",
@@ -1851,7 +1872,7 @@
     },
     {
       "id": "45g",
-      "page": 106,
+      "page": 107,
       "name": "Cibler les exceptions",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1867,7 +1888,7 @@
     },
     {
       "id": "45h",
-      "page": 107,
+      "page": 108,
       "name": "Formats · Conjugaison",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1885,7 +1906,7 @@
     },
     {
       "id": "45i",
-      "page": 108,
+      "page": 109,
       "name": "Tous les verbes",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1900,7 +1921,7 @@
     },
     {
       "id": "45j",
-      "page": 109,
+      "page": 110,
       "name": "Choisir les infinitifs",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1916,7 +1937,7 @@
     },
     {
       "id": "45k",
-      "page": 110,
+      "page": 111,
       "name": "Formats · Infinitifs",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1933,16 +1954,16 @@
     },
     {
       "id": "45l",
-      "page": 111,
-      "name": "Découvrir un verbe",
+      "page": 112,
+      "name": "Découvrir les infinitifs",
       "part": "Pratiquer",
       "status": "maquette",
       "pilot": false,
       "link": "index.html#p45l",
       "components": [
-        "structure",
-        "progression",
-        "aide"
+        "decouverte",
+        "irregularite",
+        "structure"
       ],
       "images": [
         "assets/topics/verbs.webp"
@@ -1950,7 +1971,7 @@
     },
     {
       "id": "45m",
-      "page": 112,
+      "page": 113,
       "name": "Préférence enregistrée",
       "part": "Pratiquer",
       "status": "maquette",
@@ -1968,36 +1989,37 @@
     },
     {
       "id": "45n",
-      "page": 113,
+      "page": 114,
       "name": "Exceptions par temps",
       "part": "Pratiquer",
       "status": "maquette",
       "pilot": false,
       "link": "index.html#p45n",
       "components": [
+        "irregularite",
         "structure"
       ],
       "images": []
     },
     {
       "id": "45o",
-      "page": 114,
-      "name": "Retrouver la forme",
+      "page": 115,
+      "name": "Comparer avec un verbe régulier",
       "part": "Pratiquer",
       "status": "maquette",
       "pilot": false,
       "link": "index.html#p45o",
       "components": [
+        "irregularite",
         "structure",
         "depart",
-        "aide",
         "reference"
       ],
       "images": []
     },
     {
       "id": "45p",
-      "page": 115,
+      "page": 116,
       "name": "Comment fonctionne le parcours ?",
       "part": "Pratiquer",
       "status": "maquette",
@@ -2017,8 +2039,42 @@
       ]
     },
     {
+      "id": "45q",
+      "page": 117,
+      "name": "De l’infinitif à la Roulette",
+      "part": "Pratiquer",
+      "status": "à calibrer",
+      "pilot": false,
+      "link": "index.html#p45q",
+      "components": [
+        "structure"
+      ],
+      "images": [
+        "assets/topics/verbs.webp"
+      ]
+    },
+    {
+      "id": "45r",
+      "page": 118,
+      "name": "Uniquement les verbes du lot",
+      "part": "Pratiquer",
+      "status": "maquette",
+      "pilot": false,
+      "link": "index.html#p45r",
+      "components": [
+        "structure",
+        "progression",
+        "reponse",
+        "aide",
+        "roulette"
+      ],
+      "images": [
+        "assets/topics/verbs.webp"
+      ]
+    },
+    {
       "id": "46",
-      "page": 116,
+      "page": 119,
       "name": "La forme dans la phrase",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2037,7 +2093,7 @@
     },
     {
       "id": "46a",
-      "page": 117,
+      "page": 120,
       "name": "Clavier · même tirage",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2056,7 +2112,7 @@
     },
     {
       "id": "46b",
-      "page": 118,
+      "page": 121,
       "name": "Blocs · même tirage",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2075,7 +2131,7 @@
     },
     {
       "id": "47",
-      "page": 119,
+      "page": 122,
       "name": "Réussite en surimpression",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2095,7 +2151,7 @@
     },
     {
       "id": "48",
-      "page": 120,
+      "page": 123,
       "name": "Du français à la forme",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2114,7 +2170,7 @@
     },
     {
       "id": "48a",
-      "page": 121,
+      "page": 124,
       "name": "Une famille seulement",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2133,7 +2189,7 @@
     },
     {
       "id": "49",
-      "page": 122,
+      "page": 125,
       "name": "Roulette · dire toute la phrase",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2152,7 +2208,7 @@
     },
     {
       "id": "50",
-      "page": 123,
+      "page": 126,
       "name": "Roulette · correction orale",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2170,7 +2226,7 @@
     },
     {
       "id": "50a",
-      "page": 124,
+      "page": 127,
       "name": "Plusieurs erreurs à l’oral",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2188,7 +2244,7 @@
     },
     {
       "id": "51",
-      "page": 125,
+      "page": 128,
       "name": "Pause explicite",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2209,7 +2265,7 @@
     },
     {
       "id": "51a",
-      "page": 126,
+      "page": 129,
       "name": "Deux rouleaux · transformation",
       "part": "Verbes et Roulette",
       "status": "exploration",
@@ -2228,7 +2284,7 @@
     },
     {
       "id": "52",
-      "page": 127,
+      "page": 130,
       "name": "Répondre par une forme",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2246,7 +2302,7 @@
     },
     {
       "id": "53",
-      "page": 128,
+      "page": 131,
       "name": "Répondre par une phrase",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2264,7 +2320,7 @@
     },
     {
       "id": "54",
-      "page": 129,
+      "page": 132,
       "name": "Bilan de la série",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2281,7 +2337,7 @@
     },
     {
       "id": "55",
-      "page": 130,
+      "page": 133,
       "name": "Passé simple",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2296,7 +2352,7 @@
     },
     {
       "id": "55a",
-      "page": 131,
+      "page": 134,
       "name": "Glisser vers la construction",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2311,7 +2367,7 @@
     },
     {
       "id": "55b",
-      "page": 132,
+      "page": 135,
       "name": "Réguliers · toutes les familles",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2327,7 +2383,7 @@
     },
     {
       "id": "55c",
-      "page": 133,
+      "page": 136,
       "name": "Réguliers · toutes les familles",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2343,7 +2399,7 @@
     },
     {
       "id": "55d",
-      "page": 134,
+      "page": 137,
       "name": "Le pronom de llamarse",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2359,7 +2415,7 @@
     },
     {
       "id": "55e",
-      "page": 135,
+      "page": 138,
       "name": "Ce qui change dans voy a tener",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2375,7 +2431,7 @@
     },
     {
       "id": "55f",
-      "page": 136,
+      "page": 139,
       "name": "Terminaisons ajoutées",
       "part": "Verbes et Roulette",
       "status": "maquette",
@@ -2390,8 +2446,8 @@
     },
     {
       "id": "55g",
-      "page": 137,
-      "name": "Une règle avec ses exemples",
+      "page": 140,
+      "name": "Llamar ou llamarse ?",
       "part": "Verbes et Roulette",
       "status": "maquette",
       "pilot": false,
@@ -2405,7 +2461,7 @@
     },
     {
       "id": "56",
-      "page": 138,
+      "page": 141,
       "name": "Rappels et erreurs",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2419,7 +2475,7 @@
     },
     {
       "id": "56b",
-      "page": 139,
+      "page": 142,
       "name": "Formats · 12 rappels",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2435,7 +2491,7 @@
     },
     {
       "id": "57",
-      "page": 140,
+      "page": 143,
       "name": "Règle · opposition",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2452,7 +2508,7 @@
     },
     {
       "id": "57a",
-      "page": 141,
+      "page": 144,
       "name": "Règle · exemples",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2469,7 +2525,7 @@
     },
     {
       "id": "57b",
-      "page": 142,
+      "page": 145,
       "name": "Règle · matrice",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2485,7 +2541,7 @@
     },
     {
       "id": "57c",
-      "page": 143,
+      "page": 146,
       "name": "Toutes les règles",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2500,7 +2556,7 @@
     },
     {
       "id": "57d",
-      "page": 144,
+      "page": 147,
       "name": "Formats · Grammaire",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2517,7 +2573,7 @@
     },
     {
       "id": "58",
-      "page": 145,
+      "page": 148,
       "name": "Un choix en contexte",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2533,7 +2589,7 @@
     },
     {
       "id": "59",
-      "page": 146,
+      "page": 149,
       "name": "Modifier une fiche",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2548,7 +2604,7 @@
     },
     {
       "id": "59a",
-      "page": 147,
+      "page": 150,
       "name": "Classement et étiquettes",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2563,7 +2619,7 @@
     },
     {
       "id": "59b",
-      "page": 148,
+      "page": 151,
       "name": "Exemples et traductions",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2578,7 +2634,7 @@
     },
     {
       "id": "59c",
-      "page": 149,
+      "page": 152,
       "name": "Mémo et note privée",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2593,7 +2649,7 @@
     },
     {
       "id": "59d",
-      "page": 150,
+      "page": 153,
       "name": "Première fiche personnelle",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2609,7 +2665,7 @@
     },
     {
       "id": "59e",
-      "page": 151,
+      "page": 154,
       "name": "Une fiche incomplète",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2624,7 +2680,7 @@
     },
     {
       "id": "60",
-      "page": 152,
+      "page": 155,
       "name": "Aucun favori",
       "part": "Révisions et fiches",
       "status": "maquette",
@@ -2639,7 +2695,7 @@
     },
     {
       "id": "61",
-      "page": 153,
+      "page": 156,
       "name": "Bienvenue",
       "part": "Première visite et parcours",
       "status": "maquette",
@@ -2652,7 +2708,7 @@
     },
     {
       "id": "61a",
-      "page": 154,
+      "page": 157,
       "name": "Un mot, puis une phrase",
       "part": "Première visite et parcours",
       "status": "maquette",
@@ -2667,7 +2723,7 @@
     },
     {
       "id": "62",
-      "page": 155,
+      "page": 158,
       "name": "Ton point de départ",
       "part": "Première visite et parcours",
       "status": "maquette",
@@ -2680,7 +2736,7 @@
     },
     {
       "id": "62a",
-      "page": 156,
+      "page": 159,
       "name": "Tes acquis · facultatif",
       "part": "Première visite et parcours",
       "status": "maquette",
@@ -2693,7 +2749,7 @@
     },
     {
       "id": "63",
-      "page": 157,
+      "page": 160,
       "name": "Un objectif facultatif",
       "part": "Première visite et parcours",
       "status": "maquette",
@@ -2706,7 +2762,7 @@
     },
     {
       "id": "64",
-      "page": 158,
+      "page": 161,
       "name": "Vue d’ensemble",
       "part": "Première visite et parcours",
       "status": "maquette",
@@ -2721,7 +2777,7 @@
     },
     {
       "id": "64a",
-      "page": 159,
+      "page": 162,
       "name": "D’où vient le niveau ?",
       "part": "Première visite et parcours",
       "status": "maquette",
@@ -2736,7 +2792,7 @@
     },
     {
       "id": "64b",
-      "page": 160,
+      "page": 163,
       "name": "Un objet dans la ville",
       "part": "Première visite et parcours",
       "status": "exploration",
@@ -2751,7 +2807,7 @@
     },
     {
       "id": "64c",
-      "page": 161,
+      "page": 164,
       "name": "Objet trouvé",
       "part": "Première visite et parcours",
       "status": "exploration",
@@ -2766,7 +2822,7 @@
     },
     {
       "id": "65",
-      "page": 162,
+      "page": 165,
       "name": "Réglages",
       "part": "Réglages · à revoir",
       "status": "provisoire",
@@ -2779,7 +2835,7 @@
     },
     {
       "id": "66",
-      "page": 163,
+      "page": 166,
       "name": "Sauvegarde",
       "part": "Réglages · à revoir",
       "status": "provisoire",
@@ -2792,7 +2848,7 @@
     },
     {
       "id": "67",
-      "page": 164,
+      "page": 167,
       "name": "Conflit de copies",
       "part": "Réglages · à revoir",
       "status": "provisoire",
@@ -2806,7 +2862,7 @@
     },
     {
       "id": "68",
-      "page": 165,
+      "page": 168,
       "name": "Hors connexion",
       "part": "Réglages · à revoir",
       "status": "provisoire",
@@ -2821,7 +2877,7 @@
     },
     {
       "id": "69",
-      "page": 166,
+      "page": 169,
       "name": "Outils de séance",
       "part": "Réglages · à revoir",
       "status": "provisoire",
@@ -2838,7 +2894,7 @@
     },
     {
       "id": "70",
-      "page": 167,
+      "page": 170,
       "name": "Aide sur les icônes",
       "part": "Réglages · à revoir",
       "status": "provisoire",
@@ -2851,7 +2907,7 @@
     },
     {
       "id": "71",
-      "page": 168,
+      "page": 171,
       "name": "Formats · Favoris · 30 mots",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -2869,7 +2925,7 @@
     },
     {
       "id": "71a",
-      "page": 169,
+      "page": 172,
       "name": "Formats · Favoris · 30 mots",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -2887,7 +2943,7 @@
     },
     {
       "id": "71b",
-      "page": 170,
+      "page": 173,
       "name": "Défi de l’unité · choix multiple",
       "part": "Sprint et parcours",
       "status": "à calibrer",
@@ -2903,7 +2959,7 @@
     },
     {
       "id": "71c",
-      "page": 171,
+      "page": 174,
       "name": "Défi de l’unité · de mémoire",
       "part": "Sprint et parcours",
       "status": "à calibrer",
@@ -2919,7 +2975,7 @@
     },
     {
       "id": "72",
-      "page": 172,
+      "page": 175,
       "name": "Sprint volontaire",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -2935,7 +2991,7 @@
     },
     {
       "id": "72a",
-      "page": 173,
+      "page": 176,
       "name": "Le contrôle en jeu",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -2951,7 +3007,7 @@
     },
     {
       "id": "72b",
-      "page": 174,
+      "page": 177,
       "name": "Fin du temps choisi",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -2965,7 +3021,7 @@
     },
     {
       "id": "72c",
-      "page": 175,
+      "page": 178,
       "name": "Seuil non atteint",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -2979,7 +3035,7 @@
     },
     {
       "id": "72d",
-      "page": 176,
+      "page": 179,
       "name": "La finale du Sprint",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -2994,7 +3050,7 @@
     },
     {
       "id": "72e",
-      "page": 177,
+      "page": 180,
       "name": "Le duo bondit",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -3010,7 +3066,7 @@
     },
     {
       "id": "72f",
-      "page": 178,
+      "page": 181,
       "name": "Un pas de côté",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -3026,7 +3082,7 @@
     },
     {
       "id": "72g",
-      "page": 179,
+      "page": 182,
       "name": "Le contrôle de mémoire",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -3042,7 +3098,7 @@
     },
     {
       "id": "74",
-      "page": 180,
+      "page": 183,
       "name": "Une unité de verbes sur la carte",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -3060,13 +3116,14 @@
     },
     {
       "id": "74a",
-      "page": 181,
-      "name": "Un temps, trois familles",
+      "page": 184,
+      "name": "Le présent régulier",
       "part": "Sprint et parcours",
-      "status": "à calibrer",
+      "status": "maquette",
       "pilot": false,
       "link": "index.html#p74a",
       "components": [
+        "objectifLecon",
         "structure",
         "feuille",
         "depart"
@@ -3080,13 +3137,14 @@
     },
     {
       "id": "74b",
-      "page": 182,
-      "name": "Formats · Présent · Les trois familles",
+      "page": 185,
+      "name": "Formats · Le présent régulier",
       "part": "Sprint et parcours",
       "status": "maquette",
       "pilot": false,
       "link": "index.html#p74b",
       "components": [
+        "objectifLecon",
         "structure",
         "feuille",
         "depart",
@@ -3101,13 +3159,14 @@
     },
     {
       "id": "74c",
-      "page": 183,
-      "name": "Appliquer la règle ailleurs",
+      "page": 186,
+      "name": "Un mot dans la phrase",
       "part": "Sprint et parcours",
-      "status": "à calibrer",
+      "status": "maquette",
       "pilot": false,
       "link": "index.html#p74c",
       "components": [
+        "edition",
         "structure",
         "progression",
         "reponse",
@@ -3119,7 +3178,7 @@
     },
     {
       "id": "74d",
-      "page": 184,
+      "page": 187,
       "name": "Retrouver la terminaison",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -3138,7 +3197,7 @@
     },
     {
       "id": "74e",
-      "page": 185,
+      "page": 188,
       "name": "Réviser les exceptions",
       "part": "Sprint et parcours",
       "status": "maquette",
@@ -3155,8 +3214,27 @@
       ]
     },
     {
+      "id": "74f",
+      "page": 189,
+      "name": "Corriger la transcription",
+      "part": "Sprint et parcours",
+      "status": "maquette",
+      "pilot": false,
+      "link": "index.html#p74f",
+      "components": [
+        "edition",
+        "structure",
+        "progression",
+        "reponse",
+        "aide"
+      ],
+      "images": [
+        "assets/topics/verbs.webp"
+      ]
+    },
+    {
       "id": "75",
-      "page": 186,
+      "page": 190,
       "name": "Filtres en ligne",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3170,7 +3248,7 @@
     },
     {
       "id": "75a",
-      "page": 187,
+      "page": 191,
       "name": "Une famille à la fois",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3184,7 +3262,7 @@
     },
     {
       "id": "75b",
-      "page": 188,
+      "page": 192,
       "name": "Critères repliés",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3199,7 +3277,7 @@
     },
     {
       "id": "75c",
-      "page": 189,
+      "page": 193,
       "name": "Aucun résultat",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3215,7 +3293,7 @@
     },
     {
       "id": "76",
-      "page": 190,
+      "page": 194,
       "name": "Médailles obtenues",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3241,7 +3319,7 @@
     },
     {
       "id": "76a",
-      "page": 191,
+      "page": 195,
       "name": "Le métal suit l’unité",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3256,7 +3334,7 @@
     },
     {
       "id": "77",
-      "page": 192,
+      "page": 196,
       "name": "Affichage et son",
       "part": "Bibliothèque et accueil",
       "status": "provisoire",
@@ -3269,7 +3347,7 @@
     },
     {
       "id": "78",
-      "page": 193,
+      "page": 197,
       "name": "Une séance en pause",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3287,7 +3365,7 @@
     },
     {
       "id": "78a",
-      "page": 194,
+      "page": 198,
       "name": "Reprise dans le programme",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3304,7 +3382,7 @@
     },
     {
       "id": "79",
-      "page": 195,
+      "page": 199,
       "name": "Lexique sans jauges",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3319,7 +3397,7 @@
     },
     {
       "id": "80",
-      "page": 196,
+      "page": 200,
       "name": "Sens unique",
       "part": "Bibliothèque et accueil",
       "status": "maquette",
@@ -3333,7 +3411,7 @@
     },
     {
       "id": "I1",
-      "page": 197,
+      "page": 201,
       "name": "Parcours et actions",
       "part": "Système visuel",
       "status": "bibliothèque",
@@ -3346,7 +3424,7 @@
     },
     {
       "id": "I2",
-      "page": 198,
+      "page": 202,
       "name": "Réponse et progression",
       "part": "Système visuel",
       "status": "bibliothèque",
@@ -3359,7 +3437,7 @@
     },
     {
       "id": "I3",
-      "page": 199,
+      "page": 203,
       "name": "Commandes et objectifs",
       "part": "Système visuel",
       "status": "bibliothèque",
@@ -3372,7 +3450,7 @@
     },
     {
       "id": "C1",
-      "page": 200,
+      "page": 204,
       "name": "Couleurs et mesures",
       "part": "Bibliothèque",
       "status": "bibliothèque",
@@ -3386,7 +3464,7 @@
     },
     {
       "id": "C2",
-      "page": 201,
+      "page": 205,
       "name": "Départ et formats",
       "part": "Bibliothèque",
       "status": "bibliothèque",
@@ -3401,7 +3479,7 @@
     },
     {
       "id": "C3",
-      "page": 202,
+      "page": 206,
       "name": "Zone de réponse",
       "part": "Bibliothèque",
       "status": "bibliothèque",
@@ -3417,7 +3495,7 @@
     },
     {
       "id": "C4",
-      "page": 203,
+      "page": 207,
       "name": "Rouleaux",
       "part": "Bibliothèque",
       "status": "bibliothèque",
@@ -3431,7 +3509,7 @@
     },
     {
       "id": "C5",
-      "page": 204,
+      "page": 208,
       "name": "Règles et références",
       "part": "Bibliothèque",
       "status": "bibliothèque",
@@ -3446,7 +3524,7 @@
     },
     {
       "id": "C6",
-      "page": 205,
+      "page": 209,
       "name": "États et corrections",
       "part": "Bibliothèque",
       "status": "bibliothèque",
@@ -3463,7 +3541,7 @@
     },
     {
       "id": "C7",
-      "page": 206,
+      "page": 210,
       "name": "Groupe et danse",
       "part": "Bibliothèque",
       "status": "bibliothèque",
@@ -3477,7 +3555,7 @@
     },
     {
       "id": "C8",
-      "page": 207,
+      "page": 211,
       "name": "Signes complémentaires",
       "part": "Bibliothèque",
       "status": "bibliothèque",
@@ -3488,6 +3566,25 @@
         "depart",
         "progression",
         "reference"
+      ],
+      "images": []
+    },
+    {
+      "id": "C9",
+      "page": 212,
+      "name": "Découverte et transfert",
+      "part": "Bibliothèque",
+      "status": "bibliothèque",
+      "pilot": false,
+      "link": "index.html#pC9",
+      "components": [
+        "decouverte",
+        "irregularite",
+        "objectifLecon",
+        "edition",
+        "structure",
+        "reponse",
+        "aide"
       ],
       "images": []
     }

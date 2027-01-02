@@ -1,5 +1,5 @@
 // Fiches visuelles de référence, composées des mêmes éléments que les planches.
-const {d,flex,spread,stack,card,group,grow,h,title,p,b,small,label,tag,es,icon,button,tool,close,back,mute,link,cta,img,line,head,body,foot,page,bare,layer,meter,chips,rowTitle,config,browse,defaultAction,picker,sprintOptions,spinOptions,progress,practiceHead,clause,speaker,tools,sample,inline,input,nextButton,dock,rule,compare,matrix,turn,status,machine,toast,confetti,coin,frame,celebrate,stats,grade,buttonRow,band}=require('./bibliotheque.cjs')
+const {discovery,exceptional,editable,lessonProgress,d,flex,spread,stack,card,group,grow,h,title,p,b,small,label,tag,es,icon,button,tool,close,back,mute,link,cta,img,line,head,body,foot,page,bare,layer,meter,chips,rowTitle,config,browse,defaultAction,picker,sprintOptions,spinOptions,progress,practiceHead,clause,speaker,tools,sample,inline,input,nextButton,dock,rule,compare,matrix,turn,status,machine,toast,confetti,coin,frame,celebrate,stats,grade,buttonRow,band}=require('./bibliotheque.cjs')
 module.exports=index=>{
  function add(n,name,elements,note){
   const id='C'+n
@@ -18,4 +18,10 @@ module.exports=index=>{
  add(7,'Groupe et danse',[label('Deux musiciens · solo'),band(2),label('Trois musiciens · duo'),band(3),label('Finale · groupe complet'),band(4,true)],'Conserver les couches sonores, le rythme des arrivées et les poses de fin. Cette référence utilise les fichiers de l’application existante.')
  const list=[['info','Information'],['formats','Autres formats'],['browse','Parcourir'],['gear','Options locales'],['pace','Nouveaux mots'],['compare','Terminaisons'],['rule','Règle'],['ignore','Ne pas compter'],['stop','Arrêter l’écoute'],['find','Trouve l’objet']]
  add(8,'Signes complémentaires',[d('iList4',...list.map(([k,t])=>flex(icon(k),small(t)))),label('En contexte'),defaultAction('','Réviser'),progress(2,3,'×1,75'),rule('Une règle courte','La flèche ouvre les exemples.'),small('Les planches I1 à I3 conservent les autres signes du système.')],'Le réglage local est un engrenage. Les curseurs ouvrent les réglages généraux. Le microphone barré désactive la capture partout.')
+ add(9,'Découverte et transfert',[
+ label('Ligne commune'),discovery([['la meta','la ligne d’arrivée'],['beber','boire','–er',false,true],['tener','avoir','–er',true,true]]),
+ label('Une étape à la fois'),lessonProgress(2,3,'Appliquer les terminaisons'),
+ label('Correction avant validation'),editable('Nosotros','abrigo','la puerta.','editing'),
+ d('flex wrap',exceptional('Irrégulier'),exceptional('tienes'),small('Référence seulement'))],
+ 'Même ligne de découverte pour chaque sens. Les verbes ajoutent leurs données et leur table. Le violet reste réservé aux irrégularités en consultation.')
 }

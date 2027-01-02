@@ -1,4 +1,4 @@
-> **Archive historique.** Pour la réalisation, ouvrir [Village 6](../../README.md).
+> **Archive historique.** Pour la réalisation, ouvrir [la référence active](../../README.md).
 
 # 01b · Contrôle du nouveau main, 1 janvier 2027
 
