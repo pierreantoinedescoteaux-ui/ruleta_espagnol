@@ -1,5 +1,7 @@
 # Ruleta · Le village
 
+**Village 4 · Revue du 2 janvier 2027** — [Système et transmission](08/README.md) · [Lecteur intégral](08/index.html) · [Index et sélection courte ◆](08/reperes.md). La série réunit 168 écrans et 3 fiches d’icônes. Les exemples de la seconde moitié restent en revue. Les réglages sont provisoires. La réalisation n’a pas commencé dans cette branche.
+
 **Revue en cours · Village 3 · 2 janvier 2027** — [Transmission au développement et à la coordination](07/transmission.md) · [Système](07/README.md) · [Planches fixes 41–80 et variantes](07/index.html) · [Repères](07/reperes.md). La revue de la seconde moitié contient 80 vues de changements, numérotées selon la série initiale. Les réglages restent provisoires. Les propositions attendent une revue avant réalisation.
 
 [06 · Changements des planches 01–40](06/README.md) · [38 vues](06/index.html). Pour un même sujet, consulter 07 puis 06, et conserver 05 pour le reste.
