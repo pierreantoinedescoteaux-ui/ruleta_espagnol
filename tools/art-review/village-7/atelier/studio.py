@@ -53,7 +53,7 @@ def render(name):
             w,h = concert(v, topics, name)
         v.finish()
         sc.render.resolution_x, sc.render.resolution_y = (w//2,h//2) if quick else (w,h)
-        sc.cycles.samples = 6 if quick else 22
+        sc.cycles.samples = 6 if quick else (42 if name in ('jump','slip','hold') else 22)
         sc.cycles.seed = 7
         sc.cycles.device = 'CPU'
         sc.cycles.use_adaptive_sampling = name in ['cartagena','medellin','salento','cali','bogota','leticia'] and not quick
