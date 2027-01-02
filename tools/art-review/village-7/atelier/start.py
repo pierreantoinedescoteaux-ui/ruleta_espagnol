@@ -43,7 +43,7 @@ def route(raw):
                 refs.insert(0,'@assets/'+city+'.webp')
             if city=='bogota':
                 refs.append('trail-comparison.webp')
-            hits.append(dict(files=refs,job=city,brief='Use full scenery before tile art. Keep the foreground clear.'))
+            hits.append(dict(files=refs,job=city,brief='Inspect the original scenery for landmarks. For new work search library.py search cutout first and use CUTOUTS.md. Keep the sky clear. The city draft below is a full reference.'))
     for entry in DATA['routes']:
         if any(normalize(word) in q for word in entry['keywords'].split('|')):
             hit=entry.copy()

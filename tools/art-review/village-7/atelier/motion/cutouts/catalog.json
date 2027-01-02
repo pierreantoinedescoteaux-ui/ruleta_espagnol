@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "collection": "cartagena",
+  "status": "review",
+  "source": "cutouts.py",
+  "rights": "Ruleta review work using local original models and scripts/render-rumbo.py and scripts/render-postcards.py. Keep repository rights and provenance. No separate third-party license granted.",
+  "kind": "still",
+  "entries": [
+    {
+      "id": "cartagena/bass",
+      "src": "bass.webp",
+      "width": 164,
+      "height": 247,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 10524,
+      "role": "musician",
+      "search": "bass guitar pluck strings",
+      "consumer": "Sprint and music units"
+    },
+    {
+      "id": "cartagena/cloud",
+      "src": "cloud.webp",
+      "width": 169,
+      "height": 77,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 1460,
+      "role": "prop",
+      "search": "weather cloud sky ambient",
+      "consumer": "weather units and scenery"
+    },
+    {
+      "id": "cartagena/conga",
+      "src": "conga.webp",
+      "width": 134,
+      "height": 246,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 8820,
+      "role": "musician",
+      "search": "conga drums percussion rhythm",
+      "consumer": "Sprint and music units"
+    },
+    {
+      "id": "cartagena/couple",
+      "src": "couple.webp",
+      "width": 262,
+      "height": 202,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 14936,
+      "role": "pair",
+      "search": "salsa dancers duet couple dance festival",
+      "consumer": "Sprint and dancing units"
+    },
+    {
+      "id": "cartagena/horn",
+      "src": "horn.webp",
+      "width": 157,
+      "height": 194,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 8308,
+      "role": "musician",
+      "search": "horn trumpet brass",
+      "consumer": "Sprint and music units"
+    },
+    {
+      "id": "cartagena/keys",
+      "src": "keys.webp",
+      "width": 182,
+      "height": 259,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 12620,
+      "role": "musician",
+      "search": "keys piano keyboard",
+      "consumer": "Sprint and music units"
+    },
+    {
+      "id": "cartagena/maracas",
+      "src": "maracas.webp",
+      "width": 155,
+      "height": 225,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 9232,
+      "role": "musician",
+      "search": "maracas shaker percussion rhythm",
+      "consumer": "Sprint and music units"
+    },
+    {
+      "id": "cartagena/palm",
+      "src": "palm.webp",
+      "width": 177,
+      "height": 213,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 7662,
+      "role": "landmark",
+      "search": "tropical palm trees island greenery beach",
+      "consumer": "coastal scenery and nature units"
+    },
+    {
+      "id": "cartagena/sail",
+      "src": "sail.webp",
+      "width": 118,
+      "height": 149,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 4516,
+      "role": "prop",
+      "search": "sailing boat sailboat ocean sailing lesson transport",
+      "consumer": "travel and sports units"
+    },
+    {
+      "id": "cartagena/shore",
+      "src": "shore.webp",
+      "width": 580,
+      "height": 285,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 37666,
+      "role": "landmark",
+      "search": "Cartagena Colombia clock tower houses street old town architecture",
+      "consumer": "city and travel units"
+    },
+    {
+      "id": "cartagena/water",
+      "src": "water.webp",
+      "width": 763,
+      "height": 148,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 8972,
+      "role": "terrain",
+      "search": "water sea ocean Caribbean bay coast horizon",
+      "consumer": "coastal scenery"
+    },
+    {
+      "id": "cartagena/wood",
+      "src": "wood.webp",
+      "width": 511,
+      "height": 113,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "bytes": 6270,
+      "role": "floor",
+      "search": "wood stage platform oval plinth fixed fallback",
+      "consumer": "static stage fallback"
+    }
+  ]
+}

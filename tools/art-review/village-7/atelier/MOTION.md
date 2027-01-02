@@ -27,6 +27,10 @@ Run `python3 -B tools/art-review/village-7/atelier/motion_lab.py` to build and t
 
 Read [the Orquesta handoff](SPRINT-AUDIO.md) first for the five-person lineup, beat scheduling, timed and untimed sessions, loop and pitch-preserving tempo controls. The original four-player roles below describe the alternate earlier player. Retain both sets for reuse. Keep the conga and maracas together at the first threshold when using the new group. The pianist and trumpeter stay behind the couple. Use separate hand and instrument poses and include rests.
 
+### Flexible scene pieces
+
+Start new layout work with [the sky-free kit](CUTOUTS.md). In the previous depth comparison the user preferred B, the simpler bay at original scale. The gentle fade over both city and stage in lighting option C was a useful starting point. Keep the stronger depth treatment optional. The current kit is a still study. For an independently movable animated performer retain the same ground anchor across every frame, isolate the instrument and its player as one subject, export the shadow separately and repeat the timing and clearance checks at both aspect ratios.
+
 ### Home city backdrops
 
 [Six stages at 412 px](../review/city-stages.webp) · Cartagena and Medellín, Salento and Cali, Bogotá and Leticia.

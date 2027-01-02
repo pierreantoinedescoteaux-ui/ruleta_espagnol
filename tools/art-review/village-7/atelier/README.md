@@ -1,5 +1,7 @@
 # Village 7 · Blender atelier
 
+[Transparent component kit](CUTOUTS.md) · [Editable floor](motion/cutouts/plinth.js) · [Sky-free comparison](../review/cartagena-kit.webp) · [Searchable inventory](motion/cutouts/catalog.json)
+
 [Five-person Sprint and mixer](SPRINT-AUDIO.md) · [Team prompts](PROMPTS.md) · [Owners](ROLES.md) · [Motion handoff](MOTION.md) · [Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)
 
 [Overview](overview.webp) · [Six cities](cities.webp) · [Local study](review.html) · [Art skill](.agents/skills/ruleta-art/SKILL.md) · [Blender entry point](studio.py) · [Checks and offline packaging](check.py)
@@ -83,6 +85,6 @@ See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.m
 |[stumble.webp](motion/stumble.webp)|1,091,206|
 |[turn.webp](motion/turn.webp)|1,252,530|
 
-The 21 movement files total 5,879,422 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 8,042,152 bytes of WebP. The [note bank](sound/instruments.json), [percussion and audience additions](sound/accents.json) and the first 38,924-byte audience excerpt together add 653,170 bytes. The [Orquesta loop bank](sound/loop/loop.json) adds 849,244 bytes. Combined art and sound in this accounting total 9,544,566 bytes. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
+The 21 movement files total 5,879,422 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 8,042,152 bytes of WebP. The [note bank](sound/instruments.json), [percussion and audience additions](sound/accents.json) and the first 38,924-byte audience excerpt together add 653,170 bytes. The [Orquesta loop bank](sound/loop/loop.json) adds 849,244 bytes. Combined art and sound in this accounting total 9,544,566 bytes. This excludes the separate 130,986-byte [transparent still kit](CUTOUTS.md), earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
 
 The optional [object studies](SOURCES.md) are independent of these seventeen images. Their fetch is explicit and the app has no new runtime dependencies.

@@ -1,0 +1,166 @@
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Cartagena · Atelier</title>
+<style>
+*{box-sizing:border-box}body{font:600 15px/1.4 system-ui;background:#fff8ea;color:#37273c;margin:0 auto;padding:14px;max-width:624px}
+header,section,label,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{justify-content:space-between}h1{font-size:24px;margin:0}button,select{color:inherit;font:inherit;padding:8px 11px;border:0;border-radius:16px;background:#fff;box-shadow:0 2px #42231919;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:#ffcd4e;color:#37273c}
+#stage{margin-top:8px;width:100%;position:relative;isolation:isolate;overflow:hidden}
+#skyline{position:absolute;inset:0}#stage div{position:absolute;transform:translate(-50%,-100%);cursor:grab;touch-action:none;user-select:none}
+#stage canvas,#stage img{display:block;width:100%;pointer-events:none}
+#stage .person:before,#stage .boat:before{content:"";position:absolute;inset:auto 4% -4%;height:13%;background:radial-gradient(ellipse,#48223351,transparent 70%);z-index:-1}
+#stage .boat:before{background:radial-gradient(ellipse,#00497388,transparent 70%)}
+#stage .couple:before{background:radial-gradient(ellipse 24% 46% at 24% center,#48223366,transparent),radial-gradient(ellipse 22% 46% at 77% center,#48223366,transparent)}
+#stage .platform,#stage .island{filter:drop-shadow(0 3px 2px #69493822)}
+#stage .cloud{filter:drop-shadow(0 2px 2px #477eae30)}
+#stage div:focus-visible{outline:2px dashed #288d86}
+input{width:106px;accent-color:#007b72}nav,section{margin-top:12px}small{font-size:13px}p{font-weight:450}
+@media(prefers-color-scheme:dark){body{background:#251d32;color:#fff5e2}button,select{background:#463951}#stage .person{filter:drop-shadow(0 0 1px #ffedb866)}}
+</style>
+<header><h1>Cartagena</h1><select id=layout aria-label="Format"><option value=wide>Large</option><option value=tall>Portrait</option></select></header>
+<main id=stage aria-label="Composition"></main>
+<nav><button id=water aria-pressed=true>Eau</button><button id=wood aria-pressed=true>Estrades</button><button id=scene aria-pressed=true>Décor</button><button id=reset>Rétablir</button></nav>
+<section><label>Voile du décor <input type=range id=veil min=0 max=60 value=22></label><label>Voile du sol <input type=range id=grain min=0 max=60 value=31></label>
+<label>Taille du duo <input type=range id=duo min=90 max=114 value=100></label></section>
+<section><label>Estrades<select id=style><option value=group>Par groupe</option><option value=each>Individuelles</option></select></label>
+<label>Modifier<select id=choose></select></label></section>
+<section><label>Sol<select id=material><option value=wood>Bois</option><option value=grass>Herbe</option><option value=none>Aucun</option></select></label>
+<label>Largeur <input id=width type=range min=38 max=440></label>
+<label>Profondeur <input id=length type=range min=40 max=360></label>
+<label>Arrondi <input id=curve type=range min=0 max=100></label>
+<button id=circle>Cercle</button><button id=oval>Ovale</button></section>
+<p>Déplacez les éléments avec le doigt ou les flèches. Les deux formats utilisent les mêmes images.</p>
+<details><summary>Positions</summary><textarea rows=9 readonly style="width:100%" aria-label="Positions"></textarea></details>
+<script>
+/*PLINTH*/
+const kit=/*KIT*/, sources=/*SOURCES*/
+const $=q=>document.querySelector(q),stage=$('#stage'),picker=$('#layout')
+const names={cloud:'Nuage',water:'Eau',shore:'Ville',palm:'Palmier',sail:'Voilier',woodL:'Estrade gauche',woodR:'Estrade droite',woodC:'Estrade du duo',maracas:'Maracas',conga:'Conga',bass:'Basse',keys:'Piano',horn:'Trompette',couple:'Duo'}
+const players=['maracas','conga','bass','keys','horn','couple']
+let data
+const groupKeys=['woodL','woodR','woodC']
+const soloKeys=players.map(k=>'wood_'+k)
+const individual=()=>$('#style').value==='each'
+const current=()=>data.bases[$('#choose').value]
+function controls(){
+  const v=current()
+  $('#material').value=v.surface
+  $('#width').value=v.width
+  $('#length').value=v.depth
+  $('#curve').value=v.roundness
+}
+function selectBases(){
+  const keys=individual()?soloKeys:groupKeys
+  $('#choose').replaceChildren(...keys.map(k=>new Option(names[k]||names[k.slice(5)],k)))
+  controls()
+  update()
+}
+function placeBase(el,name,loc,w,h){
+  const spec=data.bases[name],solo=soloKeys.includes(name)
+  const off=spec.surface==='none'||solo!==individual()||!on('wood')
+  el.hidden=off
+  if(off)return
+  const rect=drawPlinth(el.firstChild,spec)
+  const [x,y]=solo?data.parts[name.slice(5)]:loc
+  const base=y+rect.centerFromBase-(solo?4:loc[2]*.11)
+  el.style.left=100*Math.min(w-spec.width/2,Math.max(spec.width/2,x))/w+'%'
+  el.style.top=100*Math.min(h,Math.max(rect.height,base))/h+'%'
+  el.style.width=100*spec.width/w+'%'
+  el.style.opacity=1-$('#grain').value/100
+}
+function on(id){return $('#'+id).getAttribute('aria-pressed')==='true'}
+function update(){
+  const [w,h]=data.size
+  stage.style.aspectRatio=w+'/'+h
+  $('#skyline').style.opacity=1-$('#veil').value/100
+  for(const el of stage.querySelectorAll('[data-key]')){
+    const name=el.dataset.key
+    if(name.startsWith('wood')){
+      placeBase(el,name,data.parts[name],w,h)
+      continue
+    }
+    const [x,y,width]=data.parts[name]
+    const person=el.classList.contains('person')
+    el.style.left=x*100/w+'%'
+    el.style.top=y*100/h+'%'
+    el.style.width=width*(name==='couple'?+$('#duo').value:100)/w+'%'
+    el.hidden=person?false:!on('scene')||name==='water'&&!on('water')
+  }
+  $('textarea').value=JSON.stringify({...data,anchor:kit.anchor,platformMode:$('#style').value,duoPercent:+$('#duo').value,sceneryFade:+$('#veil').value,woodFade:+$('#grain').value,showWater:on('water'),showWood:on('wood'),showScenery:on('scene')},null,2)
+}
+function reset(){
+  data=structuredClone(kit[picker.value])
+  stage.replaceChildren()
+  const scenery=document.createElement('aside')
+  scenery.id='skyline'
+  stage.append(scenery)
+  data.bases={}
+  const order=Object.keys(data.parts)
+  order.splice(order.indexOf('woodC')+1,0,...soloKeys)
+  for(const [index,key] of order.entries()){
+    const solo=soloKeys.includes(key),floor=key.startsWith('wood')
+    const loc=data.parts[solo?key.slice(5):key]
+    const obj=document.createElement('div'),img=floor?document.createElement('canvas'):new Image()
+    if(floor){
+      const width=solo?Math.round(loc[2]*1.13):loc[2]
+      data.bases[key]={width,depth:Math.round(width*(solo ? .87 : .60)),roundness:65,surface:'wood',seed:index}
+    }else{
+      img.src=sources[key]
+      img.alt=names[key]
+    }
+    obj.dataset.key=key
+    obj.tabIndex=0
+    obj.setAttribute("aria-label",names[key]||"Estrade · "+names[key.slice(5)])
+    obj.className=players.includes(key)?'person '+key:key.startsWith('wood')?'platform':key==='sail'?'boat':key==='cloud'?'cloud':'island'
+    obj.append(img)
+    const parent=floor||players.includes(key)?stage:scenery
+    parent.append(obj)
+    const move=(dx,dy)=>{
+      const target=solo?stage.querySelector('[data-key="'+key.slice(5)+'"]'):obj
+      const r=target.getBoundingClientRect(),scale=data.size[0]/stage.clientWidth
+      const x=Math.ceil(r.width*scale/2),y=Math.ceil(r.height*scale)
+      loc[0]=Math.round(Math.min(data.size[0]-x,Math.max(x,loc[0]+dx)))
+      loc[1]=Math.round(Math.min(data.size[1],Math.max(y,loc[1]+dy)))
+      update()
+    }
+    let point
+    obj.onpointerdown=e=>{
+      const id=floor?key:individual()&&players.includes(key)?'wood_'+key:null
+      if(id){$('#choose').value=id;controls()}
+      obj.setPointerCapture(e.pointerId);point=[e.clientX,e.clientY,loc[0],loc[1]]}
+    obj.onpointermove=e=>{
+      if(!obj.hasPointerCapture(e.pointerId))return
+      const scale=data.size[0]/stage.clientWidth
+      move(point[2]-loc[0]+(e.clientX-point[0])*scale,point[3]-loc[1]+(e.clientY-point[1])*scale)
+    }
+    obj.onkeydown=e=>{
+      const d={ArrowUp:[0,-2],ArrowDown:[0,2],ArrowRight:[2,0],ArrowLeft:[-2,0]}[e.key]
+      if(d){e.preventDefault();move(...d)}
+    }
+  }
+  selectBases()
+}
+for(const b of document.querySelectorAll('[aria-pressed]'))b.onclick=()=>{b.setAttribute('aria-pressed',String(!on(b.id)));update()}
+for(const i of document.querySelectorAll('input'))i.oninput=update
+$('#style').onchange=selectBases
+$('#choose').onchange=controls
+for(const [id,key] of [['width','width'],['length','depth'],['curve','roundness'],['material','surface']]){
+  $('#'+id).oninput=e=>{current()[key]=key==='surface'?e.target.value:+e.target.value;update()}
+}
+for(const id of ['circle','oval'])$('#'+id).onclick=()=>{
+  const base=current()
+  if(id==='circle')base.width=Math.min(360,base.width)
+  base.depth=id==='circle'?base.width:Math.round(base.width*.52)
+  base.roundness=100
+  controls()
+  update()
+}
+picker.onchange=reset
+$('#reset').onclick=()=>{
+  $('#style').value='group'
+  for(const b of document.querySelectorAll('[aria-pressed]'))b.setAttribute('aria-pressed','true')
+  for(const i of document.querySelectorAll('input'))i.value=i.defaultValue
+  reset()
+}
+reset()
+</script></html>

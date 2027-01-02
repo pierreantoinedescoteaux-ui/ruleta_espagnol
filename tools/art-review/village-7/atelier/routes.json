@@ -8,6 +8,11 @@
   },
   "routes": [
     {
+      "keywords": "cutout|cutouts|platforms|plinth|cloud|backdrop|water|stage|sailboat|palm|cartagena|sprint|dancers|maracas|conga|bass|trumpet|keyboard",
+      "files": ["CUTOUTS.md","motion/cutouts/catalog.json","motion/cutouts/plinth.js","cutouts.py","../review/cartagena-kit.webp"],
+      "brief": "Use transparent components and a separate layout. Search library.py search cutout before rendering. These are stills. For moving players use MOTION.md."
+    },
+    {
       "keywords": "sprint|stage|backdrop|musician|band|dancers|performers|character|outfit|dance|dancer|duo|cast|hair|wardrobe",
       "files": [
         "art/hold.webp",

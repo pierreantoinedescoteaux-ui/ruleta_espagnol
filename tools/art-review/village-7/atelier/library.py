@@ -78,6 +78,13 @@ def index():
     for layer in ['sail','bay']:
         add('motion/'+layer,'motion layer','layers.py','review',HERE/'motion'/(layer+'.webp'),'cartagena')
     add('trail-study/bogota','city.scene','trail.py','review',HERE/'trail-bogota.webp')
+    from inventory import collections
+    for folder,catalog in collections():
+        for entry in catalog['entries']:
+            add(entry['id'],entry['role'],catalog['source'],catalog['status'],folder/entry['src'],
+                entry['search']+' '+entry['consumer']+' cutout')
+            records[-1].update(anchor=entry['anchor'],kind=catalog['kind'],rights=catalog['rights'])
+    if len(records)!=len({r['id'] for r in records}):raise ValueError('Duplicate library id')
     return records
 
 
@@ -96,7 +103,7 @@ def fingerprint(job,draft,version):
     if job in SHELL:
         files.append(HERE/'machine.py')
     elif job in CAST:
-        files.extend(HERE/x for x in ['plaza.py','cast.py','wardrobe.py'])
+        files.extend(HERE/x for x in ['plaza.py','cast.py','wardrobe.py','platforms.py'])
     elif job in CITIES:
         data=json.loads((HERE/'palette.json').read_text())['stage'][job]
         files.append(HERE/'plaza.py')

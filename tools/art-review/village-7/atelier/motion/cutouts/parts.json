@@ -1,0 +1,72 @@
+{
+  "id": "cartagena",
+  "status": "review",
+  "builder": "cutouts.py",
+  "rights": "Ruleta review work using local original models and scripts/render-rumbo.py and scripts/render-postcards.py. Keep repository rights and provenance. No separate third-party license granted.",
+  "anchor": [
+    0.5,
+    1
+  ],
+  "parts": {
+    "shore": {
+      "role": "landmark",
+      "search": "Cartagena Colombia clock tower houses street old town architecture",
+      "consumer": "city and travel units"
+    },
+    "cloud": {
+      "role": "prop",
+      "search": "weather cloud sky ambient",
+      "consumer": "weather units and scenery"
+    },
+    "water": {
+      "role": "terrain",
+      "search": "water sea ocean Caribbean bay coast horizon",
+      "consumer": "coastal scenery"
+    },
+    "sail": {
+      "role": "prop",
+      "search": "sailing boat sailboat ocean sailing lesson transport",
+      "consumer": "travel and sports units"
+    },
+    "palm": {
+      "role": "landmark",
+      "search": "tropical palm trees island greenery beach",
+      "consumer": "coastal scenery and nature units"
+    },
+    "wood": {
+      "role": "floor",
+      "search": "wood stage platform oval plinth fixed fallback",
+      "consumer": "static stage fallback"
+    },
+    "couple": {
+      "role": "pair",
+      "search": "salsa dancers duet couple dance festival",
+      "consumer": "Sprint and dancing units"
+    },
+    "conga": {
+      "role": "musician",
+      "search": "conga drums percussion rhythm",
+      "consumer": "Sprint and music units"
+    },
+    "maracas": {
+      "role": "musician",
+      "search": "maracas shaker percussion rhythm",
+      "consumer": "Sprint and music units"
+    },
+    "bass": {
+      "role": "musician",
+      "search": "bass guitar pluck strings",
+      "consumer": "Sprint and music units"
+    },
+    "keys": {
+      "role": "musician",
+      "search": "keys piano keyboard",
+      "consumer": "Sprint and music units"
+    },
+    "horn": {
+      "role": "musician",
+      "search": "horn trumpet brass",
+      "consumer": "Sprint and music units"
+    }
+  }
+}

@@ -124,6 +124,10 @@ def gallery(rows):
         for w in [320,412]:
             page.set_viewport_size({'width':w,'height':800})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.fill('input','cutout')
+            assert page.locator('#grid figure:visible').count()>=12
+            page.fill('input','cutout sailboat')
+            assert 'cartagena/sail' in page.locator('#grid figure:visible').first.inner_text()
             page.fill('input','chair')
             assert page.locator('#grid figure:visible').count()>=3
             page.fill('input','bogota')
