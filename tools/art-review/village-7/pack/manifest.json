@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "packId": "village-7-painted",
+  "entries": [
+    {
+      "role": "roulette.frame",
+      "variant": "one",
+      "theme": "any",
+      "kind": "image",
+      "src": "one.webp",
+      "width": 528,
+      "height": 322,
+      "fit": "contain",
+      "anchor": [0.5, 0.5],
+      "safeInset": [0.08, 0.05, 0.1, 0.05],
+      "slicePx": [64, 64, 64, 64]
+    },
+    {
+      "role": "roulette.frame",
+      "variant": "two",
+      "theme": "any",
+      "kind": "image",
+      "src": "two.webp",
+      "width": 640,
+      "height": 322,
+      "fit": "contain",
+      "anchor": [0.5, 0.5],
+      "safeInset": [0.08, 0.05, 0.1, 0.05],
+      "slicePx": [64, 64, 64, 64]
+    },
+    {
+      "role": "roulette.frame",
+      "variant": "three",
+      "theme": "any",
+      "kind": "image",
+      "src": "three.webp",
+      "width": 744,
+      "height": 328,
+      "fit": "contain",
+      "anchor": [0.5, 0.5],
+      "safeInset": [0.08, 0.05, 0.1, 0.05],
+      "slicePx": [64, 64, 64, 64]
+    },
+    {
+      "role": "roulette.frame",
+      "variant": "four",
+      "theme": "any",
+      "kind": "image",
+      "src": "four.webp",
+      "width": 744,
+      "height": 440,
+      "fit": "contain",
+      "anchor": [0.5, 0.5],
+      "safeInset": [0.08, 0.05, 0.1, 0.05],
+      "slicePx": [64, 64, 64, 64]
+    },
+    {
+      "role": "sprint.stage",
+      "variant": "terrace",
+      "theme": "any",
+      "kind": "image",
+      "src": "stage.webp",
+      "width": 960,
+      "height": 640,
+      "fit": "cover",
+      "anchor": [0.5, 0.32],
+      "safeInset": [0.05, 0.11, 0.06, 0.11]
+    }
+  ]
+}

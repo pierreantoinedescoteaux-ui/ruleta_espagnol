@@ -116,3 +116,52 @@ def casing(layout, roof=False):
 
 if job in ('one', 'two', 'three', 'four', 'roof'):
     casing('three' if job == 'roof' else job, job == 'roof')
+
+
+def terrace(test):
+    """One continuous terrace for the short reaction strip and tall encore."""
+    v.sky()
+    ramp = next(n for n in v.colors['87dfff'].node_tree.nodes if n.type == 'VALTORGB')
+    for stop, p, c in zip(ramp.color_ramp.elements, (.25, .42, .64),
+                          ('fff6d9', 'b9f4fc', '61d6ee')):
+        stop.position, stop.color = p, v.linear(c)
+    for x, h, w, c in [(-5, 2.9, 5, '69bcc6'), (-2, 1.9, 6, '8bd0d2'),
+                       (1.5, 2.3, 4, '87cacf'), (4.6, 3, 6, '65b4bf')]:
+        v.mountain(x, h, 16, w, 4, c)
+    v.cloud(-2.8, 3.05, 2.45)
+    v.cloud(2.85, 3.39, 1.86)
+    # Wide radius keeps the rear riser above the back row's foot line.
+    for x in (-5, 0, 5):
+        v.ball('98dcab', x, 4.0, -1.59, 9, 4, 2.3, 32)
+    def deck(c, z, rx, ry, depth):
+        sections = []
+        for dz, shrink in [(-depth, .08), (-depth+.045, 0), (-.08, 0),
+                           (-.025, .025), (0, .08)]:
+            sections.append([((rx-shrink)*cos(i*pi/64), -3.5+(ry-shrink)*sin(i*pi/64),
+                              z+dz) for i in range(128)])
+        v.rings(c, sections, 128)
+    v.box('db8745', 0, -4, -.96, 18, 16, .36)
+    deck(v.teal, -.5, 13.5, 6.18, .42)
+    deck('efa046', -.22, 13.6, 6.15, .28)
+    deck('ffce75', 0, 13.5, 6.12, .22)
+    deck('ffdf9b', .025, 12.8, 5.62, .17)
+    for side in (-1, 1):
+        # Cropped foliage keeps all high contrast sculpture in the wings.
+        x = side*5.95
+        v.palm(x, 2.55, -.66, 2.8 if side < 0 else 2.4, -.32*side, 1.48)
+        for y in (2.5, 1.53, -.25):
+            v.bush(x+side*.12, y, .08, 1.4)
+        for i in range(5):
+            v.ball([v.coral, v.yellow, v.berry][i % 3], x+.24*cos(i*2),
+                   .45+i*.33, .56+.16*sin(i*2), .24, .22, .24)
+        with v.place(side*6.2, -8.7, .02, -side*.5):
+            for i in range(9):
+                v.leaf(v.leaves[i % 3], 0, 0, 0, 1.22, .21, 2.2, 1.61, i*.71)
+    shoot(WORK/'study.webp' if test else PACK/'stage.webp',
+          480 if test else 960, 320 if test else 640, 12, 10 if test else 64, v.tilt)
+
+
+if job in ('study', 'stage'):
+    terrace(job == 'study')
+elif job not in ('proof', 'one', 'two', 'three', 'four', 'roof'):
+    raise ValueError(job)
