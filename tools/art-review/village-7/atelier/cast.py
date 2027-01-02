@@ -190,4 +190,3 @@ def show(v,pose):
         with v.place(s*1.003,-2.05,0,-s*.164,1.135):
             person(v,PINK if s==-1 else TEAL,'bf6237' if s==-1 else '93462d',
                    s==-1,'pair',pose)
-
