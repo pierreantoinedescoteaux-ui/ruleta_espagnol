@@ -1,0 +1,72 @@
+{
+  "themes": {
+    "clair": {
+      "surface": "#fff9eb",
+      "card": "#fff",
+      "text": "#10374a",
+      "secondary": "#47626d",
+      "divider": "#e1e9e3",
+      "link": "#006a61",
+      "emphasis": "#0062b0",
+      "action": "#ffce37",
+      "actionText": "rgb(16, 53, 76)",
+      "success": "#d0f5e7",
+      "help": "#ffefc4",
+      "review": "#ffe0e7",
+      "error": "#aa2049",
+      "overlay": "#052d494f",
+      "reelCase": "#e7f7fa",
+      "reelEdge": "#a7dce8",
+      "mistake": "#ffe7e8",
+      "mistakeText": "#ae244a",
+      "achievement": "#ffcd42"
+    },
+    "sombre": {
+      "surface": "#0a2234",
+      "card": "#15354b",
+      "text": "#fff9ef",
+      "secondary": "#c0d6e1",
+      "divider": "#2b495e",
+      "link": "#79ecd3",
+      "emphasis": "#7adedf",
+      "action": "#ffce37",
+      "actionText": "rgb(16, 53, 76)",
+      "success": "#124e4b",
+      "help": "#553918",
+      "review": "#61283f",
+      "error": "#ffadc3",
+      "overlay": "#02111fcc",
+      "reelCase": "#f1f8f9",
+      "reelEdge": "#b1dce5",
+      "mistake": "#592434",
+      "mistakeText": "#ffabb7",
+      "achievement": "#ffcd42"
+    }
+  },
+  "fonts": {
+    "title": "Baloo 2",
+    "body": "Nunito"
+  },
+  "px": {
+    "space": [
+      8,
+      12,
+      16
+    ],
+    "margin": 20,
+    "narrowMargin": 14,
+    "touchMin": 44,
+    "navMin": 48,
+    "primaryMin": 52,
+    "radius": 20,
+    "actionRadius": 18
+  },
+  "rem": {
+    "title": 2,
+    "heading": 1.5,
+    "body": 1,
+    "secondary": 0.875,
+    "answer": 1.37,
+    "correction": 1.4
+  }
+}

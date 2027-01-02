@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruleta · Village 6 · Planches fixes</title>
+<link rel="stylesheet" href="fondations.css">
+<link rel="stylesheet" href="bibliotheque.css">
+<body>
+<header id="review"><button id="prev" aria-label="Planche précédente"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><select aria-label="Choisir une maquette" id="choose"><!--LISTE--></optgroup></select><button id="next" aria-label="Planche suivante"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button id="theme" aria-label="Changer de thème"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></header>
+<div class="desk" id="desk"></div>
+<!--VUES-->
+<script>
+// Lecteur de planches. Seuls le cadre et les renvois éditoriaux sont interactifs.
+const byId=id=>document.getElementById(id), choice=byId('choose'), keys=Array.from(choice.options,o=>o.value)
+function openPlate(){
+ const k=keys.includes(location.hash.slice(1))?location.hash.slice(1):'home'
+ choice.value=k
+ byId('desk').replaceChildren(byId(k).content.cloneNode(true))
+ document.title=choice.selectedOptions[0].text+' · Village 6'
+ window.scrollTo(0,0)
+}
+function step(n){location.hash=keys[(keys.length+choice.selectedIndex+n)%keys.length]}
+choice.onchange=()=>location.hash=choice.value
+byId('prev').onclick=()=>step(-1)
+byId('next').onclick=()=>step(1)
+byId('theme').onclick=()=>document.documentElement.classList.toggle('dark')
+document.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b)location.hash=b.dataset.to})
+window.addEventListener('hashchange',openPlate)
+window.addEventListener('keydown',e=>{if(e.target===choice)return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)})
+openPlate()
+</script></body></html>

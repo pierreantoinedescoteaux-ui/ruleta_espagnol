@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "profile": "synthetic",
+  "storage": "memory-only",
+  "screens": {
+    "01": {
+      "currentTab": "today",
+      "streak": 3,
+      "courseGoal": {"label": "Niveau A2", "earned": 48, "total": 80, "due": "2027-01-20"},
+      "priority": {"unitId": "run", "unitTitle": "Courir entre amis", "location": "Cali", "reason": "overdue", "minutes": 2, "mode": "dialogue", "current": 2, "total": 3, "resumeId": "demo-resume-1"},
+      "plan": [{"title":"Un café à deux","scenes":3},{"title":"À réviser","words":3,"sentences":1}],
+      "cases": ["no-goal", "same-resume-as-priority", "other-resume", "day-achieved"]
+    },
+    "15": {
+      "origin":"11",
+      "scope":{"unitId":"run","title":"Courir entre amis"},
+      "guided":true,
+      "eligible":["quiz","blocks","recall","chat"],
+      "previousManual":["quiz","recall"],
+      "cases":["no-eligible","one-eligible","cancel","settings-save-failed","guided-return"],
+      "secondOrigin":{"screen":"45d","scope":"Conjugaison","guided":false,"eligible":["spin","quiz","recall"],"selected":["spin"],"openSettings":"spin","settings":{"progressive":true,"draws":12}}
+    },
+    "26a": {
+      "query":"animal",
+      "levels":[{"title":"Nature","count":385},{"title":"Animaux","count":142}],
+      "children":[{"title":"Aquatiques","count":46},{"title":"Aériens","count":34},{"title":"Terrestres","count":62}],
+      "total":142,
+      "preview":[{"senseId":"demo-animal-n","es":"el animal","fr":"l’animal","part":"nom"},{"senseId":"demo-animal-adj","es":"animal","fr":"animal","part":"adjectif"}],
+      "cases":["no-results","partial-page","changed-scope","mixed-estimates","undo"]
+    },
+    "32a": {
+      "unitId":"run",
+      "title":"Courir entre amis",
+      "mode":"recall",
+      "current":3,
+      "total":4,
+      "prompt":"On peut passer par le parc.",
+      "before":"Podemos",
+      "after":"por el parque.",
+      "draft":"",
+      "input":"mic",
+      "capture":"listening",
+      "enabled":["keyboard","mic","blocks"],
+      "canSubmit":false,
+      "cases":["permission-denied","partial-transcript","keyboard-after-mic","background","silent","help-open"]
+    },
+    "41e": {
+      "attemptId":"demo-attempt-3",
+      "prompt":"Hier, j’ai apporté une bouteille d’eau à Ana après avoir couru dans le parc.",
+      "parts":["Ayer ",{"id":"pronoun","original":"me","expected":"le","category":"error"}," llevé una ",{"id":"noun","original":"botela","expected":"botella","category":"typo"}," de agua a Ana después de correr en el ",{"id":"place","original":"banco","expected":"parque","category":"error"},"."],
+      "open":"noun",
+      "categories":["error","typo","ignore"],
+      "cases":["open-next","ignore-place","submit-twice","retry-on-failure","long-text"]
+    }
+  }
+}

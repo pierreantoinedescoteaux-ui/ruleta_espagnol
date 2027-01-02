@@ -1,0 +1,177 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruleta · Essais de caractère</title>
+<style>
+@font-face{font-family:Baloo;src:url(../../../vendor/baloo-2.woff2);font-weight:400 800}
+@font-face{font-family:Nunito;src:url(../../../vendor/nunito.woff2);font-weight:200 1000}
+*{box-sizing:border-box}
+:root{--p:#392039;--c:#fff8e9;--s:#ffcb42;--t:#00695c;--m:#d2f1eb;--b:#ae1646;--l:#eadfce;--mut:#695160}
+body{margin:0;background:#efe7db;color:var(--p);font:600 17px/1.4 Nunito}
+.board{width:900px;padding:26px 26px 30px;display:grid;grid-template-columns:412px 412px;column-gap:24px;row-gap:18px;margin:auto}
+.head{grid-column:1/-1;display:flex;align-items:center;gap:15px;font:800 32px/1 Baloo}
+.head b{background:var(--p);color:var(--s);width:47px;height:47px;border-radius:16px;display:grid;place-content:center}
+.head small{margin-left:auto;font:900 15px Nunito;letter-spacing:1px;color:var(--mut)}
+main{width:412px;height:915px;position:relative;background:var(--c);border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px #39203920,0 8px 18px #39203910;display:flex;flex-direction:column}
+svg{height:24px;width:24px;flex:none;display:block}
+header,.line,.group,.field,.modes,.verify,.translate,.kicker,.place,.counter{display:flex;align-items:center}
+header{padding:18px 18px 10px;gap:10px;z-index:1}
+header .icon,.speaker,.mic,.go{width:44px;height:44px;flex:none;display:grid;place-items:center}
+header strong{flex:1;font:800 21px Baloo}
+header .icon:last-child{margin-left:auto}
+img{object-fit:contain;display:block}
+h1,h2,p{margin:0}
+h1,h2,.group,.verify{font:800 32px/1.1 Baloo}
+.kicker,.place,.counter{font:1000 13px/1.2 Nunito;letter-spacing:1.5px;text-transform:uppercase;gap:9px}
+.kicker{color:var(--t);margin-bottom:10px}
+.question{position:relative}
+.question h2{padding-right:47px}
+.speaker{position:absolute;right:0;top:0;border-radius:50%;color:var(--t)}
+.translate{color:var(--t);font-weight:900;gap:8px;min-height:44px;margin-top:6px}
+.translate svg{width:19px}
+.translation{font-size:17px;font-weight:600;color:var(--mut);margin-top:10px}
+.answer h2{text-wrap:balance;font-size:25px;line-height:1.2}
+.field{margin-top:20px;font-size:20px;height:68px;background:white;padding:0 10px 0 17px;border:2px solid var(--l);border-radius:14px;font-weight:700}
+.mic{margin-left:auto;border-radius:50%;background:var(--m);color:var(--t)}
+.modes{margin:15px 0 0;justify-content:space-between;color:var(--t);font-size:15px;font-weight:900}
+.modes span{display:grid;place-items:center;height:44px;flex:auto}
+.modes span:first-child{color:var(--p)}
+footer{margin-top:auto;padding:0 24px 30px}
+.verify{height:61px;justify-content:center;background:var(--s);font-size:23px;border-radius:17px;box-shadow:0 4px 0 #cf8e12}
+.note{font-size:15px;color:var(--mut);margin-top:15px;line-height:1.45}
+.group{font-size:23px;gap:12px}
+.group img{width:44px;height:44px}
+.line{gap:12px;font-weight:750;min-height:50px}
+.line .arrow{margin-left:auto;width:18px;height:18px}
+.num{font:800 15px Nunito;text-align:center}
+.sessions h1{font-size:34px;letter-spacing:-.7px}
+.progress{display:flex;align-items:center;gap:6px}
+.progress i{height:5px;flex:1;border-radius:4px;background:var(--t)}
+.progress i:nth-child(2){background:var(--s)}
+.progress i:nth-child(3){background:var(--l)}
+.progress b{margin-left:10px;font-size:14px;font-weight:900}
+.A main{background:var(--c)}
+.A header{padding-inline:15px}
+.A header strong{font:900 18px Nunito}
+.A .progress{margin:0 26px 0}
+.A .place{margin:35px 26px 7px;color:var(--t)}
+.A .place img{width:62px;height:62px}
+.A .question{margin:0 26px}
+.A .question h2{font:800 27px/1.26 Nunito;letter-spacing:-.65px;text-wrap:balance}.A .question h2 span{display:block}
+.A .speaker{border:1px solid var(--l);background:white}
+.A .answer{margin:29px 26px 0;padding-top:31px;border-top:1px solid #dacdb9}
+.A .answer h2{font:800 24px/1.29 Nunito;letter-spacing:-.3px}
+.A .field{border:1.5px solid #b2a198;border-radius:10px}
+.A .mic{background:none;border-left:1px solid var(--l);border-radius:0;padding-left:7px}
+.A .modes{margin:13px 0;gap:17px;justify-content:flex-start}
+.A .modes span{flex:none}
+.A .modes span:first-child{box-shadow:inset 0 -3px var(--t)}
+.A .verify{border-radius:12px;box-shadow:0 2px #d89a19;font:950 19px Nunito}
+.A .sessions h1{margin:10px 24px 16px;font:950 31px Nunito}
+.A section{margin:0 24px 17px}
+.A .group{font:950 21px Nunito;color:var(--t);height:50px}
+.A .group img{width:36px;height:36px}
+.A .line{margin-left:4px;min-height:51px;border-bottom:1px solid var(--l)}
+.A .num{width:20px;color:var(--mut);margin-right:12px;font-weight:700}
+.A .arrow{color:var(--t)}
+.B main{background:var(--p);color:var(--c)}
+.B header{padding:17px 17px 12px;gap:12px}
+.B header .icon{border:1.5px solid #fff8e95a;border-radius:14px}
+.B header strong{font:900 14px Nunito;letter-spacing:1.6px;text-transform:uppercase}
+.B .progress{margin:0 25px}
+.B .progress i{background:#80ead5;height:7px}
+.B .progress i:nth-child(2){background:var(--s)}
+.B .progress i:nth-child(3){background:#68425a}
+.B .place{margin:40px 26px 14px;color:#80ead5;font-weight:900}
+.B .place img{width:101px;height:101px;position:absolute;right:23px;top:95px;transform:rotate(7deg)}
+.B .question{margin:0 24px 24px}
+.B .question h2{font-size:39px;color:var(--s);line-height:1.02;letter-spacing:-.65px;padding:0}
+.B .question h2 span{display:block}
+.B .speaker{top:auto;bottom:3px;background:#fff8e925;color:var(--c)}
+.B .translate{color:var(--c);margin-top:13px}
+.B .translation{color:var(--c);padding-right:50px}
+.B .lower{background:var(--c);color:var(--p);border-radius:28px 28px 0 0;flex:1;padding:33px 24px 0;position:relative;display:flex;flex-direction:column}
+.B .lower:before,.B .ticket:before{content:'';height:7px;width:67px;display:block;border-radius:5px;background:linear-gradient(90deg,var(--s) 50%,var(--t) 50% 75%,var(--b) 75%);margin-bottom:22px}
+.B .answer h2{font-size:29px;line-height:1.12}
+.B .field{border:2px solid var(--p);height:69px;box-shadow:0 3px var(--p)}
+.B .mic{background:var(--p);color:var(--s);border-radius:11px}
+.B .modes{gap:3px;margin-top:22px;background:var(--l);border-radius:15px;padding:4px;color:var(--p)}
+.B .modes span:first-child{border-radius:12px;background:var(--p);color:var(--c)}
+.B footer{padding-inline:0}
+.B .verify{border:2px solid var(--p);box-shadow:0 5px var(--p);border-radius:15px;gap:15px}
+.B .verify svg{width:26px;height:26px}
+.B .ticket{margin:14px 22px 17px}
+.B .ticket:before{margin-bottom:12px}
+.B .sessions h1{color:var(--s);font-size:40px;line-height:1.1}
+.B section{margin:0 17px 13px;color:var(--p);border-radius:19px;background:var(--c);overflow:hidden}
+.B .group{font-size:24px;background:var(--s);padding:3px 17px;gap:15px;height:63px}
+.B section:nth-of-type(2) .group{background:#80ead5}
+.B section:nth-of-type(3) .group{background:#ffc4d1}
+.B .group img{width:52px;height:52px;transform:rotate(-7deg)}
+.B .line{margin:0 16px;font-size:17px;font-weight:850;height:51px}
+.B .line+.line{border-top:1px dashed #c5ad96}
+.B .num{font:800 18px Baloo;color:var(--b);width:29px}
+.B .arrow{height:22px;width:22px}
+.C main{background:var(--c)}
+.C header{background:linear-gradient(#39203980,transparent);padding-top:16px}
+.C .scene{position:absolute;top:0;left:0;width:100%;height:242px;background:center 50%/cover url(../../../assets/rumbo.webp)}
+.C .sessions .scene{height:190px;background-position:center 45%}
+.C header .icon,.C header strong{background:var(--c);border-radius:24px;box-shadow:0 3px 0 #39203970}
+.C header strong{flex:0 1 auto;white-space:nowrap;padding:8px 18px;line-height:28px}
+.C .sheet{margin-top:129px;background:var(--c);border-radius:30px 30px 0 0;position:relative;padding:20px;flex:1}
+.C .counter{justify-content:space-between;color:var(--t);margin:0 2px 17px}
+.C .counter .progress{width:142px}
+.C .counter .progress b{letter-spacing:0;color:var(--p)}
+.C .place img{width:47px;height:47px;margin:-12px 0 -8px}
+.C .question{background:#d2f1eb;padding:20px 17px 13px;border-radius:22px 22px 22px 4px}
+.C .question h2{font-size:26px;line-height:1.13}
+.C .speaker{background:#fff8e9;right:12px;top:17px}
+.C .answer{margin:30px 2px 0}
+.C .answer h2{font:850 23px/1.27 Nunito}
+.C .modes{gap:7px}
+.C .modes span{border-radius:25px;background:#eee1ca;color:var(--p);font-size:14px}
+.C .modes span:first-child{color:var(--c);background:var(--t)}
+.C .field{border-radius:22px}
+.C .verify{border-radius:36px}
+.C .sessions .sheet{margin-top:67px;padding:22px 15px}
+.C .sessions h1{margin:0 6px 16px;font-size:32px}
+.C section{position:relative;padding-left:60px;margin-bottom:19px}
+.C .group{height:43px;font-size:23px}
+.C .group img{position:absolute;left:0;top:0;width:52px;height:52px;z-index:1}
+.C section:not(:last-child):before{content:'';position:absolute;inset:50px auto -23px 25px;border-left:3px dotted #b79c7c}
+.C .rows{margin-top:4px;background:white;padding:0 11px;border-radius:18px;box-shadow:0 3px var(--l)}
+.C .line{min-height:48px;gap:10px;font-size:16px}
+.C .line+.line{border-top:1px solid var(--l)}
+.C .num{width:26px;height:26px;display:grid;place-content:center;border-radius:15px;background:#ffe7b2}
+.C section:nth-of-type(2) .num{background:var(--m)}
+.C section:last-child .num{background:#fbdce3}
+.C .arrow{color:var(--t)}
+@media(max-width:899px){.board{width:100%;grid-template-columns:1fr;padding:12px;justify-items:center}.head{grid-column:1;font-size:25px}.head small{display:none}main{max-width:calc(100vw - 24px);height:auto;min-height:915px}}
+</style>
+<body>
+<script>
+const groups=[['run','Courir entre amis','Proposer une sortie','Choisir le parcours','Comparer les résultats'],['coffee','Un café à deux','Trouver une table','Partager une pause','Prévoir la suite'],['feel','À cœur ouvert','Raconter une nouvelle','Dire ce qui pèse','Demander du soutien']]
+const paths={arrow:'m9 5 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',next:'M4 12h16m-7-7 7 7-7 7',mic:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6', down:'m5 9 7 7 7-7',more:'M5 12h.2m6.8 0h.2m6.8 0h.2'}
+function icon(s){return '<svg class="'+(s==='mic'?'voice':s)+'" viewBox="0 0 24 24" aria-hidden="true">'+(paths[s]?'<path d="'+paths[s]+'" fill="none" stroke="currentColor" stroke-width="'+(s==='more'?3.6:2.2)+'" stroke-linecap="round" stroke-linejoin="round"/>':'<use href="../../../assets/symbols.svg#'+s+'"/>')+'</svg>'}
+const button=s=>'<div class="icon">'+icon(s)+'</div>'
+const pic=s=>'<img alt="" src="../../../assets/'+s+'.webp">'
+function toolbar(k,list=false){return (k==='C'?'<div class="scene"></div>':'')+'<header>'+button('back')+'<strong>'+(list?'Séances guidées':'Se présenter')+'</strong>'+button(list?'magnifying-glass':'more')+'</header>'}
+const progress='<div class="progress"><i></i><i></i><i></i><b>2 / 3</b></div>'
+function practice(k,long=false){
+ const place='<div class="place">'+pic('cities/cali')+'Cali</div>'
+ return '<main>'+toolbar(k)+(k==='C'?'<div class="sheet"><div class="counter">'+place+progress+'</div>':progress+place)+
+ '<div class="question"><h2 lang="es"><span>¡Hola! </span>¿Cómo te llamas? ¿De dónde eres?</h2><div class="speaker">'+icon('speaker-high')+'</div>'+
+ (long?'<p class="translation">Salut ! Comment tu t’appelles ? Tu viens d’où ?</p>':'<div class="translate">Traduction '+icon('down')+'</div>')+'</div>'+
+ (k==='B'?'<div class="lower">':'')+
+ '<div class="answer"><div class="kicker">Réponds en espagnol</div><h2>Je m’appelle Ana et je viens de Cali.</h2><div class="field" lang="es">Me llamo Ana<div class="mic">'+icon('mic')+'</div></div><div class="modes"><span>De mémoire</span><span>Blocs</span><span>Modèle</span></div>'+
+ (long?'<p class="note">Tu peux écrire ou parler. Besoin d’aide ? Assemble les blocs ou regarde le modèle.</p>':'')+'</div>'+
+ (k==='C'?'</div>':'')+'<footer><div class="verify">Vérifier'+(k==='B'?icon('next'):'')+'</div></footer>'+(k==='B'?'</div>':'')+'</main>'
+}
+function list(k){return '<main class="sessions">'+toolbar(k,true)+'<div class="sheet"><div class="ticket"><h1>Choisir ma séance</h1></div>'+
+groups.map(([art,h,...items])=>'<section><div class="group">'+pic('topics/'+art)+h+'</div><div class="rows">'+items.map((title,i)=>'<div class="line"><span class="num">'+(k==='B'?'0':'')+(i+1)+'</span>'+title+icon('arrow')+'</div>').join('')+'</div></section>').join('')+'</div></main>'}
+for(const [k,title] of Object.entries({A:'Le carnet',B:'La scène',C:'Le village',T:'Combien de texte ?'})){
+ const el=document.createElement('div')
+ el.className='board '+(k==='T'?'A':k)
+ el.id=k
+ el.innerHTML='<div class="head"><b>'+(k==='T'?'4':k)+'</b>'+title+'<small>'+(k==='T'?'COURT　　 /　　 GUIDÉ':'RULETA　 /　 1.97')+'</small></div>'+(k==='T'?practice('A')+practice('A',true):practice(k)+list(k))
+ document.body.append(el)
+}
+</script></body></html>
