@@ -25,7 +25,7 @@ function draw(){
   const p=presets[mode][choice.value]
   by('note').textContent=mode==='ambient'?'Drapeau · '+p.flagMs/1000+' s · Houle · '+p.bobMs/1000+' s · Retour du goéland · '+p.birdMs/1000+' s':
     mode==='activation'?'Réglage initial · Poignée '+p.handleMs+' ms · Premier arrêt '+p.reelMs+' ms · Décalage '+p.staggerMs+' ms':
-    'Salsa · Essai 1 · Réglage initial · '+p.bpm+' BPM'
+    'Salsa · Essai 2 · Réglage initial · '+p.bpm+' BPM'
   by('preview').srcdoc=templates[mode].replace('/*CFG*/',JSON.stringify(p))
 }
 function show(id){

@@ -2,6 +2,10 @@
 
 **NON-VALIDATED · first iteration for listening and motion review.** These are ideas to audition. No learner approval, production audio change or standing design rule is implied.
 
+## Latest decision
+
+**Orquesta is the current sound-quality reference.** Read [the five-person Sprint brief](SPRINT-AUDIO.md) first. The full original recording sounded much better to the user. It was delivered as one stereo mix. The later separation into performance layers needs its own listening decision. Never treat the three short programmed variations as the target sound.
+
 ## What we can build on
 
 [The app’s sound notes](../../../../docs/SOUND.md) record a specific reaction to the old high, transposed melody. It sounded electronic. The listener liked the new guitar arrangement and its tempo variations. In *Camino de montaña*, the three 6/8 performances share a pitch and a tempo curve. [The player](../../../../js/camino.js) follows recorded bar timings. For this separate salsa trial, the useful precedent is to vary the playing while keeping the dancers and band on one clock.
@@ -46,7 +50,7 @@ The CC0 dedications allow editing and redistribution of these recordings at no l
 
 ## Gap audit and listening decisions
 
-**Salsa · Essai 1, 100 BPM · awaiting human review.** Use the [sound workflow](.agents/skills/ruleta-sound/SKILL.md) for the short comparison with Classic. The review bank adds 16 mono 24 kHz PCM WAVs (392,384 bytes) and [one trimmed audience effect](sound/crowd.mp3) (38,924 bytes). [The inventory](sound/instruments.json) records original input hashes and local output sizes. These files support offline playback as checked in.
+**Salsa · Essai 1, 100 BPM · awaiting human review.** Use the [sound workflow](.agents/skills/ruleta-sound/SKILL.md) for the short comparison with Classic. The first bank added 16 mono 24 kHz PCM WAVs (392,384 bytes) and [one trimmed audience effect](sound/crowd.mp3) (38,924 bytes). [The inventory](sound/instruments.json) records original input hashes and local output sizes. These files support offline playback as checked in.
 
 - **Repetition and register.** Single takes and sparse pitch coverage can sound mechanical. Compare alternate strokes or a closer recorded note before adding layers. For brass masking the dance, compare with Cuivres off.
 - **Rebuild inputs.** [prepare.py](sound/prepare.py) expects the pinned VSCO recursive Git tree as `one-shots/tree.json`, the original WAVs by basename in `one-shots/` and `audience/859009.mp3`, all under Village 7’s ignored `.work/atelier/`. Verify input hashes before rebuilding with NumPy, SciPy and FFmpeg. A fresh checkout can package the existing bank without these inputs.
@@ -57,3 +61,11 @@ For each decision append a dated entry with reviewer, exact commit or file diges
 ### Listening record
 
 First test SHA-256 `40609b704988955d393e57fed2152d5a377db683eba4854a8e6709fef044fddb`, 100 BPM, four players. User feedback in this review session requested earlier full-band brass, a warmer alternative to the clicking sound and more Spanish audience character. Device unspecified. **Revise.** The remainder was promising. No approval for reuse as a standard.
+
+### Later listening decisions and gap handling
+
+- The second sampled arrangement opens with brass, uses a lower soft woodblock and adds two real group calls. The user preferred the organic audience and requested a longer decay. The current response runs 6.6 seconds. The selected edits in [accents.json](sound/accents.json) use a CC0 VCSL woodblock and CC0 [G28-33 Audience Cheers and Applauds](https://freesound.org/people/craigsmith/sounds/438393/) from craigsmith and USC Cinema. They include “¡Bravo!” and “¡Olé!” with no claim of Colombian origin. These sit over the 3.8-second CC0 auditorium excerpt. Reproduce via [accents.py](sound/accents.py) with the verified inputs in the ignored audience and one-shots-alt folders.
+- The expanded [sample bank](sound/instruments.json) has 20 WAVs (538,480 bytes) including held trumpet and trombone notes. The older local [three-way test](sound/choices.js) can be reproduced with `python3 -B tools/art-review/village-7/atelier/listen.py`. **Rejected as musical direction.** All three used the same short attacks and limited sample palette. The provisional Patio selection was withdrawn. Do not record it as an approval.
+- [Celia Cruz article](https://sabrositadigital.mx/nota-sabrosa/la-vida-es-un-carnaval-autor-victor-daniel-celia-cruz/), [Frankie Ruiz article](https://sabrositadigital.mx/nota-sabrosa/historia-de-tu-con-el-de-los-iracundos-a-frankie-ruiz/) and [Fantasmas personnel](https://salsa.today/album/fantasmas) informed questions about tone, lead, ensemble and contrast. These sources are descriptions and credits. The three reference recordings were unavailable for listening. No song audio, score or transcription was imported. Use an authorized recording for direct listening comparisons. Review the phrase leading into a chorus and its release together.
+- Original Orquesta WAV SHA-256 `677782bd3dc824dfea94021fe64847f9b10caa8481c7f00d9719f1921f29ff93`. User heard a major improvement and called this sufficient for this iteration. **Positive reference for orchestral tone.** The app still requires distinct instrument control. Group applause, the five-person version and the new loop are pending review. Device and real session checks remain open.
+- For a new score request simultaneous separate tracks, a full reference mix, common sample zero and length, tempo map, section markers, rest poses, transitions and a loop pickup. Test isolated arrivals before commissioning more music. When given only a stereo recording, budget for separation artifacts. If a melodic line remains audible before its player enters, regroup the estimated tracks, replace the affected part with an independently recorded one or ask for a fresh multitrack performance. Avoid promising clean instrument isolation.

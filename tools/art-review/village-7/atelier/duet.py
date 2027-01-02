@@ -209,8 +209,14 @@ def dancers(v,cue,t,alternate=False,pulse=0):
 
 
 
-def solos(v,t):
+def solos(v,t,join=False):
     """Separate four-count shines. Periodic poses, shared clock optional."""
+    # The last two counts of the second solo can close into the pair.
+    # Work in model coordinates, with two separate foot plants and a
+    # shared grip computed in each dancer's local frame.
+    ujoin=(t-.5)*2 if join else 0
+    blend=ease(ujoin,.04,.93)
+    reach=ease(ujoin,.13,.94)
     phase=tau*t
     with v.place(0,-2.05,0,0,1.135):
         for out in (-1,1):
@@ -223,6 +229,10 @@ def solos(v,t):
             center=out*1.255
             x=center+.183*wave+.047*sin(4*p-.21)
             pelvis=.862+.059*cos(4*p-.43)
+            tilt=.05*cos(2*p)*(1-blend)
+            yaw=yaw*(1-blend)-out*.167*blend
+            x=x*(1-blend)+out*.884*blend
+            pelvis=pelvis*(1-blend)+.902*blend-.045*sin(pi*ujoin*2)**2
             for s in (-1,1):
                 # Caleña-inspired toe, heel, kick and replace. Plant the
                 # opposite leg while the free shoe changes edge on half beats.
@@ -234,12 +244,23 @@ def solos(v,t):
                 foot=Vector((center+s*(.223+.206*toe-.094*heel+.26*kick),
                              .04*s-.18*toe-.55*heel-.598*kick,
                              .157*toe+.074*heel+.289*kick))
+                if join:
+                    # Both inside feet step in, then outside feet collect.
+                    inner=s!=out
+                    shift=ease(ujoin,.01,.48) if inner else ease(ujoin,.49,.975)
+                    if not inner:
+                        plant=ease(ujoin,.0,.21)
+                        foot=foot.lerp(Vector((center+s*.223,.04*s,0)),plant)
+                        pitch*=1-plant
+                    foot=foot.lerp(Vector((out*.884+s*.27,.08*s,0)),shift)
+                    foot.z+=.119*sin(pi*shift)
+                    pitch*=1-shift
                 hip=Vector((x+s*.18*cos(yaw),s*.18*sin(yaw),pelvis))
-                leg(v,look,skin,hip,foot,yaw+s*(.41*toe-.38*heel),s,0,pitch)
-            with v.place(x,0,pelvis,yaw,1,.05*cos(2*p)),v.place(0,0,-.9):
+                leg(v,look,skin,hip,foot,yaw+s*(.41*toe-.38*heel)*(1-blend),s,0,pitch)
+            with v.place(x,0,pelvis,yaw,1,tilt),v.place(0,0,-.9):
                 v.rod(skin,(0,0,1.547),(0,0,1.94),.199,.213)
                 if lead:
-                    dress(Swirl(v,.61+.26*sin(2*p-.61)),look,skin,'hold')
+                    dress(Swirl(v,(.61+.26*sin(2*p-.61))*(1-blend)),look,skin,'hold')
                 else:
                     shirt(v,look,skin)
                     v.ball(look[4],0,.04,.91,.80,.68,.461,20)
@@ -248,6 +269,15 @@ def solos(v,t):
                         hand=Vector((s*(.779+.069*cos(p)),-.25,1.578+.529*s*cos(p)))
                     else:
                         hand=Vector((s*(.543+.228*s*wave),-.51,1.385+.277*s*wave+.13*sin(2*p)))
-                    arm(v,look,skin,s,hand,-.15)
-                with v.place(0,0,2.064,-.47*yaw+.13*wave,1,.119+.066*sin(2*p)):
+                    if join:
+                        if s==out:
+                            goal=Vector((s*.832,-.263,1.34))
+                        else:
+                            dx=out*(.071-.884)
+                            angle=-out*.167
+                            goal=Vector((cos(angle)*dx-.34*sin(angle),-sin(angle)*dx-.34*cos(angle),1.358))
+                        hand=hand.lerp(goal,reach)
+                        hand.z+=.105*sin(pi*reach)
+                    arm(v,look,skin,s,hand,-.15*(1-reach)+.042*reach)
+                with v.place(0,0,2.064,(-.47*yaw+.13*wave)*(1-blend)-out*.17*blend,1,.119+.066*sin(2*p)*(1-blend)):
                     head(v,skin,look[2],lead,'hold',look)

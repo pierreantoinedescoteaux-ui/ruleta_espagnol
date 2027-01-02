@@ -13,6 +13,14 @@
     "raiseFrames": 6,
     "pulseFrames": 8
   },
+  "join": {
+    "cols": 8,
+    "count": 32,
+    "w": 312,
+    "h": 218,
+    "x": 144,
+    "y": 120
+  },
   "solos": {
     "cols": 8,
     "count": 32,

@@ -31,6 +31,8 @@ for i,k in enumerate([53,61,69,77]):note('piano',k,'Player_dyn3_rr1_%03d'%(16+4*
 for pitch,k in zip(['G3','A#3','D4','F4'],[67,70,74,77]):note('trumpet',k,f'Sum_SHTrumpet_stac_{pitch}_v3_rr1',.42)
 for pitch,k in zip(['F2','A#2','D3'],[53,58,62]):note('trombone',k,f'tenortbn_stac_{pitch}_v4_rr1',.42)
 for pitch,k in zip(['G0','C1','E1'],[31,36,40]):note('bass',k,f'BKCtbss_Pizz_{pitch}_v3_rr1',.90)
+for pitch,k in zip(['A#3','D4','F4'],[70,74,77]):note('lead',k,f'Sum_SHTrumpet_sus_{pitch}_v3_rr1',.76)
+note('low',60,'tenortbn_sus_C3_v3_1',.76)
 for i in [2,4]:note('bell',i,f'Cowbell1_Hit_v{i}_rr1_Sum',.30)
 crowd=raw/'audience/859009.mp3'
 assert hashlib.sha256(crowd.read_bytes()).hexdigest()=='d12f7a36bd887a2f6adbbff49cb29528e5aec4bcae8fd3537673656e83945dd9'

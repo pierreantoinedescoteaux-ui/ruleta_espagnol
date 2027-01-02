@@ -49,6 +49,9 @@ Read ROLES.md and MOTION.md before building the first model. Ask which parts mig
 
 ## Motion checks
 
+For Sprint read SPRINT-AUDIO.md first. The current candidate has five musicians in four entrances. Reuse the paired conga and maracas in rhythm_render.py and the keyboard and trumpet builders in ensemble_keys.py. Keep the instrument at rest when its part is silent. Join solo and partner steps with the 32-frame approach. Inspect the dancers in front of both stage wings. Keep the earlier four-player cast separate. Confirm drummer, keyboard, bass and horn contacts with Music at phone size. F controls the shared beat clock in timed and free play.
+
+
 - **Ambient.** At portrait size the Cartagena flag ripples at a fixed hoist, the boat rocks with minimal travel, and a gull crosses the frame periodically and leaves it fully. Inspect two cycles, including the quiet interval. If a small movement disappears, modestly increase one amplitude in the phone preset, then check both extremes at 320 and 412 px. Preserve the anchors and timing.
 - **Activation.** One draw drives one separate lever pull and one staggered sequence of rotating drums. Keep category plates and captions fixed. Vary `handleMs` alone, then vary `rate` while holding `reelMs` and `staggerMs` constant. Verify separate lever and reel timing, pivot contact, interruption and settlement.
 - **Performance.** Art owns physical choreography and reveals hidden surfaces with Blender. Inspect the step into the partner turn, stumble, comic seated landing and shy glance, both solos and four individually timed instrument gestures. Distinguish conga and bongo strikes from bass fingering and maraca arcs. Check contacts, weight transfer and expressions. F owns playback, crop, beat-map retiming, solo variation, band loops and cancellation. Compare the 100 BPM review salsa and selectable classic player at 112 BPM against a silent custom beat map. With playback stopped, pass `setBeatMap(ms)` one timestamp per beat plus the end, starting at zero. Use uneven intervals and check the accents. Changing tempo or bars resets the map. Test beat trims, independent solo and band offsets and a held ending. Check the portrait crop separately. Keep the original stills and reduced-motion fallback available.
@@ -97,7 +100,7 @@ python3 -B "$A/boat.py"
 Only rebuild the dance geometry and sheets after a change to the modeled choreography or geometry. For a full rebuild run the following, then repeat the packaging commands. A timing or crop change can use the existing sheets.
 
 ```sh
-blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/dance_render.py" -- band rest applause solos turn stumble turn_alt stumble_alt cheer cheer_alt
+blender -b -t 4 --factory-startup --python-exit-code 1 -P "$A/dance_render.py" -- deck band rest applause solos join turn stumble turn_alt stumble_alt cheer cheer_alt
 python3 -B "$A/dance_pack.py"
 ```
 

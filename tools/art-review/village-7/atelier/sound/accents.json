@@ -1,0 +1,39 @@
+{
+  "438393.mp3": {
+    "url": "https://cdn.freesound.org/previews/438/438393_2524442-hq.mp3",
+    "credit": "G28-33-Audience Cheers and Applauds, craigsmith, USC Cinema, https://freesound.org/people/craigsmith/sounds/438393/",
+    "license": "CC0-1.0",
+    "sha256": "12ebd97c6a8f1ed78052a08042a32da20b409f0a4c67ae69bbc3097c5282a9d7",
+    "edits": [
+      {
+        "file": "bravo.mp3",
+        "start": 2.275,
+        "duration": 1.12,
+        "filters": "afade=t=in:d=0.069,afade=t=out:st=0.90:d=0.22",
+        "bytes": 12044
+      },
+      {
+        "file": "ole.mp3",
+        "start": 17.965,
+        "duration": 5.2,
+        "filters": "afade=t=in:d=0.14,afade=t=out:st=2.12:d=3.08",
+        "bytes": 52844
+      }
+    ]
+  },
+  "wood_click_pp_rr1.wav": {
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Idiophones/Struck%20Idiophones/Woodblock/wood_click_pp_rr1.wav",
+    "credit": "Versilian Community Sample Library, Versilian Studios LLC",
+    "license": "CC0-1.0",
+    "sha256": "2c21a5de6f3ddd51ce851325ba6caa4a187422c51299da7b2fdc4f51ae5e9ee1",
+    "edits": [
+      {
+        "file": "wood.wav",
+        "start": 0.006,
+        "duration": 0.225,
+        "filters": "lowpass=f=3600,afade=t=out:st=0.14:d=0.085",
+        "bytes": 10878
+      }
+    ]
+  }
+}

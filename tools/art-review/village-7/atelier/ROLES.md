@@ -36,6 +36,10 @@ Hand off the learner need, exact branch and path, decision needed, evidence and 
 
 For a landscape, check at least three visible, credible cues with different rhythms. In Cartagena the flag ripples at the hoist, the boat rocks on the water and the gull glides out before a long break. For activation, keep one lever pull per draw and change reel speed without changing its pull. For practice, the band can continue while a cropped dance holds. On a full win the music stops, a crowd claps and cheers once and the whole ensemble settles into ambient motion. A miss lands in silence. Use [the presets](motion/presets.json) and [motion guide](MOTION.md). All three are examples awaiting human review.
 
+### Sprint assignment for F, Music and Art
+
+Follow [SPRINT-AUDIO.md](SPRINT-AUDIO.md). The latest review study has five people and four audible arrivals. Music owns the aligned loop and separated estimates. Art supplies the new instrument models, the approach and rest poses. F schedules sound and motion together on the first reliable beat. Both timed and free practice must survive indefinite repeats without score changes or retriggers. X should verify the new lineup with the product owner before scheduling adoption.
+
 ### Copyable prompts for each role
 
 Use [PROMPTS.md](PROMPTS.md) for individual handoffs including Art, the GitHub auditor and a new chat.

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "bpm": 100,
+  "beats": 16,
+  "rate": 48000,
+  "frames": 460800,
+  "entryScores": [
+    0,
+    5,
+    11,
+    18,
+    26
+  ],
+  "sourceOffset": 9.6,
+  "fadeInSamples": 0,
+  "pickupBlendSamples": 1920,
+  "source": "Orquesta, original Sound audition. Live Sprint unchanged.",
+  "parts": {
+    "pulse": {
+      "file": "pulse.mp3",
+      "bytes": 135116,
+      "kind": "estimate"
+    },
+    "hands": {
+      "file": "hands.mp3",
+      "bytes": 135116,
+      "kind": "estimate"
+    },
+    "upright": {
+      "file": "upright.mp3",
+      "bytes": 135116,
+      "kind": "estimate"
+    },
+    "keys": {
+      "file": "keys.mp3",
+      "bytes": 135116,
+      "kind": "estimate"
+    },
+    "brass": {
+      "file": "brass.mp3",
+      "bytes": 135116,
+      "kind": "estimate"
+    }
+  }
+}

@@ -26,9 +26,11 @@ def frame(cue,i):
         v.scene=sc
         plaza.camera(v,studio.topics)
         cast.fill_light()
-        if cue in ('band','rest','applause'):
+        if cue in ('band','rest','applause','deck'):
             cast.deck(v)
-            if cue=='applause':
+            if cue=='deck':
+                pass
+            elif cue=='applause':
                 band(v,0,joy=min(1,(i+1)/6),pulse=max(0,(i-5)/8))
             elif cue=='rest':
                 band(v,3.5,i/7)
@@ -38,6 +40,8 @@ def frame(cue,i):
             from duet import dancers,solos
             if cue.startswith("cheer"):
                 dancers(v,'turn',1,cue.endswith('_alt'),(i+1)/6)
+            elif cue=="join":
+                solos(v,.5+i/64,True)
             elif cue=="solos":
                 solos(v,i/32)
             else:
@@ -52,7 +56,7 @@ def frame(cue,i):
         sc.cycles.seed=7
         sc.cycles.device='CPU'
         sc.cycles.max_bounces=2
-        if cue not in ('band','rest','applause'):
+        if cue not in ('band','rest','applause','deck'):
             sc.render.use_border=True
             sc.render.border_min_x=.20
             sc.render.border_max_x=.80
@@ -64,9 +68,9 @@ def frame(cue,i):
 
 for arg in args:
     cue,_,subset=arg.partition(':')
-    assert cue in ('band','turn','stumble','solos','turn_alt','stumble_alt','rest','applause','cheer','cheer_alt')
+    assert cue in ('band','turn','stumble','solos','turn_alt','stumble_alt','rest','applause','deck','join','cheer','cheer_alt')
     start=49 if cue in ('turn_alt','stumble_alt') else 0
-    count=14 if cue=="applause" else 6 if cue.startswith("cheer") else 8 if cue=='rest' else 32 if cue in ('band','solos') else 65
+    count=1 if cue=="deck" else 14 if cue=="applause" else 6 if cue.startswith("cheer") else 8 if cue=='rest' else 32 if cue in ('band','solos','join') else 65
     frames=list(range(start,count))
     if subset:
         subset={int(k) for k in subset.split(',')}

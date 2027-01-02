@@ -47,6 +47,8 @@ def run():
     with redirect_stdout(sound):
         main('find new sounds')
     assert 'ruleta-sound/SKILL.md' in sound.getvalue() and 'ruleta-art' not in sound.getvalue()
+    for term in ['stems','Orquesta','piano','trumpet','music layers']:
+        assert any('SPRINT-AUDIO.md' in row['files'] for row in route(term))
     for query in ['sound design','salsa music','audience cheering','instrument samples']:
         assert any('SOUND-STUDY.md' in row['files'] for row in route(query)),query
     for cue in ['ambient loop', 'activation', 'performance', 'reel speed', 'handle']:

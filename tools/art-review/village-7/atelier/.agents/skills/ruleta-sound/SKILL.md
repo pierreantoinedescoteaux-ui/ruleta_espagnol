@@ -5,7 +5,7 @@ description: Find, audition and document original music, isolated instrument sam
 
 # Village sound review
 
-**Salsa · Essai 1 is unvalidated.** Work in the Village atelier on `art/village-7-pack`. Keep production code, app assets, caches and release decisions separate. From the repository root run the following with the actual brief.
+**Start at [Orquesta](../../../SPRINT-AUDIO.md).** The user liked its full-band tone. Its separated layers remain a review study. Work in the Village atelier on `art/village-7-pack`. Keep production code, app assets, caches and release decisions separate. From the repository root run the following with the actual brief.
 
 ```sh
 git status --short --branch
@@ -17,9 +17,13 @@ Read the root and Village `AGENTS.md`, `docs/SOUND.md`, then [roles](../../../RO
 
 ## Listen before expanding
 
-Reuse the existing sheets and player. With Python, Pillow and Playwright installed, run `python3 -B "$A/performance.py"` from the same shell. Open `tools/art-review/village-7/.work/atelier/Salsa.html` offline.
+Run `python3 -B "$A/sound/test_mixer.py"` for the current five-person mixer. The 16-beat loop in sound/loop is the first listening reference. Compare the quiet start and all four thresholds. Test two loops at bass, then request piano between beats. Test the horn rests, free and timed use, 90/100/110 BPM, muted tracks, a stop mid-transition and the visual response. The score controls eligibility. One audio clock controls all instrument gains and the matching character entries. Preserve this clock through mistakes and waiting.
 
-Offer an opt-in test with **Jouer**. Choose **Groupe seul**, two measures and 100 BPM. Compare **Sprint classique** with **Salsa · Essai 1** at matched perceived loudness. Toggle **Cuivres** for one more pass. For an effect, play one occurrence in context. Ask which take to keep and where the sound distracts.
+For a new arrangement, require distinct entrances and synchronized stems as part of the brief. A stereo render alone requires a separation test. A reference with strong production can still fail as an interactive soundtrack. Include a lead-in and the full chorus in listening tests. The early Plaza, Patio and Teatro variations failed the sound-quality review. See SOUND-STUDY.md for the decisions.
+
+For the older four-player comparison reuse the existing sheets and player. With Python, Pillow and Playwright installed, run `python3 -B "$A/performance.py"` from the same shell. Open `tools/art-review/village-7/.work/atelier/Salsa.html` offline.
+
+Offer an opt-in test with **Jouer**. Choose **Groupe seul**, two measures and 100 BPM. Compare **Sprint classique** with **Salsa · Essai 2** at matched perceived loudness. Toggle **Cuivres** for one more pass. For an effect, play one occurrence in context. Ask which take to keep and where the sound distracts.
 
 Seek explicit human approval before expanding or adopting a new direction. Skip repeat approval only for an exact previously validated reference in its approved use. A new edit, mix, timing, cue or context needs its own decision. Record the decision in the study using the template below its gap audit. Link the evidence from the relevant Village checkpoint. Tests, an existing app sample and lack of feedback confer no approval.
 

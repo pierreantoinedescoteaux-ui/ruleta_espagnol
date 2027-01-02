@@ -1,0 +1,223 @@
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Orquesta · Les musiciens du Sprint</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:640px;padding:14px;background:#fff8ea;color:#302338;font:600 16px/1.4 system-ui}
+h1{font-size:26px;letter-spacing:-1px;margin:0}header,nav,section,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+header{justify-content:space-between}small,p{font-size:14px;font-weight:500;margin:6px 0}button,select{font:inherit;border:0;background:white;color:inherit;min-height:44px;border-radius:13px;padding:8px 11px;box-shadow:0 2px #39203918;cursor:pointer;max-width:100%}
+button[aria-pressed=true],#play{background:#ffcb45;color:#312336}button:disabled{opacity:.54}nav button{flex:1;padding:6px}canvas{display:block;width:100%;height:auto;border-radius:19px;background:#9ad7df}
+footer{justify-content:space-between}progress{display:block;width:100%;height:9px;accent-color:#057864;margin:10px 0}
+label{display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%}.track{display:grid;grid-template-columns:minmax(84px,1fr) minmax(36px,1fr) auto;gap:10px;margin:6px 0}
+input{min-width:0;width:100%;accent-color:#007567}summary{cursor:pointer;min-height:40px}#bar{font-variant-numeric:tabular-nums}#state{min-height:24px}
+@media(prefers-color-scheme:dark){body{background:#21192c;color:#fff4e8}select,button{background:#45384e}}
+</style>
+<header><h1>Orquesta</h1><small id=bar>16 temps</small></header>
+<canvas width=600 height=360 aria-hidden=true></canvas>
+<progress value=0 max=16 aria-label="Position dans la boucle"></progress>
+<section><button id=play disabled>Jouer</button><button id=stop disabled>Arrêter</button><label>Tempo<select id=tempo><option>90</option><option selected>100</option><option>110</option></select></label></section>
+<p id=state role=status>Préparation…</p>
+<p>Réussites au premier essai</p>
+<nav aria-label="Seuils de réussite"></nav>
+<p>Chaque musicien entre en rythme. Le groupe continue tant que le niveau reste le même.</p>
+<section><label>Durée<select id=mode><option value=0>Libre</option><option value=45>45 secondes</option></select></label><output id=clock></output></section>
+<details open><summary>Écouter les pistes</summary><div id=tracks></div><p>La conga et les maracas entrent ensemble. Les pistes extraites peuvent se chevaucher. La piste de piano inclut les accords pincés. La trompette représente les cuivres. Un solo permet d’écouter une piste même avant son entrée.</p></details>
+<script>
+const bank=/*BANK*/, images=/*PICTURES*/
+const $=s=>document.querySelector(s), canvas=$('canvas'), g=canvas.getContext('2d')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'), names=['Pulsation','Conga et maracas','Basse','Piano','Cuivres']
+const thresholds=[0,5,11,18,26], knobs=[], decoded={}, art={}
+let ctx, main, active, next, running=false, token=0, raf, deadline=0, selected=0, solo=-1, scheduled, level=0
+const tempo=()=>+$('#tempo').value, seconds=bpm=>60/bpm
+const position=(group,t)=>group.phase+Math.max(0,t-group.when)/seconds(group.bpm)
+// The horn's releases were measured on the chosen 16-count phrase.
+function hornFrame(beat,frame){
+  const u=beat%16
+  for(const [a,b] of [[1.6,4.19],[7.62,12.2],[13.74,16]]){
+    const depth=Math.min(7,Math.round(15*Math.min(u-a,b-u)))
+    if(depth>0)return depth===7?33:33+depth
+  }
+  return frame
+}
+function paint(beat){
+  const shown=solo>=0?solo:level
+  const phase=reduced.matches?0:beat
+  g.drawImage(art.city,0,0,600,360)
+  g.drawImage(art.deck,0,0)
+  const frame=Math.round(phase*16)%32
+  for(const [i,[x,s,w]] of [[0,0,145],[145,145,71],[384,216,112],[496,328,104]].entries()){
+    if(solo>=0?i+1!==shown:i>=shown)continue
+    g.clearRect(x,132,w,148)
+    g.drawImage(art.city,x*1.8,132*1.8,w*1.8,148*1.8,x,132,w,148)
+    const n=i===3?hornFrame(phase,frame):frame
+    if(i<2)g.drawImage(art.band,(n%8)*216+s,Math.floor(n/8)*148,w,148,x,132,w,148)
+    else g.drawImage(art.keys,(n%8)*216+s-216,Math.floor(n/8)*148,w,148,x,132,w,148)
+  }
+  $('progress').value=reduced.matches?0:beat%16
+  $('#bar').textContent='Boucle '+(1+Math.floor(beat/16))+' · '+(active?.bpm||tempo())+' BPM'
+}
+function status(){
+  const text=solo>=0?'Solo · '+names[solo]:level===0?'Pulsation seule':level+' · '+names.slice(1,level+1).join(' + ')
+  $('#state').textContent=text+(scheduled?' · Au prochain temps':next?' · Tempo en attente':'')
+  document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',i===selected))
+  if(!running&&art.keys?.naturalWidth)paint(0)
+}
+function gainFor(k,n){
+  const open=solo>=0?k===solo:k<=n
+  return open?Number(knobs[k].value)/100*(k===0&&n===0&&solo<0?.32:1):0
+}
+function mix(group,when,n){
+  if(!group)return
+  group.gains.forEach((gain,k)=>{
+    const a=gain.gain
+    a.cancelScheduledValues(when)
+    a.setTargetAtTime(gainFor(k,n),when,.011)
+  })
+}
+function update(){
+  if(!running)return status()
+  mix(active,ctx.currentTime,level)
+  if(scheduled)mix(active,scheduled.at,selected)
+  if(next){
+    mix(next,next.when,scheduled&&scheduled.at>next.when?level:selected)
+    if(scheduled&&scheduled.at>next.when)mix(next,scheduled.at,selected)
+  }
+  status()
+}
+function requestLevel(n){
+  selected=n
+  if(!running){level=n;return status()}
+  const earliest=ctx.currentTime+Math.max(.055,(ctx.baseLatency||0)+.03)
+  const clock=next&&earliest>=next.when?next:active
+  const beat=Math.ceil(position(clock,earliest))
+  scheduled={at:clock.when+(beat-clock.phase)*seconds(clock.bpm)}
+  update()
+}
+function group(bpm,when,phase){
+  const sum=ctx.createGain()
+  sum.connect(main)
+  const gains=[], players=[]
+  for(const [k,buffer] of decoded[bpm].entries()){
+    const source=ctx.createBufferSource(),gain=ctx.createGain()
+    source.buffer=buffer
+    source.loop=true
+    source.loopEnd=buffer.duration
+    source.connect(gain).connect(sum)
+    gain.gain.value=gainFor(k,selected)
+    source.start(when,(phase%16)*buffer.duration/16)
+    gains.push(gain)
+    players.push(source)
+  }
+  return {bpm,when,phase,gains,players,sum}
+}
+function dispose(obj){
+  if(!obj)return
+  obj.players.forEach(p=>p.stop())
+  obj.sum.disconnect()
+}
+function changeTempo(){
+  if(!running)return status()
+  if(next)return
+  const phase=Math.ceil(position(active,ctx.currentTime+.10)/4)*4
+  const t=active.when+(phase-active.phase)*seconds(active.bpm)
+  next=group(tempo(),t,phase)
+  next.sum.gain.setValueAtTime(0,t)
+  next.sum.gain.linearRampToValueAtTime(1,t+.035)
+  active.sum.gain.setValueAtTime(1,t)
+  active.sum.gain.linearRampToValueAtTime(0,t+.035)
+  $('#tempo').disabled=true
+  status()
+}
+function tick(){
+  const now=ctx.currentTime
+  if(deadline){
+    if(now>=deadline){stop();$('#state').textContent='Fin de la séance';return}
+    $('#clock').textContent=Math.ceil(deadline-now)+' s'
+  }
+  if(scheduled&&now>=scheduled.at){
+    level=selected
+    scheduled=null
+    status()
+  }
+  if(next&&now>=next.when+.035){
+    dispose(active)
+    active=next
+    next=null
+    $('#tempo').disabled=false
+    status()
+  }
+  paint(position(active,now))
+  raf=requestAnimationFrame(tick)
+}
+function stop(){
+  token++
+  cancelAnimationFrame(raf)
+  dispose(active);dispose(next)
+  if(main)main.disconnect()
+  main=active=next=scheduled=null
+  running=false
+  level=selected
+  deadline=0
+  $('#clock').textContent=''
+  $('#mode').disabled=$('#tempo').disabled=$('#play').disabled=false
+  $('#stop').disabled=true
+  status()
+}
+async function start(){
+  const id=++token
+  $('#mode').disabled=$('#play').disabled=true
+  $('#stop').disabled=false
+  try{
+    if(!ctx)ctx=new AudioContext({sampleRate:48000})
+    await ctx.resume()
+    for(const [b,files] of Object.entries(bank)){
+      if(!decoded[b])decoded[b]=await Promise.all(files.map(async bytes=>{
+        const buffer=await ctx.decodeAudioData(Uint8Array.from(atob(bytes),v=>v.charCodeAt(0)).buffer)
+        const n=Math.round(960/b*ctx.sampleRate)
+        if(Math.abs(buffer.length-n)>2)throw Error('Longueur incorrecte')
+        return buffer
+      }))
+      if(id!==token)return
+    }
+    main=ctx.createGain()
+    main.gain.value=.78
+    main.connect(ctx.destination)
+    active=group(tempo(),ctx.currentTime+.075,0)
+    deadline=+$('#mode').value?active.when+Number($('#mode').value):0
+    if(deadline){
+      main.gain.setValueAtTime(.78,deadline-.06)
+      main.gain.linearRampToValueAtTime(0,deadline)
+    }
+    running=true
+    status()
+    tick()
+  }catch(e){if(id===token){stop();$('#state').textContent='Lecture indisponible · '+e.message}}
+}
+for(const [i,name] of names.entries()){
+  const button=document.createElement('button')
+  button.textContent=thresholds[i]
+  button.onclick=()=>requestLevel(i)
+  $('nav').append(button)
+  const row=document.createElement('div')
+  row.className='track'
+  row.innerHTML='<label for="v'+i+'">'+name+'</label><input id="v'+i+'" type=range value=100 min=0 max=100><button aria-pressed=false aria-label="Solo · '+name+'">Solo</button>'
+  const knob=row.querySelector('input')
+  knobs.push(knob)
+  knob.oninput=update
+  row.querySelector('button').onclick=()=>{
+    solo=solo===i?-1:i
+    document.querySelectorAll('.track button').forEach((b,k)=>b.setAttribute('aria-pressed',k===solo))
+    update()
+  }
+  $('#tracks').append(row)
+}
+
+$('#tempo').onchange=changeTempo
+$('#play').onclick=start
+$('#stop').onclick=stop
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+window.onpagehide=stop
+Promise.all(Object.entries(images).map(async ([key,src])=>{
+  const im=art[key]=new Image()
+  im.src=src
+  await im.decode()
+})).then(()=>{status();$('#play').disabled=false}).catch(()=>{$('#state').textContent='Images indisponibles'})
+</script></html>

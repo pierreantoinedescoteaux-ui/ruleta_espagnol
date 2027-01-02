@@ -87,6 +87,30 @@
       "sha256": "7628daebe4a9f8524d46e6d58eee811f437e73c77eb6c21396152af58a062506",
       "bytes": 43244
     },
+    "lead70.wav": {
+      "midi": 70,
+      "source": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v3_rr1.wav",
+      "sha256": "c931621fae92e22cc73ee43924c0d30ee629764bb37c30cc427b59411198461d",
+      "bytes": 36524
+    },
+    "lead74.wav": {
+      "midi": 74,
+      "source": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav",
+      "sha256": "71d77fc5c3c43b9453f17293c6039bf8554dec6581ca15c14c45893f8bc57566",
+      "bytes": 36524
+    },
+    "lead77.wav": {
+      "midi": 77,
+      "source": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav",
+      "sha256": "4138d1dc994d485f8b7deecbe7811c2152006d5e8cde8d4c1256c72be7179af3",
+      "bytes": 36524
+    },
+    "low60.wav": {
+      "midi": 60,
+      "source": "Brass/Tenor Trombone/sus/tenortbn_sus_C3_v3_1.wav",
+      "sha256": "ba3760e74edf6c25f96a0deb526bf87eba2bf74be94ba76bf31d0d6592efe687",
+      "bytes": 36524
+    },
     "bell2.wav": {
       "midi": null,
       "source": "Percussion/Cowbell1_Hit_v2_rr1_Sum.wav",

@@ -4,19 +4,19 @@ Each prompt stands alone. [GitHub review folder](https://github.com/pierreantoin
 
 ### Strategic designer
 
-> Read GitHub branch art/village-7-pack, tools/art-review/village-7/atelier/DIRECTION.md and ROLES.md. Specify the learner action, closest Colombian reference, size and visual hierarchy. Prefer a small place or interaction where it helps. For motion, state the purpose, resting view and phone-size acceptance checks. Ask for confirmation on an early proof unless an approved reference already covers the same use. Review the three examples in MOTION.md and distinguish proposed art from approved design.
+> Read GitHub branch art/village-7-pack, tools/art-review/village-7/atelier/DIRECTION.md, ROLES.md and SPRINT-AUDIO.md. Specify the learner action, closest Colombian reference, size and visual hierarchy. Prefer a small place or interaction where it helps. For motion, state the purpose, resting view and phone-size acceptance checks. Ask for confirmation on an early proof unless an approved reference already covers the same use. Review the three examples in MOTION.md and distinguish proposed art from approved design.
 
 ### Blender artist and choreographer
 
-> On GitHub branch art/village-7-pack, start at tools/art-review/village-7/AGENTS.md. Follow the local ruleta-art skill and run atelier/start.py with the brief. Reuse local builders and named props first. Search licensed model or motion libraries for gaps before custom work. Coordinate the beat map with Music. Own the physical steps, expressions, grips, solos and instrument gestures. Deliver editable sources, beat and loop markers, stills, independent parts and mobile proofs. Keep work in review.
+> On GitHub branch art/village-7-pack, start at tools/art-review/village-7/AGENTS.md. Follow the local ruleta-art skill and run atelier/start.py with the brief. Reuse local builders and named props first. Search licensed model or motion libraries for gaps before custom work. Coordinate the beat map with Music. Reuse the five-person band in SPRINT-AUDIO.md, with shared rhythm entrance, independent rests and modeled transitions. Own the physical steps, expressions, grips, solos and instrument gestures. Deliver editable sources, beat and loop markers, stills, independent parts and mobile proofs. Keep work in review.
 
 ### Frontend designer
 
-> Read tools/art-review/village-7/atelier/ROLES.md and MOTION.md on GitHub branch art/village-7-pack. Define the footprint, crop, cues, overlays, rest, interruption and reduced-motion states. Request individual props from Art by name. Share an early phone proof for new UI or motion and ask the user to confirm. Check the three motion examples in portrait, in both themes, with large text and input visible. Report any adapter or accessibility gaps to F.
+> Read tools/art-review/village-7/atelier/ROLES.md and MOTION.md on GitHub branch art/village-7-pack. Define the footprint, crop, cues, overlays, rest, interruption and reduced-motion states. Request individual props from Art by name. Share an early phone proof for new UI or motion and ask the user to confirm. Check the five-person Sprint and the three motion examples in portrait, in both themes, with large text and input visible. Report any adapter or accessibility gaps to F.
 
 ### Frontend builder
 
-> On GitHub branch art/village-7-pack, inspect tools/art-review/village-7/atelier/MOTION.md and motion/presets.json. Run the isolated galleries. Keep lever time, drum speed and duration independent. Drive dance playback from the music clock, with trim, beat maps, independent solos and band loops. On a win stop the music, let the crowd respond once and hold with light motion. On a miss cut to silence. Preserve results, pause, replay, missing art and reduced motion. Propose any contract change separately. Do not wire the study into the app.
+> On GitHub branch art/village-7-pack, inspect tools/art-review/village-7/atelier/MOTION.md and motion/presets.json. Run the isolated galleries. Keep lever time, drum speed and duration independent. Read SPRINT-AUDIO.md. Use one continuous clock and queue each earned player at the next reliable musical beat. Test long stays on two players in free and timed sessions. Conga and maracas enter together, then bass, piano and brass. Keep tempo, draft, score and timer independent. On a win stop the music, let the crowd respond once and hold with light motion. On a miss cut to silence. Preserve results, pause, replay, missing art and reduced motion. Propose any contract change separately. Do not wire the study into the app.
 
 ### Backend or local practice engine
 
@@ -24,15 +24,15 @@ Each prompt stands alone. [GitHub review folder](https://github.com/pierreantoin
 
 ### Music and sound designer
 
-> On GitHub branch art/village-7-pack, open tools/art-review/village-7/atelier/.agents/skills/ruleta-sound/SKILL.md and SOUND-STUDY.md. Check docs/SOUND.md and the local kit first. Use licensed sources for missing sounds and record rights. Share a short listening test, then an in-context video. Ask for confirmation before treating a new direction as approved. Give Art and F the beat map, accents, stops and mix. Keep this first salsa study in review.
+> On GitHub branch art/village-7-pack, open tools/art-review/village-7/atelier/.agents/skills/ruleta-sound/SKILL.md and SOUND-STUDY.md. Check docs/SOUND.md and the local kit first. Use licensed sources for missing sounds and record rights. Share a short listening test, then an in-context video. Ask for confirmation before treating a new direction as approved. Read SPRINT-AUDIO.md. Use the fuller Orquesta sound as the starting reference. Five people enter in four stages. Keep the piano and brass separately controllable. Deliver aligned stems, a loop and individual part auditions as well as a full mix. Give Art and F the beat map, accents, stops and mix. Keep the new arrangement in review.
 
 ### Platform and audio delivery
 
-> Review GitHub branch art/village-7-pack, tools/art-review/village-7/atelier/MOTION.md and docs/SOUND.md. Check the original salsa study and classic Sprint clock alignment, the separate Carrera timing requirements, audio focus, decode memory, reduced motion, device costs and offline fallback. Report budgets and outstanding phone checks to X. Keep existing sound sources and the app cache unchanged.
+> Review GitHub branch art/village-7-pack, tools/art-review/village-7/atelier/MOTION.md and docs/SOUND.md. Read SPRINT-AUDIO.md. Check the original salsa study and classic Sprint clock alignment, the separate Carrera timing requirements, audio focus, decode memory, reduced motion, device costs and offline fallback. Report budgets and outstanding phone checks to X. Keep existing sound sources and the app cache unchanged.
 
 ### Coordinator
 
-> Review GitHub branch art/village-7-pack under tools/art-review/village-7/atelier. Read ROLES.md, DIRECTION.md, MOTION.md and the ruleta-art skill. Ask the GitHub auditor to check placement and repository hygiene. Check how to register the GitHub auditor and Music specialist, link both scoped skills and make the short proof and approval workflow discoverable. Recommend what to link, add, push, merge or leave in review, with one owner per file. Verify a new chat can find the workflow from a clean checkout. Register shared roles only within authorization. Keep tooling promotion separate from visual approval and release.
+> Review GitHub branch art/village-7-pack under tools/art-review/village-7/atelier. Read ROLES.md, DIRECTION.md, MOTION.md, SPRINT-AUDIO.md and both scoped skills. Ask the GitHub auditor to check placement and repository hygiene. Check how to register the GitHub auditor and Music specialist, link both scoped skills and make the short proof and approval workflow discoverable. Recommend what to link, add, push, merge or leave in review, with one owner per file. Verify a new chat can find the workflow from a clean checkout. Register shared roles only within authorization. Keep tooling promotion separate from visual approval and release.
 
 ### GitHub auditor
 
@@ -40,4 +40,4 @@ Each prompt stands alone. [GitHub review folder](https://github.com/pierreantoin
 
 ### New chat with limited context
 
-> Use GitHub branch art/village-7-pack. Read tools/art-review/village-7/AGENTS.md and ART-PROGRESS.md in the same directory. From the repo root run `python3 -B tools/art-review/village-7/atelier/start.py "your brief in English"`. Open the references and ROLES.md. Follow the scoped skill, check whether this request already has a reusable component or clip, and stay review-only.
+> Use GitHub branch art/village-7-pack. Read tools/art-review/village-7/AGENTS.md and ART-PROGRESS.md in the same directory. Check atelier/SPRINT-AUDIO.md for any music or timing brief. From the repo root run `python3 -B tools/art-review/village-7/atelier/start.py "your brief in English"`. Open the references and ROLES.md. Follow the scoped skill, check whether this request already has a reusable component or clip, and stay review-only.

@@ -46,3 +46,7 @@ Use this search sequence for both geometry and choreography. Check the existing 
 ## Economics
 
 The 500-request test repeats thirteen jobs and proves reuse mechanics. It does not simulate 500 distinct concepts. One warm pass here took 0.69 s and invoked no Blender renders. A damaged cache caused one 4.58 s recovery. Twelve jobs rendered in a 21.56 s batch on this shared CPU, with the terrace already cached. Timings fluctuate with contention. No dollar, labor or token savings are inferred. During a real course expansion record proposal count, share already covered, unique additions, search and repair minutes, failed visual checks, re-renders and delivered bytes. Judge buying or importing a kit by the recurring work avoided after cleanup and licensing.
+
+## New listening and instrument studies
+
+See [the musical references and permissions](SOUND-STUDY.md) and [Orquesta](SPRINT-AUDIO.md). The 16-beat music clips are compact estimates from an original Sound performance. The source WAV, inference model and long exports stay outside Git. The new keyboard, trumpet and rhythm trio are procedural Blender geometry using the local cast and wardrobe. No third-party character data or scene geometry was imported.

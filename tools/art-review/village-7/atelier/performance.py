@@ -20,10 +20,10 @@ def template():
     bank=HERE/'sound'
     code+='\n'+(bank/'salsa.js').read_text()
     files=json.loads((bank/'instruments.json').read_text())['samples']
-    for name in [*files,'crowd.mp3']:
-        assert re.fullmatch(r'(?:(?:piano|bass|trombone|trumpet|bell)[0-9]+\.wav|crowd\.mp3)',name)
+    for name in [*files,'crowd.mp3','bravo.mp3','ole.mp3','wood.wav']:
+        assert re.fullmatch(r'(?:(?:piano|bass|trombone|trumpet|lead|low|bell)[0-9]+\.wav|(?:bravo|ole|crowd)\.mp3|wood\.wav)',name)
         wav[Path(name).stem]=base64.b64encode((bank/name).read_bytes()).decode()
-    src={k:embed(M/(k+'.webp'),'image/webp') for k in ('deck','band','turn','stumble','solos')}
+    src={k:embed(M/(k+'.webp'),'image/webp') for k in ('deck','band','turn','stumble','solos','join')}
     for k in ('cartagena','hold'):
         src[k]=embed(HERE/'art'/(k+'.webp'),'image/webp')
     return ((M/'stage.html.in').read_text().replace('/*SRC*/',json.dumps(src))

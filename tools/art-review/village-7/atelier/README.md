@@ -1,6 +1,6 @@
 # Village 7 · Blender atelier
 
-[Team prompts](PROMPTS.md) · [Owners](ROLES.md) · [Motion handoff](MOTION.md) · [Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)
+[Five-person Sprint and mixer](SPRINT-AUDIO.md) · [Team prompts](PROMPTS.md) · [Owners](ROLES.md) · [Motion handoff](MOTION.md) · [Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)
 
 [Overview](overview.webp) · [Six cities](cities.webp) · [Local study](review.html) · [Art skill](.agents/skills/ruleta-art/SKILL.md) · [Blender entry point](studio.py) · [Checks and offline packaging](check.py)
 
@@ -57,20 +57,23 @@ For an optional silent walkthrough after checking the gallery use `python3 -B to
 
 ### Motion package
 
-See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.md). The standalone performance uses the new dancers and four musicians. The short movie pairs them with the moving Cartagena background and the new [unvalidated salsa arrangement](SOUND-STUDY.md). Select Classic for the old player. All review files are local. The timing, sheet mapping and crop are private review fixtures. The v1 contract and production fallbacks are unchanged.
+See [the playback and rebuild guide](MOTION.md) and [copyable prompts](PROMPTS.md). Orquesta.html and Orquesta-Sprint-5.mp4 are the current five-person band study. The earlier Salsa.html and Salsa-V5.mp4 compare the four-person cast, alternate endings and separate [sampled score](SOUND-STUDY.md). Select Classic for the old player. All review files are local. The timing, sheet mapping and crop are private review fixtures. The v1 contract and production fallbacks are unchanged.
 
 |Motion WebP|Bytes|
 |---|---:|
 |[band.webp](motion/band.webp)|663,866|
 |[bay.webp](motion/bay.webp)|143,878|
-|[deck.webp](motion/deck.webp)|32,572|
+|[deck.webp](motion/deck.webp)|14,248|
 |[flag.webp](motion/flag.webp)|39,900|
 |[gull.webp](motion/gull.webp)|23,628|
+|[join.webp](motion/join.webp)|452,138|
+|[keys.webp](motion/keys.webp)|352,116|
+|[ritmo.webp](motion/ritmo.webp)|322,672|
 |[sail.webp](motion/sail.webp)|9,548|
 |[solos.webp](motion/solos.webp)|453,030|
 |[stumble.webp](motion/stumble.webp)|1,091,206|
 |[turn.webp](motion/turn.webp)|1,252,530|
 
-The nine movement files total 3,710,158 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 5,852,084 bytes of WebP. The [instrument bank](sound/instruments.json) adds 392,384 bytes and the audience adds 38,924 bytes for 6,283,392 bytes in all. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
+The twelve movement files total 4,818,760 bytes. Together with the 17 static exports and optional 75,228-byte trail, this study totals 6,960,686 bytes of WebP. The [note bank](sound/instruments.json), [percussion and audience additions](sound/accents.json) and the first 38,924-byte audience excerpt together add 653,170 bytes. The [Orquesta loop bank](sound/loop/loop.json) adds 675,580 bytes. Combined art and sound in this accounting total 8,289,436 bytes. This excludes the earlier pack, trials, code and review material. Delivery cost to the app is zero. The offline gallery embeds sound and pictures for convenience. Do not preload the gallery or all sheets into the app. Before integration measure memory on devices, inspect atlas decoding and choose which clips to load.
 
 The optional [object studies](SOURCES.md) are independent of these seventeen images. Their fetch is explicit and the app has no new runtime dependencies.

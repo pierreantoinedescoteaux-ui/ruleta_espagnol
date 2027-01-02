@@ -26,9 +26,45 @@ def verify():
           const original=applause
           applause=(...args)=>{window.cheers++;return original(...args)}
         }''')
+        # A fresh deck has no baked musicians. Each new threshold should
+        # introduce exactly its own player and the matching instrument.
+        assert p.evaluate('''()=>{
+          const orig=play, seen=[], screens=new Set()
+          by('cue').value='band'
+          by('mix').value='salsa'
+          try{
+            play=(bus,time,name)=>{seen.push([name,time]);return null}
+            for(let n=0;n<=4;n++){
+              by('layers').value=n
+              paint(0)
+              screens.add(canvas.toDataURL('image/png'))
+              seen.length=0
+              salsa(null,0,600,Infinity,2,false)
+              const has=s=>seen.some(([name])=>name.startsWith(s))
+              if(!has('wood')||has('clave')||has('lead')!==(n===4))return false
+              if(n===4&&!seen.some(([k,t])=>k.startsWith('lead')&&t<.01))return false
+              for(const [i,k] of ['conga','bass','maracas','bongo'].entries())
+                if(has(k)!==(i<n))return false
+            }
+            seen.length=0
+            applause(null,0)
+            if(seen.map(x=>x[0]).join()!=='bravo,ole,crowd')return false
+            by('calls').checked=false
+            seen.length=0
+            applause(null,0)
+            return screens.size===5&&seen.length===1&&seen[0][0]==='crowd'
+          }finally{
+            play=orig
+            by('cue').value='turn'
+            by('mix').value='short'
+            by('layers').value=4
+            by('calls').checked=true
+            window.cheers=0
+          }
+        }''')
         p.click('#start')
         p.wait_for_function('running && audioClock && ctx.currentTime > startAt + .15')
-        assert p.evaluate('samples.size===33 && ctx.state==="running"')
+        assert p.evaluate('samples.size===40 && ctx.state==="running"')
         p.click('#start')
         p.wait_for_function('running && audioClock')
         p.click('#stop')
@@ -53,6 +89,18 @@ def verify():
         p.wait_for_function('running && audioClock && ctx.currentTime>startAt+.25')
         assert p.evaluate('window.cheers===3 && frames(landing()-1)[0]<32 && frames(total)[0]===39')
         p.click('#stop')
+        p.select_option('#cue','suite')
+        assert p.evaluate('''()=>{
+          if(total!==16*beatMs||victory()!==total||!by('bars').disabled)return false
+          const test=[[0,'solos',0],[5.875,'solos',15],[6,'join',0],[7,'join',16],
+                      [7.9375,'join',31],[8,'turn',0],[16,'turn',64]]
+          return test.every(([t,k,n])=>{
+            const ms=t*beatMs
+            return sequence(ms)[0]===k&&paint(ms)[4]===n
+          })
+        }''')
+        p.select_option('#cue','turn')
+        assert p.evaluate('!by("bars").disabled&&bars===2')
         p.select_option('#mix','classic')
         p.select_option('#cue','turn')
         p.uncheck('#crowd')
@@ -64,7 +112,7 @@ def verify():
             p.set_viewport_size({'width':w,'height':h})
             for theme in ['dark','light']:
                 p.emulate_media(color_scheme=theme)
-                for cue in ['turn','stumble','solos','her','him','band']:
+                for cue in ['suite','turn','stumble','solos','her','him','band']:
                     p.select_option('#cue',cue)
                     p.evaluate('paint(beatMs*4.85)')
                     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -116,7 +164,7 @@ def verify():
         assert p.locator('#still').is_visible() and p.locator('#start').is_disabled()
         assert not errors,errors
         br.close()
-    print('Passed both arrangements, cheer count, win pulse, silent landing timeline, alternate hold, audio start, replay, cancel, all six views on both phones and themes, tempo, crop, band loops, uneven beats, offsets, reduced motion and missing sheet.')
+    print('Passed five layers, opening horns, Spanish audience calls, both arrangements, cheer count, win pulse, silent landing timeline, alternate hold, audio start, replay, cancel, joined suite and six views on both phones and themes, tempo, crop, band loops, uneven beats, offsets, reduced motion and missing sheet.')
 
 
 if __name__=='__main__':

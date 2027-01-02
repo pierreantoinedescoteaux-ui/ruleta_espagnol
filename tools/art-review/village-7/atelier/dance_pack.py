@@ -34,6 +34,7 @@ def pack():
     specs={}
     for role,count,cols,rect in [
             ('band',54,8,(0,132,600,280)),
+            ('join',32,8,(144,120,456,338)),
             ('solos',32,8,(144,120,456,338)),
             ('turn',93,9,(144,120,456,338)),
             ('stumble',81,9,(144,120,456,338))]:
@@ -55,7 +56,7 @@ def pack():
             assert im.size==(600,360)
             if role=='band':
                 if not i:
-                    im.save(OUT/'deck.webp',quality=93)
+                    Image.open(WORK/'deck00.webp').save(OUT/'deck.webp',quality=93)
                 cell=Image.new('RGBA',(w,h))
                 for left in [0,384]:
                     cell.paste(im.crop((left,132,left+216,280)),(0 if not left else 216,0))
