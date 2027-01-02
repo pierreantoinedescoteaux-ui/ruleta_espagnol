@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier · Village 7</title>
+<style>
+@font-face{font-family:Baloo;src:url(../../../../vendor/baloo-2.woff2);font-weight:400 800}
+@font-face{font-family:Nunito;src:url(../../../../vendor/nunito.woff2);font-weight:200 1000}
+*{box-sizing:border-box}
+:root{color-scheme:light;--page:#fff9eb;--card:#fff;--ink:#093449;--muted:#35616a;--accent:#00695c;--line:#d2e2dc;--select:#d2f4ec;--shadow:#d0e1db}
+:root.dark{color-scheme:dark;--page:#0a2232;--card:#15374b;--ink:#fff9e8;--muted:#bae0e5;--line:#366075;--accent:#82ebd4;--select:#135855;--shadow:#051926}
+body{margin:auto;padding:clamp(12px,3.5vw,56px);max-width:1460px;font:750 1rem/1.3 Nunito,sans-serif;color:var(--ink);background:var(--page)}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{margin:0 0 26px;border-bottom:1px solid var(--line);padding:0 0 20px}
+h1,h2{margin:0;font:800 clamp(1.65rem,3.3vw,2.8rem)/1.1 Baloo,sans-serif;letter-spacing:-.025em}
+h2{font-size:1.65rem}
+.eyebrow{font-size:.78rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-weight:1000;margin-bottom:6px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{padding:22px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px var(--shadow);min-width:0}
+nav{justify-content:flex-start;gap:5px}
+button,select{font:900 1rem Nunito,sans-serif;color:inherit;border:1px solid var(--line);border-radius:14px;background:var(--card);min-height:44px;min-width:44px;padding:6px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--select);color:var(--accent);border-color:var(--accent)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.cta{background:#ffce37;color:#093449;border-color:#ffce37;box-shadow:0 4px #de8b18;padding-inline:20px}
+.note{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+.art{position:relative;margin:22px auto;max-width:100%;container-type:inline-size;display:grid;place-items:center}
+.art img{display:block;width:100%;height:auto;grid-area:1/1;pointer-events:none}
+#scene{border-radius:22px;overflow:hidden;aspect-ratio:5/3}
+#machine{filter:drop-shadow(0 7px 4px #4f210c24)}
+#machine img{user-select:none}
+#words{position:absolute;inset:0;pointer-events:none;color:#0a3042}
+.drum{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;perspective:50cqw;overflow:hidden}
+.face{position:absolute;display:grid;place-items:center;width:100%;height:100%;text-align:center;overflow-wrap:anywhere;line-height:1.04;font:800 4.55cqw/1.03 Baloo,sans-serif;letter-spacing:-.02em}
+.track{position:absolute;inset:29% 0 3%;overflow:hidden;display:grid;place-items:center;perspective:50cqw}
+.drum small{position:absolute;top:8%;font:1000 2.92cqw/1.3 Nunito,sans-serif;margin-bottom:1cqw;text-transform:uppercase;letter-spacing:.035em}
+.drum.long .face{font-size:3.64cqw}
+#summary{line-height:1.4}
+#land{z-index:0;filter:saturate(.85) brightness(1.04)}
+#cast{z-index:1}
+#scene{background:#b8f2ff}
+@media(max-width:480px){
+ .drum small{font-size:3.35cqw}
+ .face{font-size:4.85cqw}
+}
+.hide{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#result{color:var(--accent);font-weight:900}
+#summary{display:block;margin:14px 0 0;overflow-wrap:anywhere}
+#summary:empty{display:none}
+#machine.raw #words{display:none}
+#machine.fallback img{visibility:hidden}
+#machine.fallback #words{background:var(--select);border-radius:16px}
+#machine.fallback .drum{background:#ffdb67;border-radius:12px}
+#scene.fallback{background:linear-gradient(#b8f2ff,#e4fcff 60%,#ffe49e 60%,#ffd365)}
+footer{font-size:.89rem;color:var(--muted);margin:26px 0}
+@media(max-width:950px){main{grid-template-columns:1fr}body{max-width:760px}section{padding:16px}}
+@media(max-width:480px){body{padding:12px}section{padding:14px 10px}header{margin-bottom:16px}main{gap:16px}nav{gap:4px}.row{gap:8px}button,select{padding:6px 9px}h2{font-size:1.45rem}.art{margin:14px auto}}
+</style>
+<header><div><div class="eyebrow">Ruleta · Village 7</div><h1>Atelier 3D</h1></div><button id="theme" aria-pressed="false">Mode sombre</button></header>
+<main>
+<section>
+<div class="row"><div><div class="eyebrow">01 · Roulette</div><h2>La Chiva</h2></div>
+<nav id="counts" aria-label="Nombre de rouleaux"></nav></div>
+<div id="machine" class="art"><img id="shell" alt=""><div id="words" aria-hidden="true"></div></div>
+<div class="row"><button class="cta" id="spin">Nouveau tirage</button><button id="angle" aria-pressed="false">Vue de biais</button></div>
+<div id="summary" aria-live="polite"></div>
+</section>
+<section>
+<div class="row"><div><div class="eyebrow">02 · Sprint</div><h2>La scène</h2></div><select id="city" aria-label="Ville"></select></div>
+<div id="scene" class="art"><img id="land" alt=""><img id="cast" alt=""></div>
+<nav id="poses" aria-label="Réaction"></nav>
+<p id="result" aria-live="polite"></p>
+</section>
+</main>
+<footer>Étude de conception · Les tirages sont simulés. Aucun résultat enregistré.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const settings={
+  "study": "village-7-atelier",
+  "version": 1,
+  "units": "percent from top left, center x, center y, width, height",
+  "layouts": [
+    {
+      "image": "one",
+      "size": [1072, 620],
+      "windows": [
+        [46.45, 56, 65, 33.5]
+      ]
+    },
+    {
+      "image": "two",
+      "size": [1072, 620],
+      "windows": [
+        [28.91, 56, 31.7, 33.5],
+        [63.99, 56, 31.7, 33.5]
+      ]
+    },
+    {
+      "image": "three",
+      "size": [1072, 620],
+      "windows": [
+        [23.07, 56, 21, 33.5],
+        [46.45, 56, 21, 33.5],
+        [69.83, 56, 21, 33.5]
+      ]
+    },
+    {
+      "image": "four",
+      "size": [1072, 870],
+      "windows": [
+        [28.91, 40.6, 31.7, 24],
+        [63.99, 40.6, 31.7, 24],
+        [28.91, 69.1, 31.7, 24],
+        [63.99, 69.1, 31.7, 24]
+      ]
+    }
+  ],
+  "cities": {
+    "cartagena": "Cartagena",
+    "medellin": "Medellín",
+    "salento": "Salento",
+    "cali": "Cali",
+    "bogota": "Bogotá",
+    "leticia": "Leticia"
+  },
+  "poses": [
+    "hold",
+    "jump",
+    "slip"
+  ],
+  "stageSize": [1080, 648]
+}
+const urls=/*IMAGES*/{}
+const path=name=>urls[name]||'art/'+name+'.webp'
+const samples=[
+  [['Cali'],['Cartagena'],['Bogotá'],['Medellín']],
+  [['rápido','Adverbe'],['correr','Verbe'],['tinto','Nom'],['rojo','Adjectif']],
+  [['salir','Passé simple','nosotros'],['beber','Présent','tú'],['desconectarse','Futur simple','ella'],['volver','Imparfait','usted']],
+  [['Cali','Lundi','Midi','Sport'],['Bogotá','Mercredi','Matin','Café'],['Leticia','Mardi','Soir','Danse'],['Salento','Jeudi','Midi','Marche']]
+]
+const labels=[['Lieu'],['Mot','Cible'],['Verbe','Temps','Sujet'],['Lieu','Jour','Heure','Activité']]
+let count=3,step=0,angle=false
+function choices(id,items,select){
+  for(const [key,label] of Object.entries(items)){
+    const b=document.createElement('button')
+    b.textContent=label
+    b.dataset.key=key
+    b.onclick=()=>select(key)
+    $(id).append(b)
+  }
+}
+function pressed(id,key){
+  for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.key===String(key))
+}
+function draw(roll=false){
+  const layout=settings.layouts[count-1], examples=samples[count-1], values=examples[step]
+  pressed('counts',count)
+  $('angle').setAttribute('aria-pressed',angle)
+  const img=angle?'angle':layout.image
+  $('machine').className='art'+(angle?' raw':'')
+  $('machine').style.aspectRatio=angle?'1072/744':layout.size.join('/')
+  if($('shell').getAttribute('src')!==path(img))$('shell').src=path(img)
+  $('words').replaceChildren()
+  values.forEach((value,i)=>{
+    const [x,y,w,h]=layout.windows[i]
+    const slot=document.createElement('div')
+    slot.className='drum'+(value.length>11&&!value.includes(' ')?' long':'')
+    Object.assign(slot.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
+    $('words').append(slot)
+    const animate=roll&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+    const n=animate?4+i:0
+    const label=document.createElement('small'),track=document.createElement('span')
+    label.textContent=labels[count-1][i]
+    track.className='track'
+    slot.append(label,track)
+    for(let j=0;j<=n;j++){
+      const face=document.createElement('span')
+      face.className='face'
+      face.textContent=j===n?value:examples[(step+3+(j%3))%4][i]
+      track.append(face)
+      if(!animate)continue
+      const duration=610+i*145
+      const at=k=>1-Math.pow(1-Math.max(0,Math.min(k/n,1)),.55)
+      const enter={transform:'translateY(-102%) rotateX(63deg)',opacity:0}
+      const exit={transform:'translateY(102%) rotateX(-63deg)',opacity:0}
+      const frames=[{offset:at(j),transform:'translateY(0) rotateX(0)',opacity:1}]
+      if(j>0) frames.unshift({offset:0,...enter},{offset:at(j-1),...enter})
+      if(j<n) frames.push({offset:at(j+1),...exit},{offset:1,...exit})
+      const move=face.animate(frames,{duration,fill:'both',easing:'linear'})
+      if(j!==n)move.onfinish=()=>face.remove()
+    }
+  })
+  $('summary').textContent=angle?'Modèle à trois rouleaux · Vue de contrôle':values.join(' · ')
+}
+choices('counts',{1:'1',2:'2',3:'3',4:'4'},key=>{count=Number(key);step=0;angle=false;draw()})
+$('spin').onclick=()=>{angle=false;step=(step+1)%4;draw(true)}
+$('angle').onclick=()=>{angle=!angle;draw()}
+$('shell').onerror=()=>{$('machine').className='art fallback'}
+const reactions={jump:'Réussite',slip:'Faux pas',hold:'Finale'}
+function pose(key){
+  pressed('poses',key)
+  $('cast').style.visibility='visible'
+  $('cast').src=path(key)
+  $('result').textContent={jump:'¡Bien!',slip:'Un faux pas',hold:'¡Bravo!'}[key]
+}
+choices('poses',reactions,pose)
+for(const [key,label] of Object.entries(settings.cities))$('city').add(new Option(label,key))
+$('city').onchange=()=>{
+  $('scene').className='art'
+  $('land').style.visibility='visible'
+  $('land').src=path($('city').value)
+}
+$('cast').onerror=()=>{$('cast').style.visibility='hidden'}
+$('land').onerror=()=>{$('scene').classList.add('fallback');$('land').style.visibility='hidden'}
+$('theme').onclick=()=>{$('theme').setAttribute('aria-pressed',document.documentElement.classList.toggle('dark'))}
+$('city').onchange()
+pose('hold')
+draw()
+</script></html>
