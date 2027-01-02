@@ -1,5 +1,7 @@
 # A shorter route through Ruleta · 1.66
 
+> Dated review of 1.66. [Village 7](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/0051ccf13e2df36732e8cc99d30d056103d656f0/design-plan/) now guides appearance. [Audit](village-audit/REPORT.md)
+
 | Accueil | Course à pied | Séance sur mesure |
 |---|---|---|
 | <img src="images/ui-166-main.png" alt="Accueil" width="220"> | <img src="images/ui-166-lobby.png" alt="Course à pied" width="220"> | <img src="images/ui-166-custom.png" alt="Séance sur mesure" width="220"> |

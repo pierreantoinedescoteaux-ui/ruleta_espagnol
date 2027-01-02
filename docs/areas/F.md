@@ -18,6 +18,8 @@ Use synthetic profiles now. C supplies exercise states, D next action and eviden
 
 ## Start here
 
+**Approved target.** [Village 7](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/0051ccf13e2df36732e8cc99d30d056103d656f0/design-plan/) guides appearance and placement. Before replacing a screen, check the [features it does not show](../village-audit/REPORT.md#live-features-without-a-village-7-home).
+
 [Board](../UI-BOARD.md) · [Design](../DESIGN.md) · [Mobile review](../VISUAL-QA.md) · [Integration](../INTEGRATION.md) · [Onboarding](../ONBOARDING.md) · [Router](../../js/app.js) · [Controls](../../js/flow-controls.js)
 
 Start with `python3 -B scripts/ui_review.py --issue UX10` for the calendar example. Substitute the affected row. Inspect changed images, verify the intended destination independently, Back and saved effects from two entries. Check the adjacent screen after any fix.

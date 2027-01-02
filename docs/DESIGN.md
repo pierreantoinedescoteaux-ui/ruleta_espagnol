@@ -1,5 +1,7 @@
 # Design
 
+**Approved appearance, 2 January 2027.** [Village 7](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/0051ccf13e2df36732e8cc99d30d056103d656f0/design-plan/) decides palette, icons, layout and placement for new screens. Where the visual details below differ, including the plum palette and the systematic 2×2 grading grid, they describe the current app. Product, accessibility, return and saved-data rules here stay binding. See the [audit](village-audit/REPORT.md) for conflicts and features without a new screen.
+
 **Keep learning choices simple.** [Four learner intentions](LEARNING-DESIGN.md#what-the-learner-sees) guide the next action. Preserve a direct route to a specific exercise and the exact choice on return. Use the existing practice surface for the relevant explanation or contrast. The internal taxonomy does not need a matching set of menus.
 
 **Product quality.** For each change ask whether a tired learner would understand the value and know what to do next without a developer explaining it. Prefer existing defaults, local controls and removal of obsolete steps. Require a reason for each new persistent choice. Review the full [necessity and integration checklist](INTEGRATION.md), including what to retire.

@@ -1,5 +1,7 @@
 # Ruleta · UI and UX board
 
+> Dated observations of earlier builds, through 1.97.0. [Village 7](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/0051ccf13e2df36732e8cc99d30d056103d656f0/design-plan/) now guides appearance. Open issues and their evidence remain valid until rechecked. [Audit](village-audit/REPORT.md)
+
 [Delivery check](DELIVERY-CHECK.md) · [Next design pass](REDESIGN.md)
 
 ## City relief · 1.96.2

@@ -1,5 +1,7 @@
 # Ruleta 1.96.0 · Où deux boutons font-ils le même travail ?
 
+> Relevé daté de la version 1.96.0. [Village 7](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/0051ccf13e2df36732e8cc99d30d056103d656f0/design-plan/) guide maintenant la présentation. Les constats sur les destinations et l’état conservé restent à vérifier. [Audit](village-audit/REPORT.md)
+
 Référence de lecture `3201470`. Les propositions ci-dessous concernent la navigation. Un raccourci est utile s’il évite de refaire une sélection ou permet de revenir à sa question. Pour fusionner deux actions, comparer leur destination, les éléments sélectionnés, les opérations enregistrées et le retour. Deux compteurs identiques ne suffisent pas.
 
 ## Priorités proposées
