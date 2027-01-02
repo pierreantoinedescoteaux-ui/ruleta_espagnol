@@ -47,6 +47,7 @@ def b64(data):
 
 def demo():
     """Exercise each threshold, replacing only the active layer gains."""
+    work.mkdir(parents=True,exist_ok=True)
     x=np.zeros((1382400,2),'f')
     for i,key in enumerate(order):
         path=dest/(key+'.mp3')
@@ -71,7 +72,7 @@ def package():
     assert list(spec['parts'])==order
     bank={bpm:[] for bpm in bpms}
     render=work/'tempos'
-    render.mkdir(exist_ok=True)
+    render.mkdir(parents=True,exist_ok=True)
     for key in order:
         path=dest/(key+'.mp3')
         assert path.stat().st_size==spec['parts'][key]['bytes']
