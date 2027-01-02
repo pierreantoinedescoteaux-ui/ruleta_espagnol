@@ -22,6 +22,24 @@ def embed(path,kind):
     return 'data:'+kind+';base64,'+base64.b64encode(path.read_bytes()).decode()
 
 
+def drum_contrast(image, windows):
+    # Sample the live text area on the actual WebP, including the edge falloff.
+    def linear(c):
+        s=c/255
+        return s/12.92 if s<=.04045 else ((s+.055)/1.055)**2.4
+    def luminance(rgb):
+        return sum(k*linear(c) for k,c in zip((.2126,.7152,.0722),rgb))
+    ink=luminance((9,30,49))
+    assert '#091e31' in template
+    for x,y,w,h in windows:
+        for i in range(-47,48,2):
+            for j in range(-47,48,2):
+                u=int(image.width*(x+w*i/100)/100)
+                v=int(image.height*(y+h*j/100)/100)
+                ratio=(.05+luminance(image.getpixel((u,v))))/(.05+ink)
+                assert ratio>=4.5,(u,v,ratio)
+
+
 def package():
     sources = {}
     sizes = {}
@@ -29,7 +47,7 @@ def package():
     expected['angle']=[1072,744]
     for key in [*cfg['poses'],*cfg['cities']]:
         expected[key]=cfg['stageSize']
-    assert len(expected)==14 and {p.name for p in (HERE/'art').iterdir()}=={k+'.webp' for k in expected}
+    assert len(expected)==15 and {p.name for p in (HERE/'art').iterdir()}=={k+'.webp' for k in expected}
     for key,size in expected.items():
         p=HERE/'art'/(key+'.webp')
         assert p.resolve().parent==HERE/'art'
@@ -41,6 +59,9 @@ def package():
         else:
             x,y,r,b=a.getbbox()
             assert a.getextrema()==(0,255) and x>0 and y>0 and r<size[0] and b<size[1],(key,a.getbbox())
+        for layout in cfg['layouts']:
+            if layout['image']==key:
+                drum_contrast(im,layout['windows'])
         if key in cfg['poses']:
             assert a.getpixel((540,540))==255
         sources[key]=embed(p,'image/webp')
@@ -137,10 +158,10 @@ def test():
         page.wait_for_selector('#machine.fallback')
         assert page.locator('#summary').is_visible()
         browser.close()
-    run(['montage',*[str(WORK/f'{k}-{cfg["poses"][i%3]}.png') for i,k in enumerate(cfg['cities'])],
+    run(['montage',*[str(WORK/f'{k}-{cfg["poses"][i%4]}.png') for i,k in enumerate(cfg['cities'])],
          '-tile','2x3','-geometry','640x384+8+8','-background','#fff9eb',
          str(WORK/'cities.jpg')],check=True)
-    print('Passed all 18 combinations, 64 settled text cases, redraw and missing cast.')
+    print('Passed all 24 combinations, 64 settled text cases, redraw and missing cast.')
 
 
 if __name__=='__main__':

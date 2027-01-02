@@ -18,7 +18,7 @@ def cabinet(v,t,name):
     def stripe(c,y,z,w,d,h):
         panel(c,y,z,w,d,h,min(h,d)*.38)
     def tile(x,y,z,r,color):
-        box(color,x,y,z,r,.055,r,r*.095,(0,pi/4,0))
+        box(color,x,y,z,r,.055,r,r*.095,(0,pi/4+.092*sin(6*x+z),0))
     def bolt(x,y,z,r):
         ball(EDGE,x,y,z,r,r*.7,r,20)
     # Cabinet, inset black felt and brass liner. Shadows fall into actual wells.
@@ -70,18 +70,40 @@ def cabinet(v,t,name):
     stripe(RED,-1.45,1.11,8.59,.67,.20)
     stripe(EDGE,-1.72,.90,8.71,.26,.063)
     for j in range(-6,7):
-        tile(cx+j*.594,-1.74,.554,.125,IVORY if j%2 else GOLD)
+        tile(cx+j*.594,-1.74,.554+.026*sin(j*1.88),.125,IVORY if j%2 else GOLD)
     # Curved crest and sun fan. A horizontal lintel is shared by all layouts.
     stripe(GOLD,-.65,3.88+H,8.68,2.09,.32)
     stripe(TEAL,-.49,4.28+H,8.69,2.27,.69)
-    stripe(RED,-.43,4.66+H,8.93,2.37,.30)
+    # Bow the roofline, lift the ends and let the paint follow a hand-set arc.
+    def bend(u):
+        return .10*cos(pi*2*u)+.055*sin(5*u+.45)
+    for col,y,d,h,thick in [(RED,-.43,2.37,4.69,.36),(GOLD,-1.62,.10,4.71,.077)]:
+        path,faces=[],[]
+        for i in range(51):
+            u=i/25-1
+            path.extend([(cx+4.46*u,y+dy*d/2,h+H+bend(u)+dz*thick/2)
+                         for dy,dz in [(-1,-1),(1,-1),(1,1),(-1,1)]])
+            if i:
+                for k in range(4):
+                    j=4*(i-1)
+                    p,q=j+k,j+(k+1)%4
+                    faces.append((p,q,q+4,p+4))
+        v.mesh(col,path,faces+[(3,2,1,0),(200,201,202,203)],thick*.29)
     for j in range(-5,6):
         if abs(j)<2: continue
         x=cx+j*.715
-        tile(x,-1.65,4.29+H,.286,GOLD)
-        tile(x,-1.696,4.29+H,.155,RED)
-        for side in [-1,1]:
-            bolt(x+side*.255,-1.655,4.29+H,.09)
+        h=4.255+H+.42*bend(j*.16)
+        if abs(j) in [2,4]:
+            for k in range(5):
+                a=2*pi*k/5+.21*j
+                ball(IVORY if abs(j)==4 else 'ff8660',x+.137*cos(a),-1.648,h+.137*sin(a),
+                     .169,.094,.165,14)
+            bolt(x,-1.72,h,.175)
+        else:
+            tile(x,-1.65,h,.263,GOLD)
+            tile(x,-1.696,h,.141,RED)
+            for s in [-1,1]:
+                bolt(x+s*.272,-1.655,h+.035*s,.088)
     z=4.04+H
     for c,y,r in [(DARK,-.35,1.50),(RED,-.88,1.43),(GOLD,-1.27,1.34),
                   (TEAL,-1.49,1.21)]:
@@ -117,6 +139,6 @@ def cabinet(v,t,name):
     key.data.energy=1690
     key.data.size=5
     key.rotation_euler=(-key.location).to_track_quat('-Z','Y').to_euler()
-    t.frame(0,0,2.61+H/2,.39 if name=='angle' else 0,
-            radians(18 if name=='angle' else 7),11.68 if name=='angle' else 10.72)
+    t.frame(-.12,0,2.61+H/2,.39 if name=='angle' else .14,
+            radians(18 if name=='angle' else 9),11.68 if name=='angle' else 10.93)
     return 1072, (744 if name=='angle' else 620+int(100*H))
