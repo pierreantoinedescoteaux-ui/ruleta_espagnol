@@ -183,13 +183,13 @@
       "brief": "Choose ambient, activation or performance. Give each moving part independent timing. Check the clean plate, pivot and fallback still. Try the browser presets before changing geometry."
     },
     {
-      "keywords": "isolate|subunit|soup bowl|restaurant props|restaurant menu|tiny building",
+      "keywords": "subunit|soup bowl|restaurant props|restaurant menu|tiny building",
       "files": [
         "GUIDE.md",
         "restaurant.py",
         "library.webp"
       ],
-      "brief": "Check the requested part. The terrace offers awning, chair, table, bowl, drink and planter. A menu is absent. Search other sources or record a gap before modeling."
+      "brief": "Check EXTRACT.md and the scene collection. The terrace offers awning, chair, table, bowl, drink and planter. A menu is absent. Search other sources or record a gap before modeling."
     },
     {
       "keywords": "github auditor|repository hygiene|team directory|coordinator|who owns",
@@ -210,6 +210,11 @@
       "job": "terrace",
       "lead": "food",
       "brief": "Show an inviting place, not an oversized dish. Use the terrace with awning, table and lunch. Compare to the more intimate setting for two."
+    },
+    {
+      "keywords": "extract|split|isolate|decompose|break apart|modular|reuse|teleferico|gondolas|mountains|clock tower|cable car|cutouts|restaurant|soup|canoe|scene parts",
+      "files": ["EXTRACT.md","motion/extracted/catalog.json","extract.py","review_parts.py","motion/extracted/medellin.json","../review/scene-parts.webp"],
+      "brief": "Look for existing cutouts first. Scan the source before modeling. Compare variants and inspect isolated groups in context before indexing a single or a bundle."
     },
     {
       "keywords": "choreography|choreographer|salsa|solo|solos|dance steps|stumble|beat map|retime|timing|partner turn|bpm|motion capture",

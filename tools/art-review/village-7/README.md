@@ -1,5 +1,7 @@
 # Ruleta · Village 7 art review
 
+[Split a Blender scene](atelier/EXTRACT.md) · [Individual pieces and bundles](review/scene-parts.webp) · [Medellín](review/medellin-kit.webp)
+
 [Editable components](atelier/CUTOUTS.md) · [Sky-free kit](review/cartagena-kit.webp) · [Lighting](review/cartagena-focus.webp) · [Depth](review/cartagena-depth.webp) · [Plain background](review/stage-depth.webp) · [City stage sheet](review/city-stages.webp) · [Latest Sprint mixer and video instructions](atelier/SPRINT-AUDIO.md) · [Team directory](atelier/ROLES.md) · [Copyable prompts](atelier/PROMPTS.md) · [Salsa listening study](atelier/SOUND-STUDY.md) · [Playback](atelier/MOTION.md)
 
 **Latest review** · [3D cabinet, concert and reusable library](atelier/README.md) · [Visual decisions](atelier/DIRECTION.md) · [Agent entry](AGENTS.md). The comparisons below document the original v1 trim.

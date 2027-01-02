@@ -8,15 +8,27 @@ button[aria-pressed=true]{background:#ffcd4e;color:#37273c}
 #stage{margin-top:8px;width:100%;position:relative;isolation:isolate;overflow:hidden}
 #skyline{position:absolute;inset:0}#stage div{position:absolute;transform:translate(-50%,-100%);cursor:grab;touch-action:none;user-select:none}
 #stage canvas,#stage img{display:block;width:100%;pointer-events:none}
-#stage .person:before,#stage .boat:before{content:"";position:absolute;inset:auto 4% -4%;height:13%;background:radial-gradient(ellipse,#48223351,transparent 70%);z-index:-1}
+#skyline img{filter:url(#landColor)}#stage canvas{filter:url(#floorColor)}
+textarea{display:block;width:100%;font:13px monospace}
+summary{cursor:pointer;margin-top:10px}
+#result{font-weight:500}
+#stage .person:before,#stage .boat:before,#stage [data-grounded]:before{content:"";position:absolute;inset:auto 4% -4%;height:13%;background:radial-gradient(ellipse,#48223351,transparent 70%);z-index:-1}
 #stage .boat:before{background:radial-gradient(ellipse,#00497388,transparent 70%)}
 #stage .couple:before{background:radial-gradient(ellipse 24% 46% at 24% center,#48223366,transparent),radial-gradient(ellipse 22% 46% at 77% center,#48223366,transparent)}
 #stage .platform,#stage .island{filter:drop-shadow(0 3px 2px #69493822)}
 #stage .cloud{filter:drop-shadow(0 2px 2px #477eae30)}
 #stage div:focus-visible{outline:2px dashed #288d86}
 input{width:106px;accent-color:#007b72}nav,section{margin-top:12px}small{font-size:13px}p{font-weight:450}
-@media(prefers-color-scheme:dark){body{background:#251d32;color:#fff5e2}button,select{background:#463951}#stage .person{filter:drop-shadow(0 0 1px #ffedb866)}}
+@media(prefers-color-scheme:dark){body{background:#251d32;color:#fff5e2}button,select{background:#463951}#stage .person{filter:drop-shadow(0 0 1px #ffedb866)}#stage [data-key=gondolas]{filter:drop-shadow(0 0 1px #ffedb8)}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="landColor" color-interpolation-filters="sRGB"><feComponentTransfer>
+  <feFuncR type="linear"/><feFuncG type="linear"/><feFuncB type="linear"/><feFuncA type="identity"/>
+</feComponentTransfer></filter>
+<filter id="floorColor" color-interpolation-filters="sRGB"><feComponentTransfer>
+  <feFuncR type="linear"/><feFuncG type="linear"/><feFuncB type="linear"/><feFuncA type="identity"/>
+</feComponentTransfer></filter>
+</defs></svg>
 <header><h1>Cartagena</h1><select id=layout aria-label="Format"><option value=wide>Large</option><option value=tall>Portrait</option></select></header>
 <main id=stage aria-label="Composition"></main>
 <nav><button id=water aria-pressed=true>Eau</button><button id=wood aria-pressed=true>Estrades</button><button id=scene aria-pressed=true>Décor</button><button id=reset>Rétablir</button></nav>
@@ -30,12 +42,31 @@ input{width:106px;accent-color:#007b72}nav,section{margin-top:12px}small{font-si
 <label>Arrondi <input id=curve type=range min=0 max=100></label>
 <button id=circle>Cercle</button><button id=oval>Ovale</button></section>
 <p>Déplacez les éléments avec le doigt ou les flèches. Les deux formats utilisent les mêmes images.</p>
-<details><summary>Positions</summary><textarea rows=9 readonly style="width:100%" aria-label="Positions"></textarea></details>
+<section>
+<button id=save>Exporter JSON</button><button id=open>Importer JSON</button>
+<input type=file id=file accept=".json,application/json" hidden>
+</section>
+<div role=status id=result></div>
+<details><summary>Positions</summary>
+<textarea id=positions rows=6 readonly aria-label="Positions actuelles"></textarea>
+<label>Coller des positions enregistrées<textarea id=paste rows=3 maxlength=32768></textarea></label>
+<button id=apply>Appliquer</button></details>
 <script>
 /*PLINTH*/
 const kit=/*KIT*/, sources=/*SOURCES*/
 const $=q=>document.querySelector(q),stage=$('#stage'),picker=$('#layout')
 const names={cloud:'Nuage',water:'Eau',shore:'Ville',palm:'Palmier',sail:'Voilier',woodL:'Estrade gauche',woodR:'Estrade droite',woodC:'Estrade du duo',maracas:'Maracas',conga:'Conga',bass:'Basse',keys:'Piano',horn:'Trompette',couple:'Duo'}
+if(kit.scenery){
+  if(Object.values(kit.scenery).some(([src])=>src==='terrace')){
+    const hill=document.createElement('canvas')
+    drawPlinth(hill,{width:300,depth:156,roundness:78,surface:'grass',seed:7})
+    sources.terrace=hill.toDataURL()
+  }
+  document.title=kit.title+' · Atelier'
+  $('h1').textContent=kit.title
+  $('#water').textContent=kit.toggle
+  for(const [key,[src,label]] of Object.entries(kit.scenery)) names[key]=label
+}
 const players=['maracas','conga','bass','keys','horn','couple']
 let data
 const groupKeys=['woodL','woodR','woodC']
@@ -66,13 +97,25 @@ function placeBase(el,name,loc,w,h){
   el.style.left=100*Math.min(w-spec.width/2,Math.max(spec.width/2,x))/w+'%'
   el.style.top=100*Math.min(h,Math.max(rect.height,base))/h+'%'
   el.style.width=100*spec.width/w+'%'
-  el.style.opacity=1-$('#grain').value/100
+}
+// Map each color toward the page background, keeping alpha unchanged.
+// A boat stays solid even with the water and multiple platforms behind it.
+const theme=matchMedia('(prefers-color-scheme:dark)')
+function tint(){
+  const rgb=getComputedStyle(document.body).backgroundColor.match(/[0-9]+/g)
+  for(const [filter,control] of [['#landColor','#veil'],['#floorColor','#grain']]){
+    const amount=+$(control).value/100
+    for(const [i,channel] of ['R','G','B'].entries()){
+      const node=$(filter+' feFunc'+channel)
+      node.setAttribute('slope',1-amount)
+      node.setAttribute('intercept',amount*rgb[i]/255)
+    }
+  }
 }
 function on(id){return $('#'+id).getAttribute('aria-pressed')==='true'}
 function update(){
   const [w,h]=data.size
   stage.style.aspectRatio=w+'/'+h
-  $('#skyline').style.opacity=1-$('#veil').value/100
   for(const el of stage.querySelectorAll('[data-key]')){
     const name=el.dataset.key
     if(name.startsWith('wood')){
@@ -84,12 +127,14 @@ function update(){
     el.style.left=x*100/w+'%'
     el.style.top=y*100/h+'%'
     el.style.width=width*(name==='couple'?+$('#duo').value:100)/w+'%'
-    el.hidden=person?false:!on('scene')||name==='water'&&!on('water')
+    el.hidden=person?false:!on('scene')||name===(kit.optional||'water')&&!on('water')
   }
-  $('textarea').value=JSON.stringify({...data,anchor:kit.anchor,platformMode:$('#style').value,duoPercent:+$('#duo').value,sceneryFade:+$('#veil').value,woodFade:+$('#grain').value,showWater:on('water'),showWood:on('wood'),showScenery:on('scene')},null,2)
+  $('#positions').value=JSON.stringify({...data,anchor:kit.anchor,platformMode:$('#style').value,duoPercent:+$('#duo').value,sceneryFade:+$('#veil').value,woodFade:+$('#grain').value,showWater:on('water'),showWood:on('wood'),showScenery:on('scene')},null,2)
 }
-function reset(){
+function reset(saved=null){
   data=structuredClone(kit[picker.value])
+  if(saved)for(const key of Object.keys(data.parts))data.parts[key]=saved.parts[key]
+  tint()
   stage.replaceChildren()
   const scenery=document.createElement('aside')
   scenery.id='skyline'
@@ -103,9 +148,10 @@ function reset(){
     const obj=document.createElement('div'),img=floor?document.createElement('canvas'):new Image()
     if(floor){
       const width=solo?Math.round(loc[2]*1.13):loc[2]
-      data.bases[key]={width,depth:Math.round(width*(solo ? .87 : .60)),roundness:65,surface:'wood',seed:index}
+      data.bases[key]=saved?saved.bases[key]:{width,depth:Math.round(width*(solo ? .87 : .60)),roundness:65,surface:kit.surface||'wood',seed:index}
     }else{
-      img.src=sources[key]
+      img.src=sources[kit.scenery?.[key]?.[0]||key]
+      if(['grove','home-12','home-3'].includes(kit.scenery?.[key]?.[0]))obj.dataset.grounded='true'
       img.alt=names[key]
     }
     obj.dataset.key=key
@@ -141,7 +187,8 @@ function reset(){
   selectBases()
 }
 for(const b of document.querySelectorAll('[aria-pressed]'))b.onclick=()=>{b.setAttribute('aria-pressed',String(!on(b.id)));update()}
-for(const i of document.querySelectorAll('input'))i.oninput=update
+theme.addEventListener('change',tint)
+for(const id of ['veil','grain','duo'])$('#'+id).oninput=()=>{tint();update()}
 $('#style').onchange=selectBases
 $('#choose').onchange=controls
 for(const [id,key] of [['width','width'],['length','depth'],['curve','roundness'],['material','surface']]){
@@ -155,11 +202,70 @@ for(const id of ['circle','oval'])$('#'+id).onclick=()=>{
   controls()
   update()
 }
-picker.onchange=reset
+// The same schema is used for earlier copied Positions and new JSON files.
+// Validate the complete document before touching the displayed composition.
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function layoutOf(s){
+  const object=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&same(Object.keys(o).sort(),[...keys].sort())
+  const int=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b
+  if(!object(s,['size','parts','bases','anchor','platformMode','duoPercent','sceneryFade','woodFade','showWater','showWood','showScenery']))return
+  const layout=['wide','tall'].find(k=>same(s.size,kit[k].size))
+  if(!layout||!same(s.anchor,kit.anchor)||!['group','each'].includes(s.platformMode)||
+     !int(s.duoPercent,90,114)||!int(s.sceneryFade,0,60)||!int(s.woodFade,0,60)||
+     ![s.showWater,s.showWood,s.showScenery].every(x=>typeof x==='boolean'))return
+  const template=kit[layout].parts
+  if(!object(s.parts,Object.keys(template))||!object(s.bases,[...groupKeys,...soloKeys]))return
+  for(const [name,loc] of Object.entries(s.parts)){
+    if(!Array.isArray(loc)||loc.length!==3||!int(loc[0],0,s.size[0])||
+       !int(loc[1],0,s.size[1])||loc[2]!==template[name][2])return
+  }
+  for(const v of Object.values(s.bases)){
+    if(!object(v,['width','depth','roundness','surface','seed'])||
+       !int(v.width,38,440)||!int(v.depth,1,360)||!int(v.roundness,0,100)||
+       !int(v.seed,0,Object.keys(template).length+soloKeys.length-1)||!['wood','grass','none'].includes(v.surface))return
+  }
+  return layout
+}
+const result=$('#result')
+function restore(text){
+  let s
+  try{if(text.length<=32768)s=JSON.parse(text)}catch{}
+  const layout=layoutOf(s)
+  if(!layout){
+    result.textContent='Positions invalides. La composition reste inchangée.'
+    return
+  }
+  picker.value=layout
+  $('#style').value=s.platformMode
+  $('#duo').value=s.duoPercent
+  $('#veil').value=s.sceneryFade
+  $('#grain').value=s.woodFade
+  for(const [id,value] of [['water',s.showWater],['wood',s.showWood],['scene',s.showScenery]])
+    $('#'+id).setAttribute('aria-pressed',String(value))
+  reset(s)
+  result.textContent='Positions chargées.'
+}
+$('#save').onclick=()=>{
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([$('#positions').value],{type:'application/json'}))
+  link.download=(kit.filename||'Cartagena')+'-'+picker.value+'.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+$('#open').onclick=()=>$('#file').click()
+$('#file').onchange=async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file)return
+  try{restore(file.size<=32768?await file.text():'')}
+  catch{result.textContent='Lecture impossible.'}
+}
+$('#apply').onclick=()=>restore($('#paste').value)
+picker.onchange=()=>reset()
 $('#reset').onclick=()=>{
   $('#style').value='group'
   for(const b of document.querySelectorAll('[aria-pressed]'))b.setAttribute('aria-pressed','true')
-  for(const i of document.querySelectorAll('input'))i.value=i.defaultValue
+  for(const i of document.querySelectorAll('input[type=range]'))i.value=i.defaultValue
   reset()
 }
 reset()

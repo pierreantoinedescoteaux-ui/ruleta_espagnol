@@ -1,5 +1,7 @@
 # Village 7 · Blender atelier
 
+[Split a Blender scene](EXTRACT.md) · [Individual pieces and bundles](../review/scene-parts.webp) · [Medellín](../review/medellin-kit.webp)
+
 [Transparent component kit](CUTOUTS.md) · [Editable floor](motion/cutouts/plinth.js) · [Sky-free comparison](../review/cartagena-kit.webp) · [Searchable inventory](motion/cutouts/catalog.json)
 
 [Five-person Sprint and mixer](SPRINT-AUDIO.md) · [Team prompts](PROMPTS.md) · [Owners](ROLES.md) · [Motion handoff](MOTION.md) · [Design decisions](DIRECTION.md) · [Workflow and owners](GUIDE.md) · [Source ledger](SOURCES.md) · [Asset study](library.webp) · [Trail colors](trail-comparison.webp) · [Execution plan](PLAN.md)

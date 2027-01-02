@@ -128,6 +128,9 @@ def gallery(rows):
             assert page.locator('#grid figure:visible').count()>=12
             page.fill('input','cutout sailboat')
             assert 'cartagena/sail' in page.locator('#grid figure:visible').first.inner_text()
+            for subject,identifier in [('soup','scene/soup'),('gondolas','scene/gondolas')]:
+                page.fill('input','cutout '+subject)
+                assert identifier in page.locator('#grid').inner_text()
             page.fill('input','chair')
             assert page.locator('#grid figure:visible').count()>=3
             page.fill('input','bogota')

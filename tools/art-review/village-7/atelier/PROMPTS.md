@@ -16,7 +16,7 @@ Each prompt stands alone. [GitHub review folder](https://github.com/pierreantoin
 
 ### App component library maintainer
 
-> Review GitHub branch art/village-7-pack under tools/art-review/village-7/atelier. Start with CUTOUTS.md, motion/cutouts/catalog.json, layouts.json and plinth.js in that folder, DIRECTION.md and ROLES.md. Run check_cutouts.py. Propose how the shared component library can reference these IDs without duplicating artwork. Check wide and portrait layouts, no baked sky, optional water and cloud, adjustable supports, ground anchors, accessibility, loading costs and fallbacks. Flag any gaps for Art and F, especially animated performers. Send X a proposed scope and owners. Keep this audit separate from integration.
+> Review GitHub branch art/village-7-pack under tools/art-review/village-7/atelier. Start with EXTRACT.md for the Medellín editor, the 15 reusable assets and their placement limits. Also check CUTOUTS.md, motion/cutouts/catalog.json, layouts.json and plinth.js in that folder, DIRECTION.md and ROLES.md. Run check_cutouts.py and check_landscape.py. Propose how the shared component library can reference these IDs without duplicating artwork. Check wide and portrait layouts, no baked sky, optional water and cloud, adjustable supports, ground anchors, accessibility, loading costs and fallbacks. Flag any gaps for Art and F, especially animated performers. Send X a proposed scope and owners. Keep this audit separate from integration.
 
 ### Frontend builder
 

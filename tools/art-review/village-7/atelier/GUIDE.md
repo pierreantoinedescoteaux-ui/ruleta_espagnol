@@ -14,7 +14,9 @@ python3 -B "$A/library.py" index
 
 The first two commands need only Python. It prints a short brief, actual paths and likely pitfalls. It uses curated English phrases plus subject IDs. Read its output as suggestions. An ambiguous word or a compound request may need separate searches. The index requires Pillow and Node 24. It reads the actual `topicArt` resolver and writes `../.work/atelier/catalog.json`. Search by one subject, unit ID, role, builder or costume. Additional terms narrow the result. The [proof](library.webp) compares the screen-sized outputs.
 
-At this revision 47 learning batch records refer to 44 distinct unit IDs and 23 different image paths. No unresolved image in that sample. This does not cover every route, course concept or future lesson. The index includes 115 records across local images, outfits, review shots and experimental recipes. A record can be a reuse of an existing file. It is not a new model count.
+At this revision 47 learning batch records refer to 44 distinct unit IDs and 23 different image paths. No unresolved image in that sample. This does not cover every route, course concept or future lesson. The index includes 130 records across local images, outfits, review shots and experimental recipes. A record can be a reuse of an existing file. It is not a new model count.
+
+**Reuse a scene.** [Split an existing Blender source](EXTRACT.md) before looking for new geometry. The 15 curated parts include Medellín terrain and houses, the Cartagena tower, Leticia river props, a Salento cottage and restaurant settings.
 
 **Register every reusable asset.** Follow [the collection checklist](CUTOUTS.md#add-a-useful-part-once). Use transparent pieces, separate cloud and host-controlled supports by default. A final composite is a review reference. The twelve new Cartagena assets are indexed alongside prior subjects. Run `python3 -B "$A/library.py" search cutout` for their names and local paths.
 

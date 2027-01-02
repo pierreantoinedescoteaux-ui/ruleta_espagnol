@@ -4,6 +4,8 @@ For teammates, cross-area handoffs and GitHub hygiene, see [the role directory](
 
 Work in this review directory only within the user's authorization. Keep production exporters, branch selection, UI behavior and release decisions separate. Read atelier/ROLES.md, ART-PROGRESS.md and atelier/.agents/skills/ruleta-art/SKILL.md. Then read atelier/DIRECTION.md for settled choices and atelier/GUIDE.md for workflow. From the repo root run `python3 -B tools/art-review/village-7/atelier/start.py "the requested brief"`. Open the recommended images before modeling. Start with a compatible local file or builder. Follow the sourcing procedure for missing pieces. Run the appropriate regression suites, inspect the proof and record the result. No network is required for orientation. A clean checkout requires the explicit optional fetch for the external furniture studies only.
 
+For existing scenes read [extraction and visual checks](atelier/EXTRACT.md). Keep complete source groups outside the library until inspected. Register distinctive silhouettes and useful combinations.
+
 For new reusable artwork follow [the collection checklist](atelier/CUTOUTS.md#add-a-useful-part-once). Register each reusable piece. Default to sky-free, transparent parts with separate clouds and host-controlled supports. Start with `atelier/library.py search cutout` through Python.
 
 For a complex brief or a correction, use [coverage and recurring fixes](atelier/DIRECTION.md#coverage-and-recurring-fixes) at intake and before handoff. Match every requested change to evidence or a named gap in [ART-PROGRESS.md](ART-PROGRESS.md). Check any affected neighbors too. A checklist makes omissions visible. It cannot guarantee quality or substitute for reviewing the actual result.

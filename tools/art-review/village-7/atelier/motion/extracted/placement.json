@@ -1,0 +1,200 @@
+{
+  "andes": {
+    "calls": [
+      "mountain:1",
+      "mountain:2",
+      "mountain:3",
+      "mountain:4",
+      "mountain:5",
+      "mountain:6",
+      "mountain:7",
+      "mountain:8",
+      "mountain:9"
+    ],
+    "scene": "plaza/medellin",
+    "xywh": [
+      -0.239576,
+      -0.061722,
+      1.491484,
+      0.824171
+    ]
+  },
+  "canoe": {
+    "calls": [
+      "ball:1",
+      "ball:2",
+      "rod:5"
+    ],
+    "scene": "plaza/leticia",
+    "xywh": [
+      0.201692,
+      0.434615,
+      0.201617,
+      0.094777
+    ]
+  },
+  "chair": {
+    "calls": [
+      "chair:1"
+    ],
+    "scene": "venue/terrace",
+    "xywh": [
+      0.133211,
+      0.560026,
+      0.139405,
+      0.191681
+    ]
+  },
+  "clock": {
+    "calls": [
+      "tower:1"
+    ],
+    "scene": "plaza/cartagena",
+    "xywh": [
+      0.222929,
+      0.033986,
+      0.074966,
+      0.365219
+    ]
+  },
+  "cottage": {
+    "calls": [
+      "cottage:1",
+      "flowers:1",
+      "flowers:2"
+    ],
+    "scene": "tile/salento",
+    "xywh": [
+      0.123885,
+      0.319571,
+      0.699135,
+      0.568047
+    ]
+  },
+  "gondolas": {
+    "calls": [
+      "cable:1"
+    ],
+    "scene": "plaza/medellin",
+    "xywh": [
+      0.526725,
+      -0.087811,
+      0.562216,
+      0.56662
+    ]
+  },
+  "grove": {
+    "calls": [
+      "tree:1"
+    ],
+    "scene": "plaza/medellin",
+    "xywh": [
+      0.883693,
+      0.243112,
+      0.12928,
+      0.346939
+    ]
+  },
+  "home-12": {
+    "calls": [
+      "house:12"
+    ],
+    "scene": "plaza/medellin",
+    "xywh": [
+      0.230132,
+      0.310571,
+      0.112065,
+      0.194511
+    ]
+  },
+  "home-3": {
+    "calls": [
+      "house:3"
+    ],
+    "scene": "plaza/medellin",
+    "xywh": [
+      0.190376,
+      0.244197,
+      0.112582,
+      0.132199
+    ]
+  },
+  "lunch": {
+    "calls": [
+      "table:1",
+      "bowl:1",
+      "drink:1"
+    ],
+    "scene": "venue/terrace",
+    "xywh": [
+      0.232547,
+      0.569709,
+      0.23342,
+      0.196885
+    ]
+  },
+  "planter": {
+    "calls": [
+      "planter:1"
+    ],
+    "scene": "venue/terrace",
+    "xywh": [
+      0.571417,
+      0.562132,
+      0.169062,
+      0.216611
+    ]
+  },
+  "soup": {
+    "calls": [
+      "bowl:1"
+    ],
+    "scene": "venue/terrace",
+    "xywh": [
+      0.292607,
+      0.586857,
+      0.102734,
+      0.062105
+    ]
+  },
+  "stilts": {
+    "calls": [
+      "rod:1",
+      "rod:2",
+      "box:2",
+      "house:1"
+    ],
+    "scene": "plaza/leticia",
+    "xywh": [
+      0.048919,
+      0.166059,
+      0.167992,
+      0.325955
+    ]
+  },
+  "storefront": {
+    "calls": [
+      "house:1",
+      "awning:1"
+    ],
+    "scene": "venue/terrace",
+    "xywh": [
+      0.158211,
+      0.184464,
+      0.768496,
+      0.559644
+    ]
+  },
+  "table": {
+    "calls": [
+      "table:1"
+    ],
+    "scene": "venue/terrace",
+    "xywh": [
+      0.230708,
+      0.599397,
+      0.237099,
+      0.167834
+    ]
+  }
+}

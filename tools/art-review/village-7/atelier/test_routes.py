@@ -11,6 +11,8 @@ def run():
             locate(file)
         if row.get('lead'):
             assert DATA['leads'][row['lead']].startswith('https://')
+    for prompt in ['isolate a soup bowl','split Medellín','extract a restaurant','modular city']:
+        assert any('EXTRACT.md' in hit['files'] for hit in route(prompt))
     for city in CITIES:
         hits=route(city)
         assert hits[0]['job']==city

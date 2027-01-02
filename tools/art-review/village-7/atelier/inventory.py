@@ -36,4 +36,7 @@ def collections():
         catalog=records(spec.parent)
         if catalog!=json.loads((spec.parent/'catalog.json').read_text()):
             raise ValueError('Repack stale collection '+str(spec))
+        if catalog['source']=='extract.py':
+            from review_parts import verify
+            verify(spec.parent)
         yield spec.parent,catalog

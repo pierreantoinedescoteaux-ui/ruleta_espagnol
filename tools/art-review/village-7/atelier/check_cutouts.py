@@ -5,6 +5,83 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 from cutouts import OUT,WORK,HERE,CAST,PLACES
 
+def check_tint(p):
+    """Compare truly opaque regions alone and over contrasting rear objects."""
+    from io import BytesIO
+    p.set_viewport_size(dict(width=596,height=915))
+    p.select_option('#layout','wide')
+    p.evaluate("Promise.all([...document.images].map(i=>i.decode()))")
+    p.evaluate("""()=>{
+        data.parts.shore=[300,200,256]
+        data.parts.woodL=[300,275,223]
+        data.parts.woodC=[300,275,229]
+        data.bases.woodL.surface='grass'
+        update()
+    }""")
+    def sample(keys):
+        p.evaluate("""keys=>{
+          for(const e of stage.querySelectorAll('[data-key]'))
+            e.style.visibility=keys.includes(e.dataset.key)?'visible':'hidden'
+        }""",keys)
+        im=Image.open(BytesIO(p.locator('#stage').screenshot())).convert('RGB')
+        return [im.getpixel((round(im.width*x/600),round(im.height*y/358)))
+                for x,y in [(300,182),(300,250),(0,0)]]
+    front=['shore','woodC']
+    rear=['water','woodL']
+    for theme in ('light','dark'):
+        p.emulate_media(color_scheme=theme)
+        p.evaluate("$('#veil').value=$('#grain').value=0;tint()")
+        original=sample(front)
+        behind=sample(rear)
+        p.evaluate("$('#veil').value=$('#grain').value=60;tint()")
+        solo=sample(front)
+        over=sample(front+rear)
+        for i in (0,1):
+            assert behind[i]!=original[2] and behind[i]!=original[i]
+            assert max(abs(a-b) for a,b in zip(solo[i],over[i]))<=2,(theme,solo,over)
+            expected=[.4*a+.6*b for a,b in zip(original[i],original[2])]
+            assert max(abs(a-b) for a,b in zip(expected,solo[i]))<=3,(theme,original,solo)
+        assert original[2]==solo[2]==over[2]
+    p.click('#reset')
+    p.emulate_media(color_scheme='light')
+
+
+def check_positions(p):
+    """The previous editor emitted an unwrapped Positions object."""
+    p.select_option('#layout','tall')
+    p.select_option('#style','each')
+    p.select_option('#choose','wood_keys')
+    p.select_option('#material','grass')
+    p.click('#water')
+    p.locator('[data-key=keys]').press('ArrowRight')
+    p.evaluate("$('#duo').value=104;$('#veil').value=46;tint();update()")
+    positions=p.locator('#positions').input_value()
+    with p.expect_download() as received:
+        p.click('#save')
+    downloaded=received.value
+    assert downloaded.suggested_filename=='Cartagena-tall.json'
+    assert downloaded.path().read_text()==positions
+    p.click('#reset')
+    p.select_option('#layout','wide')
+    p.set_input_files('#file',downloaded.path())
+    p.wait_for_function("picker.value==='tall' && $('#style').value==='each'")
+    assert p.locator('#positions').input_value()==positions
+    p.click('#reset')
+    p.click('summary')
+    p.fill('#paste',positions)
+    p.click('#apply')
+    assert p.locator('#positions').input_value()==positions
+    for value in ['{','{}',positions.replace('"size"', '"__proto__"'),
+                  positions.replace('"grass"','"unknown"'),
+                  positions.replace('"duoPercent": 104','"duoPercent": 1140')]:
+        p.fill('#paste',value)
+        p.click('#apply')
+        assert 'invalides' in p.inner_text('#result')
+        assert p.locator('#positions').input_value()==positions
+    p.click('summary')
+    p.click('#reset')
+
+
 def main():
     WORK.mkdir(exist_ok=True,parents=True)
     from inventory import records
@@ -31,6 +108,8 @@ def main():
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.set_content(html)
+        check_tint(p)
+        check_positions(p)
         for width in [412,320]:
             p.set_viewport_size(dict(width=width,height=915))
             for mode in ('wide','tall'):
@@ -79,7 +158,7 @@ def main():
             p.locator('#stage').screenshot(path=WORK/f'{key}.png')
         assert not errors,errors
         browser.close()
-    print('Passed two widths and both layouts, independent controls, full bounds and cast clearance.')
+    print('Passed two widths and both layouts, light and dark occlusion, saved layouts, independent controls, bounds and cast clearance.')
 
 if __name__=='__main__':
     main()

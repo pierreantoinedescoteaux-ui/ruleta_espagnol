@@ -1,0 +1,242 @@
+{
+  "id": "scene",
+  "status": "review",
+  "builder": "extract.py",
+  "rights": "Ruleta local models. Original restaurant, plaza, Rumbo and Salento builders. No external meshes included. Keep repository rights and provenance.",
+  "anchor": [
+    0.5,
+    1
+  ],
+  "parts": {
+    "storefront": {
+      "role": "landmark",
+      "scene": "venue/terrace",
+      "picks": [
+        "house:1",
+        "awning:1"
+      ],
+      "side": 420,
+      "consumer": "restaurant, ordering and dining units",
+      "search": "restaurant terrace facade awning cafe building",
+      "review": {
+        "use": "bundle",
+        "reason": "The striped awning needs the facade and posts."
+      }
+    },
+    "chair": {
+      "role": "prop",
+      "scene": "venue/terrace",
+      "picks": [
+        "chair:1"
+      ],
+      "side": 192,
+      "consumer": "restaurant, ordering and dining units",
+      "search": "restaurant seat dining furniture",
+      "review": {
+        "use": "single",
+        "reason": "One complete chair. Rotate or instance the second seat."
+      }
+    },
+    "table": {
+      "role": "prop",
+      "scene": "venue/terrace",
+      "picks": [
+        "table:1"
+      ],
+      "side": 192,
+      "consumer": "restaurant, ordering and dining units",
+      "search": "restaurant pedestal dining furniture",
+      "review": {
+        "use": "single",
+        "reason": "Bare table for new settings. Use a lighter floor so the foot stays visible."
+      }
+    },
+    "soup": {
+      "role": "prop",
+      "scene": "venue/terrace",
+      "picks": [
+        "bowl:1"
+      ],
+      "side": 192,
+      "consumer": "restaurant, ordering and dining units",
+      "search": "restaurant bowl soup corn food order lunch",
+      "review": {
+        "use": "single",
+        "reason": "The rim, food and garnish read together in isolation."
+      }
+    },
+    "planter": {
+      "role": "prop",
+      "scene": "venue/terrace",
+      "picks": [
+        "planter:1"
+      ],
+      "side": 224,
+      "consumer": "restaurant, ordering and dining units",
+      "search": "restaurant flowers planter window garden pot",
+      "review": {
+        "use": "single",
+        "reason": "Keep stems, blossoms and pot together."
+      }
+    },
+    "clock": {
+      "role": "landmark",
+      "scene": "plaza/cartagena",
+      "picks": [
+        "tower:1"
+      ],
+      "side": 292,
+      "consumer": "Cartagena, time and directions units",
+      "search": "cartagena clock tower flag directions time old town",
+      "review": {
+        "use": "single",
+        "reason": "Complete silhouette with clock, doorway and flag."
+      }
+    },
+    "canoe": {
+      "role": "prop",
+      "scene": "plaza/leticia",
+      "picks": [
+        "ball:1",
+        "ball:2",
+        "rod:5"
+      ],
+      "side": 256,
+      "consumer": "Leticia, river travel and nature units",
+      "search": "leticia river canoe paddle water boat",
+      "review": {
+        "use": "bundle",
+        "reason": "Combine both hull layers with the paddle."
+      }
+    },
+    "stilts": {
+      "role": "landmark",
+      "scene": "plaza/leticia",
+      "picks": [
+        "rod:1",
+        "rod:2",
+        "box:2",
+        "house:1"
+      ],
+      "side": 256,
+      "consumer": "Leticia, river travel and nature units",
+      "search": "leticia river stilt house jungle architecture",
+      "review": {
+        "use": "bundle",
+        "reason": "Include both stilts and deck. Keep the posts over water or a contrasting bank."
+      }
+    },
+    "cottage": {
+      "role": "landmark",
+      "scene": "tile/salento",
+      "picks": [
+        "cottage:1",
+        "flowers:1",
+        "flowers:2"
+      ],
+      "side": 300,
+      "consumer": "Salento, countryside and farm units",
+      "search": "salento flowers garden cottage farm home",
+      "review": {
+        "use": "bundle",
+        "reason": "The flower dots read as planting beside the Salento cottage."
+      }
+    },
+    "gondolas": {
+      "role": "landmark",
+      "scene": "plaza/medellin",
+      "picks": [
+        "cable:1"
+      ],
+      "side": 520,
+      "consumer": "Medellin, transit and hillside neighbourhood units",
+      "search": "medellin cable car metrocable gondolas transit commute",
+      "review": {
+        "use": "bundle",
+        "reason": "Both cars need the full wire and end posts. Place over midtones or add a light edge on dark. Avoid tiny standalone use."
+      },
+      "finish": "end-post"
+    },
+    "home-3": {
+      "role": "landmark",
+      "scene": "plaza/medellin",
+      "picks": [
+        "house:3"
+      ],
+      "side": 192,
+      "consumer": "Medellin, transit and hillside neighbourhood units",
+      "search": "medellin hillside house barrio home street",
+      "review": {
+        "use": "single",
+        "reason": "One low house stands in for all small color and tilt variants."
+      }
+    },
+    "home-12": {
+      "role": "landmark",
+      "scene": "plaza/medellin",
+      "picks": [
+        "house:12"
+      ],
+      "side": 192,
+      "consumer": "Medellin, transit and hillside neighbourhood units",
+      "search": "medellin hillside house barrio home street",
+      "review": {
+        "use": "single",
+        "reason": "Keep a second silhouette for two floors and balconies."
+      }
+    },
+    "grove": {
+      "role": "prop",
+      "scene": "plaza/medellin",
+      "picks": [
+        "tree:1"
+      ],
+      "side": 208,
+      "consumer": "Medellin, transit and hillside neighbourhood units",
+      "search": "medellin tree leaves park",
+      "review": {
+        "use": "single",
+        "reason": "Use instances for foliage groups. Keep the trunk attached."
+      }
+    },
+    "lunch": {
+      "role": "prop",
+      "scene": "venue/terrace",
+      "picks": [
+        "table:1",
+        "bowl:1",
+        "drink:1"
+      ],
+      "side": 252,
+      "consumer": "restaurant, ordering and dining units",
+      "search": "restaurant lunch soup juice glass drink meal table",
+      "review": {
+        "use": "bundle",
+        "reason": "Bundle the plain drink with bowl and table. Place on a contrasting floor."
+      }
+    },
+    "andes": {
+      "role": "terrain",
+      "scene": "plaza/medellin",
+      "picks": [
+        "mountain:1",
+        "mountain:2",
+        "mountain:3",
+        "mountain:4",
+        "mountain:5",
+        "mountain:6",
+        "mountain:7",
+        "mountain:8",
+        "mountain:9"
+      ],
+      "side": 624,
+      "consumer": "Medellin, transit and hillside neighbourhood units",
+      "search": "medellin andes mountain valley hills ridgeline",
+      "review": {
+        "use": "bundle",
+        "reason": "Both mountain rows share a rounded lower contour. Keep the peaks legible."
+      },
+      "finish": "foot-hills"
+    }
+  }
+}

@@ -38,12 +38,12 @@ def route(raw):
         hits.append(dict(files=['@assets/topics/time.webp','@scripts/topic-time.py'],brief='Use the time reference for a calendar or schedule.'))
     for city in CITIES:
         if normalize(city) in q:
-            refs=['art/'+city+'.webp','@assets/cities/trail-'+city+'.webp','plaza.py','palette.json']
+            refs=['art/'+city+'.webp','@assets/cities/trail-'+city+'.webp','plaza.py','palette.json','EXTRACT.md']
             if (ROOT/f'assets/{city}.webp').exists():
                 refs.insert(0,'@assets/'+city+'.webp')
             if city=='bogota':
                 refs.append('trail-comparison.webp')
-            hits.append(dict(files=refs,job=city,brief='Inspect the original scenery for landmarks. For new work search library.py search cutout first and use CUTOUTS.md. Keep the sky clear. The city draft below is a full reference.'))
+            hits.append(dict(files=refs,job=city,brief='Inspect the original scenery for landmarks. For new work search library.py search cutout first and use CUTOUTS.md. For scene extraction use EXTRACT.md and extract.py scan plaza/'+city+'. Keep the sky clear. The city draft below is a full reference.'))
     for entry in DATA['routes']:
         if any(normalize(word) in q for word in entry['keywords'].split('|')):
             hit=entry.copy()

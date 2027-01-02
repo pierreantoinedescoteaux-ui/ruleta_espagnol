@@ -1,0 +1,273 @@
+{
+  "anchor": [
+    0.5,
+    1
+  ],
+  "wide": {
+    "size": [
+      600,
+      358
+    ],
+    "parts": {
+      "cloud": [
+        220,
+        44,
+        84
+      ],
+      "andes": [
+        302,
+        187,
+        500
+      ],
+      "west": [
+        190,
+        169,
+        248
+      ],
+      "east": [
+        445,
+        168,
+        192
+      ],
+      "gondolas": [
+        391,
+        150,
+        221
+      ],
+      "treeL": [
+        107,
+        143,
+        47
+      ],
+      "upper": [
+        163,
+        142,
+        74
+      ],
+      "middle": [
+        224,
+        154,
+        64
+      ],
+      "treeR": [
+        458,
+        145,
+        39
+      ],
+      "lower": [
+        420,
+        148,
+        55
+      ],
+      "edge": [
+        509,
+        145,
+        32
+      ],
+      "woodL": [
+        119,
+        275,
+        223
+      ],
+      "woodR": [
+        484,
+        274,
+        204
+      ],
+      "woodC": [
+        306,
+        348,
+        229
+      ],
+      "maracas": [
+        112,
+        247,
+        59
+      ],
+      "conga": [
+        51,
+        256,
+        51
+      ],
+      "bass": [
+        182,
+        254,
+        62
+      ],
+      "keys": [
+        441,
+        256,
+        69
+      ],
+      "horn": [
+        526,
+        252,
+        69
+      ],
+      "couple": [
+        304,
+        325,
+        145
+      ]
+    }
+  },
+  "tall": {
+    "size": [
+      500,
+      574
+    ],
+    "parts": {
+      "cloud": [
+        156,
+        71,
+        101
+      ],
+      "andes": [
+        249,
+        231,
+        460
+      ],
+      "west": [
+        150,
+        226,
+        258
+      ],
+      "east": [
+        362,
+        228,
+        188
+      ],
+      "gondolas": [
+        308,
+        205,
+        188
+      ],
+      "treeL": [
+        60,
+        201,
+        45
+      ],
+      "upper": [
+        115,
+        201,
+        65
+      ],
+      "middle": [
+        172,
+        209,
+        61
+      ],
+      "treeR": [
+        421,
+        201,
+        38
+      ],
+      "lower": [
+        349,
+        209,
+        57
+      ],
+      "edge": [
+        444,
+        205,
+        31
+      ],
+      "woodL": [
+        134,
+        362,
+        224
+      ],
+      "woodR": [
+        382,
+        387,
+        202
+      ],
+      "woodC": [
+        240,
+        552,
+        283
+      ],
+      "maracas": [
+        126,
+        328,
+        63
+      ],
+      "conga": [
+        66,
+        343,
+        54
+      ],
+      "bass": [
+        198,
+        338,
+        66
+      ],
+      "keys": [
+        339,
+        369,
+        72
+      ],
+      "horn": [
+        425,
+        362,
+        75
+      ],
+      "couple": [
+        237,
+        521,
+        156
+      ]
+    }
+  },
+  "title": "Medellín",
+  "filename": "Medellin",
+  "optional": "gondolas",
+  "toggle": "Téléphérique",
+  "surface": "grass",
+  "scenery": {
+    "cloud": [
+      "cloud",
+      "Nuage"
+    ],
+    "andes": [
+      "andes",
+      "Cordillère"
+    ],
+    "west": [
+      "terrace",
+      "Colline gauche"
+    ],
+    "east": [
+      "terrace",
+      "Colline droite"
+    ],
+    "gondolas": [
+      "gondolas",
+      "Téléphérique"
+    ],
+    "treeL": [
+      "grove",
+      "Arbre gauche"
+    ],
+    "upper": [
+      "home-12",
+      "Balcons gauche"
+    ],
+    "middle": [
+      "home-3",
+      "Maison jaune"
+    ],
+    "treeR": [
+      "grove",
+      "Arbre droit"
+    ],
+    "lower": [
+      "home-12",
+      "Balcons droite"
+    ],
+    "edge": [
+      "grove",
+      "Petit arbre"
+    ]
+  }
+}
